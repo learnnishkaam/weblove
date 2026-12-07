@@ -313,6 +313,65 @@ fn play_ui_sound(effect: String, volume: Option<f32>) -> Result<(), String> {
   }
 }
 
+#[tauri::command]
+fn open_external_url(url: String) -> Result<(), String> {
+  if !url.starts_with("https://") && !url.starts_with("http://") {
+    return Err("Only http and https URLs are supported".into());
+  }
+
+  #[cfg(target_os = "linux")]
+  {
+    let mut cmd = if std::path::Path::new("/.flatpak-info").exists() {
+      let mut c = std::process::Command::new("flatpak-spawn");
+      c.args(["--host", "xdg-open", &url]);
+      c
+    } else {
+      let mut c = std::process::Command::new("xdg-open");
+      c.arg(&url);
+      c
+    };
+
+    cmd
+      .stdin(std::process::Stdio::null())
+      .stdout(std::process::Stdio::null())
+      .stderr(std::process::Stdio::null())
+      .spawn()
+      .map_err(|e| format!("Failed to open URL: {e}"))?;
+
+    return Ok(());
+  }
+
+  #[cfg(target_os = "windows")]
+  {
+    use std::os::windows::process::CommandExt;
+    const CREATE_NO_WINDOW: u32 = 0x08000000;
+
+    std::process::Command::new("cmd")
+      .args(["/C", "start", "", &url])
+      .creation_flags(CREATE_NO_WINDOW)
+      .stdin(std::process::Stdio::null())
+      .stdout(std::process::Stdio::null())
+      .stderr(std::process::Stdio::null())
+      .spawn()
+      .map_err(|e| format!("Failed to open URL: {e}"))?;
+
+    return Ok(());
+  }
+
+  #[cfg(target_os = "macos")]
+  {
+    std::process::Command::new("open")
+      .arg(&url)
+      .stdin(std::process::Stdio::null())
+      .stdout(std::process::Stdio::null())
+      .stderr(std::process::Stdio::null())
+      .spawn()
+      .map_err(|e| format!("Failed to open URL: {e}"))?;
+
+    return Ok(());
+  }
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
   tauri::Builder::default()
@@ -322,7 +381,8 @@ pub fn run() {
       get_app_version,
       check_channel_update,
       install_channel_update,
-      play_ui_sound
+      play_ui_sound,
+      open_external_url
     ])
     .setup(|app| {
       #[cfg(target_os = "linux")]

@@ -46,6 +46,20 @@ export function isTauriDesktop(): boolean {
   return getTauriInternals() !== null;
 }
 
+export async function openExternalUrl(url: string): Promise<boolean> {
+  const internals = getTauriInternals();
+
+  if (!internals) return false;
+
+  try {
+    await internals.invoke('open_external_url', { url });
+
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export async function getAppVersion(): Promise<string> {
   const internals = getTauriInternals();
   if (!internals) return '1.0.0';
