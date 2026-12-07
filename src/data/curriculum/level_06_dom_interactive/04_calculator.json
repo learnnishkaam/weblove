@@ -1,0 +1,1401 @@
+{
+  "id": "calculator_project",
+  "title": "Project: Interactive DOM Calculator",
+  "description": "Build an interactive calculator using HTML, CSS, and JavaScript.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 2",
+      "lessonCount": 4,
+      "lessonIds": [
+        "title_and_class_calculator",
+        "display_input_and_buttons",
+        "style_body",
+        "all_buttons"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 3",
+      "lessonCount": 5,
+      "lessonIds": [
+        "style_class_calculator",
+        "style_id_display_",
+        "style_class_buttons",
+        "style_class_btn",
+        "style_class_equal"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 4",
+      "lessonCount": 4,
+      "lessonIds": [
+        "function_appendtodisplay",
+        "function_cleardisplay",
+        "function_deletelast",
+        "function_calculateresult"
+      ]
+    }
+  ],
+  "lessons": {
+    "title_and_class_calculator": {
+      "id": "title_and_class_calculator",
+      "sectionId": "calculator_project",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Title and class calculator",
+      "body": "<p>Build a working calculator using HTML, CSS, and JavaScript,.</p>\n<p>Follow each step to build the calculator structure.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<ol><li>In the <code>head</code> tag, add a <code>title</code> tag with any text you want.</li><li>In the <code>body</code> tag, create a <code>div</code> with the class <code>calculator</code>.</li></ol>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;body&gt;</code>.",
+        "Verify every required HTML attribute (<code>class</code>) matches the exact values in the task."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Calculator</title>\n</head>\n<body>\n  <div class=\"calculator\"></div>\n</body>\n</html>",
+        "css": "",
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "title"
+          },
+          "description": "Renders <title>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "calculator",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "div"
+          },
+          "description": "Sets class=\"calculator\" on <div>"
+        }
+      ],
+      "questions": []
+    },
+    "display_input_and_buttons": {
+      "id": "display_input_and_buttons",
+      "sectionId": "calculator_project",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Display input and buttons",
+      "body": "<p>The <code>disabled</code> attribute prevents the user from editing or focusing an input field.</p><p>Example:</p><pre><code class=\"language-html\">&lt;input type=\"password\" name=\"title\" disabled&gt;</code></pre>",
+      "task": "<ol><li>Inside <code>.calculator</code>, add an <code>input</code> with <code>type=\"text\"</code>, <code>id=\"display\"</code>, and the <code>disabled</code> attribute.</li><li>Below the input, create a <code>div</code> with the class <code>buttons</code>.</li></ol>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;div&gt;</code>, <code>&lt;input&gt;</code>.",
+        "Verify every required HTML attribute (<code>type</code>, <code>id</code>, <code>disabled</code>) matches the exact values in the task."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<div class=\"calculator\">\n  <input type=\"text\" id=\"display\" disabled />\n  <div class=\"buttons\"></div>\n</div>",
+        "css": "",
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "input"
+          },
+          "description": "Renders <input>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "text",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "type",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "input"
+          },
+          "description": "Sets type=\"text\" on <input>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "display",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "id",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "input"
+          },
+          "description": "Sets id=\"display\" on <input>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "true",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "disabled",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "input"
+          },
+          "description": "Includes disabled attribute on <input>"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "class",
+            "type": "exist",
+            "byValue": "buttons"
+          },
+          "description": "Renders .buttons"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why does the calculator display use <input type=\"text\" id=\"display\" disabled />?",
+          "options": [
+            "So JavaScript cannot change display.value either",
+            "So the browser automatically evaluates math expressions typed into it",
+            "So the input stays hidden until a number button is clicked",
+            "So users cannot focus or type arbitrary characters directly into the screen while JavaScript updates display.value via button clicks"
+          ],
+          "correctIndex": 3,
+          "explanation": "The disabled attribute prevents direct user editing and keyboard focus on the input while still allowing your calculator buttons' JavaScript handlers to update display.value."
+        }
+      ]
+    },
+    "style_body": {
+      "id": "style_body",
+      "sectionId": "calculator_project",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Style body",
+      "body": "<p>Style the <code>body</code> tag.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<ol><li>Set <code>display</code> to <code>flex</code>.</li><li>Set <code>justify-content</code> and <code>align-items</code> to <code>center</code>.</li><li>Set <code>height</code> to <code>100vh</code>.</li><li>Add a background color of your choice.</li><li>Set a font family of your choice.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code> and set properties like <code>display</code>, <code>justify-content</code>, <code>align-items</code>, <code>height</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<div class=\"calculator\">\n  <input type=\"text\" id=\"display\" disabled />\n  <div class=\"buttons\"></div>\n</div>",
+        "css": "body {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 100vh;\n  background-color: #f4f4f9;\n  font-family: Arial, sans-serif;\n}",
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "body"
+          },
+          "description": "Sets style to flex on <body>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "body"
+          },
+          "description": "Sets style to center on <body>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "body"
+          },
+          "description": "Sets style to center on <body>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "body"
+          },
+          "description": "Avoids invalid style on <body>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "font-family",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "body"
+          },
+          "description": "Avoids invalid style on <body>"
+        }
+      ],
+      "questions": []
+    },
+    "all_buttons": {
+      "id": "all_buttons",
+      "sectionId": "calculator_project",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "All buttons",
+      "body": "<h1>All buttons</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<ol><li>Inside <code>.buttons</code>, create 18 buttons with the class <code>btn</code>.</li><li>Add the class <code>equal</code> to the last button as well.</li><li><p>Set each button's text in this order:</p><figure class=\"table\"><table><tbody><tr><td><strong>Button Text</strong></td><td><strong>Description</strong></td></tr><tr><td>C</td><td>Clear Display</td></tr><tr><td>←</td><td>Delete Last Character</td></tr><tr><td>/</td><td>Division</td></tr><tr><td>*</td><td>Multiplication</td></tr><tr><td>7</td><td>Number 7</td></tr><tr><td>8</td><td>Number 8</td></tr><tr><td>9</td><td>Number 9</td></tr><tr><td>-</td><td>Subtraction</td></tr><tr><td>4</td><td>Number 4</td></tr><tr><td>5</td><td>Number 5</td></tr><tr><td>6</td><td>Number 6</td></tr><tr><td>+</td><td>Addition</td></tr><tr><td>1</td><td>Number 1</td></tr><tr><td>2</td><td>Number 2</td></tr><tr><td>3</td><td>Number 3</td></tr><tr><td>0</td><td>Number 0</td></tr><tr><td>.</td><td>Decimal Point</td></tr><tr><td>=</td><td>Calculate Result</td></tr></tbody></table></figure></li></ol>",
+      "hints": [
+        "<p>Add the buttons in the exact order shown in the table.</p>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<div class=\"calculator\">\n  <input type=\"text\" id=\"display\" disabled />\n  <div class=\"buttons\">\n    <button class=\"btn\">C</button>\n    <button class=\"btn\">←</button>\n    <button class=\"btn\">/</button>\n    <button class=\"btn\">*</button>\n    <button class=\"btn\">7</button>\n    <button class=\"btn\">8</button>\n    <button class=\"btn\">9</button>\n    <button class=\"btn\">-</button>\n    <button class=\"btn\">4</button>\n    <button class=\"btn\">5</button>\n    <button class=\"btn\">6</button>\n    <button class=\"btn\">+</button>\n    <button class=\"btn\">1</button>\n    <button class=\"btn\">2</button>\n    <button class=\"btn\">3</button>\n    <button class=\"btn\">0</button>\n    <button class=\"btn\">.</button>\n    <button class=\"btn equal\">=</button>\n  </div>\n</div>",
+        "css": "body {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 100vh;\n  background-color: #f4f4f9;\n  font-family: Arial, sans-serif;\n}",
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "button"
+          },
+          "description": "Renders <button>"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "class",
+            "type": "exist",
+            "byValue": "equal"
+          },
+          "description": "Renders .equal"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "btn",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "button"
+          },
+          "description": "Sets class=\"btn\" on <button>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "C",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "tag",
+            "type": "text",
+            "byValue": "button"
+          },
+          "description": "Displays \"C\" inside <button>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "←",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//body/div/div/button[2]"
+          },
+          "description": "Displays \"←\" inside button[2]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "/",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//body/div/div/button[3]"
+          },
+          "description": "Displays \"/\" inside button[3]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "*",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//body/div/div/button[4]"
+          },
+          "description": "Displays \"*\" inside button[4]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "7",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//body/div/div/button[5]"
+          },
+          "description": "Displays \"7\" inside button[5]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "8",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//body/div/div/button[6]"
+          },
+          "description": "Displays \"8\" inside button[6]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "9",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//body/div/div/button[7]"
+          },
+          "description": "Displays \"9\" inside button[7]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//body/div/div/button[8]"
+          },
+          "description": "Displays \"-\" inside button[8]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "4",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//body/div/div/button[9]"
+          },
+          "description": "Displays \"4\" inside button[9]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "5",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//body/div/div/button[10]"
+          },
+          "description": "Displays \"5\" inside button[10]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "6",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//body/div/div/button[11]"
+          },
+          "description": "Displays \"6\" inside button[11]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "+",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//body/div/div/button[12]"
+          },
+          "description": "Displays \"+\" inside button[12]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//body/div/div/button[13]"
+          },
+          "description": "Displays \"1\" inside button[13]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//body/div/div/button[14]"
+          },
+          "description": "Displays \"2\" inside button[14]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "3",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//body/div/div/button[15]"
+          },
+          "description": "Displays \"3\" inside button[15]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//body/div/div/button[16]"
+          },
+          "description": "Displays \"0\" inside button[16]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": ".",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//body/div/div/button[17]"
+          },
+          "description": "Displays \".\" inside button[17]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "=",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//body/div/div/button[18]"
+          },
+          "description": "Displays \"=\" inside button[18]"
+        }
+      ],
+      "questions": []
+    },
+    "style_class_calculator": {
+      "id": "style_class_calculator",
+      "sectionId": "calculator_project",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Style class calculator",
+      "body": "<h1>Style class calculator</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>Target class <code>calculator</code>:</p><ol><li>Set <code>border-radius</code> to <code>10px</code>.</li><li>Set <code>overflow</code> to <code>hidden</code>.</li><li>Add:</li></ol><pre><code class=\"language-css\">box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);</code></pre>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.calculator</code> and set properties like <code>display</code>, <code>justify-content</code>, <code>align-items</code>, <code>height</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<div class=\"calculator\">\n  <input type=\"text\" id=\"display\" disabled />\n  <div class=\"buttons\">\n    <button class=\"btn\">C</button>\n    <button class=\"btn\">←</button>\n    <button class=\"btn\">/</button>\n    <button class=\"btn\">*</button>\n    <button class=\"btn\">7</button>\n    <button class=\"btn\">8</button>\n    <button class=\"btn\">9</button>\n    <button class=\"btn\">-</button>\n    <button class=\"btn\">4</button>\n    <button class=\"btn\">5</button>\n    <button class=\"btn\">6</button>\n    <button class=\"btn\">+</button>\n    <button class=\"btn\">1</button>\n    <button class=\"btn\">2</button>\n    <button class=\"btn\">3</button>\n    <button class=\"btn\">0</button>\n    <button class=\"btn\">.</button>\n    <button class=\"btn equal\">=</button>\n  </div>\n</div>",
+        "css": "body {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 100vh;\n  background-color: #f4f4f9;\n  font-family: Arial, sans-serif;\n}\n.calculator {\n  border-radius: 10px;\n  overflow: hidden;\n  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);\n}",
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "10px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "calculator"
+          },
+          "description": "Sets style to 10px on .calculator"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "hidden",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "overflow",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "calculator"
+          },
+          "description": "Sets style to hidden on .calculator"
+        }
+      ],
+      "questions": []
+    },
+    "style_id_display_": {
+      "id": "style_id_display_",
+      "sectionId": "calculator_project",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Style id display",
+      "body": "<h1>Style id display</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>Target ID <code>display</code>:</p><ol><li>Set <code>padding</code> to <code>20px</code>.</li><li>Set <code>font-size</code> to <code>30px</code>.</li><li>Set <code>border</code> to <code>none</code>.</li><li>Set <code>text-align</code> to <code>right</code>.</li><li>Set a background color and text color of your choice.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.calculator</code>, <code>#display</code> and set properties like <code>display</code>, <code>justify-content</code>, <code>align-items</code>, <code>height</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<div class=\"calculator\">\n  <input type=\"text\" id=\"display\" disabled />\n  <div class=\"buttons\">\n    <button class=\"btn\">C</button>\n    <button class=\"btn\">←</button>\n    <button class=\"btn\">/</button>\n    <button class=\"btn\">*</button>\n    <button class=\"btn\">7</button>\n    <button class=\"btn\">8</button>\n    <button class=\"btn\">9</button>\n    <button class=\"btn\">-</button>\n    <button class=\"btn\">4</button>\n    <button class=\"btn\">5</button>\n    <button class=\"btn\">6</button>\n    <button class=\"btn\">+</button>\n    <button class=\"btn\">1</button>\n    <button class=\"btn\">2</button>\n    <button class=\"btn\">3</button>\n    <button class=\"btn\">0</button>\n    <button class=\"btn\">.</button>\n    <button class=\"btn equal\">=</button>\n  </div>\n</div>",
+        "css": "body {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 100vh;\n  background-color: #f4f4f9;\n  font-family: Arial, sans-serif;\n}\n.calculator {\n  border-radius: 10px;\n  overflow: hidden;\n  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);\n}\n#display {\n  padding: 20px;\n  font-size: 30px;\n  border: none;\n  text-align: right;\n  background-color: #222222;\n  color: #ffffff;\n}",
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "display"
+          },
+          "description": "Sets style to 20px on #display"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "right",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "text-align",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "display"
+          },
+          "description": "Sets style to right on #display"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "30px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "display"
+          },
+          "description": "Sets style to 30px on #display"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(239, 239, 239, 0.3)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "display"
+          },
+          "description": "Does not set style to rgba(239, 239, 239, 0.3) on #display"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(84, 84, 84, 1)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "color",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "display"
+          },
+          "description": "Does not set style to rgba(84, 84, 84, 1) on #display"
+        }
+      ],
+      "questions": []
+    },
+    "style_class_buttons": {
+      "id": "style_class_buttons",
+      "sectionId": "calculator_project",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Style class buttons",
+      "body": "<h1>Style class buttons</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.layout {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n  gap: 16px;\n}</code></pre>",
+      "task": "<p>Target class <code>buttons</code>:</p><ol><li>Set <code>display</code> to <code>grid</code>.</li><li>Set <code>grid-template-columns</code> to <code>repeat(4, 105px)</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.calculator</code>, <code>#display</code> and set properties like <code>display</code>, <code>justify-content</code>, <code>align-items</code>, <code>height</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<div class=\"calculator\">\n  <input type=\"text\" id=\"display\" disabled />\n  <div class=\"buttons\">\n    <button class=\"btn\">C</button>\n    <button class=\"btn\">←</button>\n    <button class=\"btn\">/</button>\n    <button class=\"btn\">*</button>\n    <button class=\"btn\">7</button>\n    <button class=\"btn\">8</button>\n    <button class=\"btn\">9</button>\n    <button class=\"btn\">-</button>\n    <button class=\"btn\">4</button>\n    <button class=\"btn\">5</button>\n    <button class=\"btn\">6</button>\n    <button class=\"btn\">+</button>\n    <button class=\"btn\">1</button>\n    <button class=\"btn\">2</button>\n    <button class=\"btn\">3</button>\n    <button class=\"btn\">0</button>\n    <button class=\"btn\">.</button>\n    <button class=\"btn equal\">=</button>\n  </div>\n</div>",
+        "css": "body {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 100vh;\n  background-color: #f4f4f9;\n  font-family: Arial, sans-serif;\n}\n.calculator {\n  border-radius: 10px;\n  overflow: hidden;\n  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);\n}\n#display {\n  padding: 20px;\n  font-size: 30px;\n  border: none;\n  text-align: right;\n  background-color: #222222;\n  color: #ffffff;\n}\n.buttons {\n  display: grid;\n  grid-template-columns: repeat(4, 105px);\n}",
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "grid",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "buttons"
+          },
+          "description": "Sets style to grid on .buttons"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "105px 105px 105px 105px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "grid-template-columns",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "buttons"
+          },
+          "description": "Sets style to 105px 105px 105px 105px on .buttons"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "In the calculator keypad, .buttons uses display: grid; grid-template-columns: repeat(4, 105px); and .equal uses grid-column: span 3;. How many total columns wide is the keypad grid, and how many tracks remain on the same row beside .equal?",
+          "options": [
+            "4 columns wide, with 1 column track remaining beside .equal",
+            "3 columns wide, with 0 tracks remaining beside .equal",
+            "4 columns wide, with 3 tracks remaining beside .equal",
+            "7 columns wide, because span 3 adds three extra columns"
+          ],
+          "correctIndex": 0,
+          "explanation": "repeat(4, 105px) defines 4 equal 105px columns. When .equal spans 3 columns, exactly 1 column track remains on that row."
+        }
+      ]
+    },
+    "style_class_btn": {
+      "id": "style_class_btn",
+      "sectionId": "calculator_project",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Style class btn",
+      "body": "<h1>Style class btn</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.layout {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n  gap: 16px;\n}</code></pre>",
+      "task": "<p>Target class <code>btn</code>:</p><ol><li>Set <code>padding</code> and <code>font-size</code> to <code>20px</code>.</li><li>Set <code>border</code> to <code>1px solid</code> with a color of your choice.</li><li>Set a background color and text color of your choice.</li><li>Set <code>cursor</code> to <code>pointer</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.calculator</code>, <code>#display</code> and set properties like <code>display</code>, <code>justify-content</code>, <code>align-items</code>, <code>height</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<div class=\"calculator\">\n  <input type=\"text\" id=\"display\" disabled />\n  <div class=\"buttons\">\n    <button class=\"btn\">C</button>\n    <button class=\"btn\">←</button>\n    <button class=\"btn\">/</button>\n    <button class=\"btn\">*</button>\n    <button class=\"btn\">7</button>\n    <button class=\"btn\">8</button>\n    <button class=\"btn\">9</button>\n    <button class=\"btn\">-</button>\n    <button class=\"btn\">4</button>\n    <button class=\"btn\">5</button>\n    <button class=\"btn\">6</button>\n    <button class=\"btn\">+</button>\n    <button class=\"btn\">1</button>\n    <button class=\"btn\">2</button>\n    <button class=\"btn\">3</button>\n    <button class=\"btn\">0</button>\n    <button class=\"btn\">.</button>\n    <button class=\"btn equal\">=</button>\n  </div>\n</div>",
+        "css": "body {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 100vh;\n  background-color: #f4f4f9;\n  font-family: Arial, sans-serif;\n}\n.calculator {\n  border-radius: 10px;\n  overflow: hidden;\n  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);\n}\n#display {\n  padding: 20px;\n  font-size: 30px;\n  border: none;\n  text-align: right;\n  background-color: #222222;\n  color: #ffffff;\n}\n.buttons {\n  display: grid;\n  grid-template-columns: repeat(4, 105px);\n}\n.btn {\n  padding: 20px;\n  font-size: 20px;\n  border: 1px solid #dddddd;\n  background-color: #ffffff;\n  color: #333333;\n  cursor: pointer;\n}",
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "btn"
+          },
+          "description": "Sets style to 20px on .btn"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "btn"
+          },
+          "description": "Sets style to 20px on .btn"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2px outset rgb(118, 118, 118)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "btn"
+          },
+          "description": "Does not set style to 2px outset rgb(118, 118, 118) on .btn"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(239, 239, 239, 1)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "btn"
+          },
+          "description": "Does not set style to rgba(239, 239, 239, 1) on .btn"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "pointer",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "cursor",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "btn"
+          },
+          "description": "Sets style to pointer on .btn"
+        }
+      ],
+      "questions": []
+    },
+    "style_class_equal": {
+      "id": "style_class_equal",
+      "sectionId": "calculator_project",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Style class equal",
+      "body": "<h1>Style class equal</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.layout {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n  gap: 16px;\n}</code></pre>",
+      "task": "<p>Target class <code>equal</code>:</p><ol><li>Set <code>grid-column</code> to <code>span 3</code>.</li><li>Set a background color different from the other buttons.</li><li>Add this CSS for the hover effect:</li><li><pre><code class=\"language-css\">.btn:hover {\n    opacity: 0.8;\n}</code></pre></li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.calculator</code>, <code>#display</code> and set properties like <code>display</code>, <code>justify-content</code>, <code>align-items</code>, <code>height</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<div class=\"calculator\">\n  <input type=\"text\" id=\"display\" disabled />\n  <div class=\"buttons\">\n    <button class=\"btn\">C</button>\n    <button class=\"btn\">←</button>\n    <button class=\"btn\">/</button>\n    <button class=\"btn\">*</button>\n    <button class=\"btn\">7</button>\n    <button class=\"btn\">8</button>\n    <button class=\"btn\">9</button>\n    <button class=\"btn\">-</button>\n    <button class=\"btn\">4</button>\n    <button class=\"btn\">5</button>\n    <button class=\"btn\">6</button>\n    <button class=\"btn\">+</button>\n    <button class=\"btn\">1</button>\n    <button class=\"btn\">2</button>\n    <button class=\"btn\">3</button>\n    <button class=\"btn\">0</button>\n    <button class=\"btn\">.</button>\n    <button class=\"btn equal\">=</button>\n  </div>\n</div>",
+        "css": "body {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 100vh;\n  background-color: #f4f4f9;\n  font-family: Arial, sans-serif;\n}\n.calculator {\n  border-radius: 10px;\n  overflow: hidden;\n  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);\n}\n#display {\n  width: 100%;\n  padding: 20px;\n  font-size: 30px;\n  border: none;\n  text-align: right;\n  background-color: #222222;\n  color: #ffffff;\n}\n.buttons {\n  display: grid;\n  grid-template-columns: repeat(4, 105px);\n}\n.btn {\n  padding: 20px;\n  font-size: 20px;\n  border: 1px solid #dddddd;\n  background-color: #ffffff;\n  color: #333333;\n  cursor: pointer;\n}\n.btn:hover {\n  opacity: 0.8;\n}\n.equal {\n  grid-column: span 3;\n  background-color: #ff9500;\n  color: #ffffff;\n}",
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "span 3",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "grid-column",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "equal"
+          },
+          "description": "Sets style to span 3 on .equal"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(52, 152, 219, 1)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "equal"
+          },
+          "description": "Does not set style to rgba(52, 152, 219, 1) on .equal"
+        }
+      ],
+      "questions": []
+    },
+    "function_appendtodisplay": {
+      "id": "function_appendtodisplay",
+      "sectionId": "calculator_project",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "function appendToDisplay",
+      "body": "<p>The calculator needs four functions:</p><ol><li><code>appendToDisplay</code>: adds the clicked number or operator to the display.</li><li><code>clearDisplay</code>: clears the display (<code>C</code>).</li><li><code>deleteLast</code>: removes the last character (backspace).</li><li><code>calculateResult</code>: evaluates the expression when <code>=</code> is clicked.</li></ol>\n<pre><code class=\"language-css\">.layout {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n  gap: 16px;\n}</code></pre>",
+      "task": "<ol><li>Create <code>appendToDisplay(value)</code> to append numbers or symbols to <code>#display</code>.</li><li>Add <code>onclick=\"appendToDisplay(value)\"</code> to every button except <code>C</code>, <code>←</code>, and <code>=</code>. Example:</li></ol><pre><code class=\"language-html\">&lt;button class=\"btn\" onclick=\"appendToDisplay('/')\"&gt;/&lt;/button&gt;</code></pre><p>Refresh the preview and click the number buttons to test.</p>",
+      "hints": [
+        "<p>Select <code>#display</code> and append the value:</p>",
+        "<pre><code class=\"language-js\">document.getElementById('display').value += value;</code></pre>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<div class=\"calculator\">\n  <input type=\"text\" id=\"display\" disabled />\n  <div class=\"buttons\">\n    <button class=\"btn\">C</button>\n    <button class=\"btn\">←</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('/')\">/</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('*')\">*</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('7')\">7</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('8')\">8</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('9')\">9</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('-')\">-</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('4')\">4</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('5')\">5</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('6')\">6</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('+')\">+</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('1')\">1</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('2')\">2</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('3')\">3</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('0')\">0</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('.')\">.</button>\n    <button class=\"btn equal\">=</button>\n  </div>\n</div>",
+        "css": "body {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 100vh;\n  background-color: #f4f4f9;\n  font-family: Arial, sans-serif;\n}\n.calculator {\n  border-radius: 10px;\n  overflow: hidden;\n  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);\n}\n#display {\n  width: 100%;\n  padding: 20px;\n  font-size: 30px;\n  border: none;\n  text-align: right;\n  background-color: #222222;\n  color: #ffffff;\n}\n.buttons {\n  display: grid;\n  grid-template-columns: repeat(4, 105px);\n}\n.btn {\n  padding: 20px;\n  font-size: 20px;\n  border: 1px solid #dddddd;\n  background-color: #ffffff;\n  color: #333333;\n  cursor: pointer;\n}\n.btn:hover {\n  opacity: 0.8;\n}\n.equal {\n  grid-column: span 3;\n  background-color: #ff9500;\n  color: #ffffff;\n}",
+        "js": "function appendToDisplay(value) {\n  document.getElementById(\"display\").value += value;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "appendToDisplay('7')",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "onclick",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div/div/button[5]"
+          },
+          "description": "Sets onclick=\"appendToDisplay('7')\" on button[5]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "click",
+            "by": "xpath",
+            "type": "action",
+            "byValue": "//body/div/div/button[6]"
+          },
+          "description": "Clicks button[6] to trigger interaction"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "8",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "value",
+            "by": "id",
+            "type": "attr",
+            "byValue": "display"
+          },
+          "description": "Sets value=\"8\" on #display"
+        }
+      ],
+      "questions": []
+    },
+    "function_cleardisplay": {
+      "id": "function_cleardisplay",
+      "sectionId": "calculator_project",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "function clearDisplay",
+      "body": "<h1>function clearDisplay</h1>\n<p>In this step of <strong>Chapter 4</strong>, you apply HTML structure and CSS styling and JavaScript behavior to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.layout {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n  gap: 16px;\n}</code></pre>",
+      "task": "<ol><li>Write <code>clearDisplay()</code> to clear all text in <code>#display</code>.</li><li>Set <code>onclick=\"clearDisplay()\"</code> on the <code>C</code> button.</li><li>Refresh the preview, click some numbers, and click <code>C</code> to verify it clears.</li></ol>",
+      "hints": [
+        "<p>Select <code>#display</code> and set its value to an empty string:</p>",
+        "<pre><code class=\"language-js\">document.getElementById('display').value = '';</code></pre>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<div class=\"calculator\">\n  <input type=\"text\" id=\"display\" disabled />\n  <div class=\"buttons\">\n    <button class=\"btn\" onclick=\"clearDisplay()\">C</button>\n    <button class=\"btn\">←</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('/')\">/</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('*')\">*</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('7')\">7</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('8')\">8</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('9')\">9</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('-')\">-</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('4')\">4</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('5')\">5</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('6')\">6</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('+')\">+</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('1')\">1</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('2')\">2</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('3')\">3</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('0')\">0</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('.')\">.</button>\n    <button class=\"btn equal\">=</button>\n  </div>\n</div>",
+        "css": "body {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 100vh;\n  background-color: #f4f4f9;\n  font-family: Arial, sans-serif;\n}\n.calculator {\n  border-radius: 10px;\n  overflow: hidden;\n  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);\n}\n#display {\n  width: 100%;\n  padding: 20px;\n  font-size: 30px;\n  border: none;\n  text-align: right;\n  background-color: #222222;\n  color: #ffffff;\n}\n.buttons {\n  display: grid;\n  grid-template-columns: repeat(4, 105px);\n}\n.btn {\n  padding: 20px;\n  font-size: 20px;\n  border: 1px solid #dddddd;\n  background-color: #ffffff;\n  color: #333333;\n  cursor: pointer;\n}\n.btn:hover {\n  opacity: 0.8;\n}\n.equal {\n  grid-column: span 3;\n  background-color: #ff9500;\n  color: #ffffff;\n}",
+        "js": "function appendToDisplay(value) {\n  document.getElementById(\"display\").value += value;\n}\nfunction clearDisplay() {\n  document.getElementById(\"display\").value = \"\";\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "clearDisplay()",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "onclick",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div/div/button[1]"
+          },
+          "description": "Sets onclick=\"clearDisplay()\" on button[1]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "click",
+            "by": "xpath",
+            "type": "action",
+            "byValue": "//body/div/div/button[10]",
+            "attr": "onclick"
+          },
+          "description": "Clicks button[10] to trigger interaction"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "5",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "value",
+            "by": "id",
+            "type": "attr",
+            "byValue": "display"
+          },
+          "description": "Sets value=\"5\" on #display"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "click",
+            "by": "xpath",
+            "type": "action",
+            "byValue": "//body/div/div/button[1]",
+            "attr": "value"
+          },
+          "description": "Clicks button[1] to trigger interaction"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "attr",
+            "byValue": "display",
+            "attr": "value"
+          },
+          "description": "Includes value attribute on #display"
+        }
+      ],
+      "questions": []
+    },
+    "function_deletelast": {
+      "id": "function_deletelast",
+      "sectionId": "calculator_project",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "function deleteLast",
+      "body": "<h1>function deleteLast</h1>\n<p>In this step of <strong>Chapter 4</strong>, you apply HTML structure and CSS styling and JavaScript behavior to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.layout {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n  gap: 16px;\n}</code></pre>",
+      "task": "<ol><li>Write <code>deleteLast()</code> to remove the last character from <code>#display</code> when the <code>←</code> button is clicked.</li><li>Set <code>onclick=\"deleteLast()\"</code> on the <code>←</code> button.</li></ol>",
+      "hints": [
+        "<pre><code class=\"language-js\">let display = document.getElementById('display').value;\ndocument.getElementById('display').value = display.substring(0, display.length - 1);</code></pre>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<div class=\"calculator\">\n  <input type=\"text\" id=\"display\" disabled />\n  <div class=\"buttons\">\n    <button class=\"btn\" onclick=\"clearDisplay()\">C</button>\n    <button class=\"btn\" onclick=\"deleteLast()\">←</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('/')\">/</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('*')\">*</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('7')\">7</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('8')\">8</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('9')\">9</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('-')\">-</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('4')\">4</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('5')\">5</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('6')\">6</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('+')\">+</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('1')\">1</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('2')\">2</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('3')\">3</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('0')\">0</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('.')\">.</button>\n    <button class=\"btn equal\">=</button>\n  </div>\n</div>",
+        "css": "body {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 100vh;\n  background-color: #f4f4f9;\n  font-family: Arial, sans-serif;\n}\n.calculator {\n  border-radius: 10px;\n  overflow: hidden;\n  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);\n}\n#display {\n  width: 100%;\n  padding: 20px;\n  font-size: 30px;\n  border: none;\n  text-align: right;\n  background-color: #222222;\n  color: #ffffff;\n}\n.buttons {\n  display: grid;\n  grid-template-columns: repeat(4, 105px);\n}\n.btn {\n  padding: 20px;\n  font-size: 20px;\n  border: 1px solid #dddddd;\n  background-color: #ffffff;\n  color: #333333;\n  cursor: pointer;\n}\n.btn:hover {\n  opacity: 0.8;\n}\n.equal {\n  grid-column: span 3;\n  background-color: #ff9500;\n  color: #ffffff;\n}",
+        "js": "function appendToDisplay(value) {\n  document.getElementById(\"display\").value += value;\n}\nfunction clearDisplay() {\n  document.getElementById(\"display\").value = \"\";\n}\nfunction deleteLast() {\n  const display = document.getElementById(\"display\");\n  display.value = display.value.slice(0, -1);\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "deleteLast()",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "onclick",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div/div/button[2]"
+          },
+          "description": "Sets onclick=\"deleteLast()\" on button[2]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "click",
+            "by": "xpath",
+            "type": "action",
+            "byValue": "//body/div/div/button[11]",
+            "attr": "onclick"
+          },
+          "description": "Clicks button[11] to trigger interaction"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "click",
+            "by": "xpath",
+            "type": "action",
+            "byValue": "//body/div/div/button[9]",
+            "attr": "onclick"
+          },
+          "description": "Clicks button[9] to trigger interaction"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "click",
+            "by": "xpath",
+            "type": "action",
+            "byValue": "//body/div/div/button[12]",
+            "attr": "onclick"
+          },
+          "description": "Clicks button[12] to trigger interaction"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "64+",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "value",
+            "by": "id",
+            "type": "attr",
+            "byValue": "display"
+          },
+          "description": "Sets value=\"64+\" on #display"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "click",
+            "by": "xpath",
+            "type": "action",
+            "byValue": "//body/div/div/button[2]",
+            "attr": "value"
+          },
+          "description": "Clicks button[2] to trigger interaction"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "64",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "value",
+            "by": "id",
+            "type": "attr",
+            "byValue": "display"
+          },
+          "description": "Sets value=\"64\" on #display"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "If display.value is currently \"12+5\", what does display.value.slice(0, -1) return?",
+          "options": [
+            "\"5\"",
+            "\"12+\"",
+            "\"2+5\"",
+            "\"\""
+          ],
+          "correctIndex": 1,
+          "explanation": "In String.prototype.slice(0, -1), index 0 starts at the beginning and -1 stops one character before the end, neatly dropping only the last character."
+        }
+      ]
+    },
+    "function_calculateresult": {
+      "id": "function_calculateresult",
+      "sectionId": "calculator_project",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "function calculateResult",
+      "body": "<h2>Safe Arithmetic Expression Evaluation</h2><p>When the user clicks <code>=</code>, the calculator reads the expression string from <code>#display</code> (such as <code>\"6+1\"</code> or <code>\"12.5*2-4\"</code>) and computes its numeric result.</p><h3>Why You Should Never Use <code>eval()</code> in Production</h3><p>Avoid calling <code>eval()</code> or <code>new Function()</code> on user input. Both execute arbitrary JavaScript code in the current page scope, creating an XSS and code-injection vulnerability if any untrusted string reaches the expression. Always parse only valid numbers and math operators instead.</p><h3>Safe Recursive-Descent Parser</h3><p>Split the expression into numeric and operator tokens (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, and parentheses), reject any unexpected characters, and evaluate multiplication and division before addition and subtraction:</p><pre><code class=\"language-js\">function evaluateExpression(expr) {\n  const tokens = expr.match(/\\d+(?:\\.\\d+)?|\\.\\d+|[+\\-*/()]/g);\n  if (!tokens || tokens.join(\"\") !== expr.replace(/\\s+/g, \"\")) {\n    throw new Error(\"Invalid expression\");\n  }\n  let pos = 0;\n  function parseExpression() {\n    let value = parseTerm();\n    while (tokens[pos] === \"+\" || tokens[pos] === \"-\") {\n      const op = tokens[pos++];\n      const right = parseTerm();\n      value = op === \"+\" ? value + right : value - right;\n    }\n    return value;\n  }\n  function parseTerm() {\n    let value = parseFactor();\n    while (tokens[pos] === \"*\" || tokens[pos] === \"/\") {\n      const op = tokens[pos++];\n      const right = parseFactor();\n      if (op === \"/\" && right === 0) throw new Error(\"Division by zero\");\n      value = op === \"*\" ? value * right : value / right;\n    }\n    return value;\n  }\n  function parseFactor() {\n    if (tokens[pos] === \"-\") { pos++; return -parseFactor(); }\n    if (tokens[pos] === \"+\") { pos++; return parseFactor(); }\n    if (tokens[pos] === \"(\") {\n      pos++;\n      const value = parseExpression();\n      if (tokens[pos++] !== \")\") throw new Error(\"Missing closing parenthesis\");\n      return value;\n    }\n    const num = Number(tokens[pos++]);\n    if (Number.isNaN(num)) throw new Error(\"Expected number\");\n    return num;\n  }\n  const result = parseExpression();\n  if (pos !== tokens.length || !Number.isFinite(result)) {\n    throw new Error(\"Invalid expression\");\n  }\n  return result;\n}</code></pre>",
+      "task": "<ol><li>Write <code>calculateResult()</code> to evaluate the expression when <code>=</code> is clicked.</li><li>Set <code>onclick=\"calculateResult()\"</code> on the <code>=</code> button.</li><li>Refresh the preview and test it.</li></ol>",
+      "hints": [
+        "<p>Parse the expression string safely with a helper function instead of calling <code>eval()</code>, and wrap the call in <code>try / catch</code> so invalid input displays <code>\"Error\"</code>.</p>",
+        "<pre><code class=\"language-js\">function calculateResult() {\n  const display = document.getElementById(\"display\");\n  try {\n    display.value = String(evaluateExpression(display.value));\n  } catch {\n    display.value = \"Error\";\n  }\n}</code></pre>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<div class=\"calculator\">\n  <input type=\"text\" id=\"display\" disabled />\n  <div class=\"buttons\">\n    <button class=\"btn\" onclick=\"clearDisplay()\">C</button>\n    <button class=\"btn\" onclick=\"deleteLast()\">←</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('/')\">/</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('*')\">*</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('7')\">7</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('8')\">8</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('9')\">9</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('-')\">-</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('4')\">4</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('5')\">5</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('6')\">6</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('+')\">+</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('1')\">1</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('2')\">2</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('3')\">3</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('0')\">0</button>\n    <button class=\"btn\" onclick=\"appendToDisplay('.')\">.</button>\n    <button class=\"btn equal\" onclick=\"calculateResult()\">=</button>\n  </div>\n</div>",
+        "css": "body {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 100vh;\n  background-color: #f4f4f9;\n  font-family: Arial, sans-serif;\n}\n.calculator {\n  border-radius: 10px;\n  overflow: hidden;\n  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);\n}\n#display {\n  width: 100%;\n  padding: 20px;\n  font-size: 30px;\n  border: none;\n  text-align: right;\n  background-color: #222222;\n  color: #ffffff;\n}\n.buttons {\n  display: grid;\n  grid-template-columns: repeat(4, 105px);\n}\n.btn {\n  padding: 20px;\n  font-size: 20px;\n  border: 1px solid #dddddd;\n  background-color: #ffffff;\n  color: #333333;\n  cursor: pointer;\n}\n.btn:hover {\n  opacity: 0.8;\n}\n.equal {\n  grid-column: span 3;\n  background-color: #ff9500;\n  color: #ffffff;\n}",
+        "js": "function appendToDisplay(value) {\n  document.getElementById(\"display\").value += value;\n}\nfunction clearDisplay() {\n  document.getElementById(\"display\").value = \"\";\n}\nfunction deleteLast() {\n  const display = document.getElementById(\"display\");\n  display.value = display.value.slice(0, -1);\n}\nfunction evaluateExpression(expr) {\n  const tokens = expr.match(/\\d+(?:\\.\\d+)?|\\.\\d+|[+\\-*/()]/g);\n  if (!tokens || tokens.join(\"\") !== expr.replace(/\\s+/g, \"\")) {\n    throw new Error(\"Invalid expression\");\n  }\n  let pos = 0;\n  function parseExpression() {\n    let value = parseTerm();\n    while (tokens[pos] === \"+\" || tokens[pos] === \"-\") {\n      const op = tokens[pos++];\n      const right = parseTerm();\n      value = op === \"+\" ? value + right : value - right;\n    }\n    return value;\n  }\n  function parseTerm() {\n    let value = parseFactor();\n    while (tokens[pos] === \"*\" || tokens[pos] === \"/\") {\n      const op = tokens[pos++];\n      const right = parseFactor();\n      if (op === \"/\" && right === 0) throw new Error(\"Division by zero\");\n      value = op === \"*\" ? value * right : value / right;\n    }\n    return value;\n  }\n  function parseFactor() {\n    if (tokens[pos] === \"-\") {\n      pos++;\n      return -parseFactor();\n    }\n    if (tokens[pos] === \"+\") {\n      pos++;\n      return parseFactor();\n    }\n    if (tokens[pos] === \"(\") {\n      pos++;\n      const value = parseExpression();\n      if (tokens[pos++] !== \")\") throw new Error(\"Missing closing parenthesis\");\n      return value;\n    }\n    const num = Number(tokens[pos++]);\n    if (Number.isNaN(num)) throw new Error(\"Expected number\");\n    return num;\n  }\n  const result = parseExpression();\n  if (pos !== tokens.length || !Number.isFinite(result)) {\n    throw new Error(\"Invalid expression\");\n  }\n  return result;\n}\nfunction calculateResult() {\n  const display = document.getElementById(\"display\");\n  try {\n    display.value = String(evaluateExpression(display.value));\n  } catch {\n    display.value = \"Error\";\n  }\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "calculateResult()",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "onclick",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div/div/button[18]"
+          },
+          "description": "Sets onclick=\"calculateResult()\" on button[18]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "click",
+            "by": "xpath",
+            "type": "action",
+            "byValue": "//body/div/div/button[11]",
+            "attr": "onclick"
+          },
+          "description": "Clicks button[11] to trigger interaction"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "click",
+            "by": "xpath",
+            "type": "action",
+            "byValue": "//body/div/div/button[12]",
+            "attr": "onclick"
+          },
+          "description": "Clicks button[12] to trigger interaction"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "click",
+            "by": "xpath",
+            "type": "action",
+            "byValue": "//body/div/div/button[13]",
+            "attr": "onclick"
+          },
+          "description": "Clicks button[13] to trigger interaction"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "6+1",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "value",
+            "by": "id",
+            "type": "attr",
+            "byValue": "display"
+          },
+          "description": "Sets value=\"6+1\" on #display"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "click",
+            "by": "xpath",
+            "type": "action",
+            "byValue": "//body/div/div/button[18]",
+            "attr": "value"
+          },
+          "description": "Clicks button[18] to trigger interaction"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "7",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "value",
+            "by": "id",
+            "type": "attr",
+            "byValue": "display"
+          },
+          "description": "Sets value=\"7\" on #display"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why should a calculator parse and evaluate arithmetic tokens explicitly instead of calling eval(display.value)?",
+          "options": [
+            "eval() cannot perform decimal multiplication or division.",
+            "eval() always returns a string instead of a number.",
+            "eval() executes arbitrary JavaScript code in the page scope, creating a serious code-injection and XSS risk if untrusted input reaches it.",
+            "eval() is only available in server-side scripts and does not exist in browsers."
+          ],
+          "correctIndex": 2,
+          "explanation": "Calling eval() or new Function() on expression strings runs arbitrary JavaScript in the current scope. Using a dedicated arithmetic parser restricts execution strictly to valid numbers and operators."
+        }
+      ]
+    }
+  }
+}

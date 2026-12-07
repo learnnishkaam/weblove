@@ -1,0 +1,19 @@
+/* Local offline icon styles for Image Slider project */
+.fa-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.fa-angle-left::before {
+  content: "\2039";
+  font-size: 1.5rem;
+}
+
+.fa-angle-right::before {
+  content: "\203A";
+  font-size: 1.5rem;
+}

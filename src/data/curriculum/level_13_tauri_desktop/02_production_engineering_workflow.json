@@ -1,0 +1,711 @@
+{
+  "id": "production_workflow",
+  "title": "Production Engineering Workflow",
+  "description": "Ship reliable web and desktop software with semantic commits, merge conflict resolution, semver lockfiles, Vite bundle budgets, environment secret hygiene, CI gates, and HTTP caching.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Git, Dependencies & Build Tooling",
+      "lessonCount": 4,
+      "lessonIds": [
+        "prod_conventional_commits",
+        "prod_merge_conflict_resolver",
+        "prod_semver_compatibility",
+        "prod_vite_bundle_budget"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Secrets, CI Gates & HTTP Caching",
+      "lessonCount": 4,
+      "lessonIds": [
+        "prod_env_secret_hygiene",
+        "prod_ci_quality_gate",
+        "prod_http_cache_control",
+        "prod_release_readiness_capstone"
+      ]
+    }
+  ],
+  "lessons": {
+    "prod_conventional_commits": {
+      "id": "prod_conventional_commits",
+      "sectionId": "production_workflow",
+      "chapterIndex": 1,
+      "chapterTitle": "Git, Dependencies & Build Tooling",
+      "title": "Parsing Conventional Commits",
+      "body": "<h1>Parsing Conventional Commits</h1>\n<p>Conventional Commits define a structured commit header so release tools can compute version bumps and generate changelogs automatically. A commit header follows the pattern <code>type(scope)!: subject</code>, where the scope and breaking marker <code>!</code> are optional.</p>\n<p>Teams restrict <code>type</code> to a known set such as <code>feat</code>, <code>fix</code>, <code>docs</code>, <code>refactor</code>, <code>test</code>, and <code>chore</code>. A regular expression validates the header and extracts each part in one step:</p>\n<pre><code class=\"language-js\">const header = \"feat(desktop)!: require Tauri 2 config\";\nconst regex = /^(feat|fix|docs)(?:\\(([a-zA-Z0-9/_-]+)\\))?(!)?:\\s+(.+)$/;\nconst match = header.match(regex);\n// match[1] = \"feat\", match[2] = \"desktop\", match[3] = \"!\", match[4] = \"require Tauri 2 config\"</code></pre>",
+      "task": "<p>Write <code>parseConventionalCommit(message)</code> to validate a commit header matching <code>type(scope)?: subject</code> with an optional <code>!</code> before the colon for breaking changes.</p>\n<ul>\n<li>Allow only these types: <code>feat</code>, <code>fix</code>, <code>docs</code>, <code>refactor</code>, <code>test</code>, and <code>chore</code>.</li>\n<li>Allow an optional non-empty <code>(scope)</code> containing letters, digits, <code>/</code>, <code>_</code>, or <code>-</code>. Set <code>scope</code> to <code>null</code> when omitted.</li>\n<li>Set <code>breaking</code> to <code>true</code> when <code>!</code> appears right before <code>:</code>, and <code>false</code> otherwise.</li>\n<li>Require a colon, at least one space, and a non-empty trimmed <code>subject</code>.</li>\n<li>Return <code>{ valid: true, type, scope, subject, breaking }</code> for valid messages, or <code>{ valid: false, type: null, scope: null, subject: null, breaking: false }</code> for invalid inputs.</li>\n</ul>",
+      "hints": [
+        "<p>Guard non-string inputs first, trim the input string, and match against an anchored regex starting with <code>^(feat|fix|docs|refactor|test|chore)</code>.</p>",
+        "<p>Use an optional non-capturing group <code>(?:\\(([a-zA-Z0-9/_-]+)\\))?</code> for the scope, <code>(!)?</code> for the breaking flag, and <code>:\\s+(.+)$</code> for the subject.</p>"
+      ],
+      "starterCodes": {
+        "js": "function parseConventionalCommit(message) {\n  // Parse and validate the conventional commit header\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function parseConventionalCommit(message) {\n  if (typeof message !== \"string\") {\n    return { valid: false, type: null, scope: null, subject: null, breaking: false };\n  }\n  const match = message.trim().match(/^(feat|fix|docs|refactor|test|chore)(?:\\(([a-zA-Z0-9/_-]+)\\))?(!)?:\\s+(.+)$/);\n  if (!match) {\n    return { valid: false, type: null, scope: null, subject: null, breaking: false };\n  }\n  return {\n    valid: true,\n    type: match[1],\n    scope: match[2] || null,\n    subject: match[4].trim(),\n    breaking: Boolean(match[3])\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Parses valid scoped commits without breaking changes",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const a = parseConventionalCommit(\"feat(editor): add save shortcut\"); const b = parseConventionalCommit(\"fix(ipc/bridge): retry timed out calls\"); a && a.valid === true && a.type === \"feat\" && a.scope === \"editor\" && a.subject === \"add save shortcut\" && a.breaking === false && b && b.valid === true && b.type === \"fix\" && b.scope === \"ipc/bridge\" && b.subject === \"retry timed out calls\" && b.breaking === false"
+          }
+        },
+        {
+          "description": "Parses unscoped commits and detects breaking change markers",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const a = parseConventionalCommit(\"refactor!: rename WebLove config keys\"); const b = parseConventionalCommit(\"feat(auth)!: drop legacy session format\"); a && a.valid === true && a.type === \"refactor\" && a.scope === null && a.subject === \"rename WebLove config keys\" && a.breaking === true && b && b.valid === true && b.type === \"feat\" && b.scope === \"auth\" && b.breaking === true"
+          }
+        },
+        {
+          "description": "Accepts docs, test, and chore commit types",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const d = parseConventionalCommit(\"docs: update haydermuhib.me deploy guide\"); const t = parseConventionalCommit(\"test(ci): cover lockfile checks\"); const c = parseConventionalCommit(\"chore: bump vite version\"); d && d.valid === true && d.type === \"docs\" && d.scope === null && t && t.valid === true && t.type === \"test\" && t.scope === \"ci\" && c && c.valid === true && c.type === \"chore\""
+          }
+        },
+        {
+          "description": "Rejects disallowed types, empty scopes, missing subjects, and non-strings",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const checks = [parseConventionalCommit(\"wip: quick test\"), parseConventionalCommit(\"feat(): empty scope\"), parseConventionalCommit(\"fix:   \"), parseConventionalCommit(\"no colon here\"), parseConventionalCommit(null)]; checks.every((r) => r && r.valid === false && r.type === null && r.scope === null && r.subject === null && r.breaking === false)"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "In automated semantic release pipelines, what version bump does a commit starting with feat!: trigger?",
+          "options": [
+            "A patch version bump",
+            "A minor version bump",
+            "A major version bump",
+            "No version bump at all"
+          ],
+          "correctIndex": 2,
+          "explanation": "The ! marker signals a breaking change, which requires a major version increment under Semantic Versioning."
+        },
+        {
+          "prompt": "Why do production teams validate commit headers in CI or pre-commit hooks?",
+          "options": [
+            "To compress Git packfiles on disk",
+            "To keep history machine-readable for automated changelogs and release versioning",
+            "To prevent developers from creating feature branches",
+            "To encrypt commit messages before pushing"
+          ],
+          "correctIndex": 1,
+          "explanation": "Structured headers let release tools classify fixes, features, and breaking changes without manual changelog editing."
+        }
+      ]
+    },
+    "prod_merge_conflict_resolver": {
+      "id": "prod_merge_conflict_resolver",
+      "sectionId": "production_workflow",
+      "chapterIndex": 1,
+      "chapterTitle": "Git, Dependencies & Build Tooling",
+      "title": "Resolving Git Merge Conflict Blocks",
+      "body": "<h1>Resolving Git Merge Conflict Blocks</h1>\n<p>When two branches edit the same lines, Git writes conflict markers directly into the file so you can choose which version to keep. The section between <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> and <code>=======</code> contains the current branch (<code>ours</code>), and the section between <code>=======</code> and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt; branch</code> contains the incoming branch (<code>theirs</code>).</p>\n<pre><code class=\"language-js\">const conflicted = [\n  \"const app = 'WebLove';\",\n  \"&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD\",\n  \"const timeoutMs = 3000;\",\n  \"=======\",\n  \"const timeoutMs = 5000;\",\n  \"&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/retry\",\n  \"export { app, timeoutMs };\"\n].join(\"\\n\");\n\nconst pattern = /&lt;&lt;&lt;&lt;&lt;&lt;&lt; [^\\n]*\\n([\\s\\S]*?)=======\\n([\\s\\S]*?)&gt;&gt;&gt;&gt;&gt;&gt;&gt; [^\\n]*/g;</code></pre>\n<p>A global regular expression with lazy capture groups matches each conflict block independently while keeping surrounding lines intact.</p>",
+      "task": "<p>Write <code>resolveConflictBlocks(content, strategy)</code> to resolve all standard Git conflict blocks (<code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; ...</code> / <code>=======</code> / <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt; ...</code>) inside <code>content</code>.</p>\n<ul>\n<li>If <code>strategy</code> is <code>'ours'</code>, replace each block with the top section.</li>\n<li>If <code>strategy</code> is <code>'theirs'</code>, replace each block with the bottom section.</li>\n<li>If <code>strategy</code> is <code>'both'</code>, keep the top section followed by a newline and the bottom section.</li>\n<li>Preserve all non-conflicting lines outside conflict blocks, and resolve multiple conflict blocks in the same string.</li>\n<li>Throw an <code>Error</code> if <code>strategy</code> is not <code>'ours'</code>, <code>'theirs'</code>, or <code>'both'</code>.</li>\n</ul>",
+      "hints": [
+        "<p>Validate <code>strategy</code> at the top of the function and throw <code>new Error(\"Invalid strategy\")</code> for unsupported values.</p>",
+        "<p>Use <code>content.replace(pattern, (_, oursRaw, theirsRaw) =&gt; ...)</code> and trim the single trailing newline from <code>oursRaw</code> and <code>theirsRaw</code> before returning the chosen side or joining both with <code>\"\\n\"</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function resolveConflictBlocks(content, strategy) {\n  // Resolve Git conflict blocks using 'ours', 'theirs', or 'both'\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function resolveConflictBlocks(content, strategy) {\n  if (strategy !== \"ours\" && strategy !== \"theirs\" && strategy !== \"both\") {\n    throw new Error(\"Invalid merge strategy\");\n  }\n  const pattern = /<<<<<<< [^\\n]*\\n([\\s\\S]*?)=======\\n([\\s\\S]*?)>>>>>>> [^\\n]*/g;\n  return content.replace(pattern, (_match, oursRaw, theirsRaw) => {\n    const ours = oursRaw.endsWith(\"\\n\") ? oursRaw.slice(0, -1) : oursRaw;\n    const theirs = theirsRaw.endsWith(\"\\n\") ? theirsRaw.slice(0, -1) : theirsRaw;\n    if (strategy === \"ours\") return ours;\n    if (strategy === \"theirs\") return theirs;\n    if (ours && theirs) return `${ours}\\n${theirs}`;\n    return ours || theirs;\n  });\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Resolves a conflict block with 'ours' while preserving surrounding lines",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { const src = \"const site = 'https://haydermuhib.me';\\n<<<<<<< HEAD\\nconst retries = 2;\\n=======\\nconst retries = 5;\\n>>>>>>> feature/net\\nconst name = 'WebLove';\"; return resolveConflictBlocks(src, \"ours\") === \"const site = 'https://haydermuhib.me';\\nconst retries = 2;\\nconst name = 'WebLove';\"; })()"
+          }
+        },
+        {
+          "description": "Resolves a conflict block with 'theirs' across custom branch labels",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { const src = \"<<<<<<< HEAD\\nconst mode = 'dev';\\n=======\\nconst mode = 'prod';\\n>>>>>>> release/2.0\"; return resolveConflictBlocks(src, \"theirs\") === \"const mode = 'prod';\"; })()"
+          }
+        },
+        {
+          "description": "Keeps both sections in order with 'both' and resolves multiple blocks in one file",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { const src = \"<<<<<<< HEAD\\na\\n=======\\nb\\n>>>>>>> b1\\nmiddle\\n<<<<<<< HEAD\\nc\\n=======\\nd\\n>>>>>>> b2\"; return resolveConflictBlocks(src, \"both\") === \"a\\nb\\nmiddle\\nc\\nd\" && resolveConflictBlocks(src, \"theirs\") === \"b\\nmiddle\\nd\"; })()"
+          }
+        },
+        {
+          "description": "Leaves clean files unchanged and throws an Error for invalid strategies",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { const clean = resolveConflictBlocks(\"plain line\", \"ours\") === \"plain line\"; let threw = false; try { resolveConflictBlocks(\"plain\", \"random\"); } catch (err) { threw = err instanceof Error; } return clean && threw; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "During a merge of feature/cache into main, what code appears between <<<<<<< HEAD and =======?",
+          "options": [
+            "The incoming changes from feature/cache",
+            "The current changes already on main",
+            "The deleted lines from the common ancestor only",
+            "Untracked files in the working directory"
+          ],
+          "correctIndex": 1,
+          "explanation": "HEAD always points to the currently checked-out branch, so the top section contains the local branch's lines."
+        },
+        {
+          "prompt": "After removing all conflict markers from a file and verifying tests pass, what step completes the conflict resolution?",
+          "options": [
+            "Run git init to rebuild the repository",
+            "Stage the resolved file with git add and commit the merge",
+            "Delete the .git/MERGE_HEAD file manually",
+            "Force-push before committing"
+          ],
+          "correctIndex": 1,
+          "explanation": "Staging the resolved file marks the conflict as resolved so git commit can finalize the merge commit."
+        }
+      ]
+    },
+    "prod_semver_compatibility": {
+      "id": "prod_semver_compatibility",
+      "sectionId": "production_workflow",
+      "chapterIndex": 1,
+      "chapterTitle": "Git, Dependencies & Build Tooling",
+      "title": "Evaluating SemVer Ranges and Lockfiles",
+      "body": "<h1>Evaluating SemVer Ranges and Lockfiles</h1>\n<p>Semantic Versioning encodes compatibility in three numbers: <code>MAJOR.MINOR.PATCH</code>. Package manifests declare allowed ranges, while lockfiles pin the exact resolved version installed in production.</p>\n<ul>\n<li>Exact <code>x.y.z</code>: matches only the identical major, minor, and patch numbers.</li>\n<li>Tilde <code>~x.y.z</code>: allows patch updates within the same major and minor version (<code>major === x</code>, <code>minor === y</code>, <code>patch &gt;= z</code>).</li>\n<li>Caret <code>^x.y.z</code>: allows updates that do not change the left-most non-zero digit. For <code>x &gt; 0</code>, major must match and version must be at least <code>x.y.z</code>. For <code>0.y.z</code> where <code>y &gt; 0</code>, major is <code>0</code>, minor must equal <code>y</code>, and <code>patch &gt;= z</code>. For <code>0.0.z</code>, all three digits must match exactly.</li>\n</ul>\n<pre><code class=\"language-js\">function parseTriplet(text) {\n  const m = text.match(/^(\\d+)\\.(\\d+)\\.(\\d+)$/);\n  return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : null;\n}\n// parseTriplet(\"1.4.2\") -&gt; [1, 4, 2]</code></pre>",
+      "task": "<p>Write <code>isSemverSatisfied(version, range)</code> returning <code>true</code> when <code>version</code> (strict <code>x.y.z</code>) satisfies <code>range</code>, and <code>false</code> otherwise.</p>\n<ul>\n<li>Support exact <code>x.y.z</code>, tilde <code>~x.y.z</code>, and caret <code>^x.y.z</code> ranges.</li>\n<li>For <code>~x.y.z</code>, require matching major and minor with <code>vPatch &gt;= rPatch</code>.</li>\n<li>For <code>^x.y.z</code> with <code>x &gt; 0</code>, require <code>vMajor === x</code> and <code>version &gt;= x.y.z</code>.</li>\n<li>For <code>^0.y.z</code> with <code>y &gt; 0</code>, require <code>vMajor === 0</code>, <code>vMinor === y</code>, and <code>vPatch &gt;= z</code>.</li>\n<li>For <code>^0.0.z</code>, require an exact match <code>0.0.z</code>.</li>\n<li>Return <code>false</code> for malformed or non-string inputs.</li>\n</ul>",
+      "hints": [
+        "<p>Parse <code>version</code> with <code>/^(\\d+)\\.(\\d+)\\.(\\d+)$/</code> and <code>range</code> with <code>/^([\\^~])?(\\d+)\\.(\\d+)\\.(\\d+)$/</code>, converting all captured groups with <code>Number()</code>.</p>",
+        "<p>Branch on the operator: exact checks all three numbers; tilde locks major and minor; caret splits into three cases based on <code>rMajor &gt; 0</code>, <code>rMinor &gt; 0</code>, and <code>0.0.z</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function isSemverSatisfied(version, range) {\n  // Evaluate exact, tilde (~), and caret (^) SemVer rules\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function isSemverSatisfied(version, range) {\n  if (typeof version !== \"string\" || typeof range !== \"string\") return false;\n  const vMatch = version.trim().match(/^(\\d+)\\.(\\d+)\\.(\\d+)$/);\n  const rMatch = range.trim().match(/^([\\^~])?(\\d+)\\.(\\d+)\\.(\\d+)$/);\n  if (!vMatch || !rMatch) return false;\n\n  const vMaj = Number(vMatch[1]);\n  const vMin = Number(vMatch[2]);\n  const vPat = Number(vMatch[3]);\n  const op = rMatch[1] || \"\";\n  const rMaj = Number(rMatch[2]);\n  const rMin = Number(rMatch[3]);\n  const rPat = Number(rMatch[4]);\n\n  if (op === \"\") {\n    return vMaj === rMaj && vMin === rMin && vPat === rPat;\n  }\n  if (op === \"~\") {\n    return vMaj === rMaj && vMin === rMin && vPat >= rPat;\n  }\n  if (rMaj > 0) {\n    return vMaj === rMaj && (vMin > rMin || (vMin === rMin && vPat >= rPat));\n  }\n  if (rMin > 0) {\n    return vMaj === 0 && vMin === rMin && vPat >= rPat;\n  }\n  return vMaj === 0 && vMin === 0 && vPat === rPat;\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Evaluates exact SemVer matches accurately",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "isSemverSatisfied(\"1.2.3\", \"1.2.3\") === true && isSemverSatisfied(\"2.0.0\", \"2.0.0\") === true && isSemverSatisfied(\"1.2.4\", \"1.2.3\") === false && isSemverSatisfied(\"1.2.2\", \"1.2.3\") === false"
+          }
+        },
+        {
+          "description": "Evaluates tilde (~) ranges for patch upgrades and rejects minor bumps",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "isSemverSatisfied(\"1.2.3\", \"~1.2.3\") === true && isSemverSatisfied(\"1.2.9\", \"~1.2.3\") === true && isSemverSatisfied(\"1.2.2\", \"~1.2.3\") === false && isSemverSatisfied(\"1.3.0\", \"~1.2.3\") === false"
+          }
+        },
+        {
+          "description": "Evaluates caret (^) ranges for major >= 1 including upper and lower bounds",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "isSemverSatisfied(\"1.2.3\", \"^1.2.3\") === true && isSemverSatisfied(\"1.9.0\", \"^1.2.3\") === true && isSemverSatisfied(\"1.2.2\", \"^1.2.3\") === false && isSemverSatisfied(\"2.0.0\", \"^1.2.3\") === false"
+          }
+        },
+        {
+          "description": "Applies 0.x.y and 0.0.x caret rules and rejects invalid inputs",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "isSemverSatisfied(\"0.2.8\", \"^0.2.3\") === true && isSemverSatisfied(\"0.3.0\", \"^0.2.3\") === false && isSemverSatisfied(\"0.0.3\", \"^0.0.3\") === true && isSemverSatisfied(\"0.0.4\", \"^0.0.3\") === false && isSemverSatisfied(\"1.2\", \"^1.2.0\") === false && isSemverSatisfied(null, \"^1.0.0\") === false"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why must production applications commit their dependency lockfile to version control?",
+          "options": [
+            "To remove devDependencies from package.json",
+            "To pin exact direct and transitive package versions for reproducible builds across machines",
+            "To bypass SemVer validation completely",
+            "To bundle node_modules inside the Git history"
+          ],
+          "correctIndex": 1,
+          "explanation": "A lockfile guarantees that local machines and CI runners install identical dependency trees even when newer matching versions are published."
+        },
+        {
+          "prompt": "Which version satisfies the caret range ^0.4.2 under SemVer?",
+          "options": [
+            "0.5.0",
+            "0.4.9",
+            "1.0.0",
+            "0.4.1"
+          ],
+          "correctIndex": 1,
+          "explanation": "For 0.y.z ranges with y > 0, the minor digit is the left-most non-zero digit, so only patch upgrades >= 0.4.2 within 0.4.x are allowed."
+        }
+      ]
+    },
+    "prod_vite_bundle_budget": {
+      "id": "prod_vite_bundle_budget",
+      "sectionId": "production_workflow",
+      "chapterIndex": 1,
+      "chapterTitle": "Git, Dependencies & Build Tooling",
+      "title": "Enforcing Vite Bundle Size Budgets",
+      "body": "<h1>Enforcing Vite Bundle Size Budgets</h1>\n<p>Large JavaScript bundles slow down startup on mobile networks and low-power laptops. Vite reports the size of every emitted chunk during a production build, and teams enforce both a per-chunk ceiling and a total bundle ceiling in CI.</p>\n<pre><code class=\"language-js\">const chunks = [\n  { name: \"index-8a2f.js\", kb: 112.5 },\n  { name: \"editor-4c91.js\", kb: 265.2 }\n];\nconst limit = 250;\nconst tooLarge = chunks.filter((c) =&gt; c.kb &gt; limit).map((c) =&gt; c.name);\n// [\"editor-4c91.js\"]</code></pre>\n<p>Rounding summed floating-point kilobytes with <code>Math.round(total * 100) / 100</code> prevents binary float drift like <code>377.70000000000005</code>.</p>",
+      "task": "<p>Write <code>auditBundleChunks(chunks, maxChunkKb, maxTotalKb)</code> where <code>chunks</code> is an array of <code>{ name, kb }</code> objects.</p>\n<ul>\n<li>Compute <code>totalKb</code> as the sum of all chunk <code>kb</code> values, rounded to 2 decimal places.</li>\n<li>Build <code>oversized</code> as an array of chunk <code>name</code> values (in original order) whose <code>kb</code> is strictly greater than <code>maxChunkKb</code>.</li>\n<li>Set <code>passed</code> to <code>true</code> only when <code>oversized.length === 0</code> and <code>totalKb &lt;= maxTotalKb</code>.</li>\n<li>Return <code>{ passed, totalKb, oversized }</code>.</li>\n</ul>",
+      "hints": [
+        "<p>Iterate through <code>chunks</code> once to accumulate the sum and collect any <code>chunk.name</code> where <code>chunk.kb &gt; maxChunkKb</code>.</p>",
+        "<p>Round the total using <code>Math.round(total * 100) / 100</code>, then set <code>passed: oversized.length === 0 &amp;&amp; totalKb &lt;= maxTotalKb</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function auditBundleChunks(chunks, maxChunkKb, maxTotalKb) {\n  // Sum chunk sizes, find oversized chunks, and return the budget report\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function auditBundleChunks(chunks, maxChunkKb, maxTotalKb) {\n  let total = 0;\n  const oversized = [];\n  for (const chunk of chunks) {\n    total += chunk.kb;\n    if (chunk.kb > maxChunkKb) {\n      oversized.push(chunk.name);\n    }\n  }\n  const totalKb = Math.round(total * 100) / 100;\n  return {\n    passed: oversized.length === 0 && totalKb <= maxTotalKb,\n    totalKb,\n    oversized\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Passes when all chunks and total size stay within limits including exact boundaries",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = auditBundleChunks([{ name: \"app.js\", kb: 150 }, { name: \"vendor.js\", kb: 200 }], 200, 350); r && r.passed === true && r.totalKb === 350 && Array.isArray(r.oversized) && r.oversized.length === 0"
+          }
+        },
+        {
+          "description": "Fails and lists oversized chunk names in order even when total size is under budget",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = auditBundleChunks([{ name: \"core.js\", kb: 90 }, { name: \"chart.js\", kb: 260 }, { name: \"pdf.js\", kb: 310 }], 250, 900); r && r.passed === false && r.totalKb === 660 && JSON.stringify(r.oversized) === JSON.stringify([\"chart.js\", \"pdf.js\"])"
+          }
+        },
+        {
+          "description": "Fails when individual chunks are within limit but combined totalKb exceeds maxTotalKb",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = auditBundleChunks([{ name: \"a.js\", kb: 180 }, { name: \"b.js\", kb: 180 }, { name: \"c.js\", kb: 180 }], 200, 500); r && r.passed === false && r.totalKb === 540 && JSON.stringify(r.oversized) === \"[]\""
+          }
+        },
+        {
+          "description": "Handles empty chunk lists and decimal kilobyte values without float drift",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const empty = auditBundleChunks([], 200, 500); const dec = auditBundleChunks([{ name: \"a.js\", kb: 10.1 }, { name: \"b.js\", kb: 20.2 }], 50, 100); empty && empty.passed === true && empty.totalKb === 0 && empty.oversized.length === 0 && dec && dec.passed === true && dec.totalKb === 30.3"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "How does dynamic import() help a Vite build stay under its per-chunk budget?",
+          "options": [
+            "It disables minification on small modules",
+            "It splits heavy routes or features into separate chunks loaded only when needed",
+            "It converts JavaScript files into PNG images",
+            "It skips tree-shaking unused exports"
+          ],
+          "correctIndex": 1,
+          "explanation": "Dynamic import() creates a split point so optional or route-specific code is emitted in its own lazy-loaded chunk."
+        },
+        {
+          "prompt": "Why enforce both maxChunkKb and maxTotalKb instead of only one limit?",
+          "options": [
+            "Because Vite refuses to emit more than two chunks",
+            "One huge chunk blocks initial parsing, while many small chunks can still bloat total download size",
+            "Because CSS files are excluded from totalKb",
+            "Because browsers ignore chunks larger than 10 KB"
+          ],
+          "correctIndex": 1,
+          "explanation": "Checking both bounds prevents a single monolithic bundle as well as unbounded growth across dozens of split chunks."
+        }
+      ]
+    },
+    "prod_env_secret_hygiene": {
+      "id": "prod_env_secret_hygiene",
+      "sectionId": "production_workflow",
+      "chapterIndex": 2,
+      "chapterTitle": "Secrets, CI Gates & HTTP Caching",
+      "title": "Auditing Public Environment Variables for Secrets",
+      "body": "<h1>Auditing Public Environment Variables for Secrets</h1>\n<p>Frontend bundlers like Vite inline every environment variable starting with <code>VITE_</code> directly into the compiled JavaScript served to browsers. Anything placed in a public variable is visible to every visitor who inspects network responses on <code>https://haydermuhib.me</code>.</p>\n<p>Server-only variables without the public prefix stay on the backend host. A pre-build hygiene audit checks every publicly prefixed key against sensitive naming markers:</p>\n<pre><code class=\"language-js\">const markers = [\"SECRET\", \"PASSWORD\", \"PRIVATE_KEY\", \"DATABASE_URL\", \"TOKEN\"];\nconst key = \"VITE_API_TOKEN\";\nconst isPublic = key.startsWith(\"VITE_\");\nconst isSensitive = markers.some((m) =&gt; key.toUpperCase().includes(m));\n// isPublic === true, isSensitive === true</code></pre>",
+      "task": "<p>Write <code>auditPublicEnvVars(envObj, publicPrefix = 'VITE_')</code> to scan environment variable names in <code>envObj</code>.</p>\n<ul>\n<li>Inspect only keys starting with <code>publicPrefix</code> (default <code>'VITE_'</code>). Ignore keys without that prefix.</li>\n<li>Flag any public key whose name contains (case-insensitively) any of these markers: <code>SECRET</code>, <code>PASSWORD</code>, <code>PRIVATE_KEY</code>, <code>DATABASE_URL</code>, or <code>TOKEN</code>.</li>\n<li>Collect flagged keys in <code>leakedKeys</code> in their original key order.</li>\n<li>Return <code>{ safe: leakedKeys.length === 0, leakedKeys }</code>.</li>\n</ul>",
+      "hints": [
+        "<p>Loop over <code>Object.keys(envObj || {})</code> and skip any key where <code>!key.startsWith(publicPrefix)</code>.</p>",
+        "<p>Normalize each public key with <code>key.toUpperCase()</code> and check <code>markers.some((m) =&gt; upper.includes(m))</code> before pushing the original <code>key</code> to <code>leakedKeys</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function auditPublicEnvVars(envObj, publicPrefix = \"VITE_\") {\n  // Flag sensitive keys exposed with the public prefix\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function auditPublicEnvVars(envObj, publicPrefix = \"VITE_\") {\n  const markers = [\"SECRET\", \"PASSWORD\", \"PRIVATE_KEY\", \"DATABASE_URL\", \"TOKEN\"];\n  const leakedKeys = [];\n  for (const key of Object.keys(envObj || {})) {\n    if (!key.startsWith(publicPrefix)) continue;\n    const upper = key.toUpperCase();\n    if (markers.some((marker) => upper.includes(marker))) {\n      leakedKeys.push(key);\n    }\n  }\n  return {\n    safe: leakedKeys.length === 0,\n    leakedKeys\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Passes when public keys are non-sensitive and secrets stay unprefixed",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = auditPublicEnvVars({ VITE_APP_NAME: \"WebLove\", VITE_SITE_URL: \"https://haydermuhib.me\", DATABASE_URL: \"postgres://db\", AUTH_SECRET: \"s3cr3t\", API_TOKEN: \"tok\" }); r && r.safe === true && JSON.stringify(r.leakedKeys) === \"[]\""
+          }
+        },
+        {
+          "description": "Flags all five sensitive markers when exposed under the default VITE_ prefix",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = auditPublicEnvVars({ VITE_APP: \"WebLove\", VITE_JWT_SECRET: \"x\", VITE_DB_PASSWORD: \"x\", VITE_SIGNING_PRIVATE_KEY: \"x\", VITE_DATABASE_URL: \"x\", VITE_SESSION_TOKEN: \"x\" }); r && r.safe === false && JSON.stringify(r.leakedKeys) === JSON.stringify([\"VITE_JWT_SECRET\", \"VITE_DB_PASSWORD\", \"VITE_SIGNING_PRIVATE_KEY\", \"VITE_DATABASE_URL\", \"VITE_SESSION_TOKEN\"])"
+          }
+        },
+        {
+          "description": "Matches sensitive markers case-insensitively on public keys",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = auditPublicEnvVars({ VITE_api_token: \"abc\", VITE_webhook_Secret: \"def\", VITE_public_flag: \"on\" }); r && r.safe === false && JSON.stringify(r.leakedKeys) === JSON.stringify([\"VITE_api_token\", \"VITE_webhook_Secret\"])"
+          }
+        },
+        {
+          "description": "Supports custom publicPrefix values and ignores keys with other prefixes",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = auditPublicEnvVars({ PUBLIC_API_SECRET: \"bad\", PUBLIC_ORIGIN: \"https://haydermuhib.me\", VITE_DB_PASSWORD: \"ignored-here\" }, \"PUBLIC_\"); r && r.safe === false && JSON.stringify(r.leakedKeys) === JSON.stringify([\"PUBLIC_API_SECRET\"])"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why is storing a credential in VITE_API_SECRET dangerous in a Vite web application?",
+          "options": [
+            "Vite refuses to start the dev server when a key contains SECRET",
+            "Vite statically replaces VITE_ variables inside client bundles, exposing the value to every browser user",
+            "Browser localStorage clears variables starting with VITE_",
+            "Environment variables starting with VITE_ are never readable in JavaScript"
+          ],
+          "correctIndex": 1,
+          "explanation": "Variables matching Vite's public prefix are baked into client-side JavaScript files and shipped to every browser."
+        },
+        {
+          "prompt": "Which environment variable is safe to expose with the VITE_ prefix?",
+          "options": [
+            "VITE_DATABASE_URL",
+            "VITE_SIGNING_PRIVATE_KEY",
+            "VITE_PUBLIC_ORIGIN=https://haydermuhib.me",
+            "VITE_ADMIN_PASSWORD"
+          ],
+          "correctIndex": 2,
+          "explanation": "A public site origin URL is already visible to users and contains no secret credentials."
+        }
+      ]
+    },
+    "prod_ci_quality_gate": {
+      "id": "prod_ci_quality_gate",
+      "sectionId": "production_workflow",
+      "chapterIndex": 2,
+      "chapterTitle": "Secrets, CI Gates & HTTP Caching",
+      "title": "Building a CI Release Quality Gate",
+      "body": "<h1>Building a CI Release Quality Gate</h1>\n<p>Continuous integration protects production deployments by running automated checks before code ships. A release gate inspects lint results, type checks, test failures, and code coverage together so engineers see every blocker in a single CI run.</p>\n<pre><code class=\"language-js\">const report = {\n  lintErrors: 0,\n  typeErrors: 1,\n  failedTests: 0,\n  coveragePercent: 76,\n  minCoverage: 80\n};\n// Type errors (&gt; 0) and coverage (&lt; minCoverage) both block deployment</code></pre>",
+      "task": "<p>Write <code>evaluateReleaseGate(report)</code> where <code>report</code> contains <code>{ lintErrors, typeErrors, failedTests, coveragePercent, minCoverage }</code>.</p>\n<ul>\n<li>Push <code>'lint'</code> to <code>blockers</code> when <code>lintErrors &gt; 0</code>.</li>\n<li>Push <code>'types'</code> to <code>blockers</code> when <code>typeErrors &gt; 0</code>.</li>\n<li>Push <code>'tests'</code> to <code>blockers</code> when <code>failedTests &gt; 0</code>.</li>\n<li>Push <code>'coverage'</code> to <code>blockers</code> when <code>coveragePercent &lt; minCoverage</code>.</li>\n<li>Return <code>{ canDeploy: blockers.length === 0, blockers }</code>.</li>\n</ul>",
+      "hints": [
+        "<p>Create an empty <code>blockers</code> array and evaluate all four <code>if</code> conditions independently so multiple failures are all recorded.</p>",
+        "<p>Check the exact boundary for coverage: <code>coveragePercent === minCoverage</code> meets the requirement and must not add <code>'coverage'</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function evaluateReleaseGate(report) {\n  // Check lint, types, tests, and coverage thresholds\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function evaluateReleaseGate(report) {\n  const blockers = [];\n  if (report.lintErrors > 0) blockers.push(\"lint\");\n  if (report.typeErrors > 0) blockers.push(\"types\");\n  if (report.failedTests > 0) blockers.push(\"tests\");\n  if (report.coveragePercent < report.minCoverage) blockers.push(\"coverage\");\n  return {\n    canDeploy: blockers.length === 0,\n    blockers\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Allows deployment when all checks pass including exact minCoverage boundary",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const a = evaluateReleaseGate({ lintErrors: 0, typeErrors: 0, failedTests: 0, coveragePercent: 85, minCoverage: 80 }); const b = evaluateReleaseGate({ lintErrors: 0, typeErrors: 0, failedTests: 0, coveragePercent: 80, minCoverage: 80 }); a && a.canDeploy === true && JSON.stringify(a.blockers) === \"[]\" && b && b.canDeploy === true && JSON.stringify(b.blockers) === \"[]\""
+          }
+        },
+        {
+          "description": "Reports individual gate blockers accurately",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const l = evaluateReleaseGate({ lintErrors: 2, typeErrors: 0, failedTests: 0, coveragePercent: 90, minCoverage: 80 }); const t = evaluateReleaseGate({ lintErrors: 0, typeErrors: 1, failedTests: 0, coveragePercent: 90, minCoverage: 80 }); const f = evaluateReleaseGate({ lintErrors: 0, typeErrors: 0, failedTests: 3, coveragePercent: 90, minCoverage: 80 }); const c = evaluateReleaseGate({ lintErrors: 0, typeErrors: 0, failedTests: 0, coveragePercent: 79, minCoverage: 80 }); l.canDeploy === false && JSON.stringify(l.blockers) === '[\"lint\"]' && t.canDeploy === false && JSON.stringify(t.blockers) === '[\"types\"]' && f.canDeploy === false && JSON.stringify(f.blockers) === '[\"tests\"]' && c.canDeploy === false && JSON.stringify(c.blockers) === '[\"coverage\"]'"
+          }
+        },
+        {
+          "description": "Collects every failing check in order when all four gates fail",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = evaluateReleaseGate({ lintErrors: 4, typeErrors: 2, failedTests: 1, coveragePercent: 50, minCoverage: 80 }); r && r.canDeploy === false && JSON.stringify(r.blockers) === JSON.stringify([\"lint\", \"types\", \"tests\", \"coverage\"])"
+          }
+        },
+        {
+          "description": "Handles partial multi-gate failures without false positives",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = evaluateReleaseGate({ lintErrors: 0, typeErrors: 3, failedTests: 0, coveragePercent: 72, minCoverage: 75 }); r && r.canDeploy === false && JSON.stringify(r.blockers) === JSON.stringify([\"types\", \"coverage\"])"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why does a CI quality gate collect all blockers instead of returning on the first failed check?",
+          "options": [
+            "To skip running unit tests when lint fails",
+            "So developers can inspect and fix all lint, type, test, and coverage issues in one cycle",
+            "Because JavaScript functions cannot return early",
+            "To increase build duration intentionally"
+          ],
+          "correctIndex": 1,
+          "explanation": "Reporting every failing check at once avoids slow serial fix-push-wait loops."
+        },
+        {
+          "prompt": "Which CI gate catches invalid property access and mismatched function signatures before the code executes?",
+          "options": [
+            "HTTP cache validation",
+            "Static type checking",
+            "Bundle gzip compression",
+            "Commit message formatting"
+          ],
+          "correctIndex": 1,
+          "explanation": "Static type checking analyzes types across modules before runtime and flags contract mismatches early."
+        }
+      ]
+    },
+    "prod_http_cache_control": {
+      "id": "prod_http_cache_control",
+      "sectionId": "production_workflow",
+      "chapterIndex": 2,
+      "chapterTitle": "Secrets, CI Gates & HTTP Caching",
+      "title": "Configuring HTTP Cache-Control Headers",
+      "body": "<h1>Configuring HTTP Cache-Control Headers</h1>\n<p>Different web assets need different HTTP caching policies. Content-hashed bundles such as <code>app-9f1c2e.js</code> never change at the same URL, so browsers can cache them for a year with <code>immutable</code>. Entry HTML files like <code>index.html</code> must revalidate on every load using <code>no-cache</code> so users always see new deployments.</p>\n<p>Public API responses often use a short <code>max-age</code> paired with <code>stale-while-revalidate</code> so clients serve fast cached data while refreshing in the background:</p>\n<pre><code class=\"language-js\">const header = \"public, max-age=60, stale-while-revalidate=300\";\nconst match = header.match(/(?:^|,\\s*)max-age=(\\d+)(?=\\s*,|\\s*$)/i);\nconst seconds = match ? Number.parseInt(match[1], 10) : 0; // 60</code></pre>",
+      "task": "<p>Write two functions: <code>buildCacheHeader(assetType)</code> and <code>parseMaxAge(header)</code>.</p>\n<ul>\n<li><code>buildCacheHeader(assetType)</code> returns: <code>'public, max-age=31536000, immutable'</code> for <code>'hashed'</code>, <code>'no-cache'</code> for <code>'html'</code>, <code>'public, max-age=60, stale-while-revalidate=300'</code> for <code>'api'</code>, and <code>'no-store'</code> for any other value.</li>\n<li><code>parseMaxAge(header)</code> parses the non-negative integer value of the <code>max-age</code> directive (case-insensitively) from a <code>Cache-Control</code> header string and returns it as a number.</li>\n<li><code>parseMaxAge(header)</code> must return <code>0</code> when <code>header</code> is not a string, lacks a valid <code>max-age</code> directive, has a negative value, or only contains <code>s-maxage</code>.</li>\n</ul>",
+      "hints": [
+        "<p>Use explicit string comparisons or a lookup map inside <code>buildCacheHeader</code> with <code>'no-store'</code> as the fallback.</p>",
+        "<p>In <code>parseMaxAge</code>, anchor the directive boundary with <code>(?:^|,\\s*)max-age=(\\d+)(?=\\s*,|\\s*$)</code> and the <code>i</code> flag so <code>s-maxage=900</code> does not match.</p>"
+      ],
+      "starterCodes": {
+        "js": "function buildCacheHeader(assetType) {\n  // Return the Cache-Control header for the given asset type\n}\n\nfunction parseMaxAge(header) {\n  // Return max-age integer seconds, or 0 if absent or invalid\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function buildCacheHeader(assetType) {\n  if (assetType === \"hashed\") return \"public, max-age=31536000, immutable\";\n  if (assetType === \"html\") return \"no-cache\";\n  if (assetType === \"api\") return \"public, max-age=60, stale-while-revalidate=300\";\n  return \"no-store\";\n}\n\nfunction parseMaxAge(header) {\n  if (typeof header !== \"string\") return 0;\n  const match = header.match(/(?:^|,\\s*)max-age=(\\d+)(?=\\s*,|\\s*$)/i);\n  return match ? Number.parseInt(match[1], 10) : 0;\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Builds exact Cache-Control headers for hashed, html, api, and fallback asset types",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "buildCacheHeader(\"hashed\") === \"public, max-age=31536000, immutable\" && buildCacheHeader(\"html\") === \"no-cache\" && buildCacheHeader(\"api\") === \"public, max-age=60, stale-while-revalidate=300\" && buildCacheHeader(\"private\") === \"no-store\""
+          }
+        },
+        {
+          "description": "Parses max-age seconds from generated Cache-Control headers",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "parseMaxAge(buildCacheHeader(\"hashed\")) === 31536000 && parseMaxAge(buildCacheHeader(\"api\")) === 60 && parseMaxAge(buildCacheHeader(\"html\")) === 0"
+          }
+        },
+        {
+          "description": "Handles case-insensitive directives and standalone max-age headers",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "parseMaxAge(\"private, MAX-AGE=120\") === 120 && parseMaxAge(\"max-age=45\") === 45 && parseMaxAge(\"public, max-age=0\") === 0"
+          }
+        },
+        {
+          "description": "Returns 0 for missing, negative, non-string, or s-maxage-only headers",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "parseMaxAge(\"no-store\") === 0 && parseMaxAge(\"public, s-maxage=900\") === 0 && parseMaxAge(\"max-age=-10\") === 0 && parseMaxAge(\"\") === 0 && parseMaxAge(null) === 0"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why is max-age=31536000, immutable safe for content-hashed Vite JS and CSS bundles?",
+          "options": [
+            "Browsers ignore immutable after 60 seconds",
+            "Any change to the file produces a new content hash and URL, so cached old URLs never conflict with new releases",
+            "Hashed bundles are always stored in sessionStorage",
+            "The server deletes old files immediately after one request"
+          ],
+          "correctIndex": 1,
+          "explanation": "Content hashing gives every modified build output a brand-new filename, allowing aggressive long-term caching without stale asset bugs."
+        },
+        {
+          "prompt": "What happens if index.html is cached with max-age=31536000, immutable?",
+          "options": [
+            "Users may stay stuck on an old HTML shell pointing to outdated asset URLs after a new deploy",
+            "The page loads twice as fast with zero downsides",
+            "Vite automatically rewrites the browser cache",
+            "The browser converts index.html into a service worker"
+          ],
+          "correctIndex": 0,
+          "explanation": "Because index.html keeps a fixed URL, caching it immutably prevents browsers from discovering newly hashed bundles."
+        }
+      ]
+    },
+    "prod_release_readiness_capstone": {
+      "id": "prod_release_readiness_capstone",
+      "sectionId": "production_workflow",
+      "chapterIndex": 2,
+      "chapterTitle": "Secrets, CI Gates & HTTP Caching",
+      "title": "Capstone: Production Release Readiness Gate",
+      "body": "<h1>Capstone: Production Release Readiness Gate</h1>\n<p>Before publishing a new version of WebLove to <code>https://haydermuhib.me</code>, a final release readiness check combines every safeguard from this track: a strict semantic version tag, the verified HTTPS production origin, zero leaked public environment keys, and a passing CI run.</p>\n<pre><code class=\"language-js\">const releaseConfig = {\n  tag: \"v2.1.0\",\n  origin: \"https://haydermuhib.me\",\n  leakedPublicEnvKeys: [],\n  ciPassed: true\n};\nconst hasValidTag = typeof releaseConfig.tag === \"string\" &amp;&amp; /^v\\d+\\.\\d+\\.\\d+$/.test(releaseConfig.tag);</code></pre>\n<p>Strict checks such as <code>config.ciPassed === true</code> and <code>Array.isArray(config.leakedPublicEnvKeys)</code> prevent malformed configuration objects from slipping past the gate.</p>",
+      "task": "<p>Write <code>evaluateReleaseReadiness(config)</code> taking <code>{ tag, origin, leakedPublicEnvKeys, ciPassed }</code> and returning <code>{ ready, issues }</code>.</p>\n<ul>\n<li>Push <code>'invalid_tag'</code> if <code>tag</code> is not a string matching <code>^v\\d+\\.\\d+\\.\\d+$</code> (for example <code>'v1.2.3'</code>).</li>\n<li>Push <code>'invalid_origin'</code> if <code>origin</code> does not strictly equal <code>'https://haydermuhib.me'</code>.</li>\n<li>Push <code>'leaked_env_vars'</code> if <code>leakedPublicEnvKeys</code> is not an empty array.</li>\n<li>Push <code>'ci_failed'</code> if <code>ciPassed !== true</code>.</li>\n<li>Set <code>ready</code> to <code>true</code> only when <code>issues.length === 0</code>.</li>\n</ul>",
+      "hints": [
+        "<p>Check all four properties on <code>config</code> and push each matching issue code into <code>issues</code> in the required order.</p>",
+        "<p>Use strict equality (<code>config.ciPassed !== true</code>) and <code>!Array.isArray(config.leakedPublicEnvKeys) || config.leakedPublicEnvKeys.length &gt; 0</code> so truthy non-booleans or missing arrays fail safely.</p>"
+      ],
+      "starterCodes": {
+        "js": "function evaluateReleaseReadiness(config) {\n  // Validate release tag, origin, env hygiene, and CI status\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function evaluateReleaseReadiness(config) {\n  const issues = [];\n  if (typeof config?.tag !== \"string\" || !/^v\\d+\\.\\d+\\.\\d+$/.test(config.tag)) {\n    issues.push(\"invalid_tag\");\n  }\n  if (config?.origin !== \"https://haydermuhib.me\") {\n    issues.push(\"invalid_origin\");\n  }\n  if (!Array.isArray(config?.leakedPublicEnvKeys) || config.leakedPublicEnvKeys.length > 0) {\n    issues.push(\"leaked_env_vars\");\n  }\n  if (config?.ciPassed !== true) {\n    issues.push(\"ci_failed\");\n  }\n  return {\n    ready: issues.length === 0,\n    issues\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Approves a valid WebLove production release for https://haydermuhib.me",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const a = evaluateReleaseReadiness({ tag: \"v1.2.3\", origin: \"https://haydermuhib.me\", leakedPublicEnvKeys: [], ciPassed: true }); const b = evaluateReleaseReadiness({ tag: \"v10.0.4\", origin: \"https://haydermuhib.me\", leakedPublicEnvKeys: [], ciPassed: true }); a && a.ready === true && JSON.stringify(a.issues) === \"[]\" && b && b.ready === true && JSON.stringify(b.issues) === \"[]\""
+          }
+        },
+        {
+          "description": "Flags invalid SemVer tags and non-matching production origins",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const badTag = evaluateReleaseReadiness({ tag: \"1.2.3\", origin: \"https://haydermuhib.me\", leakedPublicEnvKeys: [], ciPassed: true }); const badOrigin = evaluateReleaseReadiness({ tag: \"v1.2.3\", origin: \"http://haydermuhib.me\", leakedPublicEnvKeys: [], ciPassed: true }); badTag.ready === false && JSON.stringify(badTag.issues) === '[\"invalid_tag\"]' && badOrigin.ready === false && JSON.stringify(badOrigin.issues) === '[\"invalid_origin\"]'"
+          }
+        },
+        {
+          "description": "Flags leaked public env keys and non-true CI status strictly",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const leaked = evaluateReleaseReadiness({ tag: \"v1.2.3\", origin: \"https://haydermuhib.me\", leakedPublicEnvKeys: [\"VITE_API_SECRET\"], ciPassed: true }); const badCi = evaluateReleaseReadiness({ tag: \"v1.2.3\", origin: \"https://haydermuhib.me\", leakedPublicEnvKeys: [], ciPassed: \"true\" }); leaked.ready === false && JSON.stringify(leaked.issues) === '[\"leaked_env_vars\"]' && badCi.ready === false && JSON.stringify(badCi.issues) === '[\"ci_failed\"]'"
+          }
+        },
+        {
+          "description": "Reports all four issues in order when every release check fails",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = evaluateReleaseReadiness({ tag: \"v1.2\", origin: \"https://staging.haydermuhib.me\", leakedPublicEnvKeys: [\"VITE_TOKEN\"], ciPassed: false }); r && r.ready === false && JSON.stringify(r.issues) === JSON.stringify([\"invalid_tag\", \"invalid_origin\", \"leaked_env_vars\", \"ci_failed\"])"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why should a release gate compare ciPassed === true strictly instead of checking if (ciPassed)?",
+          "options": [
+            "Strict equality runs faster on arrays",
+            "Truthy non-boolean values such as \"false\" or \"pending\" would otherwise bypass the check",
+            "JavaScript forbids boolean values inside if statements",
+            "Loose equality throws a TypeError on booleans"
+          ],
+          "correctIndex": 1,
+          "explanation": "Non-empty strings like \"false\" are truthy in JavaScript, so strict === true ensures only an explicit boolean true passes."
+        },
+        {
+          "prompt": "Why must a production release gate reject http://haydermuhib.me in favor of https://haydermuhib.me?",
+          "options": [
+            "Unencrypted HTTP exposes cookies and tokens in transit and disables secure-context browser APIs",
+            "HTTP does not support JavaScript files",
+            "Vite cannot bundle files for HTTP servers",
+            "Semantic version tags only work on port 80"
+          ],
+          "correctIndex": 0,
+          "explanation": "HTTPS encrypts traffic in transit and is required for modern secure-context browser features and secure cookies."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,2300 @@
+{
+  "id": "intermediate_typescript",
+  "title": "Intermediate TypeScript",
+  "description": "Apply JavaScript skills to typed contracts, narrowing, functions, collections, and class modules. Build and test a validated order-processing tool in TypeScript.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 5,
+      "lessonIds": [
+        "annotations_and_inference",
+        "object_shapes_and_optionality",
+        "literal_unions",
+        "unknown_at_the_boundary",
+        "recap_safe_labels"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 5,
+      "lessonIds": [
+        "narrowing_with_typeof",
+        "nullish_values",
+        "discriminated_results",
+        "typed_loop_accumulators",
+        "recap_event_totals"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3",
+      "lessonCount": 5,
+      "lessonIds": [
+        "function_parameters",
+        "typed_callbacks",
+        "generics_preserve_types",
+        "keys_and_indexed_access",
+        "recap_transform_a_batch"
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Chapter 4",
+      "lessonCount": 5,
+      "lessonIds": [
+        "readonly_and_copies",
+        "tuples_and_destructuring",
+        "records_and_missing_keys",
+        "maps_and_sets",
+        "recap_inventory_report"
+      ]
+    },
+    {
+      "index": 5,
+      "title": "Chapter 5",
+      "lessonCount": 5,
+      "lessonIds": [
+        "errors_and_runtime_checks",
+        "type_and_value_modules",
+        "classes_and_private_state",
+        "interfaces_and_composition",
+        "recap_account_ledger"
+      ]
+    },
+    {
+      "index": 6,
+      "title": "Chapter 6",
+      "lessonCount": 4,
+      "lessonIds": [
+        "project_order_model",
+        "project_validate_orders",
+        "project_pricing_policy",
+        "project_summary_report"
+      ]
+    },
+    {
+      "index": 7,
+      "title": "Chapter 7",
+      "lessonCount": 2,
+      "lessonIds": [
+        "final_port_inventory",
+        "final_booking_service"
+      ]
+    }
+  ],
+  "lessons": {
+    "annotations_and_inference": {
+      "id": "annotations_and_inference",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Annotations and Inference",
+      "body": "<p>TypeScript adds a static type checker to JavaScript. Types are erased before execution, so strings, numbers, and template literals behave the same at runtime. The editor runs the TypeScript target. The JavaScript examples are comparison programs. Run the supplied program unchanged. Later tasks deliberately contain unfinished functions. Input is a JSON value and the locked main prints one JSON result. The main casts trusted lesson fixtures to the function parameter type; this is not validation for untrusted production data.</p><h3>JavaScript reference</h3><pre><code class=\"language-js\">const name = &quot;Ada&quot;;\nconsole.log(`Hello, ${name}!`);</code></pre><h3>TypeScript target</h3><pre><code class=\"language-ts\">const name: string = &quot;Ada&quot;;\nconsole.log(`Hello, ${name}!`);</code></pre><h3>Common mistake</h3><p>Annotations do not convert or validate values at runtime.</p>\n<p>Keep JavaScript arithmetic and add annotations at boundaries. A variable initialized to a number usually needs no annotation because inference already knows its type. A parameter needs a declared contract here. TypeScript number is still the JavaScript floating-point number, not a separate integer type. Multiply price by count; accept finite numbers, including zero and negative values, without rounding.</p><h3>JavaScript reference</h3><pre><code class=\"language-js\">const price = 2.5;\nconst count = 4;\nconsole.log(price * count);</code></pre><h3>TypeScript target</h3><pre><code class=\"language-ts\">const price: number = 2.5;\nconst count = 4;\nconsole.log(price * count);</code></pre><h3>Common mistake</h3><p>Writing a type does not change floating-point arithmetic or turn a numeric string into a number.</p>\n<pre><code class=\"language-ts\">function solve(input: { price: number; count: number }): number {\n  return input.price * input.count;\n}</code></pre>",
+      "task": "<p>Keep JavaScript arithmetic and add annotations at boundaries. A variable initialized to a number usually needs no annotation because inference already knows its type. A parameter needs a declared contract here. TypeScript number is still the JavaScript floating-point number, not a separate integer type. Multiply price by count; accept finite numbers, including zero and negative values, without rounding.</p><p>Keep the exported signatures and implement the contract. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Writing a type does not change floating-point arithmetic or turn a numeric string into a number.</p>"
+      ],
+      "starterCodes": {
+        "ts": "import * as fs from \"fs\";\n\nfunction solve(input: { price: number; count: number }): number {\n  // Write your solution here\n  throw new Error(\"Not implemented\");\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "solutionCodes": {
+        "ts": "import * as fs from \"fs\";\n\nfunction solve(input: { price: number; count: number }): number {\n  const { price, count } = input;\n  return price * count;\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "21\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"price\":7,\"count\":3}"
+          },
+          "description": "Outputs \"21\" for input \"{\"price\":7,\"count\":3}\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"price\":5,\"count\":0}"
+          },
+          "description": "Outputs \"0\" for input \"{\"price\":5,\"count\":0}\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "10\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"price\":2.5,\"count\":4}"
+          },
+          "description": "Outputs \"10\" for input \"{\"price\":2.5,\"count\":4}\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-6\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"price\":-2,\"count\":3}"
+          },
+          "description": "Outputs \"-6\" for input \"{\"price\":-2,\"count\":3}\""
+        }
+      ],
+      "questions": []
+    },
+    "object_shapes_and_optionality": {
+      "id": "object_shapes_and_optionality",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Object Shapes and Optionality",
+      "body": "<p>An object type describes required properties structurally. An optional alias can be absent; use nullish coalescing to fall back to name only when alias is nullish. Preserve an empty alias. JavaScript already supports this operator; TypeScript documents the possible absence. The deployed runner does not enable strictNullChecks. Enabling strict locally gives stronger missing-value diagnostics, but the runtime fallback is needed either way.</p><h3>JavaScript reference</h3><pre><code class=\"language-js\">const user = { name: &quot;Ada&quot;, alias: &quot;&quot; };\nconsole.log(JSON.stringify(user.alias ?? user.name));</code></pre><h3>TypeScript target</h3><pre><code class=\"language-ts\">const user: { name: string; alias?: string } = { name: &quot;Ada&quot;, alias: &quot;&quot; };\nconsole.log(JSON.stringify(user.alias ?? user.name));</code></pre><h3>Common mistake</h3><p>Using logical OR would replace a valid empty string.</p>\n<pre><code class=\"language-ts\">interface User {\n  name: string;\n  alias?: string | null;\n}</code></pre>",
+      "task": "<p>An object type describes required properties structurally. An optional alias can be absent; use nullish coalescing to fall back to name only when alias is nullish. Preserve an empty alias. JavaScript already supports this operator; TypeScript documents the possible absence. The deployed runner does not enable strictNullChecks. Enabling strict locally gives stronger missing-value diagnostics, but the runtime fallback is needed either way.</p><p>Keep the exported signatures and implement the contract. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Using logical OR would replace a valid empty string.</p>"
+      ],
+      "starterCodes": {
+        "ts": "import * as fs from \"fs\";\n\ninterface User {\n  name: string;\n  alias?: string | null;\n}\n\nfunction solve(user: User): string {\n  // Write your solution here\n  throw new Error(\"Not implemented\");\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "solutionCodes": {
+        "ts": "import * as fs from \"fs\";\n\ninterface User {\n  name: string;\n  alias?: string | null;\n}\n\nfunction solve(user: User): string {\n  return user.alias ?? user.name;\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"A\"\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"name\":\"Ada\",\"alias\":\"A\"}"
+          },
+          "description": "Outputs \"\"A\"\" for input \"{\"name\":\"Ada\",\"alias\"...\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"Ada\"\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"name\":\"Ada\"}"
+          },
+          "description": "Outputs \"\"Ada\"\" for input \"{\"name\":\"Ada\"}\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"\"\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"name\":\"Ada\",\"alias\":\"\"}"
+          },
+          "description": "Outputs \"\"\"\" for input \"{\"name\":\"Ada\",\"alias\"...\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"\"\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"name\":\"\"}"
+          },
+          "description": "Outputs \"\"\"\" for input \"{\"name\":\"\"}\""
+        }
+      ],
+      "questions": []
+    },
+    "literal_unions": {
+      "id": "literal_unions",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Literal Unions",
+      "body": "<p>Literal unions restrict a string contract to a finite vocabulary. JavaScript can use the same strings, but an annotation catches misspelled call sites before execution. Return edit for draft, pack for paid and track for sent. Inputs are exactly these three states. A union does not install a runtime validator for external JSON.</p><h3>JavaScript reference</h3><pre><code class=\"language-js\">const state = &quot;paid&quot;;\nconsole.log({ draft: &quot;edit&quot;, paid: &quot;pack&quot;, sent: &quot;track&quot; }[state]);</code></pre><h3>TypeScript target</h3><pre><code class=\"language-ts\">const state: &quot;draft&quot; | &quot;paid&quot; | &quot;sent&quot; = &quot;paid&quot;;\nconsole.log({ draft: &quot;edit&quot;, paid: &quot;pack&quot;, sent: &quot;track&quot; }[state]);</code></pre><h3>Common mistake</h3><p>A plain string is broader than a union of known states; validate external values before treating them as a state.</p>\n<pre><code class=\"language-ts\">type Role = \"admin\" | \"member\" | \"guest\";\nfunction labelFor(role: Role): string {\n  switch (role) {\n    case \"admin\": return \"Full Access\";\n    case \"member\": return \"Standard\";\n    case \"guest\": return \"Read Only\";\n  }\n}</code></pre>",
+      "task": "<p>Literal unions restrict a string contract to a finite vocabulary. JavaScript can use the same strings, but an annotation catches misspelled call sites before execution. Return edit for draft, pack for paid and track for sent. Inputs are exactly these three states. A union does not install a runtime validator for external JSON.</p><p>Keep the exported signatures and implement the contract. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>A plain string is broader than a union of known states; validate external values before treating them as a state.</p>"
+      ],
+      "starterCodes": {
+        "ts": "import * as fs from \"fs\";\n\ntype OrderState = \"draft\" | \"paid\" | \"sent\";\ntype Action = \"edit\" | \"pack\" | \"track\";\n\nfunction solve(state: OrderState): Action {\n  // Write your solution here\n  throw new Error(\"Not implemented\");\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "solutionCodes": {
+        "ts": "import * as fs from \"fs\";\n\ntype OrderState = \"draft\" | \"paid\" | \"sent\";\ntype Action = \"edit\" | \"pack\" | \"track\";\n\nfunction solve(state: OrderState): Action {\n  switch (state) {\n    case \"draft\":\n      return \"edit\";\n    case \"paid\":\n      return \"pack\";\n    case \"sent\":\n      return \"track\";\n  }\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"edit\"\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "\"draft\""
+          },
+          "description": "Outputs \"\"edit\"\" for input \"\"draft\"\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"pack\"\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "\"paid\""
+          },
+          "description": "Outputs \"\"pack\"\" for input \"\"paid\"\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"track\"\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "\"sent\""
+          },
+          "description": "Outputs \"\"track\"\" for input \"\"sent\"\""
+        }
+      ],
+      "questions": []
+    },
+    "unknown_at_the_boundary": {
+      "id": "unknown_at_the_boundary",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Unknown at the Boundary",
+      "body": "<p>Unknown accepts any incoming value but requires evidence before operations such as trim. JavaScript code often calls methods directly and discovers bad input through exceptions. Use a typeof guard to accept only strings, trim them, and return invalid for every other JSON value. An assertion would silence checking without proving the value is a string.</p><h3>JavaScript reference</h3><pre><code class=\"language-js\">function clean(value) { return typeof value === &quot;string&quot; ? value.trim() : &quot;invalid&quot;; }\nconsole.log(clean(null));</code></pre><h3>TypeScript target</h3><pre><code class=\"language-ts\">function clean(value: unknown): string { return typeof value === &quot;string&quot; ? value.trim() : &quot;invalid&quot;; }\nconsole.log(clean(null));</code></pre><h3>Common mistake</h3><p>Unknown is not any: you cannot call arbitrary methods before narrowing.</p>\n<p>A type assertion (<code>value as string</code>) bypasses runtime checking, whereas <code>typeof</code> narrowing proves the type at runtime.</p>",
+      "task": "<p>Unknown accepts any incoming value but requires evidence before operations such as trim. JavaScript code often calls methods directly and discovers bad input through exceptions. Use a typeof guard to accept only strings, trim them, and return invalid for every other JSON value. An assertion would silence checking without proving the value is a string.</p><p>Keep the exported signatures and implement the contract. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Unknown is not any: you cannot call arbitrary methods before narrowing.</p>"
+      ],
+      "starterCodes": {
+        "ts": "import * as fs from \"fs\";\n\nfunction solve(input: unknown): string {\n  // Write your solution here\n  throw new Error(\"Not implemented\");\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "solutionCodes": {
+        "ts": "import * as fs from \"fs\";\n\nfunction solve(input: unknown): string {\n  if (typeof input === \"string\") {\n    return input.trim();\n  }\n  return \"invalid\";\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"ready\"\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "\"  ready  \""
+          },
+          "description": "Outputs \"\"ready\"\" for input \"\" ready \"\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"invalid\"\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "42"
+          },
+          "description": "Outputs \"\"invalid\"\" for input \"42\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"invalid\"\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "null"
+          },
+          "description": "Outputs \"\"invalid\"\" for input \"null\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"invalid\"\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"text\":\"hi\"}"
+          },
+          "description": "Outputs \"\"invalid\"\" for input \"{\"text\":\"hi\"}\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"\"\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "\"   \""
+          },
+          "description": "Outputs \"\"\"\" for input \"\" \"\""
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why is casting raw API input with const data = raw as User less safe than typing raw as unknown and validating it?",
+          "options": [
+            "Type assertions throw a SyntaxError in strict mode",
+            "unknown automatically strips unexpected properties at runtime",
+            "as User is a compile-time assertion that emits zero runtime checks, so malformed data can still crash later",
+            "Type assertions only work on primitive values"
+          ],
+          "correctIndex": 2,
+          "explanation": "An as assertion tells the compiler to trust you without inspecting the runtime value. Typing boundary input as unknown forces explicit runtime checks before trusting its shape."
+        }
+      ]
+    },
+    "recap_safe_labels": {
+      "id": "recap_safe_labels",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Review: Safe Labels",
+      "body": "<h1>Review: Safe Labels</h1>\n<p>In this step of <strong>Chapter 1</strong>, you apply TypeScript logic to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-ts\">function formatLabel(name: string, count: number): string {\n  return `${name}: ${count}`;\n}</code></pre>",
+      "task": "<p>Accept arbitrary JSON. Return invalid unless it is a non-null object with a string name. Use alias only if it is a string, including the empty string; otherwise use name.</p><p>Keep the exported signatures and implement the contract. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Handle empty collections and rejected values before updating accumulated state.</p>"
+      ],
+      "starterCodes": {
+        "ts": "import * as fs from \"fs\";\n\nfunction solve(input: unknown): string {\n  // Write your solution here\n  throw new Error(\"Not implemented\");\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "solutionCodes": {
+        "ts": "import * as fs from \"fs\";\n\nfunction solve(input: unknown): string {\n  if (typeof input !== \"object\" || input === null || Array.isArray(input)) {\n    return \"invalid\";\n  }\n  const obj: any = input;\n  if (typeof obj.name !== \"string\") {\n    return \"invalid\";\n  }\n  if (typeof obj.alias === \"string\") {\n    return obj.alias;\n  }\n  return obj.name;\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"\"\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"name\":\"Ada\",\"alias\":\"\"}"
+          },
+          "description": "Outputs \"\"\"\" for input \"{\"name\":\"Ada\",\"alias\"...\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"Ada\"\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"name\":\"Ada\",\"alias\":123}"
+          },
+          "description": "Outputs \"\"Ada\"\" for input \"{\"name\":\"Ada\",\"alias\"...\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"invalid\"\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "null"
+          },
+          "description": "Outputs \"\"invalid\"\" for input \"null\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"invalid\"\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"alias\":\"A\"}"
+          },
+          "description": "Outputs \"\"invalid\"\" for input \"{\"alias\":\"A\"}\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"Lin\"\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"name\":\"Ada\",\"alias\":\"Lin\"}"
+          },
+          "description": "Outputs \"\"Lin\"\" for input \"{\"name\":\"Ada\",\"alias\"...\""
+        }
+      ],
+      "questions": []
+    },
+    "narrowing_with_typeof": {
+      "id": "narrowing_with_typeof",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Narrowing with typeof",
+      "body": "<p>TypeScript follows branches and narrows a union inside each branch. The guard itself is ordinary JavaScript. Double numeric inputs; for strings return length. For this exercise strings contain ASCII characters, so string length also equals the character count. Return a number on both paths instead of mixing display strings with results.</p><h3>JavaScript reference</h3><pre><code class=\"language-js\">function measure(value) { return typeof value === &quot;number&quot; ? value * 2 : value.length; }\nconsole.log(measure(&quot;abc&quot;));</code></pre><h3>TypeScript target</h3><pre><code class=\"language-ts\">function measure(value: number | string): number { return typeof value === &quot;number&quot; ? value * 2 : value.length; }\nconsole.log(measure(&quot;abc&quot;));</code></pre><h3>Common mistake</h3><p>Truthiness does not distinguish numbers from strings: zero and an empty string are both falsy.</p>",
+      "task": "<p>TypeScript follows branches and narrows a union inside each branch. The guard itself is ordinary JavaScript. Double numeric inputs; for strings return length. For this exercise strings contain ASCII characters, so string length also equals the character count. Return a number on both paths instead of mixing display strings with results.</p><p>Keep the exported signatures and implement the contract. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Truthiness does not distinguish numbers from strings: zero and an empty string are both falsy.</p>"
+      ],
+      "starterCodes": {
+        "ts": "import * as fs from \"fs\";\n\nfunction solve(input: number | string): number {\n  // Write your solution here\n  throw new Error(\"Not implemented\");\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "solutionCodes": {
+        "ts": "import * as fs from \"fs\";\n\nfunction solve(input: number | string): number {\n  if (typeof input === \"number\") {\n    return input * 2;\n  }\n  return input.length;\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "8\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "4"
+          },
+          "description": "Outputs \"8\" for input \"4\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-6\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "-3"
+          },
+          "description": "Outputs \"-6\" for input \"-3\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "4\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "\"test\""
+          },
+          "description": "Outputs \"4\" for input \"\"test\"\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "\"\""
+          },
+          "description": "Outputs \"0\" for input \"\"\"\""
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What is a classic pitfall when narrowing an unknown value with typeof x === 'object' in JavaScript and TypeScript?",
+          "options": [
+            "typeof null evaluates to 'object', so you must also check x !== null",
+            "typeof [] evaluates to 'array' instead of 'object'",
+            "typeof {} evaluates to 'undefined' in strict mode",
+            "typeof cannot be used on unknown values"
+          ],
+          "correctIndex": 0,
+          "explanation": "Because typeof null === 'object' is a historical quirk of JavaScript, checking typeof x === 'object' alone leaves null in the narrowed type unless you also guard x !== null."
+        }
+      ]
+    },
+    "nullish_values": {
+      "id": "nullish_values",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Nullish Values",
+      "body": "<p>Nullish coalescing selects the fallback only for null or undefined. It differs from logical OR, which also replaces zero, false and empty strings. Return count when present, otherwise fallback. The fixture includes null explicitly because JSON cannot represent undefined. Runtime tests check this behavior even though the deployed compiler does not enforce strict null checking.</p><h3>JavaScript reference</h3><pre><code class=\"language-js\">console.log(0 ?? 8);</code></pre><h3>TypeScript target</h3><pre><code class=\"language-ts\">const count: number | null = 0;\nconsole.log(count ?? 8);</code></pre><h3>Common mistake</h3><p>Nullish behavior belongs to JavaScript runtime semantics, not to an annotation.</p>",
+      "task": "<p>Nullish coalescing selects the fallback only for null or undefined. It differs from logical OR, which also replaces zero, false and empty strings. Return count when present, otherwise fallback. The fixture includes null explicitly because JSON cannot represent undefined. Runtime tests check this behavior even though the deployed compiler does not enforce strict null checking.</p><p>Keep the exported signatures and implement the contract. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Nullish behavior belongs to JavaScript runtime semantics, not to an annotation.</p>"
+      ],
+      "starterCodes": {
+        "ts": "import * as fs from \"fs\";\n\ninterface CountInput {\n  count?: number | null;\n  fallback: number;\n}\n\nfunction solve(input: CountInput): number {\n  // Write your solution here\n  throw new Error(\"Not implemented\");\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "solutionCodes": {
+        "ts": "import * as fs from \"fs\";\n\ninterface CountInput {\n  count?: number | null;\n  fallback: number;\n}\n\nfunction solve(input: CountInput): number {\n  return input.count ?? input.fallback;\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"count\":0,\"fallback\":5}"
+          },
+          "description": "Outputs \"0\" for input \"{\"count\":0,\"fallback\":5}\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "8\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"count\":null,\"fallback\":8}"
+          },
+          "description": "Outputs \"8\" for input \"{\"count\":null,\"fallba...\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-2\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"count\":-2,\"fallback\":4}"
+          },
+          "description": "Outputs \"-2\" for input \"{\"count\":-2,\"fallback...\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "4\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"fallback\":4}"
+          },
+          "description": "Outputs \"4\" for input \"{\"fallback\":4}\""
+        }
+      ],
+      "questions": []
+    },
+    "discriminated_results": {
+      "id": "discriminated_results",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Discriminated Results",
+      "body": "<p>A shared literal tag lets the checker connect a branch to its payload. This is stronger than one object with every property optional: an ok result always carries value, and an error always carries message. Switch on kind and return value: followed by the number or error: followed by the message. Known variants are exhaustive here.</p><h3>JavaScript reference</h3><pre><code class=\"language-js\">const result = { kind: &quot;ok&quot;, value: 3 };\nconsole.log(result.kind === &quot;ok&quot; ? `value:${result.value}` : `error:${result.message}`);</code></pre><h3>TypeScript target</h3><pre><code class=\"language-ts\">type Result = { kind: &quot;ok&quot;; value: number } | { kind: &quot;error&quot;; message: string };\nconst result: Result = { kind: &quot;ok&quot;, value: 3 };\nconsole.log(`value:${result.value}`);</code></pre><h3>Common mistake</h3><p>Accessing message before checking the tag is invalid because the ok variant has no message.</p>\n<pre><code class=\"language-ts\">switch (result.kind) {\n  case \"ok\": return String(result.value);\n  case \"err\": return result.message;\n}</code></pre>",
+      "task": "<p>A shared literal tag lets the checker connect a branch to its payload. This is stronger than one object with every property optional: an ok result always carries value, and an error always carries message. Switch on kind and return value: followed by the number or error: followed by the message. Known variants are exhaustive here.</p><p>Keep the exported signatures and implement the contract. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Accessing message before checking the tag is invalid because the ok variant has no message.</p>"
+      ],
+      "starterCodes": {
+        "ts": "import * as fs from \"fs\";\n\ntype Result =\n  | { kind: \"ok\"; value: number }\n  | { kind: \"error\"; message: string };\n\nfunction solve(result: Result): string {\n  // Write your solution here\n  throw new Error(\"Not implemented\");\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "solutionCodes": {
+        "ts": "import * as fs from \"fs\";\n\ntype Result =\n  | { kind: \"ok\"; value: number }\n  | { kind: \"error\"; message: string };\n\nfunction solve(result: Result): string {\n  switch (result.kind) {\n    case \"ok\":\n      return `value:${result.value}`;\n    case \"error\":\n      return `error:${result.message}`;\n  }\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"value:3\"\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"kind\":\"ok\",\"value\":3}"
+          },
+          "description": "Outputs \"\"value:3\"\" for input \"{\"kind\":\"ok\",\"value\":3}\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"error:bad\"\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"kind\":\"error\",\"message\":\"bad\"}"
+          },
+          "description": "Outputs \"\"error:bad\"\" for input \"{\"kind\":\"error\",\"mess...\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"value:0\"\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"kind\":\"ok\",\"value\":0}"
+          },
+          "description": "Outputs \"\"value:0\"\" for input \"{\"kind\":\"ok\",\"value\":0}\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"error:\"\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"kind\":\"error\",\"message\":\"\"}"
+          },
+          "description": "Outputs \"\"error:\"\" for input \"{\"kind\":\"error\",\"mess...\""
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why is type Result = { kind: 'ok'; value: number } | { kind: 'error'; message: string } stronger than { ok: boolean; value?: number; message?: string }?",
+          "options": [
+            "It uses less memory at runtime",
+            "Checking result.kind === 'ok' guarantees value is a number (not undefined) and forbids invalid states like having both value and message missing",
+            "Optional properties cannot be used in TypeScript interfaces",
+            "Discriminated unions automatically validate JSON responses"
+          ],
+          "correctIndex": 1,
+          "explanation": "A literal tag ties each branch directly to its exact payload. A flat bag of optional properties allows impossible combinations and forces redundant undefined checks."
+        },
+        {
+          "prompt": "In a switch (result.kind) over a discriminated union, how does assigning the default branch's value to const exhaustive: never = result help prevent future bugs?",
+          "options": [
+            "It throws an automatic HTTP 500 error at runtime",
+            "It forces the switch to run faster in JavaScript",
+            "It ignores any newly added union variants silently",
+            "If a new variant is added to the union later without a matching case, TypeScript raises a compile-time error because that variant is not assignable to never"
+          ],
+          "correctIndex": 3,
+          "explanation": "Exhaustiveness checking with never turns missed union variants into immediate compile-time errors whenever the union grows."
+        }
+      ]
+    },
+    "typed_loop_accumulators": {
+      "id": "typed_loop_accumulators",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Typed Loop Accumulators",
+      "body": "<p>JavaScript for-of still yields values, and for-in still yields property keys. TypeScript infers each value from the array element type and the accumulator from zero. Sum positive values until the first negative value, skipping zeros. If there are no eligible values return zero. Break ends the loop; continue skips only the current iteration.</p><h3>JavaScript reference</h3><pre><code class=\"language-js\">let total = 0;\nfor (const value of [2, 0, 3, -1, 9]) { if (value &lt; 0) break; total += value; }\nconsole.log(total);</code></pre><h3>TypeScript target</h3><pre><code class=\"language-ts\">let total: number = 0;\nfor (const value of [2, 0, 3, -1, 9]) { if (value &lt; 0) break; total += value; }\nconsole.log(total);</code></pre><h3>Common mistake</h3><p>For-in supplies string keys, not numeric array values.</p>\n<p>Use <code>continue</code> inside a <code>for...of</code> loop to skip zero or invalid values before updating the accumulator.</p>",
+      "task": "<p>JavaScript for-of still yields values, and for-in still yields property keys. TypeScript infers each value from the array element type and the accumulator from zero. Sum positive values until the first negative value, skipping zeros. If there are no eligible values return zero. Break ends the loop; continue skips only the current iteration.</p><p>Keep the exported signatures and implement the contract. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>For-in supplies string keys, not numeric array values.</p>"
+      ],
+      "starterCodes": {
+        "ts": "import * as fs from \"fs\";\n\nfunction solve(values: readonly number[]): number {\n  // Write your solution here\n  throw new Error(\"Not implemented\");\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "solutionCodes": {
+        "ts": "import * as fs from \"fs\";\n\nfunction solve(values: readonly number[]): number {\n  let total = 0;\n  for (const val of values) {\n    if (val < 0) break;\n    if (val === 0) continue;\n    total += val;\n  }\n  return total;\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "5\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[2,0,3,-1,10]"
+          },
+          "description": "Outputs \"5\" for input \"[2,0,3,-1,10]\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[]"
+          },
+          "description": "Outputs \"0\" for input \"[]\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[-5,4]"
+          },
+          "description": "Outputs \"0\" for input \"[-5,4]\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "9\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[4,5]"
+          },
+          "description": "Outputs \"9\" for input \"[4,5]\""
+        }
+      ],
+      "questions": []
+    },
+    "recap_event_totals": {
+      "id": "recap_event_totals",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Review: Event Totals",
+      "body": "<h1>Review: Event Totals</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply TypeScript logic to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-ts\">function formatLabel(name: string, count: number): string {\n  return `${name}: ${count}`;\n}</code></pre>",
+      "task": "<p>Sum only positive add-event values until the first stop event. Stop has no value property. Empty input returns zero. Preserve event order.</p><p>Keep the exported signatures and implement the contract. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Handle empty collections and rejected values before updating accumulated state.</p>"
+      ],
+      "starterCodes": {
+        "ts": "import * as fs from \"fs\";\n\ntype EventItem =\n  | { kind: \"add\"; value: number }\n  | { kind: \"stop\" };\n\nfunction solve(events: readonly EventItem[]): number {\n  // Write your solution here\n  throw new Error(\"Not implemented\");\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "solutionCodes": {
+        "ts": "import * as fs from \"fs\";\n\ntype EventItem =\n  | { kind: \"add\"; value: number }\n  | { kind: \"stop\" };\n\nfunction solve(events: readonly EventItem[]): number {\n  let total = 0;\n  for (const ev of events) {\n    if (ev.kind === \"stop\") break;\n    if (ev.value > 0) {\n      total += ev.value;\n    }\n  }\n  return total;\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "4\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[{\"kind\":\"add\",\"value\":4},{\"kind\":\"add\",\"value\":-1},{\"kind\":\"stop\"},{\"kind\":\"add\",\"value\":5}]"
+          },
+          "description": "Outputs \"4\" for input \"[{\"kind\":\"add\",\"value...\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[]"
+          },
+          "description": "Outputs \"0\" for input \"[]\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[{\"kind\":\"add\",\"value\":2}]"
+          },
+          "description": "Outputs \"2\" for input \"[{\"kind\":\"add\",\"value...\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[{\"kind\":\"stop\"},{\"kind\":\"add\",\"value\":3}]"
+          },
+          "description": "Outputs \"0\" for input \"[{\"kind\":\"stop\"},{\"ki...\""
+        }
+      ],
+      "questions": []
+    },
+    "function_parameters": {
+      "id": "function_parameters",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Function Parameters",
+      "body": "<p>Annotate parameter and return boundaries while preserving JavaScript defaults and rest arguments. A default is used for undefined or an omitted argument, not for zero or null. Sum all values and multiply by factor, defaulting to two when factor is absent. Rest parameters collect arguments into a typed array; spread passes array elements as separate arguments.</p><h3>JavaScript reference</h3><pre><code class=\"language-js\">function total(factor = 2, ...values) { return values.reduce((s, n) =&gt; s + n, 0) * factor; }\nconsole.log(total(undefined, 2, 3));</code></pre><h3>TypeScript target</h3><pre><code class=\"language-ts\">function total(factor: number = 2, ...values: number[]): number { return values.reduce((s, n) =&gt; s + n, 0) * factor; }\nconsole.log(total(undefined, 2, 3));</code></pre><h3>Common mistake</h3><p>Optional and defaulted parameters are not the same as accepting arbitrary extra arguments.</p>",
+      "task": "<p>Annotate parameter and return boundaries while preserving JavaScript defaults and rest arguments. A default is used for undefined or an omitted argument, not for zero or null. Sum all values and multiply by factor, defaulting to two when factor is absent. Rest parameters collect arguments into a typed array; spread passes array elements as separate arguments.</p><p>Keep the exported signatures and implement the contract. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Optional and defaulted parameters are not the same as accepting arbitrary extra arguments.</p>"
+      ],
+      "starterCodes": {
+        "ts": "import * as fs from \"fs\";\n\nfunction solve(input: { values: number[]; factor?: number }): number {\n  // Write your solution here\n  throw new Error(\"Not implemented\");\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "solutionCodes": {
+        "ts": "import * as fs from \"fs\";\n\nfunction scaleSum(factor: number = 2, ...values: number[]): number {\n  let sum = 0;\n  for (const v of values) {\n    sum += v;\n  }\n  return sum * factor;\n}\n\nfunction solve(input: { values: number[]; factor?: number }): number {\n  return scaleSum(input.factor, ...input.values);\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "10\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"values\":[2,3]}"
+          },
+          "description": "Outputs \"10\" for input \"{\"values\":[2,3]}\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"values\":[2,3],\"factor\":0}"
+          },
+          "description": "Outputs \"0\" for input \"{\"values\":[2,3],\"fact...\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"values\":[]}"
+          },
+          "description": "Outputs \"0\" for input \"{\"values\":[]}\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "9\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"values\":[1,2],\"factor\":3}"
+          },
+          "description": "Outputs \"9\" for input \"{\"values\":[1,2],\"fact...\""
+        }
+      ],
+      "questions": []
+    },
+    "typed_callbacks": {
+      "id": "typed_callbacks",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Typed Callbacks",
+      "body": "<p>A function type describes the arguments and result of a callback without running it. Arrow functions capture the surrounding offset just as in JavaScript. Return a new array with offset added to each value, preserving input order and leaving the original untouched. Map infers a numeric result array from the callback return.</p><h3>JavaScript reference</h3><pre><code class=\"language-js\">const offset = 3;\nconsole.log(JSON.stringify([1, 2].map(value =&gt; value + offset)));</code></pre><h3>TypeScript target</h3><pre><code class=\"language-ts\">const offset = 3;\nconst shift: (value: number) =&gt; number = value =&gt; value + offset;\nconsole.log(JSON.stringify([1, 2].map(shift)));</code></pre><h3>Common mistake</h3><p>A callback with a block body needs an explicit return; braces are not an implicit object or value return.</p>",
+      "task": "<p>A function type describes the arguments and result of a callback without running it. Arrow functions capture the surrounding offset just as in JavaScript. Return a new array with offset added to each value, preserving input order and leaving the original untouched. Map infers a numeric result array from the callback return.</p><p>Keep the exported signatures and implement the contract. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>A callback with a block body needs an explicit return; braces are not an implicit object or value return.</p>"
+      ],
+      "starterCodes": {
+        "ts": "import * as fs from \"fs\";\n\nfunction solve(input: { values: number[]; offset: number }): number[] {\n  // Write your solution here\n  throw new Error(\"Not implemented\");\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "solutionCodes": {
+        "ts": "import * as fs from \"fs\";\n\ntype NumCallback = (n: number) => number;\n\nfunction mapNumbers(values: readonly number[], fn: NumCallback): number[] {\n  return values.map(fn);\n}\n\nfunction solve(input: { values: number[]; offset: number }): number[] {\n  const { values, offset } = input;\n  return mapNumbers(values, (n) => n + offset);\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[4,5]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"values\":[1,2],\"offset\":3}"
+          },
+          "description": "Outputs \"[4,5]\" for input \"{\"values\":[1,2],\"offs...\""
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"values\":[],\"offset\":5}"
+          },
+          "description": "Outputs \"[]\" for input \"{\"values\":[],\"offset\":5}\""
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[-3,-2]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"values\":[0,1],\"offset\":-3}"
+          },
+          "description": "Outputs \"[-3,-2]\" for input \"{\"values\":[0,1],\"offs...\""
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[4]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"values\":[4],\"offset\":0}"
+          },
+          "description": "Outputs \"[4]\" for input \"{\"values\":[4],\"offset...\""
+        }
+      ],
+      "questions": []
+    },
+    "generics_preserve_types": {
+      "id": "generics_preserve_types",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Generics Preserve Types",
+      "body": "<p>A generic type parameter connects input and output types. Unlike any, it preserves the fact that a string array gives a string result and a number array gives a number result. Implement firstOr with one type parameter. Return the first word or none, and the first number or zero as a tuple. Check array length rather than the first value truthiness.</p><h3>JavaScript reference</h3><pre><code class=\"language-js\">function firstOr(values, fallback) { return values.length ? values[0] : fallback; }\nconsole.log(JSON.stringify([firstOr([&quot;&quot;], &quot;none&quot;), firstOr([0], 9)]));</code></pre><h3>TypeScript target</h3><pre><code class=\"language-ts\">function firstOr&lt;T&gt;(values: T[], fallback: T): T { return values.length ? values[0] : fallback; }\nconsole.log(JSON.stringify([firstOr([&quot;&quot;], &quot;none&quot;), firstOr([0], 9)]));</code></pre><h3>Common mistake</h3><p>Returning any removes the relationship that makes a generic useful.</p>",
+      "task": "<p>A generic type parameter connects input and output types. Unlike any, it preserves the fact that a string array gives a string result and a number array gives a number result. Implement firstOr with one type parameter. Return the first word or none, and the first number or zero as a tuple. Check array length rather than the first value truthiness.</p><p>Keep the exported signatures and implement the contract. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Returning any removes the relationship that makes a generic useful.</p>"
+      ],
+      "starterCodes": {
+        "ts": "import * as fs from \"fs\";\n\nfunction solve(input: { words: string[]; numbers: number[] }): [string, number] {\n  // Write your solution here\n  throw new Error(\"Not implemented\");\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "solutionCodes": {
+        "ts": "import * as fs from \"fs\";\n\nfunction firstOr<T>(items: readonly T[], fallback: T): T {\n  return items.length > 0 ? items[0] : fallback;\n}\n\nfunction solve(input: { words: string[]; numbers: number[] }): [string, number] {\n  return [firstOr(input.words, \"none\"), firstOr(input.numbers, 0)];\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[\"a\",7]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"words\":[\"a\",\"b\"],\"numbers\":[7,8]}"
+          },
+          "description": "Outputs \"[\"a\",7]\" for input \"{\"words\":[\"a\",\"b\"],\"n...\""
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[\"none\",0]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"words\":[],\"numbers\":[]}"
+          },
+          "description": "Outputs \"[\"none\",0]\" for input \"{\"words\":[],\"numbers\"...\""
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[\"\",-2]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"words\":[\"\",\"x\"],\"numbers\":[-2,5]}"
+          },
+          "description": "Outputs \"[\"\",-2]\" for input \"{\"words\":[\"\",\"x\"],\"nu...\""
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[\"none\",0]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"words\":[],\"numbers\":[0]}"
+          },
+          "description": "Outputs \"[\"none\",0]\" for input \"{\"words\":[],\"numbers\"...\""
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "In function getLength<T extends { length: number }>(item: T): number, what does extends { length: number } do?",
+          "options": [
+            "Constrains T so callers can pass any type that has a numeric length property (like string or array) while rejecting numbers or booleans",
+            "Requires item to be a subclass created with class extends",
+            "Adds a length property to item at runtime if it is missing",
+            "Forces the return type to equal T"
+          ],
+          "correctIndex": 0,
+          "explanation": "A generic constraint restricts which types may substitute for T so the function body can safely access item.length without sacrificing type specificity."
+        }
+      ]
+    },
+    "keys_and_indexed_access": {
+      "id": "keys_and_indexed_access",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Keys and Indexed Access",
+      "body": "<p>Keyof produces the known property-name union of a type. A constrained key parameter prevents asking for a nonexistent field, while indexed access T[K] preserves its value type. Implement the generic get helper and return the requested name or city. This is a compile-time guarantee for trusted objects, not proof that parsed JSON has those keys.</p><h3>JavaScript reference</h3><pre><code class=\"language-js\">function get(object, key) { return object[key]; }\nconsole.log(get({ name: &quot;Ada&quot;, city: &quot;Rome&quot; }, &quot;city&quot;));</code></pre><h3>TypeScript target</h3><pre><code class=\"language-ts\">function get&lt;T, K extends keyof T&gt;(object: T, key: K): T[K] { return object[key]; }\nconsole.log(get({ name: &quot;Ada&quot;, city: &quot;Rome&quot; }, &quot;city&quot;));</code></pre><h3>Common mistake</h3><p>Using string for every key loses the relationship with the object and allows misspelled keys.</p>",
+      "task": "<p>Keyof produces the known property-name union of a type. A constrained key parameter prevents asking for a nonexistent field, while indexed access T[K] preserves its value type. Implement the generic get helper and return the requested name or city. This is a compile-time guarantee for trusted objects, not proof that parsed JSON has those keys.</p><p>Keep the exported signatures and implement the contract. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Using string for every key loses the relationship with the object and allows misspelled keys.</p>"
+      ],
+      "starterCodes": {
+        "ts": "import * as fs from \"fs\";\n\ninterface Person {\n  name: string;\n  city: string;\n}\n\nfunction solve(input: { person: Person; key: keyof Person }): string {\n  // Write your solution here\n  throw new Error(\"Not implemented\");\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "solutionCodes": {
+        "ts": "import * as fs from \"fs\";\n\ninterface Person {\n  name: string;\n  city: string;\n}\n\nfunction getProp<T, K extends keyof T>(obj: T, key: K): T[K] {\n  return obj[key];\n}\n\nfunction solve(input: { person: Person; key: keyof Person }): string {\n  return getProp(input.person, input.key);\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"Ada\"\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"person\":{\"name\":\"Ada\",\"city\":\"Rome\"},\"key\":\"name\"}"
+          },
+          "description": "Outputs \"\"Ada\"\" for input \"{\"person\":{\"name\":\"Ad...\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"Rome\"\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"person\":{\"name\":\"Ada\",\"city\":\"Rome\"},\"key\":\"city\"}"
+          },
+          "description": "Outputs \"\"Rome\"\" for input \"{\"person\":{\"name\":\"Ad...\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"\"\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"person\":{\"name\":\"\",\"city\":\"Rome\"},\"key\":\"name\"}"
+          },
+          "description": "Outputs \"\"\"\" for input \"{\"person\":{\"name\":\"\",...\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"\"\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"person\":{\"name\":\"Ada\",\"city\":\"\"},\"key\":\"city\"}"
+          },
+          "description": "Outputs \"\"\"\" for input \"{\"person\":{\"name\":\"Ad...\""
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Given function getProp<T, K extends keyof T>(obj: T, key: K): T[K], what type does getProp({ name: 'WebLove', stars: 5 }, 'stars') return?",
+          "options": [
+            "string | number",
+            "number",
+            "unknown",
+            "'stars'"
+          ],
+          "correctIndex": 1,
+          "explanation": "K is constrained to keyof T (rejecting unknown keys at compile time) and inferred as 'stars', so the indexed access return type T[K] resolves specifically to number."
+        }
+      ]
+    },
+    "recap_transform_a_batch": {
+      "id": "recap_transform_a_batch",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Review: Transform a Batch",
+      "body": "<h1>Review: Transform a Batch</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply TypeScript logic to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-ts\">const values = [2, 4, 6, 8];\nconst doubled = values.filter((n) =&gt; n &gt; 2).map((n) =&gt; n * 2);</code></pre>",
+      "task": "<p>Write a typed transform helper accepting a numeric callback. Multiply each value by factor, default two if absent. Then retain transformed values greater than or equal to minimum. Keep order and do not change the source array.</p><p>Keep the exported signatures and implement the contract. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Handle empty collections and rejected values before updating accumulated state.</p>"
+      ],
+      "starterCodes": {
+        "ts": "import * as fs from \"fs\";\n\nfunction solve(input: { values: number[]; factor?: number; minimum: number }): number[] {\n  // Write your solution here\n  throw new Error(\"Not implemented\");\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "solutionCodes": {
+        "ts": "import * as fs from \"fs\";\n\ntype NumFn = (n: number) => number;\n\nfunction transformBatch(values: readonly number[], fn: NumFn, minimum: number): number[] {\n  return values.map(fn).filter((n) => n >= minimum);\n}\n\nfunction solve(input: { values: number[]; factor?: number; minimum: number }): number[] {\n  const factor = input.factor ?? 2;\n  return transformBatch(input.values, (n) => n * factor, input.minimum);\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[4,6]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"values\":[1,2,3],\"minimum\":4}"
+          },
+          "description": "Outputs \"[4,6]\" for input \"{\"values\":[1,2,3],\"mi...\""
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[0]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"values\":[0,-1],\"factor\":3,\"minimum\":0}"
+          },
+          "description": "Outputs \"[0]\" for input \"{\"values\":[0,-1],\"fac...\""
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"values\":[],\"minimum\":1}"
+          },
+          "description": "Outputs \"[]\" for input \"{\"values\":[],\"minimum...\""
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[6]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"values\":[2],\"factor\":3,\"minimum\":5}"
+          },
+          "description": "Outputs \"[6]\" for input \"{\"values\":[2],\"factor...\""
+        }
+      ],
+      "questions": []
+    },
+    "readonly_and_copies": {
+      "id": "readonly_and_copies",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Readonly and Copies",
+      "body": "<p>Readonly prevents mutation through a typed reference; it does not freeze the JavaScript object. Sorting mutates an array, so copy before sorting. Return ascending numeric values without changing input. JavaScript default sort compares string forms; use a numeric comparator. The locked driver also checks that the input remains unchanged.</p><h3>JavaScript reference</h3><pre><code class=\"language-js\">const values = [10, 2, 1];\nconsole.log(JSON.stringify([...values].sort((a, b) =&gt; a - b)));</code></pre><h3>TypeScript target</h3><pre><code class=\"language-ts\">const values: readonly number[] = [10, 2, 1];\nconsole.log(JSON.stringify([...values].sort((a, b) =&gt; a - b)));</code></pre><h3>Common mistake</h3><p>Readonly is shallow and static. It does not deeply freeze nested objects.</p>",
+      "task": "<p>Readonly prevents mutation through a typed reference; it does not freeze the JavaScript object. Sorting mutates an array, so copy before sorting. Return ascending numeric values without changing input. JavaScript default sort compares string forms; use a numeric comparator. The locked driver also checks that the input remains unchanged.</p><p>Keep the exported signatures and implement the contract. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Readonly is shallow and static. It does not deeply freeze nested objects.</p>"
+      ],
+      "starterCodes": {
+        "ts": "import * as fs from \"fs\";\n\nfunction solve(values: readonly number[]): number[] {\n  // Write your solution here\n  throw new Error(\"Not implemented\");\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "solutionCodes": {
+        "ts": "import * as fs from \"fs\";\n\nfunction solve(values: readonly number[]): number[] {\n  return [...values].sort((a, b) => a - b);\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[1,2,10]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[10,2,1]"
+          },
+          "description": "Outputs \"[1,2,10]\" for input \"[10,2,1]\""
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[]"
+          },
+          "description": "Outputs \"[]\" for input \"[]\""
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[-1,2,2]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[2,-1,2]"
+          },
+          "description": "Outputs \"[-1,2,2]\" for input \"[2,-1,2]\""
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[0]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[0]"
+          },
+          "description": "Outputs \"[0]\" for input \"[0]\""
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "A function accepts items: readonly number[] and needs to return them sorted ascending. Which implementation satisfies TypeScript and avoids mutating the caller's array?",
+          "options": [
+            "return items.sort((a, b) => a - b);",
+            "return [...items].sort();",
+            "items.reverse(); return items;",
+            "return [...items].sort((a, b) => a - b);"
+          ],
+          "correctIndex": 3,
+          "explanation": "Calling sort() directly on readonly number[] fails to compile, and calling sort() with no comparator sorts numbers lexicographically. Copying with [...items] and passing (a, b) => a - b keeps the input intact and sorts numerically."
+        }
+      ]
+    },
+    "tuples_and_destructuring": {
+      "id": "tuples_and_destructuring",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Tuples and Destructuring",
+      "body": "<p>A tuple states a position-specific contract: a string followed by a number. It is still an array at runtime. Destructure each pair and return name:count strings in input order. A tuple annotation catches swapped fields in typed code, but does not validate an external array automatically.</p><h3>JavaScript reference</h3><pre><code class=\"language-js\">const rows = [[&quot;tea&quot;, 2]];\nconsole.log(JSON.stringify(rows.map(([name, count]) =&gt; `${name}:${count}`)));</code></pre><h3>TypeScript target</h3><pre><code class=\"language-ts\">const rows: [string, number][] = [[&quot;tea&quot;, 2]];\nconsole.log(JSON.stringify(rows.map(([name, count]) =&gt; `${name}:${count}`)));</code></pre><h3>Common mistake</h3><p>An array of string-or-number allows arbitrary order; it is not the same contract as a two-slot tuple.</p>",
+      "task": "<p>A tuple states a position-specific contract: a string followed by a number. It is still an array at runtime. Destructure each pair and return name:count strings in input order. A tuple annotation catches swapped fields in typed code, but does not validate an external array automatically.</p><p>Keep the exported signatures and implement the contract. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>An array of string-or-number allows arbitrary order; it is not the same contract as a two-slot tuple.</p>"
+      ],
+      "starterCodes": {
+        "ts": "import * as fs from \"fs\";\n\ntype Pair = [string, number];\n\nfunction solve(pairs: readonly Pair[]): string[] {\n  // Write your solution here\n  throw new Error(\"Not implemented\");\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "solutionCodes": {
+        "ts": "import * as fs from \"fs\";\n\ntype Pair = [string, number];\n\nfunction solve(pairs: readonly Pair[]): string[] {\n  return pairs.map(([name, count]) => `${name}:${count}`);\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[\"tea:2\",\"cake:1\"]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[[\"tea\",2],[\"cake\",1]]"
+          },
+          "description": "Outputs \"[\"tea:2\",\"cake:1\"]\" for input \"[[\"tea\",2],[\"cake\",1]]\""
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[]"
+          },
+          "description": "Outputs \"[]\" for input \"[]\""
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[\":0\"]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[[\"\",0]]"
+          },
+          "description": "Outputs \"[\":0\"]\" for input \"[[\"\",0]]\""
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[\"x:-2\"]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[[\"x\",-2]]"
+          },
+          "description": "Outputs \"[\"x:-2\"]\" for input \"[[\"x\",-2]]\""
+        }
+      ],
+      "questions": []
+    },
+    "records_and_missing_keys": {
+      "id": "records_and_missing_keys",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Records and Missing Keys",
+      "body": "<p>Record describes property values but does not create keys. A missing JavaScript object property can still be undefined even if a broad dictionary annotation looks total under some compiler settings. Return the requested own stock property, or zero if absent. Use an own-property check so inherited names such as toString are not treated as stock. JSON fixtures have finite numeric own values.</p><h3>JavaScript reference</h3><pre><code class=\"language-js\">const stock = {};\nconst key = &quot;toString&quot;;\nconsole.log(Object.prototype.hasOwnProperty.call(stock, key) ? stock[key] : 0);</code></pre><h3>TypeScript target</h3><pre><code class=\"language-ts\">const stock: Record&lt;string, number&gt; = {};\nconst key = &quot;toString&quot;;\nconsole.log(Object.prototype.hasOwnProperty.call(stock, key) ? stock[key] : 0);</code></pre><h3>Common mistake</h3><p>The in operator includes inherited properties. Dictionary contracts do not remove object prototypes.</p>",
+      "task": "<p>Record describes property values but does not create keys. A missing JavaScript object property can still be undefined even if a broad dictionary annotation looks total under some compiler settings. Return the requested own stock property, or zero if absent. Use an own-property check so inherited names such as toString are not treated as stock. JSON fixtures have finite numeric own values.</p><p>Keep the exported signatures and implement the contract. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>The in operator includes inherited properties. Dictionary contracts do not remove object prototypes.</p>"
+      ],
+      "starterCodes": {
+        "ts": "import * as fs from \"fs\";\n\nfunction solve(input: { stock: Record<string, number>; item: string }): number {\n  // Write your solution here\n  throw new Error(\"Not implemented\");\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "solutionCodes": {
+        "ts": "import * as fs from \"fs\";\n\nfunction solve(input: { stock: Record<string, number>; item: string }): number {\n  if (Object.prototype.hasOwnProperty.call(input.stock, input.item)) {\n    return input.stock[input.item];\n  }\n  return 0;\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "4\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"stock\":{\"tea\":4},\"item\":\"tea\"}"
+          },
+          "description": "Outputs \"4\" for input \"{\"stock\":{\"tea\":4},\"i...\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"stock\":{\"tea\":4},\"item\":\"cake\"}"
+          },
+          "description": "Outputs \"0\" for input \"{\"stock\":{\"tea\":4},\"i...\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"stock\":{\"tea\":4},\"item\":\"toString\"}"
+          },
+          "description": "Outputs \"0\" for input \"{\"stock\":{\"tea\":4},\"i...\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"stock\":{},\"item\":\"x\"}"
+          },
+          "description": "Outputs \"0\" for input \"{\"stock\":{},\"item\":\"x\"}\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "7\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"stock\":{\"cup\":7},\"item\":\"cup\"}"
+          },
+          "description": "Outputs \"7\" for input \"{\"stock\":{\"cup\":7},\"i...\""
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Given const stock: Record<string, number> = { apples: 4 }, why can checking stock['toString'] be dangerous if you do not check Object.hasOwn(stock, key)?",
+          "options": [
+            "Inherited properties on Object.prototype like toString are truthy even though they are not own keys in stock",
+            "Record<string, number> blocks reading string keys with bracket notation",
+            "stock['toString'] throws a RangeError",
+            "Record<string, number> initializes every missing key to 0 automatically"
+          ],
+          "correctIndex": 0,
+          "explanation": "Plain objects inherit methods from Object.prototype. Using Object.hasOwn(stock, key) ensures you only read actual own entries and ignore inherited prototype keys."
+        }
+      ]
+    },
+    "maps_and_sets": {
+      "id": "maps_and_sets",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Maps and Sets",
+      "body": "<p>Map stores keys without object-prototype collisions and Set stores unique values. Generic arguments describe their key and value contracts. Count every string and return alphabetically sorted [word,count] tuples. Inputs use ASCII strings. Map.get can be missing; use nullish fallback while counting. </p><h3>JavaScript reference</h3><pre><code class=\"language-js\">const counts = new Map();\nfor (const word of [&quot;b&quot;, &quot;a&quot;, &quot;b&quot;]) counts.set(word, (counts.get(word) ?? 0) + 1);\nconsole.log(counts.get(&quot;b&quot;));</code></pre><h3>TypeScript target</h3><pre><code class=\"language-ts\">const counts = new Map&lt;string, number&gt;();\nfor (const word of [&quot;b&quot;, &quot;a&quot;, &quot;b&quot;]) counts.set(word, (counts.get(word) ?? 0) + 1);\nconsole.log(counts.get(&quot;b&quot;));</code></pre><h3>Common mistake</h3><p>A non-null assertion removes a compiler concern, not a runtime missing value.</p>",
+      "task": "<p>Map stores keys without object-prototype collisions and Set stores unique values. Generic arguments describe their key and value contracts. Count every string and return alphabetically sorted [word,count] tuples. Inputs use ASCII strings. Map.get can be missing; use nullish fallback while counting. The final assertion is justified because every name came from the same input used to fill the map.</p><p>Keep the exported signatures and implement the contract. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>A non-null assertion removes a compiler concern, not a runtime missing value.</p>"
+      ],
+      "starterCodes": {
+        "ts": "import * as fs from \"fs\";\n\nfunction solve(words: readonly string[]): [string, number][] {\n  // Write your solution here\n  throw new Error(\"Not implemented\");\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "solutionCodes": {
+        "ts": "import * as fs from \"fs\";\n\nfunction solve(words: readonly string[]): [string, number][] {\n  const counts = new Map<string, number>();\n  for (const word of words) {\n    counts.set(word, (counts.get(word) ?? 0) + 1);\n  }\n  return [...counts.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[[\"a\",1],[\"b\",2]]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[\"b\",\"a\",\"b\"]"
+          },
+          "description": "Outputs \"[[\"a\",1],[\"b\",2]]\" for input \"[\"b\",\"a\",\"b\"]\""
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[]"
+          },
+          "description": "Outputs \"[]\" for input \"[]\""
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[[\"\",2]]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[\"\",\"\"]"
+          },
+          "description": "Outputs \"[[\"\",2]]\" for input \"[\"\",\"\"]\""
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[[\"__proto__\",2],[\"x\",1]]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[\"x\",\"__proto__\",\"__proto__\"]"
+          },
+          "description": "Outputs \"[[\"__proto__\",2],[\"x\",1]]\" for input \"[\"x\",\"__proto__\",\"__p...\""
+        }
+      ],
+      "questions": []
+    },
+    "recap_inventory_report": {
+      "id": "recap_inventory_report",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Review: Inventory Report",
+      "body": "<h1>Review: Inventory Report</h1>\n<p>In this step of <strong>Chapter 4</strong>, you apply TypeScript logic to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-ts\">const values = [2, 4, 6, 8];\nconst doubled = values.filter((n) =&gt; n &gt; 2).map((n) =&gt; n * 2);</code></pre>",
+      "task": "<p>Aggregate numeric quantities by ASCII item name, allowing negative adjustments. Remove totals at or below zero, then return [name,total] pairs in ascending name order. Do not change input rows.</p><p>Keep the exported signatures and implement the contract. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Handle empty collections and rejected values before updating accumulated state.</p>"
+      ],
+      "starterCodes": {
+        "ts": "import * as fs from \"fs\";\n\ntype Row = [string, number];\n\nfunction solve(rows: readonly Row[]): [string, number][] {\n  // Write your solution here\n  throw new Error(\"Not implemented\");\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "solutionCodes": {
+        "ts": "import * as fs from \"fs\";\n\ntype Row = [string, number];\n\nfunction solve(rows: readonly Row[]): [string, number][] {\n  const totals = new Map<string, number>();\n  for (const [name, qty] of rows) {\n    totals.set(name, (totals.get(name) ?? 0) + qty);\n  }\n  return [...totals.entries()]\n    .filter(([, total]) => total > 0)\n    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[[\"a\",3],[\"b\",1]]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[[\"a\",5],[\"b\",1],[\"a\",-2]]"
+          },
+          "description": "Outputs \"[[\"a\",3],[\"b\",1]]\" for input \"[[\"a\",5],[\"b\",1],[\"a\"...\""
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[]"
+          },
+          "description": "Outputs \"[]\" for input \"[]\""
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[[\"a\",2],[\"a\",-2]]"
+          },
+          "description": "Outputs \"[]\" for input \"[[\"a\",2],[\"a\",-2]]\""
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[[\"__proto__\",4]]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[[\"__proto__\",4]]"
+          },
+          "description": "Outputs \"[[\"__proto__\",4]]\" for input \"[[\"__proto__\",4]]\""
+        }
+      ],
+      "questions": []
+    },
+    "errors_and_runtime_checks": {
+      "id": "errors_and_runtime_checks",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Errors and Runtime Checks",
+      "body": "<p>JSON.parse performs parsing, not schema validation. Assign its result to unknown and check the runtime category before doing arithmetic. Here input is a string containing another JSON document: parse it and double finite numbers; return invalid for malformed JSON or other values. Catch variables can be explicitly unknown even without strict mode. Narrow with instanceof before relying on error-specific behavior.</p><h3>JavaScript reference</h3><pre><code class=\"language-js\">try { const value = JSON.parse(&quot;{&quot;); console.log(value); } catch (error) { console.log(error instanceof SyntaxError ? &quot;invalid&quot; : &quot;unexpected&quot;); }</code></pre><h3>TypeScript target</h3><pre><code class=\"language-ts\">try { const value: unknown = JSON.parse(&quot;{&quot;); console.log(value); } catch (error: unknown) { console.log(error instanceof SyntaxError ? &quot;invalid&quot; : &quot;unexpected&quot;); }</code></pre><h3>Common mistake</h3><p>Casting parsed data to number does not reject a JSON string or null.</p>\n<p>Use <code>Number.isFinite(val)</code> to reject <code>NaN</code> and <code>Infinity</code> alongside <code>typeof val === \"number\"</code>.</p>",
+      "task": "<p>JSON.parse performs parsing, not schema validation. Assign its result to unknown and check the runtime category before doing arithmetic. Here input is a string containing another JSON document: parse it and double finite numbers; return invalid for malformed JSON or other values. Catch variables can be explicitly unknown even without strict mode. Narrow with instanceof before relying on error-specific behavior.</p><p>Keep the exported signatures and implement the contract. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Casting parsed data to number does not reject a JSON string or null.</p>"
+      ],
+      "starterCodes": {
+        "ts": "import * as fs from \"fs\";\n\nfunction solve(rawDoc: string): number | \"invalid\" {\n  // Write your solution here\n  throw new Error(\"Not implemented\");\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "solutionCodes": {
+        "ts": "import * as fs from \"fs\";\n\nfunction solve(rawDoc: string): number | \"invalid\" {\n  try {\n    const parsed: unknown = JSON.parse(rawDoc);\n    if (typeof parsed === \"number\" && Number.isFinite(parsed)) {\n      return parsed * 2;\n    }\n    return \"invalid\";\n  } catch (err: unknown) {\n    if (err instanceof Error) {\n      return \"invalid\";\n    }\n    return \"invalid\";\n  }\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "6\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "\"3\""
+          },
+          "description": "Outputs \"6\" for input \"\"3\"\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"invalid\"\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "\"bad\""
+          },
+          "description": "Outputs \"\"invalid\"\" for input \"\"bad\"\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"invalid\"\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "\"\\\"3\\\"\""
+          },
+          "description": "Outputs \"\"invalid\"\" for input \"\"\\\"3\\\"\"\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"invalid\"\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "\"null\""
+          },
+          "description": "Outputs \"\"invalid\"\" for input \"\"null\"\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"invalid\"\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "\"{}\""
+          },
+          "description": "Outputs \"\"invalid\"\" for input \"\"{}\"\""
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why does TypeScript treat catch (err) variables as unknown under strict settings instead of Error?",
+          "options": [
+            "JavaScript prohibits throwing Error instances inside async functions",
+            "JavaScript allows throwing any value (strings, numbers, objects), so you must narrow with err instanceof Error before reading err.message",
+            "Error objects have no message property in TypeScript",
+            "unknown catches only synchronous exceptions"
+          ],
+          "correctIndex": 1,
+          "explanation": "Because any value can be thrown in JavaScript (for example throw 'oops'), assuming err is an Error can crash inside the catch block itself unless you narrow it first."
+        }
+      ]
+    },
+    "type_and_value_modules": {
+      "id": "type_and_value_modules",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Type and Value Modules",
+      "body": "<p>Named exports and imports keep the JavaScript module model. Type-only imports communicate that a declaration is erased and need not exist as a runtime value. Put Line in models.ts and lineTotal in pricing.ts; solve imports the function and returns unit times quantity. Extensionless relative imports match this runner configuration, which compiles Node16 modules before execution. This is not a browser script with global declarations.</p><h3>JavaScript reference</h3><pre><code class=\"language-js\">function lineTotal(line) { return line.unit * line.quantity; }\nconsole.log(lineTotal({ unit: 3, quantity: 4 }));</code></pre><h3>TypeScript target</h3><pre><code class=\"language-ts\">type Line = { unit: number; quantity: number };\nfunction lineTotal(line: Line): number { return line.unit * line.quantity; }\nconsole.log(lineTotal({ unit: 3, quantity: 4 }));</code></pre><h3>Common mistake</h3><p>An interface is not a constructor and cannot be instantiated at runtime.</p>\n<pre><code class=\"language-ts\">// models.ts\nexport interface Item { id: string; price: number; }\n// main.ts\nimport type { Item } from \"./models\";</code></pre>",
+      "task": "<p>Named exports and imports keep the JavaScript module model. Type-only imports communicate that a declaration is erased and need not exist as a runtime value. Put Line in models.ts and lineTotal in pricing.ts; solve imports the function and returns unit times quantity. Extensionless relative imports match this runner configuration, which compiles Node16 modules before execution. This is not a browser script with global declarations.</p><p>Keep the exported signatures and implement the contract. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p><p>The locked main also checks the exported module API directly, including independent instances or policy delegation where applicable. Implement the named classes and helpers as well as the solve function.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>An interface is not a constructor and cannot be instantiated at runtime.</p>"
+      ],
+      "starterCodes": {
+        "ts": "import * as fs from \"fs\";\n\ninterface Line {\n  unit: number;\n  quantity: number;\n}\n\nfunction solve(line: Line): number {\n  // Write your solution here\n  throw new Error(\"Not implemented\");\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "solutionCodes": {
+        "ts": "import * as fs from \"fs\";\n\ninterface Line {\n  unit: number;\n  quantity: number;\n}\n\nfunction lineTotal(line: Line): number {\n  return line.unit * line.quantity;\n}\n\nfunction solve(line: Line): number {\n  return lineTotal(line);\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "12\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"unit\":4,\"quantity\":3}"
+          },
+          "description": "Outputs \"12\" for input \"{\"unit\":4,\"quantity\":3}\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"unit\":0,\"quantity\":5}"
+          },
+          "description": "Outputs \"0\" for input \"{\"unit\":0,\"quantity\":5}\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "5\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"unit\":5,\"quantity\":1}"
+          },
+          "description": "Outputs \"5\" for input \"{\"unit\":5,\"quantity\":1}\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"unit\":2,\"quantity\":0}"
+          },
+          "description": "Outputs \"0\" for input \"{\"unit\":2,\"quantity\":0}\""
+        }
+      ],
+      "questions": []
+    },
+    "classes_and_private_state": {
+      "id": "classes_and_private_state",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Classes and Private State",
+      "body": "<p>JavaScript classes remain runtime constructors. TypeScript adds field and method contracts. Use a Counter in its own module, with private numeric state, an add method and a getter. Initialize to max(0, initial); after every change clamp the balance to zero. TypeScript private restricts typed access but is not the same as JavaScript #private runtime privacy. State is per instance, not static.</p><h3>JavaScript reference</h3><pre><code class=\"language-js\">class Counter { constructor(initial) { this.count = Math.max(0, initial); } add(n) { this.count = Math.max(0, this.count + n); } get value() { return this.count; } }\nconst c = new Counter(1); c.add(-5); c.add(2); console.log(c.value);</code></pre><h3>TypeScript target</h3><pre><code class=\"language-ts\">class Counter { private count: number; constructor(initial: number) { this.count = Math.max(0, initial); } add(n: number): void { this.count = Math.max(0, this.count + n); } get value(): number { return this.count; } }\nconst c = new Counter(1); c.add(-5); c.add(2); console.log(c.value);</code></pre><h3>Common mistake</h3><p>Clamping only the final sum changes the behavior when an intermediate update drops below zero.</p>",
+      "task": "<p>JavaScript classes remain runtime constructors. TypeScript adds field and method contracts. Use a Counter in its own module, with private numeric state, an add method and a getter. Initialize to max(0, initial); after every change clamp the balance to zero. TypeScript private restricts typed access but is not the same as JavaScript #private runtime privacy. State is per instance, not static.</p><p>Keep the exported signatures and implement the contract. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p><p>The locked main also checks the exported module API directly, including independent instances or policy delegation where applicable. Implement the named classes and helpers as well as the solve function.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Clamping only the final sum changes the behavior when an intermediate update drops below zero.</p>"
+      ],
+      "starterCodes": {
+        "ts": "import * as fs from \"fs\";\n\nfunction solve(input: { initial: number; deltas: number[] }): number {\n  // Write your solution here\n  throw new Error(\"Not implemented\");\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "solutionCodes": {
+        "ts": "import * as fs from \"fs\";\n\nclass Counter {\n  constructor(initial: number) {\n    (this as any)._value = Math.max(0, initial);\n  }\n\n  add(delta: number): void {\n    (this as any)._value = Math.max(0, (this as any)._value + delta);\n  }\n\n  get balance(): number {\n    return (this as any)._value;\n  }\n}\n\nfunction solve(input: { initial: number; deltas: number[] }): number {\n  const counter = new Counter(input.initial);\n  for (const d of input.deltas) {\n    counter.add(d);\n  }\n  return counter.balance;\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "4\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"initial\":2,\"deltas\":[3,-1]}"
+          },
+          "description": "Outputs \"4\" for input \"{\"initial\":2,\"deltas\"...\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"initial\":-5,\"deltas\":[-2]}"
+          },
+          "description": "Outputs \"0\" for input \"{\"initial\":-5,\"deltas...\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"initial\":0,\"deltas\":[2]}"
+          },
+          "description": "Outputs \"2\" for input \"{\"initial\":0,\"deltas\"...\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "4\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"initial\":1,\"deltas\":[-5,4]}"
+          },
+          "description": "Outputs \"4\" for input \"{\"initial\":1,\"deltas\"...\""
+        }
+      ],
+      "questions": []
+    },
+    "interfaces_and_composition": {
+      "id": "interfaces_and_composition",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Interfaces and Composition",
+      "body": "<p>An interface is a structural contract, not a runtime base class. Implements checks a class shape; composition passes an object with that shape to another object. Checkout accepts a PricePolicy. StandardPolicy returns price, VipPolicy returns 90 percent, and Checkout delegates to its policy. Inputs are nonnegative multiples of ten, keeping results integral. A matching plain object would also satisfy the interface without inheritance.</p><h3>JavaScript reference</h3><pre><code class=\"language-js\">class Checkout { constructor(policy) { this.policy = policy; } total(price) { return this.policy.apply(price); } }\nconsole.log(new Checkout({ apply: price =&gt; price * 0.9 }).total(100));</code></pre><h3>TypeScript target</h3><pre><code class=\"language-ts\">interface PricePolicy { apply(price: number): number; }\nclass Checkout { constructor(private policy: PricePolicy) {} total(price: number): number { return this.policy.apply(price); } }\nconsole.log(new Checkout({ apply: price =&gt; price * 0.9 }).total(100));</code></pre><h3>Common mistake</h3><p>Implements does not inherit method bodies. A class must provide the required implementation.</p>\n<pre><code class=\"language-ts\">class VipPolicy implements PricePolicy {\n  apply(price: number): number { return price * 0.9; }\n}</code></pre>",
+      "task": "<p>An interface is a structural contract, not a runtime base class. Implements checks a class shape; composition passes an object with that shape to another object. Checkout accepts a PricePolicy. StandardPolicy returns price, VipPolicy returns 90 percent, and Checkout delegates to its policy. Inputs are nonnegative multiples of ten, keeping results integral. Put each class in its own module. A matching plain object would also satisfy the interface without inheritance.</p><p>Keep the exported signatures and implement the contract. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p><p>The locked main also checks the exported module API directly, including independent instances or policy delegation where applicable. Implement the named classes and helpers as well as the solve function.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Implements does not inherit method bodies. A class must provide the required implementation.</p>"
+      ],
+      "starterCodes": {
+        "ts": "import * as fs from \"fs\";\n\nfunction solve(input: { price: number; vip: boolean }): number {\n  // Write your solution here\n  throw new Error(\"Not implemented\");\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "solutionCodes": {
+        "ts": "import * as fs from \"fs\";\n\ninterface PricePolicy {\n  apply(price: number): number;\n}\n\nclass StandardPolicy {\n  apply(price: number): number {\n    return price;\n  }\n}\n\nclass VipPolicy {\n  apply(price: number): number {\n    return Math.floor(price * 0.9);\n  }\n}\n\nclass Checkout {\n  constructor(policy: PricePolicy) {\n    (this as any)._policy = policy;\n  }\n\n  total(price: number): number {\n    return (this as any)._policy.apply(price);\n  }\n}\n\nfunction solve(input: { price: number; vip: boolean }): number {\n  const policy: PricePolicy = input.vip ? new VipPolicy() : new StandardPolicy();\n  const checkout = new Checkout(policy);\n  return checkout.total(input.price);\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "90\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"price\":100,\"vip\":true}"
+          },
+          "description": "Outputs \"90\" for input \"{\"price\":100,\"vip\":true}\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "100\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"price\":100,\"vip\":false}"
+          },
+          "description": "Outputs \"100\" for input \"{\"price\":100,\"vip\":fa...\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"price\":0,\"vip\":true}"
+          },
+          "description": "Outputs \"0\" for input \"{\"price\":0,\"vip\":true}\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "27\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"price\":30,\"vip\":true}"
+          },
+          "description": "Outputs \"27\" for input \"{\"price\":30,\"vip\":true}\""
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Because TypeScript uses structural typing, what satisfies a parameter typed as policy: PricePolicy where interface PricePolicy { apply(price: number): number }?",
+          "options": [
+            "Only classes that explicitly declare implements PricePolicy",
+            "Only subclasses that extend a PricePolicy base class",
+            "Any object or class instance that has a compatible apply(price: number): number method",
+            "Only functions declared with the interface keyword"
+          ],
+          "correctIndex": 2,
+          "explanation": "TypeScript checks shape compatibility rather than nominal class lineage. Both implementing classes and matching plain objects satisfy the PricePolicy interface."
+        }
+      ]
+    },
+    "recap_account_ledger": {
+      "id": "recap_account_ledger",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Review: Account Ledger",
+      "body": "<h1>Review: Account Ledger</h1>\n<p>In this step of <strong>Chapter 5</strong>, you apply TypeScript logic to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-ts\">class Counter {\n  private count: number;\n  constructor(start: number = 0) {\n    this.count = start;\n  }\n  increment(): number {\n    this.count += 1;\n    return this.count;\n  }\n}</code></pre>",
+      "task": "<p>Complete Account in account.ts. Clamp opening balance to zero; ignore deposits at or below zero. Expose balance through a getter. Solve creates one account, applies deposits in order and returns the balance. Keep state private and per instance.</p><p>Keep the exported signatures and implement the contract. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p><p>The locked main also checks the exported module API directly, including independent instances or policy delegation where applicable. Implement the named classes and helpers as well as the solve function.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Handle empty collections and rejected values before updating accumulated state.</p>"
+      ],
+      "starterCodes": {
+        "ts": "import * as fs from \"fs\";\n\nfunction solve(input: { opening: number; deposits: number[] }): number {\n  // Write your solution here\n  throw new Error(\"Not implemented\");\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "solutionCodes": {
+        "ts": "import * as fs from \"fs\";\n\nclass Account {\n  constructor(opening: number) {\n    (this as any)._balance = Math.max(0, opening);\n  }\n\n  deposit(amount: number): void {\n    if (amount > 0) {\n      (this as any)._balance += amount;\n    }\n  }\n\n  get balance(): number {\n    return (this as any)._balance;\n  }\n}\n\nfunction solve(input: { opening: number; deposits: number[] }): number {\n  const account = new Account(input.opening);\n  for (const amount of input.deposits) {\n    account.deposit(amount);\n  }\n  return account.balance;\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "12\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"opening\":5,\"deposits\":[7,-3,0]}"
+          },
+          "description": "Outputs \"12\" for input \"{\"opening\":5,\"deposit...\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"opening\":-2,\"deposits\":[-1,0]}"
+          },
+          "description": "Outputs \"0\" for input \"{\"opening\":-2,\"deposi...\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"opening\":2,\"deposits\":[]}"
+          },
+          "description": "Outputs \"2\" for input \"{\"opening\":2,\"deposit...\""
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"opening\":0,\"deposits\":[1]}"
+          },
+          "description": "Outputs \"1\" for input \"{\"opening\":0,\"deposit...\""
+        }
+      ],
+      "questions": []
+    },
+    "project_order_model": {
+      "id": "project_order_model",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Project: Order Model",
+      "body": "<p>Build a typed order-processing program in four stages. The file layout and locked main remain stable. First model valid orders, then validate external rows, add a pricing policy, and finish the report. Each continuation starts from the prior complete program.</p>\n<pre><code class=\"language-ts\">class Counter {\n  private count: number;\n  constructor(start: number = 0) {\n    this.count = start;\n  }\n  increment(): number {\n    this.count += 1;\n    return this.count;\n  }\n}</code></pre>",
+      "task": "<p>Build the order pipeline. Input has lines (valid Line objects in this step) and a vip boolean. Implement Order.count and assemble an Order from parseLine results. Return accepted equal to the line count, rejected zero, total zero and items an empty array. Keep the complete six-file layout for every project step. Names are ASCII and numeric totals stay within the safe integer range.</p><p>Keep the exported signatures and implement the contract. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Handle empty collections and rejected values before updating accumulated state.</p>"
+      ],
+      "starterCodes": {
+        "ts": "import * as fs from \"fs\";\n\ninterface Line {\n  name: string;\n  quantity: number;\n  unit: number;\n}\n\ninterface Summary {\n  accepted: number;\n  rejected: number;\n  total: number;\n  items: [string, number][];\n}\n\nfunction solve(input: { lines: Line[]; vip: boolean }): Summary {\n  // Write your solution here\n  throw new Error(\"Not implemented\");\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "solutionCodes": {
+        "ts": "import * as fs from \"fs\";\n\ninterface Line {\n  name: string;\n  quantity: number;\n  unit: number;\n}\n\ninterface Summary {\n  accepted: number;\n  rejected: number;\n  total: number;\n  items: [string, number][];\n}\n\nclass Order {\n  constructor(lines: Line[]) {\n    (this as any)._lines = lines;\n  }\n\n  get count(): number {\n    return (this as any)._lines.length;\n  }\n}\n\nfunction parseLine(raw: Line): Line {\n  return raw;\n}\n\nfunction solve(input: { lines: Line[]; vip: boolean }): Summary {\n  const parsed = input.lines.map(parseLine);\n  const order = new Order(parsed);\n  return { accepted: order.count, rejected: 0, total: 0, items: [] };\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":1,\"rejected\":0,\"total\":0,\"items\":[]}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"lines\":[{\"name\":\"tea\",\"quantity\":2,\"unit\":10}],\"vip\":false}"
+          },
+          "description": "Outputs \"{\"accepted\":1,\"rejected\":0,\"total\":0,\"i...\" for input \"{\"lines\":[{\"name\":\"te...\""
+        },
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":0,\"rejected\":0,\"total\":0,\"items\":[]}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"lines\":[],\"vip\":false}"
+          },
+          "description": "Outputs \"{\"accepted\":0,\"rejected\":0,\"total\":0,\"i...\" for input \"{\"lines\":[],\"vip\":false}\""
+        },
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":3,\"rejected\":0,\"total\":0,\"items\":[]}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"lines\":[{\"name\":\"tea\",\"quantity\":1,\"unit\":10},{\"name\":\"tea\",\"quantity\":2,\"unit\":10},{\"name\":\"cake\",\"quantity\":1,\"unit\":20}],\"vip\":true}"
+          },
+          "description": "Outputs \"{\"accepted\":3,\"rejected\":0,\"total\":0,\"i...\" for input \"{\"lines\":[{\"name\":\"te...\""
+        }
+      ],
+      "questions": []
+    },
+    "project_validate_orders": {
+      "id": "project_validate_orders",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Project: Validate Orders",
+      "body": "<h1>Project: Validate Orders</h1>\n<p>In this step of <strong>Chapter 6</strong>, you apply TypeScript logic to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-ts\">function formatLabel(name: string, count: number): string {\n  return `${name}: ${count}`;\n}</code></pre>",
+      "task": "<p>Continue the previous program. Replace the parser assertion with validation of unknown input. Accept only non-null objects whose name is a nonblank string, quantity is a positive integer, and unit is a nonnegative integer. Trim accepted names; reject bad rows individually without throwing. Count rejected rows. Keep total zero and items empty in this step. Extra fields are ignored.</p><p>Keep the exported signatures and implement the contract. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Handle empty collections and rejected values before updating accumulated state.</p>"
+      ],
+      "starterCodes": {
+        "ts": "import * as fs from \"fs\";\n\ninterface Line {\n  name: string;\n  quantity: number;\n  unit: number;\n}\n\ninterface Summary {\n  accepted: number;\n  rejected: number;\n  total: number;\n  items: [string, number][];\n}\n\nfunction solve(input: { lines: unknown[]; vip: boolean }): Summary {\n  // Write your solution here\n  throw new Error(\"Not implemented\");\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "solutionCodes": {
+        "ts": "import * as fs from \"fs\";\n\ninterface Line {\n  name: string;\n  quantity: number;\n  unit: number;\n}\n\ninterface Summary {\n  accepted: number;\n  rejected: number;\n  total: number;\n  items: [string, number][];\n}\n\nfunction parseLine(raw: unknown): Line | null {\n  if (typeof raw !== \"object\" || raw === null || Array.isArray(raw)) return null;\n  const obj: any = raw;\n  if (typeof obj.name !== \"string\") return null;\n  const name = obj.name.trim();\n  if (name.length === 0) return null;\n  if (typeof obj.quantity !== \"number\" || !Number.isInteger(obj.quantity) || obj.quantity <= 0) return null;\n  if (typeof obj.unit !== \"number\" || !Number.isInteger(obj.unit) || obj.unit < 0) return null;\n  return { name, quantity: obj.quantity, unit: obj.unit };\n}\n\nfunction solve(input: { lines: unknown[]; vip: boolean }): Summary {\n  let accepted = 0;\n  let rejected = 0;\n  for (const rawItem of input.lines) {\n    if (parseLine(rawItem)) accepted++;\n    else rejected++;\n  }\n  return { accepted, rejected, total: 0, items: [] };\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":1,\"rejected\":0,\"total\":0,\"items\":[]}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"lines\":[{\"name\":\"tea\",\"quantity\":2,\"unit\":10}],\"vip\":false}"
+          },
+          "description": "Outputs \"{\"accepted\":1,\"rejected\":0,\"total\":0,\"i...\" for input \"{\"lines\":[{\"name\":\"te...\""
+        },
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":0,\"rejected\":0,\"total\":0,\"items\":[]}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"lines\":[],\"vip\":false}"
+          },
+          "description": "Outputs \"{\"accepted\":0,\"rejected\":0,\"total\":0,\"i...\" for input \"{\"lines\":[],\"vip\":false}\""
+        },
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":3,\"rejected\":0,\"total\":0,\"items\":[]}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"lines\":[{\"name\":\"tea\",\"quantity\":1,\"unit\":10},{\"name\":\"tea\",\"quantity\":2,\"unit\":10},{\"name\":\"cake\",\"quantity\":1,\"unit\":20}],\"vip\":true}"
+          },
+          "description": "Outputs \"{\"accepted\":3,\"rejected\":0,\"total\":0,\"i...\" for input \"{\"lines\":[{\"name\":\"te...\""
+        },
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":1,\"rejected\":5,\"total\":0,\"items\":[]}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"lines\":[{\"name\":\" tea \",\"quantity\":1,\"unit\":0},{\"name\":\" \",\"quantity\":1,\"unit\":5},{\"name\":\"x\",\"quantity\":0,\"unit\":5},{\"name\":\"x\",\"quantity\":1.5,\"unit\":5},{\"name\":\"x\",\"quantity\":1,\"unit\":-1},null],\"vip\":false}"
+          },
+          "description": "Outputs \"{\"accepted\":1,\"rejected\":5,\"total\":0,\"i...\" for input \"{\"lines\":[{\"name\":\" t...\""
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "When validating an unknown order payload at runtime, why should quantity checks verify typeof q === 'number' && Number.isInteger(q) && q > 0 instead of only q > 0?",
+          "options": [
+            "q > 0 throws a TypeError if q is a string",
+            "Strings like '5' or decimals like 1.5 pass q > 0 due to coercion or fractional values, letting invalid quantities slip through",
+            "Number.isInteger(q) automatically parses numeric strings",
+            "typeof q === 'number' is false for positive integers"
+          ],
+          "correctIndex": 1,
+          "explanation": "JavaScript coerces '5' > 0 to true and allows 1.5 > 0. Checking type, integrality, and positivity together guarantees a valid positive integer quantity."
+        }
+      ]
+    },
+    "project_pricing_policy": {
+      "id": "project_pricing_policy",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Project: Pricing Policy",
+      "body": "<h1>Project: Pricing Policy</h1>\n<p>In this step of <strong>Chapter 6</strong>, you apply TypeScript logic to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-ts\">const values = [2, 4, 6, 8];\nconst doubled = values.filter((n) =&gt; n &gt; 2).map((n) =&gt; n * 2);</code></pre>",
+      "task": "<p>Continue the validated pipeline. Compute sum(quantity * unit) over accepted lines in integer cents. Pricing applies a 10 percent discount for vip orders, rounding the discounted whole-order total down once with Math.floor. Non-vip totals are unchanged. Keep items empty, and preserve rejection counts.</p><p>Keep the exported signatures and implement the contract. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Handle empty collections and rejected values before updating accumulated state.</p>"
+      ],
+      "starterCodes": {
+        "ts": "import * as fs from \"fs\";\n\ninterface Line {\n  name: string;\n  quantity: number;\n  unit: number;\n}\n\ninterface Summary {\n  accepted: number;\n  rejected: number;\n  total: number;\n  items: [string, number][];\n}\n\nfunction solve(input: { lines: unknown[]; vip: boolean }): Summary {\n  // Write your solution here\n  throw new Error(\"Not implemented\");\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "solutionCodes": {
+        "ts": "import * as fs from \"fs\";\n\ninterface Line {\n  name: string;\n  quantity: number;\n  unit: number;\n}\n\ninterface Summary {\n  accepted: number;\n  rejected: number;\n  total: number;\n  items: [string, number][];\n}\n\nfunction parseLine(raw: unknown): Line | null {\n  if (typeof raw !== \"object\" || raw === null || Array.isArray(raw)) return null;\n  const obj: any = raw;\n  if (typeof obj.name !== \"string\") return null;\n  const name = obj.name.trim();\n  if (name.length === 0) return null;\n  if (typeof obj.quantity !== \"number\" || !Number.isInteger(obj.quantity) || obj.quantity <= 0) return null;\n  if (typeof obj.unit !== \"number\" || !Number.isInteger(obj.unit) || obj.unit < 0) return null;\n  return { name, quantity: obj.quantity, unit: obj.unit };\n}\n\nfunction solve(input: { lines: unknown[]; vip: boolean }): Summary {\n  const acceptedLines: Line[] = [];\n  let rejected = 0;\n  for (const rawItem of input.lines) {\n    const line = parseLine(rawItem);\n    if (line) acceptedLines.push(line);\n    else rejected++;\n  }\n  const subtotal = acceptedLines.reduce((sum, l) => sum + l.quantity * l.unit, 0);\n  const total = input.vip ? Math.floor(subtotal * 0.9) : subtotal;\n  return { accepted: acceptedLines.length, rejected, total, items: [] };\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":1,\"rejected\":0,\"total\":20,\"items\":[]}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"lines\":[{\"name\":\"tea\",\"quantity\":2,\"unit\":10}],\"vip\":false}"
+          },
+          "description": "Outputs \"{\"accepted\":1,\"rejected\":0,\"total\":20,\"...\" for input \"{\"lines\":[{\"name\":\"te...\""
+        },
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":0,\"rejected\":0,\"total\":0,\"items\":[]}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"lines\":[],\"vip\":false}"
+          },
+          "description": "Outputs \"{\"accepted\":0,\"rejected\":0,\"total\":0,\"i...\" for input \"{\"lines\":[],\"vip\":false}\""
+        },
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":3,\"rejected\":0,\"total\":45,\"items\":[]}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"lines\":[{\"name\":\"tea\",\"quantity\":1,\"unit\":10},{\"name\":\"tea\",\"quantity\":2,\"unit\":10},{\"name\":\"cake\",\"quantity\":1,\"unit\":20}],\"vip\":true}"
+          },
+          "description": "Outputs \"{\"accepted\":3,\"rejected\":0,\"total\":45,\"...\" for input \"{\"lines\":[{\"name\":\"te...\""
+        },
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":1,\"rejected\":5,\"total\":0,\"items\":[]}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"lines\":[{\"name\":\" tea \",\"quantity\":1,\"unit\":0},{\"name\":\" \",\"quantity\":1,\"unit\":5},{\"name\":\"x\",\"quantity\":0,\"unit\":5},{\"name\":\"x\",\"quantity\":1.5,\"unit\":5},{\"name\":\"x\",\"quantity\":1,\"unit\":-1},null],\"vip\":false}"
+          },
+          "description": "Outputs \"{\"accepted\":1,\"rejected\":5,\"total\":0,\"i...\" for input \"{\"lines\":[{\"name\":\" t...\""
+        }
+      ],
+      "questions": []
+    },
+    "project_summary_report": {
+      "id": "project_summary_report",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Project: Summary Report",
+      "body": "<h1>Project: Summary Report</h1>\n<p>In this step of <strong>Chapter 6</strong>, you apply TypeScript logic to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-ts\">const values = [2, 4, 6, 8];\nconst doubled = values.filter((n) =&gt; n &gt; 2).map((n) =&gt; n * 2);</code></pre>",
+      "task": "<p>Finish the same program. Aggregate accepted quantities by trimmed name and return [name,quantity] tuples sorted in ascending ASCII name order. Keep accepted as the count of accepted rows, not distinct names. Preserve validation, rejection counts and whole-order pricing. Do not change input.</p><p>Keep the exported signatures and implement the contract. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Handle empty collections and rejected values before updating accumulated state.</p>"
+      ],
+      "starterCodes": {
+        "ts": "import * as fs from \"fs\";\n\ninterface Line {\n  name: string;\n  quantity: number;\n  unit: number;\n}\n\ninterface Summary {\n  accepted: number;\n  rejected: number;\n  total: number;\n  items: [string, number][];\n}\n\nfunction solve(input: { lines: unknown[]; vip: boolean }): Summary {\n  // Write your solution here\n  throw new Error(\"Not implemented\");\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "solutionCodes": {
+        "ts": "import * as fs from \"fs\";\n\ninterface Line {\n  name: string;\n  quantity: number;\n  unit: number;\n}\n\ninterface Summary {\n  accepted: number;\n  rejected: number;\n  total: number;\n  items: [string, number][];\n}\n\nfunction parseLine(raw: unknown): Line | null {\n  if (typeof raw !== \"object\" || raw === null || Array.isArray(raw)) return null;\n  const obj: any = raw;\n  if (typeof obj.name !== \"string\") return null;\n  const name = obj.name.trim();\n  if (name.length === 0) return null;\n  if (typeof obj.quantity !== \"number\" || !Number.isInteger(obj.quantity) || obj.quantity <= 0) return null;\n  if (typeof obj.unit !== \"number\" || !Number.isInteger(obj.unit) || obj.unit < 0) return null;\n  return { name, quantity: obj.quantity, unit: obj.unit };\n}\n\nfunction solve(input: { lines: unknown[]; vip: boolean }): Summary {\n  const acceptedLines: Line[] = [];\n  let rejected = 0;\n  for (const rawItem of input.lines) {\n    const line = parseLine(rawItem);\n    if (line) acceptedLines.push(line);\n    else rejected++;\n  }\n  const subtotal = acceptedLines.reduce((sum, l) => sum + l.quantity * l.unit, 0);\n  const total = input.vip ? Math.floor(subtotal * 0.9) : subtotal;\n  const counts = new Map<string, number>();\n  for (const l of acceptedLines) {\n    counts.set(l.name, (counts.get(l.name) ?? 0) + l.quantity);\n  }\n  const items = [...counts.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));\n  return { accepted: acceptedLines.length, rejected, total, items };\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":1,\"rejected\":0,\"total\":20,\"items\":[[\"tea\",2]]}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"lines\":[{\"name\":\"tea\",\"quantity\":2,\"unit\":10}],\"vip\":false}"
+          },
+          "description": "Outputs \"{\"accepted\":1,\"rejected\":0,\"total\":20,\"...\" for input \"{\"lines\":[{\"name\":\"te...\""
+        },
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":0,\"rejected\":0,\"total\":0,\"items\":[]}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"lines\":[],\"vip\":false}"
+          },
+          "description": "Outputs \"{\"accepted\":0,\"rejected\":0,\"total\":0,\"i...\" for input \"{\"lines\":[],\"vip\":false}\""
+        },
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":3,\"rejected\":0,\"total\":45,\"items\":[[\"cake\",1],[\"tea\",4]]}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"lines\":[{\"name\":\"tea\",\"quantity\":2,\"unit\":5},{\"name\":\"tea\",\"quantity\":2,\"unit\":10},{\"name\":\"cake\",\"quantity\":1,\"unit\":20}],\"vip\":true}"
+          },
+          "description": "Outputs \"{\"accepted\":3,\"rejected\":0,\"total\":45,\"...\" for input \"{\"lines\":[{\"name\":\"te...\""
+        },
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":1,\"rejected\":5,\"total\":0,\"items\":[[\"tea\",1]]}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"lines\":[{\"name\":\" tea \",\"quantity\":1,\"unit\":0},{\"name\":\" \",\"quantity\":1,\"unit\":5},{\"name\":\"x\",\"quantity\":0,\"unit\":5},{\"name\":\"x\",\"quantity\":1.5,\"unit\":5},{\"name\":\"x\",\"quantity\":1,\"unit\":-1},null],\"vip\":false}"
+          },
+          "description": "Outputs \"{\"accepted\":1,\"rejected\":5,\"total\":0,\"i...\" for input \"{\"lines\":[{\"name\":\" t...\""
+        }
+      ],
+      "questions": []
+    },
+    "final_port_inventory": {
+      "id": "final_port_inventory",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "Final: Port Inventory",
+      "body": "<h1>Final: Port Inventory</h1>\n<p>In this step of <strong>Chapter 7</strong>, you apply TypeScript logic to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-ts\">const values = [2, 4, 6, 8];\nconst doubled = values.filter((n) =&gt; n &gt; 2).map((n) =&gt; n * 2);</code></pre>",
+      "task": "<p>Port the complete JavaScript reference in this assignment to a typed module. Input is [name,quantity] pairs with ASCII names and integer quantities. Trim and lowercase names, skip blank names, sum quantities by normalized name, remove totals at or below zero, and sort pairs by name. Preserve input rows. Implement the contract without any.</p><p>Keep the exported signatures and implement the contract. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p><h3>JavaScript reference program</h3><pre><code class=\"language-js\">function inventory(rows) {\n  const totals = new Map();\n  for (const [name, quantity] of rows) {\n    const key = name.trim().toLowerCase();\n    if (key !== &quot;&quot;) totals.set(key, (totals.get(key) ?? 0) + quantity);\n  }\n  return [...totals].filter(([, n]) =&gt; n &gt; 0)\n    .sort(([a], [b]) =&gt; a &lt; b ? -1 : a &gt; b ? 1 : 0);\n}\nconsole.log(JSON.stringify(inventory([[&quot; Tea &quot;, 2], [&quot;tea&quot;, 3], [&quot;cake&quot;, -1]])));</code></pre>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Handle empty collections and rejected values before updating accumulated state.</p>"
+      ],
+      "starterCodes": {
+        "ts": "import * as fs from \"fs\";\n\ntype InventoryRow = [string, number];\n\nfunction solve(rows: readonly InventoryRow[]): [string, number][] {\n  // Write your solution here\n  throw new Error(\"Not implemented\");\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "solutionCodes": {
+        "ts": "import * as fs from \"fs\";\n\ntype InventoryRow = [string, number];\n\nfunction inventory(rows: readonly InventoryRow[]): [string, number][] {\n  const totals = new Map<string, number>();\n  for (const [name, quantity] of rows) {\n    const key = name.trim().toLowerCase();\n    if (key !== \"\") {\n      totals.set(key, (totals.get(key) ?? 0) + quantity);\n    }\n  }\n  return [...totals.entries()]\n    .filter(([, n]) => n > 0)\n    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));\n}\n\nfunction solve(rows: readonly InventoryRow[]): [string, number][] {\n  return inventory(rows);\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[[\"tea\",5]]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[[\" Tea \",2],[\"tea\",3],[\"cake\",-1]]"
+          },
+          "description": "Outputs \"[[\"tea\",5]]\" for input \"[[\" Tea \",2],[\"tea\",3...\""
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[]"
+          },
+          "description": "Outputs \"[]\" for input \"[]\""
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[[\"   \",5],[\"a\",-1]]"
+          },
+          "description": "Outputs \"[]\" for input \"[[\" \",5],[\"a\",-1]]\""
+        },
+        {
+          "expected": {
+            "type": "mixed-array",
+            "value": "[[\"__proto__\",2],[\"b\",1]]\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "[[\"__proto__\",2],[\"b\",1]]"
+          },
+          "description": "Outputs \"[[\"__proto__\",2],[\"b\",1]]\" for input \"[[\"__proto__\",2],[\"b\"...\""
+        }
+      ],
+      "questions": []
+    },
+    "final_booking_service": {
+      "id": "final_booking_service",
+      "sectionId": "intermediate_typescript",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "Final: Booking Service",
+      "body": "<h1>Final: Booking Service</h1>\n<p>In this step of <strong>Chapter 7</strong>, you apply TypeScript logic to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-ts\">class Counter {\n  private count: number;\n  constructor(start: number = 0) {\n    this.count = start;\n  }\n  increment(): number {\n    this.count += 1;\n    return this.count;\n  }\n}</code></pre>",
+      "task": "<p>Implement Room in its own module. Capacity is a nonnegative integer. Reserve succeeds only for a positive integer request no larger than remaining capacity. A failed reservation must not change state. Return one success boolean per request and the remaining capacity. Use private per-instance state and a getter; the locked main prints the JSON result.</p><p>Keep the exported signatures and implement the contract. Do not print diagnostics. The test fixtures follow the declared input shape unless the parameter is <code>unknown</code> or the task explicitly asks you to validate nested unknown data.</p><p>The locked main also checks the exported module API directly, including independent instances or policy delegation where applicable. Implement the named classes and helpers as well as the solve function.</p>",
+      "hints": [
+        "<p>Follow the function signature and the input/output examples. Keep runtime checks where values can be absent or invalid.</p>",
+        "<p>Handle empty collections and rejected values before updating accumulated state.</p>"
+      ],
+      "starterCodes": {
+        "ts": "import * as fs from \"fs\";\n\nfunction solve(input: { capacity: number; requests: number[] }): { accepted: boolean[]; remaining: number } {\n  // Write your solution here\n  throw new Error(\"Not implemented\");\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));\n"
+      },
+      "solutionCodes": {
+        "ts": "import * as fs from \"fs\";\n\nclass Room {\n  constructor(capacity: number) {\n    (this as any)._remaining = Math.max(0, Math.floor(capacity));\n  }\n\n  get remaining(): number {\n    return (this as any)._remaining;\n  }\n\n  reserve(seats: number): boolean {\n    if (!Number.isInteger(seats) || seats <= 0 || seats > (this as any)._remaining) {\n      return false;\n    }\n    (this as any)._remaining -= seats;\n    return true;\n  }\n}\n\nfunction solve(input: { capacity: number; requests: number[] }): { accepted: boolean[]; remaining: number } {\n  const room = new Room(input.capacity);\n  const accepted = input.requests.map((req) => room.reserve(req));\n  return { accepted, remaining: room.remaining };\n}\n\nconst raw = fs.readFileSync(0).toString().trim();\nconsole.log(JSON.stringify(solve(JSON.parse(raw))));"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":[true,false,true],\"remaining\":0}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"capacity\":5,\"requests\":[2,4,3]}"
+          },
+          "description": "Outputs \"{\"accepted\":[true,false,true],\"remainin...\" for input \"{\"capacity\":5,\"reques...\""
+        },
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":[false,false],\"remaining\":0}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"capacity\":0,\"requests\":[1,2]}"
+          },
+          "description": "Outputs \"{\"accepted\":[false,false],\"remaining\":0}\" for input \"{\"capacity\":0,\"reques...\""
+        },
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":[false,false,true],\"remaining\":2}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"capacity\":5,\"requests\":[0,-1,3]}"
+          },
+          "description": "Outputs \"{\"accepted\":[false,false,true],\"remaini...\" for input \"{\"capacity\":5,\"reques...\""
+        },
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{\"accepted\":[],\"remaining\":4}\n",
+            "inverse": false
+          },
+          "properties": {
+            "stdin": "{\"capacity\":4,\"requests\":[]}"
+          },
+          "description": "Outputs \"{\"accepted\":[],\"remaining\":4}\" for input \"{\"capacity\":4,\"reques...\""
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "In a booking method room.reserve(seats), why must validation run before mutating remaining capacity?",
+          "options": [
+            "So a rejected reservation leaves room state completely unchanged rather than partially corrupted",
+            "Because TypeScript forbids writing to class fields after an if statement",
+            "Because returning an error object automatically rolls back prior mutations",
+            "Because private fields can only be written once per method call"
+          ],
+          "correctIndex": 0,
+          "explanation": "JavaScript does not roll back property writes automatically on failure. Validating preconditions up front preserves class invariants when a request fails."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,777 @@
+{
+  "id": "tauri2_desktop_bridge",
+  "title": "Tauri 2.0 Native Desktop Bridge",
+  "description": "Build desktop apps with Tauri 2.0, Rust IPC, file system access, and native OS features.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 4,
+      "lessonIds": [
+        "tauri_web_to_desktop_config",
+        "tauri_browser_fallback_edge_case",
+        "ipc_calling_rust_with_invoke",
+        "handling_tauri_events_and_listeners"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 8,
+      "lessonIds": [
+        "native_filesystem_access_and_dialogs",
+        "tauri_security_model_and_permissions",
+        "tauri_window_management",
+        "tauri_app_state_management",
+        "tauri_os_notifications_and_clipboard",
+        "tauri_system_tray_and_menus",
+        "tauri_updater_and_offline_edge_cases",
+        "proj_desktop_wrapper_bridge"
+      ]
+    }
+  ],
+  "lessons": {
+    "tauri_web_to_desktop_config": {
+      "id": "tauri_web_to_desktop_config",
+      "sectionId": "tauri2_desktop_bridge",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Wrapping a Web App with tauri.conf.json",
+      "body": "<h2>Wrapping a Web App with <code>tauri.conf.json</code></h2>\n<p>Tauri 2 connects your web frontend to the native desktop shell via the <code>build</code> block in <code>tauri.conf.json</code>: <code>devUrl</code> points to your dev server, <code>frontendDist</code> points to your built assets, and <code>beforeBuildCommand</code> runs your production bundler:</p>\n<pre><code class=\"language-json\">{\n  \"build\": {\n    \"devUrl\": \"http://localhost:5173\",\n    \"frontendDist\": \"../dist\",\n    \"beforeBuildCommand\": \"npm run build\"\n  }\n}</code></pre>",
+      "task": "<p>Write <code>createTauriBuildConfig(port, distDir)</code> returning <code>{ devUrl: \"http://localhost:\" + port, frontendDist: distDir, beforeBuildCommand: \"npm run build\" }</code>.</p>",
+      "hints": [
+        "Return an object with devUrl, frontendDist, and beforeBuildCommand."
+      ],
+      "starterCodes": {
+        "js": "function createTauriBuildConfig(port, distDir) {\n  // Write code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function createTauriBuildConfig(port, distDir) {\n  return {\n    devUrl: `http://localhost:${port}`,\n    frontendDist: distDir,\n    beforeBuildCommand: \"npm run build\"\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Sets devUrl and frontendDist",
+          "expected": {
+            "type": "string",
+            "value": "http://localhost:5173"
+          },
+          "properties": {
+            "code": "createTauriBuildConfig(5173, \"../dist\").devUrl"
+          }
+        },
+        {
+          "description": "Includes beforeBuildCommand",
+          "expected": {
+            "type": "string",
+            "value": "npm run build"
+          },
+          "properties": {
+            "code": "createTauriBuildConfig(5173, \"../dist\").beforeBuildCommand"
+          }
+        },
+        {
+          "description": "Builds complete config object across different ports and dist paths",
+          "expected": {
+            "type": "string",
+            "value": "http://localhost:3000|./build|npm run build",
+            "inverse": false
+          },
+          "properties": {
+            "code": "const b = createTauriBuildConfig(3000, \"./build\"); `${b.devUrl}|${b.frontendDist}|${b.beforeBuildCommand}`"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "In tauri.conf.json, how do 'build.devUrl' and 'build.frontendDist' serve different stages of a WebLove desktop build?",
+          "options": [
+            "devUrl compiles Rust crates while frontendDist installs npm packages",
+            "devUrl is used only for production updates while frontendDist is used only in unit tests",
+            "devUrl points the desktop WebView at a live local dev server during development, while frontendDist points to compiled static assets bundled into release binaries",
+            "Both must always be set to https://haydermuhib.me or the app fails to launch"
+          ],
+          "correctIndex": 2,
+          "explanation": "During development Tauri loads your live bundler dev server from devUrl; during production builds it runs beforeBuildCommand and embeds the static output from frontendDist."
+        }
+      ]
+    },
+    "tauri_browser_fallback_edge_case": {
+      "id": "tauri_browser_fallback_edge_case",
+      "sectionId": "tauri2_desktop_bridge",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Edge Case: Browser Fallback When Not in Tauri",
+      "body": "<p>When the same codebase runs in both Tauri desktop and a standard web browser, <code>window.__TAURI_INTERNALS__</code> is undefined in the browser. Always guard native calls with a fallback.</p>\n<pre><code class=\"language-js\">function safeInvoke(internals, cmd, fallbackValue) {\n  if (!internals || typeof internals.invoke !== \"function\") {\n    return Promise.resolve(fallbackValue);\n  }\n  return internals.invoke(cmd);\n}</code></pre>",
+      "task": "<p>Write <code>safeInvoke(internals, cmd, fallbackValue)</code> that calls <code>internals.invoke(cmd)</code> when <code>internals</code> has an <code>invoke</code> function, or returns <code>Promise.resolve(fallbackValue)</code> in a browser.</p>",
+      "hints": [
+        "Check if (!internals || typeof internals.invoke !== 'function') return Promise.resolve(fallbackValue); otherwise return internals.invoke(cmd)."
+      ],
+      "starterCodes": {
+        "js": "function safeInvoke(internals, cmd, fallbackValue) {\n  // Write code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function safeInvoke(internals, cmd, fallbackValue) {\n  if (!internals || typeof internals.invoke !== \"function\") {\n    return Promise.resolve(fallbackValue);\n  }\n  return internals.invoke(cmd);\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Resolves with fallbackValue as a Promise when internals is null",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(async () => { const p = safeInvoke(null, \"get_version\", \"web-fallback\"); return p instanceof Promise && (await p) === \"web-fallback\"; })()"
+          }
+        },
+        {
+          "description": "Delegates to internals.invoke when running in desktop mode",
+          "expected": {
+            "type": "string",
+            "value": "called:get_ver",
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { return await safeInvoke({ invoke: async (c) => \"called:\" + c }, \"get_ver\", \"web\"); })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why must a codebase shared between Tauri desktop and standard web browsers guard native IPC calls by checking 'window.__TAURI_INTERNALS__'?",
+          "options": [
+            "Standard browsers do not inject __TAURI_INTERNALS__, so calling invoke() unguarded throws a runtime error instead of degrading gracefully",
+            "Tauri deletes window.fetch whenever __TAURI_INTERNALS__ is present",
+            "Checking __TAURI_INTERNALS__ automatically installs the Tauri desktop app on the user's machine",
+            "Browsers require __TAURI_INTERNALS__ before localStorage can be read"
+          ],
+          "correctIndex": 0,
+          "explanation": "Feature-detecting the Tauri runtime lets shared web and desktop code fall back cleanly to browser-safe behavior when opened on the web."
+        }
+      ]
+    },
+    "ipc_calling_rust_with_invoke": {
+      "id": "ipc_calling_rust_with_invoke",
+      "sectionId": "tauri2_desktop_bridge",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Inter-Process Communication (IPC): invoke()",
+      "body": "<h1>Tauri vs. Electron: native webviews</h1>\n<p>Tauri differs from Electron in backend runtime, webview bundling, and resource usage:</p>\n<table><thead><tr><th>Feature</th><th>Electron</th><th>Tauri 2</th></tr></thead><tbody><tr><td>Backend</td><td>Node.js (V8)</td><td>Rust (Native)</td></tr><tr><td>Bundle Size</td><td>~100MB+</td><td>~5MB</td></tr><tr><td>WebView</td><td>Bundled Chromium</td><td>OS Native WebView</td></tr></tbody></table>\n<h1>Inter-Process Communication (IPC): invoke()</h1>\n<p>Your frontend (HTML/CSS/JS or Svelte) calls the Rust backend through <code>invoke()</code> from <code>@tauri-apps/api/core</code>:</p>\n<pre><code class=\"language-rust\">// src-tauri/src/main.rs\n#[tauri::command]\nfn greet(name: &amp;str) -&gt; String {\n    format!(&quot;Hello, {}! You are running native!&quot;, name)\n}</code></pre>\n<pre><code class=\"language-js\">// In your frontend:\nimport { invoke } from &#x27;@tauri-apps/api/core&#x27;;\n\nconst message = await invoke(&#x27;greet&#x27;, { name: &#x27;Nishkaam&#x27; });\nconsole.log(message); // &#x27;Hello, Nishkaam! You are running native!&#x27;</code></pre>",
+      "task": "<p>Create a mock IPC invoker <code>mockInvoke(commandName, args)</code> that returns <code>'2.0.0'</code> for <code>'get_app_version'</code> and returns <code>args.input</code> in uppercase for <code>'calculate_hash'</code>.</p>",
+      "hints": [
+        "Branch on commandName and return the matching result."
+      ],
+      "starterCodes": {
+        "js": "async function mockInvoke(commandName, args = {}) {\n  // Your code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "async function mockInvoke(commandName, args = {}) {\n  if (commandName === 'get_app_version') return '2.0.0';\n  if (commandName === 'calculate_hash') return (args.input || '').toUpperCase();\n  throw new Error(`Unknown command: ${commandName}`);\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Resolves version 2.0.0 for get_app_version",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "mockInvoke('get_app_version').then(v => v === '2.0.0')"
+          }
+        },
+        {
+          "description": "Returns uppercased args.input for calculate_hash",
+          "expected": {
+            "type": "string",
+            "value": "ABC",
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => await mockInvoke(\"calculate_hash\", { input: \"abc\" }))()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why are Tauri 2 desktop binaries typically only a few megabytes compared to architectures that ship a bundled browser engine and JS server runtime?",
+          "options": [
+            "Tauri strips all CSS and images out of production bundles",
+            "Tauri requires users to run the app inside a remote cloud container",
+            "Tauri compiles HTML directly into machine code without a WebView",
+            "Tauri pairs a compiled native Rust backend with the operating system's built-in WebView instead of bundling a separate browser engine"
+          ],
+          "correctIndex": 3,
+          "explanation": "Reusing the OS native WebView and compiling backend logic in Rust avoids bundling an entire browser binary and JavaScript runtime inside every installer."
+        },
+        {
+          "prompt": "What happens when frontend code executes 'const msg = await invoke(\"greet\", { name: \"WebLove\" })'?",
+          "options": [
+            "The browser compiles the Rust source file at runtime inside a Web Worker",
+            "Tauri serializes the arguments over IPC to the registered #[tauri::command] in Rust and resolves or rejects the Promise with its return value",
+            "invoke() blocks the UI thread synchronously until Rust returns a string",
+            "Tauri sends an unencrypted HTTP GET request to port 80"
+          ],
+          "correctIndex": 1,
+          "explanation": "Tauri's IPC bridge asynchronously dispatches serialized command payloads to Rust handlers and marshals Ok/Err responses back to the frontend Promise."
+        }
+      ]
+    },
+    "handling_tauri_events_and_listeners": {
+      "id": "handling_tauri_events_and_listeners",
+      "sectionId": "tauri2_desktop_bridge",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Two-way events and listeners",
+      "body": "<h1>Two-way events and listeners</h1>\n<p>For continuous data streams (such as CPU metrics, download progress, or hardware sensors), Rust emits events and the frontend subscribes with <code>listen()</code>:</p>\n<pre><code class=\"language-js\">import { listen } from &#x27;@tauri-apps/api/event&#x27;;\n\nconst unlisten = await listen(&#x27;download-progress&#x27;, (event) =&gt; {\n  console.log(`Progress: ${event.payload.percentage}%`);\n});\n\n// When unmounting:\nunlisten();</code></pre>\n<p>Use <code>emit(event, payload)</code> to broadcast events and pass <code>{ payload }</code> to registered listeners, returning an <code>unlisten</code> function:</p>\n<pre><code class=\"language-js\">const un = bus.listen(\"ping\", (ev) => console.log(ev.payload));\nbus.emit(\"ping\", \"ok\");\nun(); // stops future deliveries</code></pre>",
+      "task": "<p>Write <code>createEventManager()</code> implementing <code>emit(eventName, payload)</code> and <code>listen(eventName, callback)</code> returning an unlisten function.</p>",
+      "hints": [
+        "Store a Map where keys are event names and values are Sets of callbacks."
+      ],
+      "starterCodes": {
+        "js": "function createEventManager() {\n  // Your code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function createEventManager() {\n  const listeners = new Map();\n  return {\n    listen(event, cb) {\n      if (!listeners.has(event)) listeners.set(event, new Set());\n      listeners.get(event).add(cb);\n      return () => listeners.get(event).delete(cb);\n    },\n    emit(event, payload) {\n      if (listeners.has(event)) {\n        listeners.get(event).forEach(cb => cb({ payload }));\n      }\n    }\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Delivers event payload objects to registered listeners",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "const em = createEventManager(); let received = null; const un = em.listen('test', e => received = e.payload); em.emit('test', 42); received === 42"
+          }
+        },
+        {
+          "description": "Stops delivering events after the returned unlisten function runs",
+          "expected": {
+            "type": "string",
+            "value": "a",
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const b = createEventManager(); const got = []; const un = b.listen(\"ping\", e => got.push(e.payload)); b.emit(\"ping\", \"a\"); un(); b.emit(\"ping\", \"b\"); return got.join(\",\"); })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Spot the bug: a component calls 'await listen(\"download-progress\", onProgress)' every time a view mounts, without calling the returned 'unlisten()' function on unmount. What happens?",
+          "options": [
+            "Tauri automatically unregisters older listeners with the same event name",
+            "Rust stops emitting 'download-progress' after the first unmount",
+            "Multiple stale listeners accumulate across mounts, leaking memory and running onProgress repeatedly for each event",
+            "The second listen() call throws an AlreadyListeningError"
+          ],
+          "correctIndex": 2,
+          "explanation": "Each listen() call registers a new subscription; always capture and invoke the returned unlisten() cleanup handle when the component tears down."
+        }
+      ]
+    },
+    "native_filesystem_access_and_dialogs": {
+      "id": "native_filesystem_access_and_dialogs",
+      "sectionId": "tauri2_desktop_bridge",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Native filesystem access and file dialogs",
+      "body": "<h1>Native filesystem access and file dialogs</h1>\n<p>Unlike web pages inside a browser sandbox, Tauri apps can read and write local files through <code>@tauri-apps/plugin-fs</code> and open native OS dialogs with <code>@tauri-apps/plugin-dialog</code>:</p>\n<pre><code class=\"language-js\">import { open } from &#x27;@tauri-apps/plugin-dialog&#x27;;\nimport { readTextFile } from &#x27;@tauri-apps/plugin-fs&#x27;;\n\nconst selected = await open({\n  multiple: false,\n  filters: [{ name: &#x27;Text Documents&#x27;, extensions: [&#x27;txt&#x27;, &#x27;md&#x27;, &#x27;json&#x27;] }]\n});\n\nif (selected) {\n  const contents = await readTextFile(selected);\n}</code></pre>",
+      "task": "<p>Write <code>formatFileFilter(categoryName, extensions)</code> returning <code>{ name: categoryName, extensions }</code>.</p>",
+      "hints": [
+        "Return { name: categoryName, extensions }."
+      ],
+      "starterCodes": {
+        "js": "function formatFileFilter(categoryName, extensions) {\n  // Your code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function formatFileFilter(categoryName, extensions) {\n  return { name: categoryName, extensions };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Maps extensions array onto the filter descriptor",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "formatFileFilter('Markdown', ['md']).extensions[0] === 'md'"
+          }
+        },
+        {
+          "description": "Maps categoryName to name alongside multiple extensions",
+          "expected": {
+            "type": "string",
+            "value": "Images:png,jpg",
+            "inverse": false
+          },
+          "properties": {
+            "code": "const f = formatFileFilter(\"Images\", [\"png\", \"jpg\"]); `${f.name}:${f.extensions.join(\",\")}`"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why is pairing '@tauri-apps/plugin-dialog' file pickers with '@tauri-apps/plugin-fs' better security practice than granting blanket read/write access to the user's entire disk?",
+          "options": [
+            "Native dialogs capture explicit user intent and allow Tauri to enforce least-privilege filesystem scopes rather than exposing sensitive user files",
+            "readTextFile() only works on paths selected inside the last 5 seconds",
+            "File dialogs automatically encrypt file contents before returning the path",
+            "Tauri forbids reading .json or .md files without a dialog filter"
+          ],
+          "correctIndex": 0,
+          "explanation": "Restricting filesystem access to narrow scopes and explicit user-chosen files minimizes the blast radius if frontend JavaScript is ever compromised."
+        }
+      ]
+    },
+    "tauri_security_model_and_permissions": {
+      "id": "tauri_security_model_and_permissions",
+      "sectionId": "tauri2_desktop_bridge",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "The Tauri security model: scopes and capabilities",
+      "body": "<h1>The Tauri security model: scopes and capabilities</h1>\n<p>Tauri restricts frontend access to OS resources using <strong>capabilities and scopes</strong>.</p>\n<p>Even when filesystem access is enabled, the frontend can touch only directories listed in <code>src-tauri/capabilities/default.json</code> (such as <code>$APPDATA</code> or <code>$DOWNLOAD</code>). An XSS payload cannot read private SSH keys or <code>/etc/passwd</code> because the Rust core enforces those path scopes.</p>\n<h3>Why naive <code>startsWith()</code> checks fail</h3>\n<p>Checking only <code>filePath.startsWith(prefix)</code> leaves two security holes:</p>\n<ol><li><strong>Path traversal:</strong> <code>/allowed/../etc/passwd</code> starts with <code>/allowed</code>, yet <code>..</code> escapes outside the directory. Reject any path containing a <code>..</code> segment.</li><li><strong>Sibling-prefix bypass:</strong> <code>/allowed-evil/file.txt</code> starts with <code>/allowed</code>, even though it points to a different folder. Strip trailing slashes from each prefix and require either an exact match (<code>normalized === cleanPrefix</code>) or a slash boundary (<code>normalized.startsWith(cleanPrefix + \"/\")</code>).</li></ol>\n<pre><code class=\"language-js\">function isPathAllowedInScope(filePath, allowedPrefixes) {\n  if (typeof filePath !== \"string\" || !filePath || !Array.isArray(allowedPrefixes)) return false;\n  const normalized = filePath.replace(/\\\\/g, \"/\");\n  if (normalized.split(\"/\").includes(\"..\")) return false;\n  return allowedPrefixes.some((prefix) =&gt; {\n    const clean = prefix.replace(/\\\\/g, \"/\").replace(/\\/+$/, \"\");\n    return normalized === clean || normalized.startsWith(clean + \"/\");\n  });\n}</code></pre>",
+      "task": "<p>Write <code>isPathAllowedInScope(filePath, allowedPrefixes)</code> returning <code>true</code> only when <code>filePath</code> contains no <code>..</code> traversal segments and matches an entry in <code>allowedPrefixes</code> exactly or within a trailing <code>/</code> boundary.</p>",
+      "hints": [
+        "Normalize backslashes to '/', reject any path where normalized.split('/').includes('..'), and strip trailing slashes from each prefix.",
+        "Return true only if normalized === cleanPrefix || normalized.startsWith(cleanPrefix + '/')."
+      ],
+      "starterCodes": {
+        "js": "function isPathAllowedInScope(filePath, allowedPrefixes) {\n  // Your code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function isPathAllowedInScope(filePath, allowedPrefixes) {\n  if (typeof filePath !== 'string' || !filePath || !Array.isArray(allowedPrefixes)) {\n    return false;\n  }\n  const normalized = filePath.replace(/\\\\/g, '/');\n  if (normalized.split('/').includes('..')) {\n    return false;\n  }\n  return allowedPrefixes.some(prefix => {\n    if (typeof prefix !== 'string' || !prefix) return false;\n    const cleanPrefix = prefix.replace(/\\\\/g, '/').replace(/\\/+$/, '');\n    return normalized === cleanPrefix || normalized.startsWith(cleanPrefix + '/');\n  });\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Allows paths inside an allowed directory prefix or matching it exactly",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "isPathAllowedInScope('/home/user/app/data.txt', ['/home/user/app']) === true && isPathAllowedInScope('/home/user/app', ['/home/user/app']) === true"
+          }
+        },
+        {
+          "description": "Rejects paths outside allowed prefixes and empty paths",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "isPathAllowedInScope('/etc/passwd', ['/home/user/app']) === false && isPathAllowedInScope('', ['$APPDATA/']) === false"
+          }
+        },
+        {
+          "description": "Rejects parent-directory path traversal attempts using ..",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "isPathAllowedInScope('/allowed/../etc/passwd', ['/allowed']) === false"
+          }
+        },
+        {
+          "description": "Rejects sibling-directory prefix collisions without a slash boundary",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "isPathAllowedInScope('/allowed-evil/file.txt', ['/allowed']) === false"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Spot the bug: why does a naive 'filePath.startsWith(\"/allowed\")' check fail as a filesystem scope boundary?",
+          "options": [
+            "startsWith() is case-insensitive on all operating systems",
+            "startsWith() rejects valid nested paths like '/allowed/notes/a.txt'",
+            "startsWith() cannot inspect strings longer than 256 characters",
+            "Both '/allowed-evil/secret.txt' (sibling prefix) and '/allowed/../etc/passwd' (path traversal) pass startsWith('/allowed') while escaping the directory"
+          ],
+          "correctIndex": 3,
+          "explanation": "A safe scope validator normalizes separators, rejects '..' traversal segments, and requires either an exact match or a trailing '/' directory boundary."
+        },
+        {
+          "prompt": "If an XSS payload executes inside a Tauri 2 WebView, how do capability files in 'src-tauri/capabilities/' limit the damage?",
+          "options": [
+            "Capabilities rewrite untrusted innerHTML into textContent automatically",
+            "The Rust core enforces least-privilege permissions and path scopes per window, blocking unpermitted commands and out-of-scope filesystem access",
+            "Capabilities shut down the network adapter whenever a script throws",
+            "Capabilities encrypt all JavaScript variables in memory"
+          ],
+          "correctIndex": 1,
+          "explanation": "Because capabilities are enforced on the trusted Rust side, a compromised WebView cannot invoke commands or touch directories outside its declared permissions."
+        }
+      ]
+    },
+    "tauri_window_management": {
+      "id": "tauri_window_management",
+      "title": "Window Controls, Titles & Multi-Window State",
+      "body": "<h2>Window Controls, Titles &amp; Multi-Window State</h2>\n<p>In Tauri 2, obtain the active window via <code>getCurrentWindow()</code> and call async window methods like <code>await win.setTitle(title)</code>:</p>\n<pre><code class=\"language-js\">async function updateTitle(win, title) {\n  await win.setTitle(title);\n}</code></pre>",
+      "task": "<p>Write <code>async function updateTitle(win, title)</code> that calls <code>await win.setTitle(title)</code>.</p>",
+      "hints": [
+        "Call await win.setTitle(title)."
+      ],
+      "starterCodes": {
+        "js": "async function updateTitle(win, title) {\n  \n}"
+      },
+      "solutionCodes": {
+        "js": "async function updateTitle(win, title) {\n  await win.setTitle(title);\n}"
+      },
+      "tests": [
+        {
+          "description": "Awaits win.setTitle with the requested title string",
+          "expected": {
+            "type": "string",
+            "value": "My App|Settings",
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { const seen = []; const win = { async setTitle(t) { seen.push(t); } }; await updateTitle(win, \"My App\"); await updateTitle(win, \"Settings\"); return seen.join(\"|\"); })()"
+          }
+        }
+      ],
+      "sectionId": "tauri2_desktop_bridge",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "questions": [
+        {
+          "prompt": "Why is 'await win.setTitle(title)' an async method in Tauri 2 rather than a synchronous property assignment like 'document.title = title'?",
+          "options": [
+            "Window titles must be validated against a remote server first",
+            "JavaScript prohibits synchronous methods on class instances",
+            "Native window operations travel over IPC to the Rust host process, which invokes the OS windowing API asynchronously",
+            "setTitle() waits 500 ms before updating the title bar"
+          ],
+          "correctIndex": 2,
+          "explanation": "Every native window control crosses the WebView-to-Rust IPC boundary, returning a Promise that resolves once the backend completes the OS call."
+        }
+      ]
+    },
+    "tauri_app_state_management": {
+      "id": "tauri_app_state_management",
+      "title": "Managing Rust State Across Commands",
+      "body": "<h2>Managing Rust State Across Commands</h2>\n<p>Register shared state in Tauri's builder with <code>.manage(AppState::default())</code> and inject it into commands marked with <code>#[tauri::command]</code> using <code>state: tauri::State&lt;AppState&gt;</code>.</p>\n<p>Return a <code>Result</code> and handle mutex lock errors with <code>.lock().map_err(|e| e.to_string())?</code> instead of <code>.lock().unwrap()</code> so a poisoned mutex returns a clean IPC error instead of panicking:</p>\n<pre><code class=\"language-rust\">#[tauri::command]\nfn get_count(state: tauri::State&lt;AppState&gt;) -&gt; Result&lt;usize, String&gt; {\n    let count = state.count.lock().map_err(|e| e.to_string())?;\n    Ok(*count)\n}</code></pre>",
+      "task": "<p>Write <code>rustCommandSignature</code> as a string defining a <code>#[tauri::command]</code> function that injects <code>state: tauri::State&lt;AppState&gt;</code> and locks state safely with <code>.lock().map_err(...)</code> instead of <code>.unwrap()</code>.</p>",
+      "hints": [
+        "Include #[tauri::command] and state: tauri::State<AppState> in the string.",
+        "Use .lock().map_err(|e| e.to_string()) instead of .unwrap()."
+      ],
+      "starterCodes": {
+        "js": "const rustCommandSignature = ``;"
+      },
+      "solutionCodes": {
+        "js": "const rustCommandSignature = `#[tauri::command]\nfn get_count(state: tauri::State<AppState>) -> Result<usize, String> {\n    let count = state.count.lock().map_err(|e| e.to_string())?;\n    Ok(*count)\n}`;"
+      },
+      "tests": [
+        {
+          "description": "Defines a #[tauri::command] accepting state: tauri::State<AppState>",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const s = rustCommandSignature.replace(/\\/\\*[\\s\\S]*?\\*\\/|\\/\\/.*/g, \"\"); return s.includes(\"#[tauri::command]\") && /state:\\s*tauri::State<AppState>/.test(s); })()"
+          }
+        },
+        {
+          "description": "Locks the mutex safely with .lock().map_err(...) without .unwrap()",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const s = rustCommandSignature.replace(/\\/\\*[\\s\\S]*?\\*\\/|\\/\\/.*/g, \"\"); return s.includes(\".lock()\") && s.includes(\"map_err\") && !s.includes(\".unwrap()\"); })()"
+          }
+        }
+      ],
+      "sectionId": "tauri2_desktop_bridge",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "questions": [
+        {
+          "prompt": "Spot the bug: in a Rust #[tauri::command], why should you write 'state.count.lock().map_err(|e| e.to_string())?' instead of 'state.count.lock().unwrap()'?",
+          "options": [
+            "If another thread panicked while holding the mutex, .unwrap() panics and crashes the desktop app, whereas .map_err(...)? returns a clean IPC Err to JavaScript",
+            ".unwrap() fails to compile inside any #[tauri::command] function",
+            ".map_err() releases the mutex before reading *count",
+            ".unwrap() converts usize values into floating-point numbers"
+          ],
+          "correctIndex": 0,
+          "explanation": "Handling a poisoned mutex via Result lets the IPC command reject the frontend Promise gracefully instead of terminating the entire native process."
+        },
+        {
+          "prompt": "How is shared AppState made available to multiple #[tauri::command] functions in Tauri 2?",
+          "options": [
+            "By storing it in window.localStorage and reading it from Rust",
+            "By passing the full AppState JSON from JavaScript on every invoke() call",
+            "By declaring a mutable global without synchronization",
+            "By registering it with .manage(AppState::default()) in the Tauri builder and injecting state: tauri::State<AppState> into commands"
+          ],
+          "correctIndex": 3,
+          "explanation": "Tauri's dependency injection stores managed state once in the Rust runtime and supplies thread-safe handles to any command declaring tauri::State<T>."
+        }
+      ]
+    },
+    "tauri_os_notifications_and_clipboard": {
+      "id": "tauri_os_notifications_and_clipboard",
+      "title": "Native OS Notifications & Clipboard API",
+      "body": "<h2>Native OS Notifications &amp; Clipboard API</h2>\n<p>Use <code>@tauri-apps/plugin-notification</code> (<code>sendNotification({ title, body })</code>) and <code>@tauri-apps/plugin-clipboard-manager</code> after trimming user-facing strings:</p>\n<pre><code class=\"language-js\">function buildNotification(title, body) {\n  return { title: title.trim(), body: body.trim() };\n}</code></pre>",
+      "task": "<p>Write <code>buildNotification(title, body)</code> returning <code>{ title, body }</code> after trimming both strings.</p>",
+      "hints": [
+        "Return { title: title.trim(), body: body.trim() }."
+      ],
+      "starterCodes": {
+        "js": "function buildNotification(title, body) {\n  \n}"
+      },
+      "solutionCodes": {
+        "js": "function buildNotification(title, body) {\n  return { title: title.trim(), body: body.trim() };\n}"
+      },
+      "tests": [
+        {
+          "description": "Trims notification title",
+          "expected": {
+            "type": "string",
+            "value": "Saved"
+          },
+          "properties": {
+            "code": "buildNotification(\"  Saved  \", \"Done\").title"
+          }
+        },
+        {
+          "description": "Trims both title and body fields",
+          "expected": {
+            "type": "string",
+            "value": "Saved|File updated",
+            "inverse": false
+          },
+          "properties": {
+            "code": "const n = buildNotification(\"  Saved  \", \"  File updated  \"); `${n.title}|${n.body}`"
+          }
+        }
+      ],
+      "sectionId": "tauri2_desktop_bridge",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "questions": [
+        {
+          "prompt": "In Tauri 2, after importing '@tauri-apps/plugin-notification' or '@tauri-apps/plugin-clipboard-manager' in the frontend, what else is required before those APIs succeed at runtime?",
+          "options": [
+            "Disabling Content-Security-Policy in tauri.conf.json",
+            "Registering the plugin in Rust and explicitly granting its permissions in the app's capability JSON file",
+            "Running the frontend on an unencrypted http:// origin",
+            "Calling window.alert() once to unlock native OS permissions"
+          ],
+          "correctIndex": 1,
+          "explanation": "Tauri 2 follows deny-by-default security: plugin commands are blocked until both registered on the Rust backend and allowed in src-tauri/capabilities/."
+        }
+      ]
+    },
+    "tauri_system_tray_and_menus": {
+      "id": "tauri_system_tray_and_menus",
+      "title": "System Tray Icons & Native Menus",
+      "body": "<h2>System Tray Icons &amp; Native Menus</h2>\n<p>Configure tray menus in Rust with <code>MenuBuilder</code> and <code>TrayIconBuilder</code>, or model menu item descriptors with <code>{ id, label }</code> pairs in JavaScript:</p>\n<pre><code class=\"language-js\">function createTrayMenuItems() {\n  return [\n    { id: \"show\", label: \"Show Window\" },\n    { id: \"quit\", label: \"Quit\" }\n  ];\n}</code></pre>",
+      "task": "<p>Write <code>createTrayMenuItems()</code> returning an array of menu item configs: <code>[{ id: \"show\", label: \"Show Window\" }, { id: \"quit\", label: \"Quit\" }]</code>.</p>",
+      "hints": [
+        "Return the two menu item objects in an array."
+      ],
+      "starterCodes": {
+        "js": "function createTrayMenuItems() {\n  \n}"
+      },
+      "solutionCodes": {
+        "js": "function createTrayMenuItems() {\n  return [\n    { id: \"show\", label: \"Show Window\" },\n    { id: \"quit\", label: \"Quit\" }\n  ];\n}"
+      },
+      "tests": [
+        {
+          "description": "Returns show and quit tray menu descriptors in order",
+          "expected": {
+            "type": "string",
+            "value": "show:Show Window|quit:Quit",
+            "inverse": false
+          },
+          "properties": {
+            "code": "createTrayMenuItems().map(i => `${i.id}:${i.label}`).join(\"|\")"
+          }
+        }
+      ],
+      "sectionId": "tauri2_desktop_bridge",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "questions": [
+        {
+          "prompt": "Why do tray menu item descriptors separate a stable machine 'id' (such as 'show' or 'quit') from the user-facing 'label'?",
+          "options": [
+            "Operating systems refuse to render menu labels without spaces",
+            "Tauri sorts menu items alphabetically by id at runtime",
+            "The label string is never displayed to the user",
+            "Click handlers route actions by id, so labels can be reworded or localized without breaking event matching"
+          ],
+          "correctIndex": 3,
+          "explanation": "Decoupling internal command identifiers from display text keeps menu click dispatch stable even when copy changes or translations are added."
+        }
+      ]
+    },
+    "tauri_updater_and_offline_edge_cases": {
+      "id": "tauri_updater_and_offline_edge_cases",
+      "sectionId": "tauri2_desktop_bridge",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Edge Case: Updater 404 & Offline Resilience",
+      "body": "<h2>Updater 404 &amp; Offline Resilience</h2>\n<p>Wrap <code>@tauri-apps/plugin-updater</code> calls (<code>await check()</code> and <code>await update.downloadAndInstall()</code>) in <code>try...catch</code> and detect missing release manifests (<code>404</code> or <code>not found</code>) separately from signature or network failures:</p>\n<pre><code class=\"language-js\">try {\n  const update = await check();\n  if (update) await update.downloadAndInstall();\n} catch (err) {\n  if (isMissingManifestError(err.message)) {\n    console.log(\"No release manifest published yet.\");\n  }\n}</code></pre>",
+      "task": "<p>Write <code>isMissingManifestError(message)</code> returning <code>true</code> when <code>message</code> contains <code>\"404\"</code> or <code>\"not found\"</code> (case-insensitive), and <code>false</code> otherwise.</p>",
+      "hints": [
+        "Test /404|not found/i against String(message || '')."
+      ],
+      "starterCodes": {
+        "js": "function isMissingManifestError(message) {\n  // Write code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function isMissingManifestError(message) {\n  return /404|not found/i.test(String(message || \"\"));\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Detects HTTP 404 manifest errors",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "isMissingManifestError(\"HTTP 404 Not Found\") === true"
+          }
+        },
+        {
+          "description": "Returns false for unrelated errors and empty input",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "isMissingManifestError(\"Invalid signature\") === false && isMissingManifestError(\"\") === false"
+          }
+        },
+        {
+          "description": "Detects case-insensitive 'not found' messages without a 404 code",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "isMissingManifestError(\"Release manifest not found\") === true"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why should a Tauri updater error handler distinguish a '404' / 'not found' missing release manifest from a cryptographic signature mismatch error?",
+          "options": [
+            "A missing manifest can be treated gracefully as no published update yet, whereas a signature failure signals a tampered or invalid package that must be blocked and surfaced",
+            "A 404 error means the app should bypass signature verification on the next retry",
+            "Signature mismatches happen normally whenever the user is offline",
+            "Tauri automatically installs updates whenever a 404 response is caught"
+          ],
+          "correctIndex": 0,
+          "explanation": "Handling 404 manifests quietly keeps offline or pre-release builds resilient without ever masking real integrity or signature failures."
+        }
+      ]
+    },
+    "proj_desktop_wrapper_bridge": {
+      "id": "proj_desktop_wrapper_bridge",
+      "sectionId": "tauri2_desktop_bridge",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Proj: Web-to-Desktop Bridge",
+      "body": "<h2>Web-to-Desktop Bridge</h2>\n<p>Expose clean application IPC commands (such as <code>\"minimize_window\"</code> and <code>\"close_window\"</code>, or the official <code>@tauri-apps/api/window</code> wrappers) instead of relying on private internal plugin wire strings.</p>\n<p>Make bridge actions <code>async</code> so both desktop mode and browser fallback always return a <code>Promise</code> (avoiding mixed sync/async return values):</p>\n<pre><code class=\"language-js\">const bridge = createDesktopBridge(window.__TAURI_INTERNALS__);\nawait bridge.minimize(); // invokes \"minimize_window\" on desktop, resolves false in browser\nawait bridge.close();    // invokes \"close_window\" on desktop, resolves false in browser</code></pre>",
+      "task": "<p>Write <code>createDesktopBridge(internals)</code> returning <code>{ isDesktop(), minimize(), close() }</code>. <code>isDesktop()</code> returns <code>true</code> when <code>internals</code> has an <code>invoke</code> function and <code>false</code> otherwise. Make <code>minimize()</code> and <code>close()</code> async methods that invoke <code>\"minimize_window\"</code> and <code>\"close_window\"</code> in desktop mode, or resolve to <code>false</code> in browser mode.</p>",
+      "hints": [
+        "Check Boolean(internals && typeof internals.invoke === 'function') in isDesktop().",
+        "Mark minimize() and close() as async so both browser fallback (return false) and desktop invoke() always return a Promise."
+      ],
+      "starterCodes": {
+        "js": "function createDesktopBridge(internals) {\n  // Write code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function createDesktopBridge(internals) {\n  const hasInvoke = Boolean(internals && typeof internals.invoke === \"function\");\n  return {\n    isDesktop() {\n      return hasInvoke;\n    },\n    async minimize() {\n      if (!hasInvoke) return false;\n      return await internals.invoke(\"minimize_window\");\n    },\n    async close() {\n      if (!hasInvoke) return false;\n      return await internals.invoke(\"close_window\");\n    }\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Reports isDesktop() false in browser mode",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "createDesktopBridge(null).isDesktop() === false"
+          }
+        },
+        {
+          "description": "Returns a Promise resolving to false when minimize() runs in browser mode",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(async () => { const p = createDesktopBridge(null).minimize(); return p instanceof Promise && (await p) === false; })()"
+          }
+        },
+        {
+          "description": "Reports isDesktop() true when internals provides invoke",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "createDesktopBridge({ invoke: async () => true }).isDesktop() === true"
+          }
+        },
+        {
+          "description": "Returns a Promise resolving to false when close() runs in browser mode",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { const p = createDesktopBridge(null).close(); return p instanceof Promise && (await p) === false; })()"
+          }
+        },
+        {
+          "description": "Invokes public minimize_window and close_window commands asynchronously in desktop mode",
+          "expected": {
+            "type": "string",
+            "value": "minimize_window,close_window|ok:minimize_window|ok:close_window",
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { const calls = []; const b = createDesktopBridge({ invoke: async (c) => { calls.push(c); return `ok:${c}`; } }); const p1 = b.minimize(); const p2 = b.close(); if (!(p1 instanceof Promise) || !(p2 instanceof Promise)) return \"not-promise\"; const r1 = await p1; const r2 = await p2; return `${calls.join(\",\")}|${r1}|${r2}`; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why does createDesktopBridge make minimize() and close() async methods in both desktop mode and browser fallback mode?",
+          "options": [
+            "Browser fallback mode cannot return boolean false synchronously",
+            "async methods automatically register matching Rust #[tauri::command] handlers",
+            "Returning a Promise in both environments gives callers a consistent async contract instead of mixing synchronous booleans with Promises",
+            "Tauri refuses to invoke commands from non-async wrapper objects"
+          ],
+          "correctIndex": 2,
+          "explanation": "A uniform Promise return type prevents subtle caller bugs where code expecting .then() or error handling breaks when switched between desktop and browser."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,838 @@
+{
+  "id": "dom_methods",
+  "title": "JavaScript DOM Methods In-Depth",
+  "description": "Use common JavaScript DOM methods and properties to select and update page elements.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "DOM Selection & Attributes",
+      "lessonCount": 6,
+      "lessonIds": [
+        "select_and_style_by_id",
+        "select_collections_by_class_and_tag",
+        "loop_through_and_manipulate",
+        "queryselector",
+        "queryselectorall",
+        "dataset_and_attributes"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Events & DOM Manipulation",
+      "lessonCount": 7,
+      "lessonIds": [
+        "addeventlistener",
+        "event_object_and_prevent_default",
+        "event_delegation",
+        "innerhtml",
+        "createelement_and_appendchild",
+        "classlist_toggle",
+        "proj_dom_task_board"
+      ]
+    }
+  ],
+  "lessons": {
+    "select_and_style_by_id": {
+      "id": "select_and_style_by_id",
+      "sectionId": "dom_methods",
+      "chapterIndex": 1,
+      "chapterTitle": "DOM Selection & Attributes",
+      "title": "Select & Style by ID",
+      "body": "<p>The Document Object Model (DOM) represents an HTML document as a tree of objects so JavaScript can read and update the page.</p><ul><li>Each HTML element maps to a node in the tree.</li><li><code>document</code> is the root node.</li><li>DOM methods let you read, create, and update nodes and their content.</li></ul><p>For example, this HTML:</p><pre><code class=\"language-html\">&lt;html&gt;\n\t&lt;head&gt;\n\t\t&lt;title&gt;My title&lt;/title&gt;\n\t&lt;/head&gt;\n\t&lt;body&gt;\n\t\t&lt;h1&gt;A heading&lt;/h1&gt;\n\t\t&lt;a href=\"#\"&gt;Link text&lt;/a&gt;\n\t&lt;/body&gt;\n&lt;/html&gt;</code></pre><p>Maps to this DOM tree:</p><div class=\"my-3 flex justify-center\"><svg viewBox=\"0 0 320 180\" class=\"w-full max-w-sm\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"110\" y=\"10\" width=\"100\" height=\"28\" rx=\"4\" fill=\"#DBEAFE\" stroke=\"#2563EB\"/><text x=\"160\" y=\"28\" font-family=\"monospace\" font-size=\"12\" fill=\"#1E3A8A\" font-weight=\"bold\" text-anchor=\"middle\">document</text><line x1=\"160\" y1=\"38\" x2=\"160\" y2=\"55\" stroke=\"#9CA3AF\" stroke-width=\"2\"/><rect x=\"110\" y=\"55\" width=\"100\" height=\"28\" rx=\"4\" fill=\"#FEF3C7\" stroke=\"#D97706\"/><text x=\"160\" y=\"73\" font-family=\"monospace\" font-size=\"12\" fill=\"#92400E\" font-weight=\"bold\" text-anchor=\"middle\">&lt;html&gt;</text><line x1=\"160\" y1=\"83\" x2=\"80\" y2=\"105\" stroke=\"#9CA3AF\" stroke-width=\"2\"/><line x1=\"160\" y1=\"83\" x2=\"240\" y2=\"105\" stroke=\"#9CA3AF\" stroke-width=\"2\"/><rect x=\"35\" y=\"105\" width=\"90\" height=\"28\" rx=\"4\" fill=\"#DCFCE7\" stroke=\"#16A34A\"/><text x=\"80\" y=\"123\" font-family=\"monospace\" font-size=\"12\" fill=\"#166534\" font-weight=\"bold\" text-anchor=\"middle\">&lt;head&gt;</text><rect x=\"195\" y=\"105\" width=\"90\" height=\"28\" rx=\"4\" fill=\"#DCFCE7\" stroke=\"#16A34A\"/><text x=\"240\" y=\"123\" font-family=\"monospace\" font-size=\"12\" fill=\"#166534\" font-weight=\"bold\" text-anchor=\"middle\">&lt;body&gt;</text><line x1=\"240\" y1=\"133\" x2=\"200\" y2=\"150\" stroke=\"#9CA3AF\" stroke-width=\"2\"/><line x1=\"240\" y1=\"133\" x2=\"280\" y2=\"150\" stroke=\"#9CA3AF\" stroke-width=\"2\"/><rect x=\"160\" y=\"150\" width=\"70\" height=\"24\" rx=\"3\" fill=\"#F3E8FF\" stroke=\"#9333EA\"/><text x=\"195\" y=\"166\" font-family=\"monospace\" font-size=\"11\" fill=\"#6B21A8\" text-anchor=\"middle\">&lt;h1&gt;</text><rect x=\"250\" y=\"150\" width=\"60\" height=\"24\" rx=\"3\" fill=\"#F3E8FF\" stroke=\"#9333EA\"/><text x=\"280\" y=\"166\" font-family=\"monospace\" font-size=\"11\" fill=\"#6B21A8\" text-anchor=\"middle\">&lt;p&gt;</text></svg></div>\n<p>This course covers the most common JavaScript DOM methods and properties:</p><ul><li><code>getElementById</code></li><li><code>getElementsByClassName</code></li><li><code>getElementsByTagName</code></li><li><code>querySelector</code></li><li><code>querySelectorAll</code></li><li><code>addEventListener</code></li><li><code>innerHTML</code></li><li><code>createElement</code></li><li><code>appendChild</code></li><li><code>classList.toggle(class)</code></li></ul>\n<p><code>getElementById()</code> returns the <strong>first</strong> element with a matching <code>id</code> attribute:</p><pre><code class=\"language-js\">const element = document.getElementById(\"elementId\");\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</code></pre><p>This selects the element with <code>id=\"elementId\"</code> and stores it in <code>element</code>.</p><blockquote><p><code>document</code> refers to the HTML document's DOM.</p></blockquote><p>Once you have an element, you can update it with JavaScript. The <code>textContent</code> property holds its text:</p><pre><code class=\"language-js\">const element = document.getElementById(\"elementId\");\nelement.textContent = \"some text\";</code></pre><p>After this runs, <code>#elementId</code> displays <code>some text</code>.</p>\n<p>Update inline CSS styles through the <code>style</code> property:</p>\n<pre><code class=\"language-js\">const heading = document.getElementById(\"title\");\nheading.style.color = \"navy\";</code></pre>",
+      "task": "<p>Select the element with <code>id=\"title\"</code> using <code>document.getElementById(\"title\")</code>, set its <code>textContent</code> to <code>\"DOM Ready\"</code>, and set its <code>style.color</code> to <code>\"navy\"</code>.</p>",
+      "hints": [
+        "<p>Select the element with <code>document.getElementById(\"title\")</code>.</p>",
+        "<p>Set <code>el.textContent = \"DOM Ready\";</code> and <code>el.style.color = \"navy\";</code>.</p>"
+      ],
+      "starterCodes": {
+        "html": "<h1 id=\"title\">Hello</h1>",
+        "js": "// Select #title and update textContent and style.color\n"
+      },
+      "solutionCodes": {
+        "html": "<h1 id=\"title\">Hello</h1>",
+        "js": "const titleEl = document.getElementById(\"title\");\ntitleEl.textContent = \"DOM Ready\";\ntitleEl.style.color = \"navy\";\n"
+      },
+      "tests": [
+        {
+          "description": "Updates textContent of #title",
+          "expected": {
+            "type": "string",
+            "value": "DOM Ready"
+          },
+          "properties": {
+            "code": "document.getElementById(\"title\").textContent"
+          }
+        },
+        {
+          "description": "Updates style.color of #title",
+          "expected": {
+            "type": "string",
+            "value": "navy"
+          },
+          "properties": {
+            "code": "document.getElementById(\"title\").style.color"
+          }
+        }
+      ],
+      "questions": []
+    },
+    "select_collections_by_class_and_tag": {
+      "id": "select_collections_by_class_and_tag",
+      "sectionId": "dom_methods",
+      "chapterIndex": 1,
+      "chapterTitle": "DOM Selection & Attributes",
+      "title": "Select by Class & Tag Name",
+      "body": "<p><code>getElementsByClassName()</code> returns an HTMLCollection (an array-like list) of all elements with a matching <strong>class attribute</strong>:</p><pre><code class=\"language-js\">const elements = document.getElementsByClassName(\"className\");</code></pre><p>This selects every element with class <code>className</code> and stores the collection in <code>elements</code>.</p><p>Loop over the collection to update all matching elements:</p><pre><code class=\"language-js\">for (const element of elements) {\n\telement.style.color = \"blue\";\n\tclassName.style.fontWeight = \"bolder\";\n}</code></pre>\n<p>Use <code>document.getElementsByTagName(\"tag\")</code> to select elements by tag name, access an item by index (<code>items[0]</code>), and call <code>setAttribute(name, value)</code>:</p>\n<pre><code class=\"language-js\">const items = document.getElementsByClassName(\"item\");\nitems[0].setAttribute(\"data-ready\", \"true\");\n\nconst listItems = document.getElementsByTagName(\"li\");</code></pre>",
+      "task": "<p>Use <code>document.getElementsByClassName(\"item\")</code> and <code>document.getElementsByTagName(\"li\")</code> to select elements, then set <code>data-ready=\"true\"</code> on the first <code>.item</code> element.</p>",
+      "hints": [
+        "Work in the JS tab and define or update <code>byClass</code>, <code>byTag</code>.",
+        "Confirm your function returns the expected value type and handles edge cases without mutating input data unexpectedly."
+      ],
+      "starterCodes": {
+        "html": "<ul><li class=\"item\">One</li><li class=\"item\">Two</li></ul>",
+        "js": "// Write code here\n"
+      },
+      "solutionCodes": {
+        "html": "<ul><li class=\"item\">One</li><li class=\"item\">Two</li></ul>",
+        "js": "const byClass = document.getElementsByClassName(\"item\");\nconst byTag = document.getElementsByTagName(\"li\");\nif (byClass.length > 0 && byTag.length > 0) {\n  byClass[0].setAttribute(\"data-ready\", \"true\");\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Marks first .item element with data-ready",
+          "expected": {
+            "type": "string",
+            "value": "true"
+          },
+          "properties": {
+            "code": "document.getElementsByClassName(\"item\")[0].getAttribute(\"data-ready\")"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What type does document.getElementsByClassName(\"item\") return, and what happens if you try to call .forEach() directly on it?",
+          "options": [
+            "It returns a plain Array, so .forEach() works directly.",
+            "It returns a live HTMLCollection, which does not have a .forEach() method and throws a TypeError unless iterated with a for loop or converted via Array.from().",
+            "It returns a single Element, so .forEach() iterates over its CSS classes.",
+            "It returns a Set of matching element IDs."
+          ],
+          "correctIndex": 1,
+          "explanation": "getElementsByClassName returns a live HTMLCollection rather than an Array or NodeList. Use a for...of loop, an indexed for loop, or Array.from() to iterate over it safely."
+        }
+      ]
+    },
+    "loop_through_and_manipulate": {
+      "id": "loop_through_and_manipulate",
+      "sectionId": "dom_methods",
+      "chapterIndex": 1,
+      "chapterTitle": "DOM Selection & Attributes",
+      "title": "Loop Through and Manipulate",
+      "body": "<h2>Loop Through and Manipulate Elements</h2>\n<p><code>document.querySelectorAll(selector)</code> returns a <code>NodeList</code> of all matching elements. You can iterate over it with <code>.forEach((el, index) => ...)</code> or a <code>for</code> loop:</p>\n<pre><code class=\"language-js\">const items = document.querySelectorAll(\".item\");\nitems.forEach((el, index) => {\n  el.textContent = \"Item \" + (index + 1);\n});</code></pre>",
+      "task": "<p>You are given HTML containing five paragraphs with the class <code>item</code>.</p><p><strong>Using JavaScript only</strong>, update the paragraphs so they appear as a numbered list.</p><p>Refresh the web page to see your changes.</p>",
+      "hints": [
+        "<p>Loop through the elements and prepend a counter to each element's existing text:</p><pre><code class=\"language-js\">element.textContent = counter + \". \" + element.textContent;</code></pre>"
+      ],
+      "starterCodes": {
+        "html": "<p class=\"item\">Banana</p>\n<p class=\"item\">Apple</p>\n<p class=\"item\">Pear</p>\n<p class=\"item\">Water</p>\n<p class=\"item\">Milk</p>",
+        "css": "",
+        "js": "// Write your JavaScript here\n"
+      },
+      "solutionCodes": {
+        "html": "<p class=\"item\">Banana</p>\n<p class=\"item\">Apple</p>\n<p class=\"item\">Pear</p>\n<p class=\"item\">Water</p>\n<p class=\"item\">Milk</p>",
+        "css": "",
+        "js": "const items = document.querySelectorAll(\".item\");\nitems.forEach((item, index) => {\n  item.textContent = `${index + 1}. ${item.textContent}`;\n});"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "1. Banana",
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//p[1]"
+          },
+          "description": "Displays \"1. Banana\" inside <p> #1"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2. Apple",
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//p[2]"
+          },
+          "description": "Displays \"2. Apple\" inside <p> #2"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "3. Pear",
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//p[3]"
+          },
+          "description": "Displays \"3. Pear\" inside <p> #3"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "4. Water",
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//p[4]"
+          },
+          "description": "Displays \"4. Water\" inside <p> #4"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "5. Milk",
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//p[5]"
+          },
+          "description": "Displays \"5. Milk\" inside <p> #5"
+        }
+      ],
+      "questions": []
+    },
+    "queryselector": {
+      "id": "queryselector",
+      "sectionId": "dom_methods",
+      "chapterIndex": 1,
+      "chapterTitle": "DOM Selection & Attributes",
+      "title": "querySelector",
+      "body": "<p><code>querySelector()</code> returns the first element that matches a <strong>CSS selector</strong>:</p><pre><code class=\"language-js\">const button = document.querySelector(\"#btn\");</code></pre><p>This selects the <code>button</code> element with <code>id=\"btn\"</code>.</p>\n<p>Use camelCase CSS property names on <code>element.style</code>, such as <code>style.backgroundColor</code> and <code>style.color</code>:</p>\n<pre><code class=\"language-js\">const btn = document.querySelector(\"button\");\nbtn.style.backgroundColor = \"blue\";\nbtn.style.color = \"white\";</code></pre>",
+      "task": "<p>You are given HTML containing a button.</p><p><strong>Using JavaScript only</strong>:</p><ol><li>Select the button with <code>querySelector</code>.</li><li>Set <code>style.backgroundColor</code> to <code>\"red\"</code>.</li><li>Set <code>style.color</code> to <code>\"white\"</code>.</li></ol>",
+      "hints": [
+        "Work in the JS tab and define or update <code>btn</code>.",
+        "Confirm your function returns the expected value type and handles edge cases without mutating input data unexpectedly."
+      ],
+      "starterCodes": {
+        "html": "<button>Click Me</button>",
+        "css": "",
+        "js": "// Write your JavaScript here\n"
+      },
+      "solutionCodes": {
+        "html": "<button>Click Me</button>",
+        "css": "",
+        "js": "const btn = document.querySelector(\"button\");\nbtn.style.backgroundColor = \"red\";\nbtn.style.color = \"white\";"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "button"
+          },
+          "description": "Sets style to rgb(255, 0, 0) on <button>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "button"
+          },
+          "description": "Sets style to rgb(255, 255, 255) on <button>"
+        }
+      ],
+      "questions": []
+    },
+    "queryselectorall": {
+      "id": "queryselectorall",
+      "sectionId": "dom_methods",
+      "chapterIndex": 1,
+      "chapterTitle": "DOM Selection & Attributes",
+      "title": "querySelectorAll",
+      "body": "<p><code>querySelectorAll()</code> returns a NodeList of all elements that match a <strong>CSS selector</strong>:</p><pre><code class=\"language-js\">const elements = document.querySelectorAll(\".other\");</code></pre><p>This selects every element with class <code>other</code>.</p>\n<p>Iterate over the returned <code>NodeList</code> with <code>.forEach()</code> to style every matched element:</p>\n<pre><code class=\"language-js\">document.querySelectorAll(\"span\").forEach((el) => {\n  el.style.backgroundColor = \"lightyellow\";\n  el.style.border = \"1px solid orange\";\n});</code></pre>",
+      "task": "<p>You are given HTML containing two spans.</p><p><strong>Using JavaScript only</strong>, select them with <code>querySelectorAll</code> and update their styles:</p><ol><li><code>backgroundColor</code> to <code>\"pink\"</code></li><li><code>border</code> to <code>\"1px solid red\"</code></li></ol>",
+      "hints": [
+        "Work in the JS tab and define or update <code>spans</code>.",
+        "Confirm your function returns the expected value type and handles edge cases without mutating input data unexpectedly."
+      ],
+      "starterCodes": {
+        "html": "<span>First</span>\n<span>Second</span>",
+        "css": "",
+        "js": "// Write your JavaScript here\n"
+      },
+      "solutionCodes": {
+        "html": "<span>First</span>\n<span>Second</span>",
+        "css": "",
+        "js": "const spans = document.querySelectorAll(\"span\");\nspans.forEach((span) => {\n  span.style.backgroundColor = \"pink\";\n  span.style.border = \"1px solid red\";\n});"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 192, 203)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "span"
+          },
+          "description": "Sets style to rgb(255, 192, 203) on <span>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1px solid rgb(255, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "span"
+          },
+          "description": "Sets style to 1px solid rgb(255, 0, 0) on <span>"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "How does document.querySelectorAll(\"span\") differ from document.querySelector(\"span\")?",
+          "options": [
+            "querySelectorAll only accepts tag names, while querySelector accepts CSS selectors.",
+            "querySelectorAll returns a live HTMLCollection, while querySelector returns an Array.",
+            "querySelectorAll returns a static NodeList of every matching element (supporting .forEach()), while querySelector returns only the first matching element or null.",
+            "querySelectorAll returns null when no elements match."
+          ],
+          "correctIndex": 2,
+          "explanation": "querySelector returns the first match (or null), while querySelectorAll returns a static NodeList (empty if no matches) that provides a built-in .forEach() method."
+        }
+      ]
+    },
+    "dataset_and_attributes": {
+      "id": "dataset_and_attributes",
+      "sectionId": "dom_methods",
+      "chapterIndex": 1,
+      "chapterTitle": "DOM Selection & Attributes",
+      "title": "Attributes & element.dataset",
+      "body": "<h2>Attributes &amp; <code>element.dataset</code></h2>\n<p>Use <code>getAttribute(\"attr\")</code> and <code>setAttribute(\"attr\", \"value\")</code> for standard HTML attributes, and <code>element.dataset</code> to read or write <code>data-*</code> attributes (for example, <code>data-state</code> maps to <code>dataset.state</code>):</p>\n<pre><code class=\"language-js\">const card = document.querySelector(\".card\");\ncard.dataset.state = \"loaded\";\nconsole.log(card.getAttribute(\"data-state\")); // \"loaded\"</code></pre>",
+      "task": "<p>Select <code>#card</code>, set <code>card.dataset.state</code> to <code>\"loaded\"</code>.</p>",
+      "hints": [
+        "Access card.dataset.state = \"loaded\"."
+      ],
+      "starterCodes": {
+        "html": "<div id=\"card\" data-id=\"42\">Card</div>",
+        "js": "// Write code here\n"
+      },
+      "solutionCodes": {
+        "html": "<div id=\"card\" data-id=\"42\">Card</div>",
+        "js": "const card = document.getElementById(\"card\");\ncard.dataset.state = \"loaded\";\n"
+      },
+      "tests": [
+        {
+          "description": "Sets data-state on #card via dataset",
+          "expected": {
+            "type": "string",
+            "value": "loaded"
+          },
+          "properties": {
+            "code": "document.getElementById(\"card\").dataset.state"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "If an element has <div id=\"card\" data-course-id=\"42\"></div>, how do you read \"42\" using element.dataset?",
+          "options": [
+            "card.dataset[\"data-course-id\"]",
+            "card.dataset.course-id",
+            "card.dataset.get(\"course-id\")",
+            "card.dataset.courseId"
+          ],
+          "correctIndex": 3,
+          "explanation": "The dataset API strips the data- prefix and converts kebab-case attribute names into camelCase property names, so data-course-id maps to dataset.courseId."
+        }
+      ]
+    },
+    "addeventlistener": {
+      "id": "addeventlistener",
+      "sectionId": "dom_methods",
+      "chapterIndex": 2,
+      "chapterTitle": "Events & DOM Manipulation",
+      "title": "addEventListener",
+      "body": "<p><code>addEventListener()</code> attaches an event handler to an element so your code runs on user actions like <strong>clicks, mouseovers, or form submissions</strong>:</p><pre><code class=\"language-js\">element.addEventListener(\"actionType\", functionToExecute);</code></pre><p>For example:</p><pre><code class=\"language-js\">function onClick() {\n\talert(\"Hello!\");\n}\n\nconst button = document.querySelector(\"#btn\");\nbutton.addEventListener(\"click\", onClick);</code></pre><p>When the user clicks the button, <code>onClick</code> runs.</p><p>You can also pass an arrow function directly:</p><pre><code class=\"language-js\">const button = document.querySelector(\"#btn\");\nbutton.addEventListener(\"click\", () =&gt; {\n\talert(\"Hello!\");\n});</code></pre>",
+      "task": "<p>You are given HTML containing a button and a paragraph with ID <code>message</code>.</p><p><strong>Using JavaScript only</strong>, change the paragraph's text to <code>\"Button Clicked!\"</code> when the button is clicked.</p>",
+      "hints": [
+        "Work in the JS tab and define or update <code>button</code>, <code>message</code>.",
+        "Attach the required event listeners to the interactive elements and confirm the DOM state updates immediately after each user action."
+      ],
+      "starterCodes": {
+        "html": "<button>Click Me</button>\n<p id=\"message\">Not Clicked Yet !!</p>",
+        "css": "",
+        "js": "// Write your JavaScript here\n"
+      },
+      "solutionCodes": {
+        "html": "<button>Click Me</button>\n<p id=\"message\">Not Clicked Yet !!</p>",
+        "css": "",
+        "js": "const button = document.querySelector(\"button\");\nconst message = document.getElementById(\"message\");\nbutton.addEventListener(\"click\", () => {\n  message.textContent = \"Button Clicked!\";\n});"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Not Clicked Yet !!",
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "text",
+            "byValue": "message"
+          },
+          "description": "Displays \"Not Clicked Yet !!\" inside #message"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "click",
+            "by": "tag",
+            "type": "action",
+            "byValue": "button"
+          },
+          "description": "Clicks <button> to trigger interaction"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Button Clicked!",
+            "inverse": false
+          },
+          "properties": {
+            "action": "click",
+            "by": "id",
+            "type": "text",
+            "byValue": "message"
+          },
+          "description": "Displays \"Button Clicked!\" inside #message"
+        }
+      ],
+      "questions": []
+    },
+    "event_object_and_prevent_default": {
+      "id": "event_object_and_prevent_default",
+      "sectionId": "dom_methods",
+      "chapterIndex": 2,
+      "chapterTitle": "Events & DOM Manipulation",
+      "title": "Event Object & preventDefault()",
+      "body": "<h2>Event Object &amp; <code>preventDefault()</code></h2>\n<p>Event listeners receive an <code>event</code> object (<code>e</code>) describing the event. Call <code>e.preventDefault()</code> inside a <code>submit</code> listener to stop the browser from reloading the page:</p>\n<pre><code class=\"language-js\">form.addEventListener(\"submit\", (e) => {\n  e.preventDefault();\n  status.textContent = \"Submitted!\";\n});</code></pre>",
+      "task": "<p>Attach a <code>submit</code> listener to <code>#signup</code> that calls <code>e.preventDefault()</code> and sets <code>#status.textContent</code> to <code>\"Submitted\"</code>.</p>",
+      "hints": [
+        "Call e.preventDefault() inside the submit listener."
+      ],
+      "starterCodes": {
+        "html": "<form id=\"signup\"><button type=\"submit\">Go</button></form><p id=\"status\"></p>",
+        "js": "// Write code here\n"
+      },
+      "solutionCodes": {
+        "html": "<form id=\"signup\"><button type=\"submit\">Go</button></form><p id=\"status\"></p>",
+        "js": "document.getElementById(\"signup\").addEventListener(\"submit\", (e) => {\n  e.preventDefault();\n  document.getElementById(\"status\").textContent = \"Submitted\";\n});\n"
+      },
+      "tests": [
+        {
+          "description": "Attaches submit handler and updates #status",
+          "expected": {
+            "type": "string",
+            "value": "Submitted"
+          },
+          "properties": {
+            "code": "(() => { document.getElementById(\"signup\").dispatchEvent(new Event(\"submit\", { cancelable: true })); return document.getElementById(\"status\").textContent; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What happens when a user submits a <form id=\"signup\"> if your submit listener does NOT call e.preventDefault()?",
+          "options": [
+            "The browser performs its default form submission and reloads or navigates the page, wiping transient DOM updates.",
+            "The submit event listener never executes.",
+            "The button becomes permanently disabled.",
+            "JavaScript throws an Uncaught EventError."
+          ],
+          "correctIndex": 0,
+          "explanation": "Forms natively submit and trigger a page navigation or reload. Calling e.preventDefault() cancels that browser default so your JavaScript can handle the submission in-page."
+        }
+      ]
+    },
+    "event_delegation": {
+      "id": "event_delegation",
+      "sectionId": "dom_methods",
+      "chapterIndex": 2,
+      "chapterTitle": "Events & DOM Manipulation",
+      "title": "Event Bubbling & Delegation",
+      "body": "<h2>Event Bubbling &amp; Delegation</h2>\n<p>Events bubble up from child elements to their ancestors. Instead of attaching a listener to every child button, attach one listener to the parent container and use <code>e.target.closest(\"button\")</code> to find the clicked button:</p>\n<pre><code class=\"language-js\">menu.addEventListener(\"click\", (e) => {\n  const btn = e.target.closest(\"button\");\n  if (!btn) return;\n  picked.textContent = btn.textContent;\n});</code></pre>",
+      "task": "<p>Add a click listener on <code>#menu</code> that checks <code>e.target.closest(\"button\")</code> and sets <code>#picked.textContent</code> to that button text.</p>",
+      "hints": [
+        "Check const btn = e.target.closest(\"button\"); if (btn) ..."
+      ],
+      "starterCodes": {
+        "html": "<div id=\"menu\"><button>Home</button><button>Docs</button></div><p id=\"picked\"></p>",
+        "js": "// Write code here\n"
+      },
+      "solutionCodes": {
+        "html": "<div id=\"menu\"><button>Home</button><button>Docs</button></div><p id=\"picked\"></p>",
+        "js": "document.getElementById(\"menu\").addEventListener(\"click\", (e) => {\n  const btn = e.target.closest(\"button\");\n  if (btn) {\n    document.getElementById(\"picked\").textContent = btn.textContent;\n  }\n});\n"
+      },
+      "tests": [
+        {
+          "description": "Handles delegated button click inside #menu",
+          "expected": {
+            "type": "string",
+            "value": "Docs"
+          },
+          "properties": {
+            "code": "(() => { document.querySelectorAll(\"#menu button\")[1].click(); return document.getElementById(\"picked\").textContent; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "A click listener is attached to #menu: menu.addEventListener(\"click\", (e) => { const btn = e.target.closest(\"button\"); if (!btn) return; ... }). Why use e.target.closest(\"button\") instead of checking e.target.tagName === \"BUTTON\"?",
+          "options": [
+            "e.target is always the parent #menu element during bubbling.",
+            "If a button contains a nested <span> or icon and the user clicks that child, e.target is the inner element, while closest(\"button\") still finds the enclosing button.",
+            "tagName is deprecated in modern browsers.",
+            "closest(\"button\") prevents the click event from firing on disabled buttons."
+          ],
+          "correctIndex": 1,
+          "explanation": "Event delegation receives the deepest clicked node as e.target. Calling e.target.closest(\"button\") handles clicks both directly on the button and on any nested icon or text span inside it."
+        }
+      ]
+    },
+    "innerhtml": {
+      "id": "innerhtml",
+      "sectionId": "dom_methods",
+      "chapterIndex": 2,
+      "chapterTitle": "Events & DOM Manipulation",
+      "title": "innerHTML",
+      "body": "<p><code>innerHTML</code> gets or sets the complete <strong>HTML content</strong> (including child elements) inside an element:</p><pre><code class=\"language-js\">element.innerHTML = \"&lt;b&gt;Example Text !!&lt;/b&gt;\";</code></pre>\n<p>Unlike <code>textContent</code> (which treats everything as plain text), <code>innerHTML</code> parses HTML tags inside the string.</p>",
+      "task": "<p>You are given HTML containing a div with ID <code>content</code>.</p><p><strong>Using JavaScript only</strong>, update the div's content:</p><ol><li>Select the div with <code>getElementById</code>.</li><li>Set its <code>innerHTML</code> to <code>\"&lt;b&gt;Updated Content&lt;/b&gt;\"</code>.</li></ol>",
+      "hints": [
+        "<p>Set the HTML content:</p><pre><code class=\"language-js\">contentDiv.innerHTML = \"&lt;b&gt;Updated Content&lt;/b&gt;\";</code></pre><p>Here <code>contentDiv</code> is the selected div element.</p>"
+      ],
+      "starterCodes": {
+        "html": "<div id=\"content\">Original Content</div>",
+        "css": "",
+        "js": "// Write your JavaScript here\n"
+      },
+      "solutionCodes": {
+        "html": "<div id=\"content\">Original Content</div>",
+        "css": "",
+        "js": "const content = document.getElementById(\"content\");\ncontent.innerHTML = \"<b>Updated Content</b>\";"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Updated Content",
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "text",
+            "byValue": "content"
+          },
+          "description": "Displays \"Updated Content\" inside #content"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "b"
+          },
+          "description": "Renders <b>"
+        }
+      ],
+      "questions": []
+    },
+    "createelement_and_appendchild": {
+      "id": "createelement_and_appendchild",
+      "sectionId": "dom_methods",
+      "chapterIndex": 2,
+      "chapterTitle": "Events & DOM Manipulation",
+      "title": "createElement and appendChild",
+      "body": "<p><code>createElement()</code> creates a new HTML element for the <strong>specified tag name</strong> (such as <code>div</code>, <code>p</code>, or <code>span</code>):</p><pre><code class=\"language-js\">const newElement = document.createElement(\"p\");</code></pre><p><code>appendChild()</code> inserts a <strong>child element</strong> as the last child of a parent element:</p><pre><code class=\"language-js\">const childElement = document.createElement(\"p\");\nchildElement.textContent = \"This is a new child element.\";\nparentElement.appendChild(childElement);</code></pre><p>This creates a new <code>p</code> element and appends it inside <code>parentElement</code>.</p>",
+      "task": "<p>You are given HTML containing an unordered list with ID <code>myList</code>.</p><p><strong>Using JavaScript only</strong>, create a new list item with the text <code>\"Dog\"</code> and append it to the list.</p>",
+      "hints": [
+        "<p>Create a list item and set its text:</p><pre><code class=\"language-js\">const newItem = document.createElement(\"li\");\nnewItem.textContent = \"Dog\";</code></pre>"
+      ],
+      "starterCodes": {
+        "html": "<ul id=\"myList\">\n  <li>Cat</li>\n  <li>Bird</li>\n  <li>Fish</li>\n  <li>Rabbit</li>\n</ul>",
+        "css": "",
+        "js": "// Write your JavaScript here\n"
+      },
+      "solutionCodes": {
+        "html": "<ul id=\"myList\">\n  <li>Cat</li>\n  <li>Bird</li>\n  <li>Fish</li>\n  <li>Rabbit</li>\n</ul>",
+        "css": "",
+        "js": "const list = document.getElementById(\"myList\");\nconst li = document.createElement(\"li\");\nli.textContent = \"Dog\";\nlist.appendChild(li);"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//ul/li[5]"
+          },
+          "description": "Renders li[5]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Dog",
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//ul/li[5]"
+          },
+          "description": "Displays \"Dog\" inside li[5]"
+        }
+      ],
+      "questions": []
+    },
+    "classlist_toggle": {
+      "id": "classlist_toggle",
+      "sectionId": "dom_methods",
+      "chapterIndex": 2,
+      "chapterTitle": "Events & DOM Manipulation",
+      "title": "classList toggle",
+      "body": "<p><code>classList.toggle(class)</code> adds a class if it is missing and removes it if it is already present:</p><pre><code class=\"language-js\">const element = document.getElementById(\"container\");\nelement.classList.toggle(\"fluid-container\");</code></pre><p>This toggles the <code>fluid-container</code> class on the element with ID <code>container</code>.</p>",
+      "task": "<p>You are given HTML and CSS containing a toggle button and a div with an ID and styles.</p><p><strong>Using JavaScript only</strong>, toggle the <code>dark-mode</code> class on the content element when the button is clicked.</p>",
+      "hints": [
+        "<p>Example structure:</p><pre><code class=\"language-js\">button.addEventListener(\"click\", () =&gt; {\n  content.classList.toggle(\"dark-mode\");\n});</code></pre>"
+      ],
+      "starterCodes": {
+        "html": "<button id=\"toggleButton\">Toggle Dark Mode</button>\n<div id=\"content\">Hello World</div>",
+        "css": "#content {\n  background-color: rgba(0, 0, 0, 0);\n  color: rgb(0, 0, 0);\n}\n#content.dark-mode {\n  background-color: rgb(0, 0, 0);\n  color: rgb(255, 255, 255);\n}",
+        "js": "// Write your JavaScript here\n"
+      },
+      "solutionCodes": {
+        "html": "<button id=\"toggleButton\">Toggle Dark Mode</button>\n<div id=\"content\">Hello World</div>",
+        "css": "#content {\n  background-color: rgba(0, 0, 0, 0);\n  color: rgb(0, 0, 0);\n}\n#content.dark-mode {\n  background-color: rgb(0, 0, 0);\n  color: rgb(255, 255, 255);\n}",
+        "js": "const toggleButton = document.getElementById(\"toggleButton\");\nconst content = document.getElementById(\"content\");\ntoggleButton.addEventListener(\"click\", () => {\n  content.classList.toggle(\"dark-mode\");\n});"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "content"
+          },
+          "description": "Sets style to rgba(0, 0, 0, 0) on #content"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "content"
+          },
+          "description": "Sets style to rgb(0, 0, 0) on #content"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "click",
+            "by": "id",
+            "type": "action",
+            "byValue": "toggleButton",
+            "attr": "color"
+          },
+          "description": "Clicks #toggleButton to trigger interaction"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "action": "click",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "content",
+            "attr": "background-color"
+          },
+          "description": "Sets style to rgb(0, 0, 0) on #content"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "action": "click",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "content",
+            "attr": "color"
+          },
+          "description": "Sets style to rgb(255, 255, 255) on #content"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "",
+            "by": "id",
+            "type": "action",
+            "byValue": "toggleButton",
+            "action": "click"
+          },
+          "description": "Clicks #toggleButton to trigger interaction"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "content",
+            "action": "click"
+          },
+          "description": "Sets style to rgba(0, 0, 0, 0) on #content"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "content",
+            "action": "click"
+          },
+          "description": "Sets style to rgb(0, 0, 0) on #content"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why is element.classList.toggle(\"dark-mode\") safer than writing element.className = \"dark-mode\" when toggling a theme?",
+          "options": [
+            "className is read-only and cannot be assigned in JavaScript.",
+            "classList.toggle works even when element is null.",
+            "Assigning className overwrites and erases all other classes on the element, whereas classList.toggle only adds or removes dark-mode.",
+            "className only accepts uppercase class names."
+          ],
+          "correctIndex": 2,
+          "explanation": "Replacing element.className wipes out any existing layout or component classes. classList.toggle modifies only the targeted class token while preserving all others."
+        }
+      ]
+    },
+    "proj_dom_task_board": {
+      "id": "proj_dom_task_board",
+      "sectionId": "dom_methods",
+      "chapterIndex": 2,
+      "chapterTitle": "Events & DOM Manipulation",
+      "title": "Proj: Interactive DOM Task Board",
+      "body": "<p>Build a working task board using <code>createElement</code>, <code>appendChild</code>, <code>classList.toggle</code>, and delegated events.</p>\n<pre><code class=\"language-js\">const button = document.querySelector(\"#action-btn\");\nbutton?.addEventListener(\"click\", () =&gt; {\n  button.classList.toggle(\"active\");\n});</code></pre>",
+      "task": "<p>Wire <code>#add-btn</code> to append a new <code>&lt;li class=\"task\"&gt;</code> with <code>#task-input.value</code> into <code>#task-list</code>, and use event delegation on <code>#task-list</code> to toggle the <code>done</code> class when a task is clicked.</p>",
+      "hints": [
+        "Create an li, set className = \"task\", append it, and delegate click with e.target.closest(\".task\")."
+      ],
+      "starterCodes": {
+        "html": "<input id=\"task-input\" value=\"Write tests\" /><button id=\"add-btn\">Add</button><ul id=\"task-list\"></ul>",
+        "js": "// Write code here\n"
+      },
+      "solutionCodes": {
+        "html": "<input id=\"task-input\" value=\"Write tests\" /><button id=\"add-btn\">Add</button><ul id=\"task-list\"></ul>",
+        "js": "const input = document.getElementById(\"task-input\");\nconst list = document.getElementById(\"task-list\");\ndocument.getElementById(\"add-btn\").addEventListener(\"click\", () => {\n  const text = input.value.trim();\n  if (!text) return;\n  const li = document.createElement(\"li\");\n  li.className = \"task\";\n  li.textContent = text;\n  list.appendChild(li);\n});\nlist.addEventListener(\"click\", (e) => {\n  const item = e.target.closest(\".task\");\n  if (item) item.classList.toggle(\"done\");\n});\n"
+      },
+      "tests": [
+        {
+          "description": "Adds a .task item when #add-btn is clicked",
+          "expected": {
+            "type": "number",
+            "value": 1
+          },
+          "properties": {
+            "code": "(() => { document.getElementById(\"add-btn\").click(); return document.querySelectorAll(\"#task-list .task\").length; })()"
+          }
+        },
+        {
+          "description": "Toggles done class on clicked task",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { const item = document.querySelector(\"#task-list .task\"); item.click(); return item.classList.contains(\"done\"); })()"
+          }
+        }
+      ],
+      "questions": []
+    }
+  }
+}

@@ -1,0 +1,41 @@
+id: com.weblove.studio
+runtime: org.gnome.Platform
+runtime-version: '50'
+sdk: org.gnome.Sdk
+command: weblove
+finish-args:
+  - --share=ipc
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --device=dri
+  - --share=network
+  - --socket=pulseaudio
+  - --filesystem=xdg-run/pipewire-0
+  - --talk-name=org.freedesktop.Flatpak
+
+modules:
+  - name: weblove
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 weblove /app/bin/weblove
+      - install -Dm644 com.weblove.studio.desktop /app/share/applications/com.weblove.studio.desktop
+      - install -Dm644 com.weblove.studio.metainfo.xml /app/share/metainfo/com.weblove.studio.metainfo.xml
+      - install -Dm644 icon-32.png /app/share/icons/hicolor/32x32/apps/com.weblove.studio.png
+      - install -Dm644 icon-128.png /app/share/icons/hicolor/128x128/apps/com.weblove.studio.png
+      - install -Dm644 icon-256.png /app/share/icons/hicolor/256x256/apps/com.weblove.studio.png
+    sources:
+      - type: file
+        path: ../src-tauri/target/release/weblove
+      - type: file
+        path: com.weblove.studio.desktop
+      - type: file
+        path: com.weblove.studio.metainfo.xml
+      - type: file
+        path: ../src-tauri/icons/32x32.png
+        dest-filename: icon-32.png
+      - type: file
+        path: ../src-tauri/icons/128x128.png
+        dest-filename: icon-128.png
+      - type: file
+        path: ../src-tauri/icons/128x128@2x.png
+        dest-filename: icon-256.png

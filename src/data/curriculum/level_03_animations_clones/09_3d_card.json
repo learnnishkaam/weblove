@@ -1,0 +1,2459 @@
+{
+  "id": "card_3d",
+  "title": "Project: 3D Perspective Card",
+  "description": "Build a 3D card design with HTML and CSS.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 2",
+      "lessonCount": 8,
+      "lessonIds": [
+        "title_and_outers",
+        "div_sections",
+        "spans",
+        "content",
+        "bottom__i",
+        "bottom__ii",
+        "add_svgs",
+        "view_more_option"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 3",
+      "lessonCount": 9,
+      "lessonIds": [
+        "universal_tag",
+        "body_",
+        "class_parent",
+        "class_card",
+        "class_glass",
+        "class_content",
+        "headline_title",
+        "class_text",
+        "class_bottom"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 4",
+      "lessonCount": 6,
+      "lessonIds": [
+        "class_viewmore",
+        "class_viewmorebutton",
+        "class_svg",
+        "socialbuttonscontainer",
+        "class_socialbutton",
+        "class_logo"
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Chapter 5",
+      "lessonCount": 7,
+      "lessonIds": [
+        "class_circle",
+        "class_circle1",
+        "class_circle2",
+        "class_circle3",
+        "class_circle4",
+        "hovering_effect__i",
+        "hovering_effect__ii"
+      ]
+    }
+  ],
+  "lessons": {
+    "title_and_outers": {
+      "id": "title_and_outers",
+      "sectionId": "card_3d",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Title and Outers",
+      "body": "<p>Build a 3D card with hover animations.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<ol><li>Create a <code>title</code> tag in the <code>head</code> with <code>3D card</code> or any text you prefer.</li><li>In the <code>body</code> tag, create a <code>div</code> with the class <code>parent</code>.</li><li>Inside <code>parent</code>, create another <code>div</code> with the class <code>card</code>.</li></ol>\n<p>Also link <code>styles.css</code> in <code>&lt;head&gt;</code> using <code>&lt;link rel=\"stylesheet\" href=\"styles.css\" /&gt;</code>.</p>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;link&gt;</code>.",
+        "Verify every required HTML attribute (<code>class</code>) matches the exact values in the task."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>3D Card</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"parent\">\n    <div class=\"card\"></div>\n  </div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "parent",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "div"
+          },
+          "description": "Sets class=\"parent\" on <div>"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "class",
+            "type": "exist",
+            "byValue": "card"
+          },
+          "description": "Renders .card"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "tag",
+            "type": "exist",
+            "byValue": "title"
+          },
+          "description": "Renders <title>"
+        }
+      ],
+      "questions": []
+    },
+    "div_sections": {
+      "id": "div_sections",
+      "sectionId": "card_3d",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Div Sections",
+      "body": "<h1>Div Sections</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<p>Inside <code>card</code>, create four <code>div</code> elements:</p><ol><li>Give the first the class <code>logo</code>.</li><li>Give the second the class <code>glass</code>.</li><li>Give the third the class <code>content</code>.</li><li>Give the fourth the class <code>bottom</code>.</li></ol>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;link&gt;</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>3D Card</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"parent\">\n    <div class=\"card\">\n      <div class=\"logo\"></div>\n      <div class=\"glass\"></div>\n      <div class=\"content\"></div>\n      <div class=\"bottom\"></div>\n    </div>\n  </div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "class",
+            "type": "exist",
+            "byValue": "logo"
+          },
+          "description": "Renders .logo"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "class",
+            "type": "exist",
+            "byValue": "glass"
+          },
+          "description": "Renders .glass"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "class",
+            "type": "exist",
+            "byValue": "content"
+          },
+          "description": "Renders .content"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "class",
+            "type": "exist",
+            "byValue": "bottom"
+          },
+          "description": "Renders .bottom"
+        }
+      ],
+      "questions": []
+    },
+    "spans": {
+      "id": "spans",
+      "sectionId": "card_3d",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Spans",
+      "body": "<h1>Spans</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<p>Inside <code>logo</code>, create four <code>span</code> elements:</p><ol><li>Give the first the classes <code>circle circle1</code>.</li><li>Give the second the classes <code>circle circle2</code>.</li><li>Give the third the classes <code>circle circle3</code>.</li><li>Give the fourth the classes <code>circle circle4</code>.</li></ol>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;link&gt;</code>.",
+        "Verify every required HTML attribute (<code>class</code>) matches the exact values in the task."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>3D Card</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"parent\">\n    <div class=\"card\">\n      <div class=\"logo\">\n        <span class=\"circle circle1\"></span>\n        <span class=\"circle circle2\"></span>\n        <span class=\"circle circle3\"></span>\n        <span class=\"circle circle4\"></span>\n      </div>\n      <div class=\"glass\"></div>\n      <div class=\"content\"></div>\n      <div class=\"bottom\"></div>\n    </div>\n  </div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "circle circle1",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div/div/div[1]/span[1]"
+          },
+          "description": "Sets class=\"circle circle1\" on span[1]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "circle circle2",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div/div/div[1]/span[2]"
+          },
+          "description": "Sets class=\"circle circle2\" on span[2]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "circle circle3",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div/div/div[1]/span[3]"
+          },
+          "description": "Sets class=\"circle circle3\" on span[3]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "circle circle4",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div/div/div[1]/span[4]"
+          },
+          "description": "Sets class=\"circle circle4\" on span[4]"
+        }
+      ],
+      "questions": []
+    },
+    "content": {
+      "id": "content",
+      "sectionId": "card_3d",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Content",
+      "body": "<h1>Content</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<p>Below <code>glass</code>, inside <code>content</code>:</p><ol><li>Create a <code>span</code> with the class <code>title</code> and add text of your choice.</li><li>Below <code>title</code>, create another <code>span</code> with the class <code>text</code> and add text of your choice.</li></ol>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;link&gt;</code>.",
+        "Verify every required HTML attribute (<code>class</code>) matches the exact values in the task."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>3D Card</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"parent\">\n    <div class=\"card\">\n      <div class=\"logo\">\n        <span class=\"circle circle1\"></span>\n        <span class=\"circle circle2\"></span>\n        <span class=\"circle circle3\"></span>\n        <span class=\"circle circle4\"></span>\n      </div>\n      <div class=\"glass\"></div>\n      <div class=\"content\">\n        <span class=\"title\">3D Card</span>\n        <span class=\"text\">Create amazing UI with CSS 3D transforms.</span>\n      </div>\n      <div class=\"bottom\"></div>\n    </div>\n  </div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "title",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div/div/div[3]/span[1]"
+          },
+          "description": "Sets class=\"title\" on span[1]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "text",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div/div/div[3]/span[2]"
+          },
+          "description": "Sets class=\"text\" on span[2]"
+        }
+      ],
+      "questions": []
+    },
+    "bottom__i": {
+      "id": "bottom__i",
+      "sectionId": "card_3d",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Bottom - I",
+      "body": "<h1>Bottom - I</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<p>Inside <code>bottom</code>, create two <code>div</code> elements:</p><ol><li>Give the first the class <code>social-buttons-container</code>.</li><li>Give the second the class <code>view-more</code>.</li></ol>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;link&gt;</code>.",
+        "Verify every required HTML attribute (<code>class</code>) matches the exact values in the task."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>3D Card</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"parent\">\n    <div class=\"card\">\n      <div class=\"logo\">\n        <span class=\"circle circle1\"></span>\n        <span class=\"circle circle2\"></span>\n        <span class=\"circle circle3\"></span>\n        <span class=\"circle circle4\"></span>\n      </div>\n      <div class=\"glass\"></div>\n      <div class=\"content\">\n        <span class=\"title\">3D Card</span>\n        <span class=\"text\">Create amazing UI with CSS 3D transforms.</span>\n      </div>\n      <div class=\"bottom\">\n        <div class=\"social-buttons-container\"></div>\n        <div class=\"view-more\"></div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "social-buttons-container",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div/div/div[4]/div[1]"
+          },
+          "description": "Sets class=\"social-buttons-container\" on div[1]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "view-more",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div/div/div[4]/div[2]"
+          },
+          "description": "Sets class=\"view-more\" on div[2]"
+        }
+      ],
+      "questions": []
+    },
+    "bottom__ii": {
+      "id": "bottom__ii",
+      "sectionId": "card_3d",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Bottom - II",
+      "body": "<h1>Bottom - II</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<p>Inside <code>social-buttons-container</code>, create three <code>button</code> elements:</p><ol><li>Give the first the classes <code>social-button social-button1</code>.</li><li>Give the second the classes <code>social-button social-button2</code>.</li><li>Give the third the classes <code>social-button social-button3</code>.</li></ol>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;link&gt;</code>.",
+        "Verify every required HTML attribute (<code>class</code>) matches the exact values in the task."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>3D Card</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"parent\">\n    <div class=\"card\">\n      <div class=\"logo\">\n        <span class=\"circle circle1\"></span>\n        <span class=\"circle circle2\"></span>\n        <span class=\"circle circle3\"></span>\n        <span class=\"circle circle4\"></span>\n      </div>\n      <div class=\"glass\"></div>\n      <div class=\"content\">\n        <span class=\"title\">3D Card</span>\n        <span class=\"text\">Create amazing UI with CSS 3D transforms.</span>\n      </div>\n      <div class=\"bottom\">\n        <div class=\"social-buttons-container\">\n          <button class=\"social-button social-button1\"></button>\n          <button class=\"social-button social-button2\"></button>\n          <button class=\"social-button social-button3\"></button>\n        </div>\n        <div class=\"view-more\"></div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "social-button social-button1",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div/div/div[4]/div[1]/button[1]"
+          },
+          "description": "Sets class=\"social-button social-button1\" on button[1]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "social-button social-button2",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div/div/div[4]/div[1]/button[2]"
+          },
+          "description": "Sets class=\"social-button social-button2\" on button[2]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "social-button social-button3",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div/div/div[4]/div[1]/button[3]"
+          },
+          "description": "Sets class=\"social-button social-button3\" on button[3]"
+        }
+      ],
+      "questions": []
+    },
+    "add_svgs": {
+      "id": "add_svgs",
+      "sectionId": "card_3d",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Add SVGs",
+      "body": "<h1>Add SVGs</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<p>Add these three SVG icons, one inside each button:</p><ol><li>Website</li></ol><pre><code class=\"language-html\">&lt;svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"&gt;\n     &lt;path d=\"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16z\"&gt;&lt;/path&gt;\n&lt;/svg&gt;</code></pre><p>2. Message</p><pre><code class=\"language-html\">&lt;svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"&gt;\n     &lt;path d=\"M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm8 7 8-5H4l8 5z\"&gt;&lt;/path&gt;\n&lt;/svg&gt;</code></pre><p>3. Share</p><pre><code class=\"language-html\">&lt;svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"&gt;\n     &lt;path d=\"M18 16a3 3 0 0 0-2.4 1.2l-7-3.5a3 3 0 0 0 0-3.4l7-3.5A3 3 0 1 0 15 5a3 3 0 0 0 .1.7l-7 3.5a3 3 0 1 0 0 5.6l7 3.5A3 3 0 1 0 18 16z\"&gt;&lt;/path&gt;\n&lt;/svg&gt;</code></pre>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;link&gt;</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>3D Card</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"parent\">\n    <div class=\"card\">\n      <div class=\"logo\">\n        <span class=\"circle circle1\"></span>\n        <span class=\"circle circle2\"></span>\n        <span class=\"circle circle3\"></span>\n        <span class=\"circle circle4\"></span>\n      </div>\n      <div class=\"glass\"></div>\n      <div class=\"content\">\n        <span class=\"title\">3D Card</span>\n        <span class=\"text\">Create amazing UI with CSS 3D transforms.</span>\n      </div>\n      <div class=\"bottom\">\n        <div class=\"social-buttons-container\">\n          <button class=\"social-button social-button1\"><svg viewBox=\"0 0 30 30\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M 9.9980469 3 C 6.1390469 3 3 6.1419531 3 10.001953 L 3 20.001953 C 3 23.860953 6.1419531 27 10.001953 27 L 20.001953 27 C 23.860953 27 27 23.858047 27 19.998047 L 27 9.9980469 C 27 6.1390469 23.858047 3 19.998047 3 L 9.9980469 3 z\"></path></svg></button>\n          <button class=\"social-button social-button2\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z\"></path></svg></button>\n          <button class=\"social-button social-button3\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z\"></path></svg></button>\n        </div>\n        <div class=\"view-more\"></div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "svg"
+          },
+          "description": "Renders <svg>"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "path"
+          },
+          "description": "Renders <path>"
+        }
+      ],
+      "questions": []
+    },
+    "view_more_option": {
+      "id": "view_more_option",
+      "sectionId": "card_3d",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "View more option",
+      "body": "<h1>View more option</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<p>Inside <code>view-more</code>:</p><ol><li>Create a <code>button</code> with the class <code>view-more-button</code> and the text <code>View more</code>.</li><li>Below the button, add this SVG:</li></ol><pre><code class=\"language-html\">&lt;svg class=\"svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\"\n                        stroke-linejoin=\"round\"&gt;\n     &lt;path d=\"m6 9 6 6 6-6\"&gt;&lt;/path&gt;\n&lt;/svg&gt;</code></pre>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;link&gt;</code>.",
+        "Verify every required HTML attribute (<code>class</code>) matches the exact values in the task."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>3D Card</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"parent\">\n    <div class=\"card\">\n      <div class=\"logo\">\n        <span class=\"circle circle1\"></span>\n        <span class=\"circle circle2\"></span>\n        <span class=\"circle circle3\"></span>\n        <span class=\"circle circle4\"></span>\n      </div>\n      <div class=\"glass\"></div>\n      <div class=\"content\">\n        <span class=\"title\">3D Card</span>\n        <span class=\"text\">Create amazing UI with CSS 3D transforms.</span>\n      </div>\n      <div class=\"bottom\">\n        <div class=\"social-buttons-container\">\n          <button class=\"social-button social-button1\"><svg viewBox=\"0 0 30 30\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M 9.9980469 3 C 6.1390469 3 3 6.1419531 3 10.001953 L 3 20.001953 C 3 23.860953 6.1419531 27 10.001953 27 L 20.001953 27 C 23.860953 27 27 23.858047 27 19.998047 L 27 9.9980469 C 27 6.1390469 23.858047 3 19.998047 3 L 9.9980469 3 z\"></path></svg></button>\n          <button class=\"social-button social-button2\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z\"></path></svg></button>\n          <button class=\"social-button social-button3\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z\"></path></svg></button>\n        </div>\n        <div class=\"view-more\">\n          <button class=\"view-more-button\">View more</button>\n          <svg class=\"svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"></path></svg>\n        </div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "view-more-button",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div/div/div[4]/div[2]/button"
+          },
+          "description": "Sets class=\"view-more-button\" on button"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "View more",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//body/div/div/div[4]/div[2]/button"
+          },
+          "description": "Displays \"View more\" inside button"
+        }
+      ],
+      "questions": []
+    },
+    "universal_tag": {
+      "id": "universal_tag",
+      "sectionId": "card_3d",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Universal Tag",
+      "body": "<h1>Universal Tag</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p>Target the universal selector (<code>*</code>):</p><ol><li>Set <code>margin</code> and <code>padding</code> to <code>0</code>.</li><li>Add a <code>font-family</code> of your choice.</li><li>Set <code>box-sizing</code> to <code>border-box</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: check the selectors requested in the task and set properties like <code>margin</code>, <code>padding</code>, <code>font-family</code>, <code>box-sizing</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>3D Card</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"parent\">\n    <div class=\"card\">\n      <div class=\"logo\">\n        <span class=\"circle circle1\"></span>\n        <span class=\"circle circle2\"></span>\n        <span class=\"circle circle3\"></span>\n        <span class=\"circle circle4\"></span>\n      </div>\n      <div class=\"glass\"></div>\n      <div class=\"content\">\n        <span class=\"title\">3D Card</span>\n        <span class=\"text\">Create amazing UI with CSS 3D transforms.</span>\n      </div>\n      <div class=\"bottom\">\n        <div class=\"social-buttons-container\">\n          <button class=\"social-button social-button1\"><svg viewBox=\"0 0 30 30\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M 9.9980469 3 C 6.1390469 3 3 6.1419531 3 10.001953 L 3 20.001953 C 3 23.860953 6.1419531 27 10.001953 27 L 20.001953 27 C 23.860953 27 27 23.858047 27 19.998047 L 27 9.9980469 C 27 6.1390469 23.858047 3 19.998047 3 L 9.9980469 3 z\"></path></svg></button>\n          <button class=\"social-button social-button2\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z\"></path></svg></button>\n          <button class=\"social-button social-button3\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z\"></path></svg></button>\n        </div>\n        <div class=\"view-more\">\n          <button class=\"view-more-button\">View more</button>\n          <svg class=\"svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"></path></svg>\n        </div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  font-family: Arial, sans-serif;\n  box-sizing: border-box;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "*"
+          },
+          "description": "Sets style to 0px on *"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "*"
+          },
+          "description": "Sets style to 0px on *"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Times New Roman",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "font-family",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "*"
+          },
+          "description": "Does not set style to Times New Roman on *"
+        }
+      ],
+      "questions": []
+    },
+    "body_": {
+      "id": "body_",
+      "sectionId": "card_3d",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Body",
+      "body": "<h1>Body</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>Target the <code>body</code> tag:</p><ol><li>Set <code>height</code> to <code>100vh</code>.</li><li>Set <code>display</code> to <code>flex</code>.</li><li>Set <code>align-items</code> and <code>justify-content</code> to <code>center</code>.</li><li>Set a background color of your choice.</li></ol><p>You can use <code>linear-gradient</code> for a gradient background:</p><pre><code class=\"language-html\">background: linear-gradient(#00c3ff, black)</code></pre>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code> and set properties like <code>margin</code>, <code>padding</code>, <code>font-family</code>, <code>box-sizing</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>3D Card</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"parent\">\n    <div class=\"card\">\n      <div class=\"logo\">\n        <span class=\"circle circle1\"></span>\n        <span class=\"circle circle2\"></span>\n        <span class=\"circle circle3\"></span>\n        <span class=\"circle circle4\"></span>\n      </div>\n      <div class=\"glass\"></div>\n      <div class=\"content\">\n        <span class=\"title\">3D Card</span>\n        <span class=\"text\">Create amazing UI with CSS 3D transforms.</span>\n      </div>\n      <div class=\"bottom\">\n        <div class=\"social-buttons-container\">\n          <button class=\"social-button social-button1\"><svg viewBox=\"0 0 30 30\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M 9.9980469 3 C 6.1390469 3 3 6.1419531 3 10.001953 L 3 20.001953 C 3 23.860953 6.1419531 27 10.001953 27 L 20.001953 27 C 23.860953 27 27 23.858047 27 19.998047 L 27 9.9980469 C 27 6.1390469 23.858047 3 19.998047 3 L 9.9980469 3 z\"></path></svg></button>\n          <button class=\"social-button social-button2\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z\"></path></svg></button>\n          <button class=\"social-button social-button3\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z\"></path></svg></button>\n        </div>\n        <div class=\"view-more\">\n          <button class=\"view-more-button\">View more</button>\n          <svg class=\"svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"></path></svg>\n        </div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  font-family: Arial, sans-serif;\n  box-sizing: border-box;\n}\nbody {\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: linear-gradient(#00c3ff, black);\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "height",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "body"
+          },
+          "description": "Avoids invalid style on <body>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "body"
+          },
+          "description": "Sets style to flex on <body>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "body"
+          },
+          "description": "Sets style to center on <body>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "body"
+          },
+          "description": "Sets style to center on <body>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "body"
+          },
+          "description": "Does not set style to rgba(0, 0, 0, 0) on <body>"
+        }
+      ],
+      "questions": []
+    },
+    "class_parent": {
+      "id": "class_parent",
+      "sectionId": "card_3d",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Class 'parent'",
+      "body": "<h1>Class 'parent'</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>Target the <code>parent</code> class:</p><ol><li>Set <code>width</code> to <code>290px</code>.</li><li>Set <code>height</code> to <code>300px</code>.</li><li>Set <code>perspective</code> to <code>1000px</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.parent</code> and set properties like <code>margin</code>, <code>padding</code>, <code>font-family</code>, <code>box-sizing</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>3D Card</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"parent\">\n    <div class=\"card\">\n      <div class=\"logo\">\n        <span class=\"circle circle1\"></span>\n        <span class=\"circle circle2\"></span>\n        <span class=\"circle circle3\"></span>\n        <span class=\"circle circle4\"></span>\n      </div>\n      <div class=\"glass\"></div>\n      <div class=\"content\">\n        <span class=\"title\">3D Card</span>\n        <span class=\"text\">Create amazing UI with CSS 3D transforms.</span>\n      </div>\n      <div class=\"bottom\">\n        <div class=\"social-buttons-container\">\n          <button class=\"social-button social-button1\"><svg viewBox=\"0 0 30 30\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M 9.9980469 3 C 6.1390469 3 3 6.1419531 3 10.001953 L 3 20.001953 C 3 23.860953 6.1419531 27 10.001953 27 L 20.001953 27 C 23.860953 27 27 23.858047 27 19.998047 L 27 9.9980469 C 27 6.1390469 23.858047 3 19.998047 3 L 9.9980469 3 z\"></path></svg></button>\n          <button class=\"social-button social-button2\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z\"></path></svg></button>\n          <button class=\"social-button social-button3\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z\"></path></svg></button>\n        </div>\n        <div class=\"view-more\">\n          <button class=\"view-more-button\">View more</button>\n          <svg class=\"svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"></path></svg>\n        </div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  font-family: Arial, sans-serif;\n  box-sizing: border-box;\n}\nbody {\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: linear-gradient(#00c3ff, black);\n}\n.parent {\n  width: 290px;\n  height: 300px;\n  perspective: 1000px;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "290px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "parent"
+          },
+          "description": "Sets style to 290px on .parent"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "300px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "parent"
+          },
+          "description": "Sets style to 300px on .parent"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1000px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "perspective",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "parent"
+          },
+          "description": "Sets style to 1000px on .parent"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What does setting perspective: 1000px; on the .parent wrapper add to a rotating 3D .card inside it?",
+          "options": [
+            "It stretches .parent to 1000px wide",
+            "It blurs the background behind the card by 1000px",
+            "It creates a 3D depth vanishing point so closer edges appear larger and farther edges appear smaller when .card tilts",
+            "It locks the card's rotation angle to 1000 degrees"
+          ],
+          "correctIndex": 2,
+          "explanation": "perspective defines the viewer's distance from the Z=0 plane. Without perspective, 3D rotations look flat with no foreshortening depth."
+        }
+      ]
+    },
+    "class_card": {
+      "id": "class_card",
+      "sectionId": "card_3d",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Class 'card'",
+      "body": "<h1>Class 'card'</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>Target the <code>card</code> class:</p><ol><li>Set <code>height</code> to <code>100%</code>.</li><li>Set <code>border-radius</code> to <code>50px</code>.</li><li>Set <code>cursor</code> to <code>pointer</code>.</li></ol><p>Add these properties for the background, transition, and 3D transform context:</p><pre><code class=\"language-css\">background: linear-gradient(135deg, rgb(0, 255, 214) 0%, rgb(8, 226, 226) 100%);\ntransition: all 0.4s ease-in-out;\ntransform-style: preserve-3d;  </code></pre>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.parent</code>, <code>.card</code> and set properties like <code>margin</code>, <code>padding</code>, <code>font-family</code>, <code>box-sizing</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>3D Card</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"parent\">\n    <div class=\"card\">\n      <div class=\"logo\">\n        <span class=\"circle circle1\"></span>\n        <span class=\"circle circle2\"></span>\n        <span class=\"circle circle3\"></span>\n        <span class=\"circle circle4\"></span>\n      </div>\n      <div class=\"glass\"></div>\n      <div class=\"content\">\n        <span class=\"title\">3D Card</span>\n        <span class=\"text\">Create amazing UI with CSS 3D transforms.</span>\n      </div>\n      <div class=\"bottom\">\n        <div class=\"social-buttons-container\">\n          <button class=\"social-button social-button1\"><svg viewBox=\"0 0 30 30\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M 9.9980469 3 C 6.1390469 3 3 6.1419531 3 10.001953 L 3 20.001953 C 3 23.860953 6.1419531 27 10.001953 27 L 20.001953 27 C 23.860953 27 27 23.858047 27 19.998047 L 27 9.9980469 C 27 6.1390469 23.858047 3 19.998047 3 L 9.9980469 3 z\"></path></svg></button>\n          <button class=\"social-button social-button2\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z\"></path></svg></button>\n          <button class=\"social-button social-button3\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z\"></path></svg></button>\n        </div>\n        <div class=\"view-more\">\n          <button class=\"view-more-button\">View more</button>\n          <svg class=\"svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"></path></svg>\n        </div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  font-family: Arial, sans-serif;\n  box-sizing: border-box;\n}\nbody {\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: linear-gradient(#00c3ff, black);\n}\n.parent {\n  width: 290px;\n  height: 300px;\n  perspective: 1000px;\n}\n.card {\n  height: 100%;\n  border-radius: 50px;\n  cursor: pointer;\n  background: linear-gradient(135deg, rgb(0, 255, 214) 0%, rgb(8, 226, 226) 100%);\n  transition: all 0.4s ease-in-out;\n  transform-style: preserve-3d;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "368px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "height",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "card"
+          },
+          "description": "Does not set style to 368px on .card"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "50px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "card"
+          },
+          "description": "Sets style to 50px on .card"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "pointer",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "cursor",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "card"
+          },
+          "description": "Sets style to pointer on .card"
+        }
+      ],
+      "questions": []
+    },
+    "class_glass": {
+      "id": "class_glass",
+      "sectionId": "card_3d",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Class 'glass'",
+      "body": "<h1>Class 'glass'</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>Target the <code>glass</code> class:</p><ol><li>Set <code>position</code> to <code>absolute</code>.</li><li>Set <code>inset</code> to <code>8px</code>.</li><li>Set <code>border-radius</code> to <code>55px</code>.</li><li>Set <code>border-left</code> and <code>border-bottom</code> to <code>1px solid white</code>.</li><li>Set <code>transform-style</code> to <code>preserve-3d</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.parent</code>, <code>.card</code> and set properties like <code>margin</code>, <code>padding</code>, <code>font-family</code>, <code>box-sizing</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>3D Card</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"parent\">\n    <div class=\"card\">\n      <div class=\"logo\">\n        <span class=\"circle circle1\"></span>\n        <span class=\"circle circle2\"></span>\n        <span class=\"circle circle3\"></span>\n        <span class=\"circle circle4\"></span>\n      </div>\n      <div class=\"glass\"></div>\n      <div class=\"content\">\n        <span class=\"title\">3D Card</span>\n        <span class=\"text\">Create amazing UI with CSS 3D transforms.</span>\n      </div>\n      <div class=\"bottom\">\n        <div class=\"social-buttons-container\">\n          <button class=\"social-button social-button1\"><svg viewBox=\"0 0 30 30\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M 9.9980469 3 C 6.1390469 3 3 6.1419531 3 10.001953 L 3 20.001953 C 3 23.860953 6.1419531 27 10.001953 27 L 20.001953 27 C 23.860953 27 27 23.858047 27 19.998047 L 27 9.9980469 C 27 6.1390469 23.858047 3 19.998047 3 L 9.9980469 3 z\"></path></svg></button>\n          <button class=\"social-button social-button2\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z\"></path></svg></button>\n          <button class=\"social-button social-button3\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z\"></path></svg></button>\n        </div>\n        <div class=\"view-more\">\n          <button class=\"view-more-button\">View more</button>\n          <svg class=\"svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"></path></svg>\n        </div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  font-family: Arial, sans-serif;\n  box-sizing: border-box;\n}\nbody {\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: linear-gradient(#00c3ff, black);\n}\n.parent {\n  width: 290px;\n  height: 300px;\n  perspective: 1000px;\n}\n.card {\n  height: 100%;\n  border-radius: 50px;\n  cursor: pointer;\n  background: linear-gradient(135deg, rgb(0, 255, 214) 0%, rgb(8, 226, 226) 100%);\n  transition: all 0.4s ease-in-out;\n  transform-style: preserve-3d;\n}\n.glass {\n  position: absolute;\n  inset: 8px;\n  border-radius: 55px;\n  border-left: 1px solid white;\n  border-bottom: 1px solid white;\n  transform-style: preserve-3d;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "absolute",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "glass"
+          },
+          "description": "Sets style to absolute on .glass"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "8px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "inset",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "glass"
+          },
+          "description": "Sets style to 8px on .glass"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "55px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "glass"
+          },
+          "description": "Sets style to 55px on .glass"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1px solid rgb(255, 255, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-left",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "glass"
+          },
+          "description": "Sets style to 1px solid rgb(255, 255, 255) on .glass"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1px solid rgb(255, 255, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-bottom",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "glass"
+          },
+          "description": "Sets style to 1px solid rgb(255, 255, 255) on .glass"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "preserve-3d",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transform-style",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "glass"
+          },
+          "description": "Sets style to preserve-3d on .glass"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why do .card and .glass use transform-style: preserve-3d;?",
+          "options": [
+            "To center inset: 8px automatically on mobile screens",
+            "To convert PNG images into 3D SVG paths",
+            "To prevent transition-delay from running on child elements",
+            "To keep nested children positioned in true 3D Z-space instead of flattening them onto the parent's 2D plane"
+          ],
+          "correctIndex": 3,
+          "explanation": "The default transform-style: flat collapses child elements onto their parent's plane, erasing Z-axis separation from translate3d(). preserve-3d maintains real 3D layering."
+        }
+      ]
+    },
+    "class_content": {
+      "id": "class_content",
+      "sectionId": "card_3d",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Class 'content'",
+      "body": "<h1>Class 'content'</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>Target the <code>content</code> class:</p><ol><li>Set <code>padding</code>:<ol><li>Top: <code>100px</code></li><li>Right: <code>60px</code></li><li>Bottom: <code>0px</code></li><li>Left: <code>30px</code></li></ol></li><li><p>Set <code>transform</code> to:</p><pre><code class=\"language-css\">translate3d(0, 0, 26px)</code></pre></li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.parent</code>, <code>.card</code> and set properties like <code>margin</code>, <code>padding</code>, <code>font-family</code>, <code>box-sizing</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>3D Card</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"parent\">\n    <div class=\"card\">\n      <div class=\"logo\">\n        <span class=\"circle circle1\"></span>\n        <span class=\"circle circle2\"></span>\n        <span class=\"circle circle3\"></span>\n        <span class=\"circle circle4\"></span>\n      </div>\n      <div class=\"glass\"></div>\n      <div class=\"content\">\n        <span class=\"title\">3D Card</span>\n        <span class=\"text\">Create amazing UI with CSS 3D transforms.</span>\n      </div>\n      <div class=\"bottom\">\n        <div class=\"social-buttons-container\">\n          <button class=\"social-button social-button1\"><svg viewBox=\"0 0 30 30\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M 9.9980469 3 C 6.1390469 3 3 6.1419531 3 10.001953 L 3 20.001953 C 3 23.860953 6.1419531 27 10.001953 27 L 20.001953 27 C 23.860953 27 27 23.858047 27 19.998047 L 27 9.9980469 C 27 6.1390469 23.858047 3 19.998047 3 L 9.9980469 3 z\"></path></svg></button>\n          <button class=\"social-button social-button2\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z\"></path></svg></button>\n          <button class=\"social-button social-button3\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z\"></path></svg></button>\n        </div>\n        <div class=\"view-more\">\n          <button class=\"view-more-button\">View more</button>\n          <svg class=\"svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"></path></svg>\n        </div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  font-family: Arial, sans-serif;\n  box-sizing: border-box;\n}\nbody {\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: linear-gradient(#00c3ff, black);\n}\n.parent {\n  width: 290px;\n  height: 300px;\n  perspective: 1000px;\n}\n.card {\n  height: 100%;\n  border-radius: 50px;\n  cursor: pointer;\n  background: linear-gradient(135deg, rgb(0, 255, 214) 0%, rgb(8, 226, 226) 100%);\n  transition: all 0.4s ease-in-out;\n  transform-style: preserve-3d;\n}\n.glass {\n  position: absolute;\n  inset: 8px;\n  border-radius: 55px;\n  border-left: 1px solid white;\n  border-bottom: 1px solid white;\n  transform-style: preserve-3d;\n}\n.content {\n  padding: 100px 60px 0px 30px;\n  transform: translate3d(0, 0, 26px);\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "100px 60px 0px 30px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "content"
+          },
+          "description": "Sets style to 100px 60px 0px 30px on .content"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "transform",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "content"
+          },
+          "description": "Does not set style to none on .content"
+        }
+      ],
+      "questions": []
+    },
+    "headline_title": {
+      "id": "headline_title",
+      "sectionId": "card_3d",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Headline Title",
+      "body": "<h1>Headline Title</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>Target the <code>title</code> class:</p><ol><li>Set <code>display</code> to <code>block</code>.</li><li>Set <code>color</code> to <code>#008489</code>.</li><li>Set <code>font-weight</code> to <code>bold</code>.</li><li>Set <code>font-size</code> to <code>20px</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.parent</code>, <code>.card</code> and set properties like <code>margin</code>, <code>padding</code>, <code>font-family</code>, <code>box-sizing</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>3D Card</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"parent\">\n    <div class=\"card\">\n      <div class=\"logo\">\n        <span class=\"circle circle1\"></span>\n        <span class=\"circle circle2\"></span>\n        <span class=\"circle circle3\"></span>\n        <span class=\"circle circle4\"></span>\n      </div>\n      <div class=\"glass\"></div>\n      <div class=\"content\">\n        <span class=\"title\">3D Card</span>\n        <span class=\"text\">Create amazing UI with CSS 3D transforms.</span>\n      </div>\n      <div class=\"bottom\">\n        <div class=\"social-buttons-container\">\n          <button class=\"social-button social-button1\"><svg viewBox=\"0 0 30 30\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M 9.9980469 3 C 6.1390469 3 3 6.1419531 3 10.001953 L 3 20.001953 C 3 23.860953 6.1419531 27 10.001953 27 L 20.001953 27 C 23.860953 27 27 23.858047 27 19.998047 L 27 9.9980469 C 27 6.1390469 23.858047 3 19.998047 3 L 9.9980469 3 z\"></path></svg></button>\n          <button class=\"social-button social-button2\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z\"></path></svg></button>\n          <button class=\"social-button social-button3\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z\"></path></svg></button>\n        </div>\n        <div class=\"view-more\">\n          <button class=\"view-more-button\">View more</button>\n          <svg class=\"svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"></path></svg>\n        </div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  font-family: Arial, sans-serif;\n  box-sizing: border-box;\n}\nbody {\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: linear-gradient(#00c3ff, black);\n}\n.parent {\n  width: 290px;\n  height: 300px;\n  perspective: 1000px;\n}\n.card {\n  height: 100%;\n  border-radius: 50px;\n  cursor: pointer;\n  background: linear-gradient(135deg, rgb(0, 255, 214) 0%, rgb(8, 226, 226) 100%);\n  transition: all 0.4s ease-in-out;\n  transform-style: preserve-3d;\n}\n.glass {\n  position: absolute;\n  inset: 8px;\n  border-radius: 55px;\n  border-left: 1px solid white;\n  border-bottom: 1px solid white;\n  transform-style: preserve-3d;\n}\n.content {\n  padding: 100px 60px 0px 30px;\n  transform: translate3d(0, 0, 26px);\n}\n.title {\n  display: block;\n  color: #008489;\n  font-weight: bold;\n  font-size: 20px;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "block",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "title"
+          },
+          "description": "Sets style to block on .title"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 1)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "color",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "title"
+          },
+          "description": "Does not set style to rgba(0, 0, 0, 1) on .title"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "700",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-weight",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "title"
+          },
+          "description": "Sets style to 700 on .title"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "title"
+          },
+          "description": "Sets style to 20px on .title"
+        }
+      ],
+      "questions": []
+    },
+    "class_text": {
+      "id": "class_text",
+      "sectionId": "card_3d",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Class 'text'",
+      "body": "<h1>Class 'text'</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>Target the <code>text</code> class:</p><ol><li>Set <code>display</code> to <code>block</code>.</li><li>Set <code>color</code> to <code>#00897ec3</code>.</li><li>Set <code>font-size</code> to <code>15px</code>.</li><li>Set <code>margin-top</code> to <code>20px</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.parent</code>, <code>.card</code> and set properties like <code>margin</code>, <code>padding</code>, <code>font-family</code>, <code>box-sizing</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>3D Card</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"parent\">\n    <div class=\"card\">\n      <div class=\"logo\">\n        <span class=\"circle circle1\"></span>\n        <span class=\"circle circle2\"></span>\n        <span class=\"circle circle3\"></span>\n        <span class=\"circle circle4\"></span>\n      </div>\n      <div class=\"glass\"></div>\n      <div class=\"content\">\n        <span class=\"title\">3D Card</span>\n        <span class=\"text\">Create amazing UI with CSS 3D transforms.</span>\n      </div>\n      <div class=\"bottom\">\n        <div class=\"social-buttons-container\">\n          <button class=\"social-button social-button1\"><svg viewBox=\"0 0 30 30\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M 9.9980469 3 C 6.1390469 3 3 6.1419531 3 10.001953 L 3 20.001953 C 3 23.860953 6.1419531 27 10.001953 27 L 20.001953 27 C 23.860953 27 27 23.858047 27 19.998047 L 27 9.9980469 C 27 6.1390469 23.858047 3 19.998047 3 L 9.9980469 3 z\"></path></svg></button>\n          <button class=\"social-button social-button2\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z\"></path></svg></button>\n          <button class=\"social-button social-button3\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z\"></path></svg></button>\n        </div>\n        <div class=\"view-more\">\n          <button class=\"view-more-button\">View more</button>\n          <svg class=\"svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"></path></svg>\n        </div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  font-family: Arial, sans-serif;\n  box-sizing: border-box;\n}\nbody {\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: linear-gradient(#00c3ff, black);\n}\n.parent {\n  width: 290px;\n  height: 300px;\n  perspective: 1000px;\n}\n.card {\n  height: 100%;\n  border-radius: 50px;\n  cursor: pointer;\n  background: linear-gradient(135deg, rgb(0, 255, 214) 0%, rgb(8, 226, 226) 100%);\n  transition: all 0.4s ease-in-out;\n  transform-style: preserve-3d;\n}\n.glass {\n  position: absolute;\n  inset: 8px;\n  border-radius: 55px;\n  border-left: 1px solid white;\n  border-bottom: 1px solid white;\n  transform-style: preserve-3d;\n}\n.content {\n  padding: 100px 60px 0px 30px;\n  transform: translate3d(0, 0, 26px);\n}\n.title {\n  display: block;\n  color: #008489;\n  font-weight: bold;\n  font-size: 20px;\n}\n.text {\n  display: block;\n  color: #00897ec3;\n  font-size: 15px;\n  margin-top: 20px;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "block",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "text"
+          },
+          "description": "Sets style to block on .text"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 1)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "color",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "text"
+          },
+          "description": "Does not set style to rgba(0, 0, 0, 1) on .text"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "15px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "text"
+          },
+          "description": "Sets style to 15px on .text"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin-top",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "text"
+          },
+          "description": "Sets style to 20px on .text"
+        }
+      ],
+      "questions": []
+    },
+    "class_bottom": {
+      "id": "class_bottom",
+      "sectionId": "card_3d",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Class 'bottom'",
+      "body": "<h1>Class 'bottom'</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>Target the <code>bottom</code> class:</p><ol><li>Set <code>display</code> to <code>flex</code>.</li><li>Set <code>align-items</code> to <code>center</code>.</li><li>Set <code>justify-content</code> to <code>space-between</code>.</li><li>Set <code>position</code> to <code>absolute</code>.</li><li>Set <code>bottom</code>, <code>left</code>, and <code>right</code> to <code>20px</code>.</li><li>Set <code>padding</code> to <code>10px</code> top and bottom, and <code>12px</code> left and right.</li></ol><p>Add these 3D transform properties:</p><pre><code class=\"language-css\">transform-style: preserve-3d;\ntransform: translate3d(0, 0, 26px); </code></pre>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.parent</code>, <code>.card</code> and set properties like <code>margin</code>, <code>padding</code>, <code>font-family</code>, <code>box-sizing</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>3D Card</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"parent\">\n    <div class=\"card\">\n      <div class=\"logo\">\n        <span class=\"circle circle1\"></span>\n        <span class=\"circle circle2\"></span>\n        <span class=\"circle circle3\"></span>\n        <span class=\"circle circle4\"></span>\n      </div>\n      <div class=\"glass\"></div>\n      <div class=\"content\">\n        <span class=\"title\">3D Card</span>\n        <span class=\"text\">Create amazing UI with CSS 3D transforms.</span>\n      </div>\n      <div class=\"bottom\">\n        <div class=\"social-buttons-container\">\n          <button class=\"social-button social-button1\"><svg viewBox=\"0 0 30 30\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M 9.9980469 3 C 6.1390469 3 3 6.1419531 3 10.001953 L 3 20.001953 C 3 23.860953 6.1419531 27 10.001953 27 L 20.001953 27 C 23.860953 27 27 23.858047 27 19.998047 L 27 9.9980469 C 27 6.1390469 23.858047 3 19.998047 3 L 9.9980469 3 z\"></path></svg></button>\n          <button class=\"social-button social-button2\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z\"></path></svg></button>\n          <button class=\"social-button social-button3\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z\"></path></svg></button>\n        </div>\n        <div class=\"view-more\">\n          <button class=\"view-more-button\">View more</button>\n          <svg class=\"svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"></path></svg>\n        </div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  font-family: Arial, sans-serif;\n  box-sizing: border-box;\n}\nbody {\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: linear-gradient(#00c3ff, black);\n}\n.parent {\n  width: 290px;\n  height: 300px;\n  perspective: 1000px;\n}\n.card {\n  height: 100%;\n  border-radius: 50px;\n  cursor: pointer;\n  background: linear-gradient(135deg, rgb(0, 255, 214) 0%, rgb(8, 226, 226) 100%);\n  transition: all 0.4s ease-in-out;\n  transform-style: preserve-3d;\n}\n.glass {\n  position: absolute;\n  inset: 8px;\n  border-radius: 55px;\n  border-left: 1px solid white;\n  border-bottom: 1px solid white;\n  transform-style: preserve-3d;\n}\n.content {\n  padding: 100px 60px 0px 30px;\n  transform: translate3d(0, 0, 26px);\n}\n.title {\n  display: block;\n  color: #008489;\n  font-weight: bold;\n  font-size: 20px;\n}\n.text {\n  display: block;\n  color: #00897ec3;\n  font-size: 15px;\n  margin-top: 20px;\n}\n.bottom {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  position: absolute;\n  bottom: 20px;\n  left: 20px;\n  right: 20px;\n  padding: 10px 12px;\n  transform-style: preserve-3d;\n  transform: translate3d(0, 0, 26px);\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "bottom"
+          },
+          "description": "Sets style to flex on .bottom"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "bottom"
+          },
+          "description": "Sets style to center on .bottom"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "space-between",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "bottom"
+          },
+          "description": "Sets style to space-between on .bottom"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "absolute",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "bottom"
+          },
+          "description": "Sets style to absolute on .bottom"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "bottom",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "bottom"
+          },
+          "description": "Sets style to 20px on .bottom"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "left",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "bottom"
+          },
+          "description": "Sets style to 20px on .bottom"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "right",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "bottom"
+          },
+          "description": "Sets style to 20px on .bottom"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "10px 12px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "bottom"
+          },
+          "description": "Sets style to 10px 12px on .bottom"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "preserve-3d",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transform-style",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "bottom"
+          },
+          "description": "Sets style to preserve-3d on .bottom"
+        }
+      ],
+      "questions": []
+    },
+    "class_viewmore": {
+      "id": "class_viewmore",
+      "sectionId": "card_3d",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Class 'view-more'",
+      "body": "<h1>Class 'view-more'</h1>\n<p>In this step of <strong>Chapter 4</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>Target <code>view-more</code> inside <code>bottom</code>:</p><ol><li>Set <code>display</code> to <code>flex</code>.</li><li>Set <code>align-items</code> to <code>center</code>.</li><li>Set <code>justify-content</code> to <code>flex-end</code>.</li><li>Set <code>width</code> to <code>40%</code>.</li><li><p>Add the transition:</p><pre><code class=\"language-css\">transition: all 0.2s ease-in-out;</code></pre><p>Add the hover effect:</p><pre><code class=\"language-css\">.bottom .view-more:hover {\n  transform: translate3d(0, 0, 10px);\n}</code></pre></li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.parent</code>, <code>.card</code> and set properties like <code>margin</code>, <code>padding</code>, <code>font-family</code>, <code>box-sizing</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>3D Card</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"parent\">\n    <div class=\"card\">\n      <div class=\"logo\">\n        <span class=\"circle circle1\"></span>\n        <span class=\"circle circle2\"></span>\n        <span class=\"circle circle3\"></span>\n        <span class=\"circle circle4\"></span>\n      </div>\n      <div class=\"glass\"></div>\n      <div class=\"content\">\n        <span class=\"title\">3D Card</span>\n        <span class=\"text\">Create amazing UI with CSS 3D transforms.</span>\n      </div>\n      <div class=\"bottom\">\n        <div class=\"social-buttons-container\">\n          <button class=\"social-button social-button1\"><svg viewBox=\"0 0 30 30\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M 9.9980469 3 C 6.1390469 3 3 6.1419531 3 10.001953 L 3 20.001953 C 3 23.860953 6.1419531 27 10.001953 27 L 20.001953 27 C 23.860953 27 27 23.858047 27 19.998047 L 27 9.9980469 C 27 6.1390469 23.858047 3 19.998047 3 L 9.9980469 3 z\"></path></svg></button>\n          <button class=\"social-button social-button2\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z\"></path></svg></button>\n          <button class=\"social-button social-button3\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z\"></path></svg></button>\n        </div>\n        <div class=\"view-more\">\n          <button class=\"view-more-button\">View more</button>\n          <svg class=\"svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"></path></svg>\n        </div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  font-family: Arial, sans-serif;\n  box-sizing: border-box;\n}\nbody {\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: linear-gradient(#00c3ff, black);\n}\n.parent {\n  width: 290px;\n  height: 300px;\n  perspective: 1000px;\n}\n.card {\n  height: 100%;\n  border-radius: 50px;\n  cursor: pointer;\n  background: linear-gradient(135deg, rgb(0, 255, 214) 0%, rgb(8, 226, 226) 100%);\n  transition: all 0.4s ease-in-out;\n  transform-style: preserve-3d;\n}\n.glass {\n  position: absolute;\n  inset: 8px;\n  border-radius: 55px;\n  border-left: 1px solid white;\n  border-bottom: 1px solid white;\n  transform-style: preserve-3d;\n}\n.content {\n  padding: 100px 60px 0px 30px;\n  transform: translate3d(0, 0, 26px);\n}\n.title {\n  display: block;\n  color: #008489;\n  font-weight: bold;\n  font-size: 20px;\n}\n.text {\n  display: block;\n  color: #00897ec3;\n  font-size: 15px;\n  margin-top: 20px;\n}\n.bottom {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  position: absolute;\n  bottom: 20px;\n  left: 20px;\n  right: 20px;\n  padding: 10px 12px;\n  transform-style: preserve-3d;\n  transform: translate3d(0, 0, 26px);\n}\n.bottom .view-more {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  width: 40%;\n  transition: all 0.2s ease-in-out;\n}\n.bottom .view-more:hover {\n  transform: translate3d(0, 0, 10px);\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "view-more"
+          },
+          "description": "Sets style to flex on .view-more"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "view-more"
+          },
+          "description": "Sets style to center on .view-more"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex-end",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "view-more"
+          },
+          "description": "Sets style to flex-end on .view-more"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "66.7188px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "width",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "view-more"
+          },
+          "description": "Does not set style to 66.7188px on .view-more"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "transition",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "view-more"
+          },
+          "description": "Avoids invalid style on .view-more"
+        }
+      ],
+      "questions": []
+    },
+    "class_viewmorebutton": {
+      "id": "class_viewmorebutton",
+      "sectionId": "card_3d",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Class 'view-more-button'",
+      "body": "<h1>Class 'view-more-button'</h1>\n<p>In this step of <strong>Chapter 4</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>Target <code>view-more-button</code> inside <code>view-more</code>:</p><ol><li>Set <code>background</code> and <code>border</code> to <code>none</code>.</li><li>Set <code>color</code> to <code>#00b6c3</code>.</li><li>Set <code>font-weight</code> to <code>bolder</code>.</li><li>Set <code>font-size</code> to <code>12px</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.parent</code>, <code>.card</code> and set properties like <code>margin</code>, <code>padding</code>, <code>font-family</code>, <code>box-sizing</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>3D Card</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"parent\">\n    <div class=\"card\">\n      <div class=\"logo\">\n        <span class=\"circle circle1\"></span>\n        <span class=\"circle circle2\"></span>\n        <span class=\"circle circle3\"></span>\n        <span class=\"circle circle4\"></span>\n      </div>\n      <div class=\"glass\"></div>\n      <div class=\"content\">\n        <span class=\"title\">3D Card</span>\n        <span class=\"text\">Create amazing UI with CSS 3D transforms.</span>\n      </div>\n      <div class=\"bottom\">\n        <div class=\"social-buttons-container\">\n          <button class=\"social-button social-button1\"><svg viewBox=\"0 0 30 30\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M 9.9980469 3 C 6.1390469 3 3 6.1419531 3 10.001953 L 3 20.001953 C 3 23.860953 6.1419531 27 10.001953 27 L 20.001953 27 C 23.860953 27 27 23.858047 27 19.998047 L 27 9.9980469 C 27 6.1390469 23.858047 3 19.998047 3 L 9.9980469 3 z\"></path></svg></button>\n          <button class=\"social-button social-button2\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z\"></path></svg></button>\n          <button class=\"social-button social-button3\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z\"></path></svg></button>\n        </div>\n        <div class=\"view-more\">\n          <button class=\"view-more-button\">View more</button>\n          <svg class=\"svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"></path></svg>\n        </div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  font-family: Arial, sans-serif;\n  box-sizing: border-box;\n}\nbody {\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: linear-gradient(#00c3ff, black);\n}\n.parent {\n  width: 290px;\n  height: 300px;\n  perspective: 1000px;\n}\n.card {\n  height: 100%;\n  border-radius: 50px;\n  cursor: pointer;\n  background: linear-gradient(135deg, rgb(0, 255, 214) 0%, rgb(8, 226, 226) 100%);\n  transition: all 0.4s ease-in-out;\n  transform-style: preserve-3d;\n}\n.glass {\n  position: absolute;\n  inset: 8px;\n  border-radius: 55px;\n  border-left: 1px solid white;\n  border-bottom: 1px solid white;\n  transform-style: preserve-3d;\n}\n.content {\n  padding: 100px 60px 0px 30px;\n  transform: translate3d(0, 0, 26px);\n}\n.title {\n  display: block;\n  color: #008489;\n  font-weight: bold;\n  font-size: 20px;\n}\n.text {\n  display: block;\n  color: #00897ec3;\n  font-size: 15px;\n  margin-top: 20px;\n}\n.bottom {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  position: absolute;\n  bottom: 20px;\n  left: 20px;\n  right: 20px;\n  padding: 10px 12px;\n  transform-style: preserve-3d;\n  transform: translate3d(0, 0, 26px);\n}\n.bottom .view-more {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  width: 40%;\n  transition: all 0.2s ease-in-out;\n}\n.bottom .view-more:hover {\n  transform: translate3d(0, 0, 10px);\n}\n.bottom .view-more .view-more-button {\n  background: none;\n  border: 0px none rgb(0, 182, 195);\n  color: #00b6c3;\n  font-weight: bolder;\n  font-size: 12px;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "view-more-button"
+          },
+          "description": "Avoids invalid style on .view-more-button"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px none rgb(0, 182, 195)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "view-more-button"
+          },
+          "description": "Sets style to 0px none rgb(0, 182, 195) on .view-more-button"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "color",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "view-more-button"
+          },
+          "description": "Avoids invalid style on .view-more-button"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "700",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-weight",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "view-more-button"
+          },
+          "description": "Sets style to 700 on .view-more-button"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "12px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "view-more-button"
+          },
+          "description": "Sets style to 12px on .view-more-button"
+        }
+      ],
+      "questions": []
+    },
+    "class_svg": {
+      "id": "class_svg",
+      "sectionId": "card_3d",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Class 'svg'",
+      "body": "<h1>Class 'svg'</h1>\n<p>In this step of <strong>Chapter 4</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>Target the <code>svg</code> class:</p><ol><li>Set <code>fill</code> to <code>none</code>.</li><li>Set <code>stroke</code> to <code>#00bdc3</code>.</li><li>Set <code>stroke-width</code> to <code>3px</code>.</li><li>Set <code>max-height</code> to <code>15px</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.parent</code>, <code>.card</code> and set properties like <code>margin</code>, <code>padding</code>, <code>font-family</code>, <code>box-sizing</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>3D Card</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"parent\">\n    <div class=\"card\">\n      <div class=\"logo\">\n        <span class=\"circle circle1\"></span>\n        <span class=\"circle circle2\"></span>\n        <span class=\"circle circle3\"></span>\n        <span class=\"circle circle4\"></span>\n      </div>\n      <div class=\"glass\"></div>\n      <div class=\"content\">\n        <span class=\"title\">3D Card</span>\n        <span class=\"text\">Create amazing UI with CSS 3D transforms.</span>\n      </div>\n      <div class=\"bottom\">\n        <div class=\"social-buttons-container\">\n          <button class=\"social-button social-button1\"><svg viewBox=\"0 0 30 30\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M 9.9980469 3 C 6.1390469 3 3 6.1419531 3 10.001953 L 3 20.001953 C 3 23.860953 6.1419531 27 10.001953 27 L 20.001953 27 C 23.860953 27 27 23.858047 27 19.998047 L 27 9.9980469 C 27 6.1390469 23.858047 3 19.998047 3 L 9.9980469 3 z\"></path></svg></button>\n          <button class=\"social-button social-button2\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z\"></path></svg></button>\n          <button class=\"social-button social-button3\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z\"></path></svg></button>\n        </div>\n        <div class=\"view-more\">\n          <button class=\"view-more-button\">View more</button>\n          <svg class=\"svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"></path></svg>\n        </div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  font-family: Arial, sans-serif;\n  box-sizing: border-box;\n}\nbody {\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: linear-gradient(#00c3ff, black);\n}\n.parent {\n  width: 290px;\n  height: 300px;\n  perspective: 1000px;\n}\n.card {\n  height: 100%;\n  border-radius: 50px;\n  cursor: pointer;\n  background: linear-gradient(135deg, rgb(0, 255, 214) 0%, rgb(8, 226, 226) 100%);\n  transition: all 0.4s ease-in-out;\n  transform-style: preserve-3d;\n}\n.glass {\n  position: absolute;\n  inset: 8px;\n  border-radius: 55px;\n  border-left: 1px solid white;\n  border-bottom: 1px solid white;\n  transform-style: preserve-3d;\n}\n.content {\n  padding: 100px 60px 0px 30px;\n  transform: translate3d(0, 0, 26px);\n}\n.title {\n  display: block;\n  color: #008489;\n  font-weight: bold;\n  font-size: 20px;\n}\n.text {\n  display: block;\n  color: #00897ec3;\n  font-size: 15px;\n  margin-top: 20px;\n}\n.bottom {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  position: absolute;\n  bottom: 20px;\n  left: 20px;\n  right: 20px;\n  padding: 10px 12px;\n  transform-style: preserve-3d;\n  transform: translate3d(0, 0, 26px);\n}\n.bottom .view-more {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  width: 40%;\n  transition: all 0.2s ease-in-out;\n}\n.bottom .view-more:hover {\n  transform: translate3d(0, 0, 10px);\n}\n.bottom .view-more .view-more-button {\n  background: none;\n  border: 0px none rgb(0, 182, 195);\n  color: #00b6c3;\n  font-weight: bolder;\n  font-size: 12px;\n}\n.svg {\n  fill: none;\n  stroke: #00bdc3;\n  stroke-width: 3px;\n  max-height: 15px;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "fill",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "svg"
+          },
+          "description": "Sets style to none on .svg"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "stroke",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "svg"
+          },
+          "description": "Does not set style to none on .svg"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "3px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "stroke-width",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "svg"
+          },
+          "description": "Sets style to 3px on .svg"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "15px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "max-height",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "svg"
+          },
+          "description": "Sets style to 15px on .svg"
+        }
+      ],
+      "questions": []
+    },
+    "socialbuttonscontainer": {
+      "id": "socialbuttonscontainer",
+      "sectionId": "card_3d",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "'social-buttons-container'",
+      "body": "<h1>'social-buttons-container'</h1>\n<p>In this step of <strong>Chapter 4</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>Target the <code>social-buttons-container</code> class:</p><ol><li>Set <code>display</code> to <code>flex</code>.</li><li>Set <code>gap</code> to <code>10px</code>.</li><li>Set <code>transform-style</code> to <code>preserve-3d</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.parent</code>, <code>.card</code> and set properties like <code>margin</code>, <code>padding</code>, <code>font-family</code>, <code>box-sizing</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>3D Card</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"parent\">\n    <div class=\"card\">\n      <div class=\"logo\">\n        <span class=\"circle circle1\"></span>\n        <span class=\"circle circle2\"></span>\n        <span class=\"circle circle3\"></span>\n        <span class=\"circle circle4\"></span>\n      </div>\n      <div class=\"glass\"></div>\n      <div class=\"content\">\n        <span class=\"title\">3D Card</span>\n        <span class=\"text\">Create amazing UI with CSS 3D transforms.</span>\n      </div>\n      <div class=\"bottom\">\n        <div class=\"social-buttons-container\">\n          <button class=\"social-button social-button1\"><svg viewBox=\"0 0 30 30\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M 9.9980469 3 C 6.1390469 3 3 6.1419531 3 10.001953 L 3 20.001953 C 3 23.860953 6.1419531 27 10.001953 27 L 20.001953 27 C 23.860953 27 27 23.858047 27 19.998047 L 27 9.9980469 C 27 6.1390469 23.858047 3 19.998047 3 L 9.9980469 3 z\"></path></svg></button>\n          <button class=\"social-button social-button2\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z\"></path></svg></button>\n          <button class=\"social-button social-button3\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z\"></path></svg></button>\n        </div>\n        <div class=\"view-more\">\n          <button class=\"view-more-button\">View more</button>\n          <svg class=\"svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"></path></svg>\n        </div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  font-family: Arial, sans-serif;\n  box-sizing: border-box;\n}\nbody {\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: linear-gradient(#00c3ff, black);\n}\n.parent {\n  width: 290px;\n  height: 300px;\n  perspective: 1000px;\n}\n.card {\n  height: 100%;\n  border-radius: 50px;\n  cursor: pointer;\n  background: linear-gradient(135deg, rgb(0, 255, 214) 0%, rgb(8, 226, 226) 100%);\n  transition: all 0.4s ease-in-out;\n  transform-style: preserve-3d;\n}\n.glass {\n  position: absolute;\n  inset: 8px;\n  border-radius: 55px;\n  border-left: 1px solid white;\n  border-bottom: 1px solid white;\n  transform-style: preserve-3d;\n}\n.content {\n  padding: 100px 60px 0px 30px;\n  transform: translate3d(0, 0, 26px);\n}\n.title {\n  display: block;\n  color: #008489;\n  font-weight: bold;\n  font-size: 20px;\n}\n.text {\n  display: block;\n  color: #00897ec3;\n  font-size: 15px;\n  margin-top: 20px;\n}\n.bottom {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  position: absolute;\n  bottom: 20px;\n  left: 20px;\n  right: 20px;\n  padding: 10px 12px;\n  transform-style: preserve-3d;\n  transform: translate3d(0, 0, 26px);\n}\n.bottom .view-more {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  width: 40%;\n  transition: all 0.2s ease-in-out;\n}\n.bottom .view-more:hover {\n  transform: translate3d(0, 0, 10px);\n}\n.bottom .view-more .view-more-button {\n  background: none;\n  border: 0px none rgb(0, 182, 195);\n  color: #00b6c3;\n  font-weight: bolder;\n  font-size: 12px;\n}\n.svg {\n  fill: none;\n  stroke: #00bdc3;\n  stroke-width: 3px;\n  max-height: 15px;\n}\n.social-buttons-container {\n  display: flex;\n  gap: 10px;\n  transform-style: preserve-3d;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "social-buttons-container"
+          },
+          "description": "Sets style to flex on .social-buttons-container"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "10px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "gap",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "social-buttons-container"
+          },
+          "description": "Sets style to 10px on .social-buttons-container"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "preserve-3d",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transform-style",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "social-buttons-container"
+          },
+          "description": "Sets style to preserve-3d on .social-buttons-container"
+        }
+      ],
+      "questions": []
+    },
+    "class_socialbutton": {
+      "id": "class_socialbutton",
+      "sectionId": "card_3d",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Class 'social-button'",
+      "body": "<h1>Class 'social-button'</h1>\n<p>In this step of <strong>Chapter 4</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.layout {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n  gap: 16px;\n}</code></pre>",
+      "task": "<p>Target the <code>social-button</code> class:</p><ol><li>Set <code>width</code> to <code>30px</code>.</li><li>Set <code>aspect-ratio</code> to <code>1</code>.</li><li>Set <code>padding</code> to <code>5px</code>.</li><li>Set <code>background</code> to <code>white</code>.</li><li>Set <code>border-radius</code> to <code>50%</code>.</li><li>Set <code>border</code> to <code>none</code>.</li><li>Set <code>display</code> to <code>grid</code>.</li><li>Set <code>place-content</code> to <code>center</code>.</li><li><p>Add this <code>box-shadow</code> property:</p><pre><code class=\"language-css\">box-shadow: rgba(5, 71, 17, 0.5) 0px 7px 5px -5px; </code></pre></li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.parent</code>, <code>.card</code> and set properties like <code>margin</code>, <code>padding</code>, <code>font-family</code>, <code>box-sizing</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>3D Card</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"parent\">\n    <div class=\"card\">\n      <div class=\"logo\">\n        <span class=\"circle circle1\"></span>\n        <span class=\"circle circle2\"></span>\n        <span class=\"circle circle3\"></span>\n        <span class=\"circle circle4\"></span>\n      </div>\n      <div class=\"glass\"></div>\n      <div class=\"content\">\n        <span class=\"title\">3D Card</span>\n        <span class=\"text\">Create amazing UI with CSS 3D transforms.</span>\n      </div>\n      <div class=\"bottom\">\n        <div class=\"social-buttons-container\">\n          <button class=\"social-button social-button1\"><svg viewBox=\"0 0 30 30\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M 9.9980469 3 C 6.1390469 3 3 6.1419531 3 10.001953 L 3 20.001953 C 3 23.860953 6.1419531 27 10.001953 27 L 20.001953 27 C 23.860953 27 27 23.858047 27 19.998047 L 27 9.9980469 C 27 6.1390469 23.858047 3 19.998047 3 L 9.9980469 3 z\"></path></svg></button>\n          <button class=\"social-button social-button2\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z\"></path></svg></button>\n          <button class=\"social-button social-button3\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z\"></path></svg></button>\n        </div>\n        <div class=\"view-more\">\n          <button class=\"view-more-button\">View more</button>\n          <svg class=\"svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"></path></svg>\n        </div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  font-family: Arial, sans-serif;\n  box-sizing: border-box;\n}\nbody {\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: linear-gradient(#00c3ff, black);\n}\n.parent {\n  width: 290px;\n  height: 300px;\n  perspective: 1000px;\n}\n.card {\n  height: 100%;\n  border-radius: 50px;\n  cursor: pointer;\n  background: linear-gradient(135deg, rgb(0, 255, 214) 0%, rgb(8, 226, 226) 100%);\n  transition: all 0.4s ease-in-out;\n  transform-style: preserve-3d;\n}\n.glass {\n  position: absolute;\n  inset: 8px;\n  border-radius: 55px;\n  border-left: 1px solid white;\n  border-bottom: 1px solid white;\n  transform-style: preserve-3d;\n}\n.content {\n  padding: 100px 60px 0px 30px;\n  transform: translate3d(0, 0, 26px);\n}\n.title {\n  display: block;\n  color: #008489;\n  font-weight: bold;\n  font-size: 20px;\n}\n.text {\n  display: block;\n  color: #00897ec3;\n  font-size: 15px;\n  margin-top: 20px;\n}\n.bottom {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  position: absolute;\n  bottom: 20px;\n  left: 20px;\n  right: 20px;\n  padding: 10px 12px;\n  transform-style: preserve-3d;\n  transform: translate3d(0, 0, 26px);\n}\n.bottom .view-more {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  width: 40%;\n  transition: all 0.2s ease-in-out;\n}\n.bottom .view-more:hover {\n  transform: translate3d(0, 0, 10px);\n}\n.bottom .view-more .view-more-button {\n  background: none;\n  border: 0px none rgb(0, 182, 195);\n  color: #00b6c3;\n  font-weight: bolder;\n  font-size: 12px;\n}\n.svg {\n  fill: none;\n  stroke: #00bdc3;\n  stroke-width: 3px;\n  max-height: 15px;\n}\n.social-buttons-container {\n  display: flex;\n  gap: 10px;\n  transform-style: preserve-3d;\n}\n.social-button {\n  width: 30px;\n  aspect-ratio: 1;\n  padding: 5px;\n  background: white;\n  border-radius: 50%;\n  border: none;\n  display: grid;\n  place-content: center;\n  box-shadow: rgba(5, 71, 17, 0.5) 0px 7px 5px -5px;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "30px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "social-button"
+          },
+          "description": "Sets style to 30px on .social-button"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1 / 1",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "aspect-ratio",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "social-button"
+          },
+          "description": "Sets style to 1 / 1 on .social-button"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "5px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "social-button"
+          },
+          "description": "Sets style to 5px on .social-button"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "social-button"
+          },
+          "description": "Avoids invalid style on .social-button"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "50%",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "social-button"
+          },
+          "description": "Sets style to 50% on .social-button"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "social-button"
+          },
+          "description": "Avoids invalid style on .social-button"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "grid",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "social-button"
+          },
+          "description": "Sets style to grid on .social-button"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "place-content",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "social-button"
+          },
+          "description": "Sets style to center on .social-button"
+        }
+      ],
+      "questions": []
+    },
+    "class_logo": {
+      "id": "class_logo",
+      "sectionId": "card_3d",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Class 'logo'",
+      "body": "<h1>Class 'logo'</h1>\n<p>In this step of <strong>Chapter 4</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.layout {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n  gap: 16px;\n}</code></pre>",
+      "task": "<p>Target the <code>logo</code> class:</p><ol><li>Set <code>position</code> to <code>absolute</code>.</li><li>Set <code>right</code> to <code>0</code>.</li><li>Set <code>top</code> to <code>0</code>.</li><li>Set <code>transform-style</code> to <code>preserve-3d</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.parent</code>, <code>.card</code> and set properties like <code>margin</code>, <code>padding</code>, <code>font-family</code>, <code>box-sizing</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>3D Card</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"parent\">\n    <div class=\"card\">\n      <div class=\"logo\">\n        <span class=\"circle circle1\"></span>\n        <span class=\"circle circle2\"></span>\n        <span class=\"circle circle3\"></span>\n        <span class=\"circle circle4\"></span>\n      </div>\n      <div class=\"glass\"></div>\n      <div class=\"content\">\n        <span class=\"title\">3D Card</span>\n        <span class=\"text\">Create amazing UI with CSS 3D transforms.</span>\n      </div>\n      <div class=\"bottom\">\n        <div class=\"social-buttons-container\">\n          <button class=\"social-button social-button1\"><svg viewBox=\"0 0 30 30\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M 9.9980469 3 C 6.1390469 3 3 6.1419531 3 10.001953 L 3 20.001953 C 3 23.860953 6.1419531 27 10.001953 27 L 20.001953 27 C 23.860953 27 27 23.858047 27 19.998047 L 27 9.9980469 C 27 6.1390469 23.858047 3 19.998047 3 L 9.9980469 3 z\"></path></svg></button>\n          <button class=\"social-button social-button2\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z\"></path></svg></button>\n          <button class=\"social-button social-button3\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z\"></path></svg></button>\n        </div>\n        <div class=\"view-more\">\n          <button class=\"view-more-button\">View more</button>\n          <svg class=\"svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"></path></svg>\n        </div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  font-family: Arial, sans-serif;\n  box-sizing: border-box;\n}\nbody {\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: linear-gradient(#00c3ff, black);\n}\n.parent {\n  width: 290px;\n  height: 300px;\n  perspective: 1000px;\n}\n.card {\n  height: 100%;\n  border-radius: 50px;\n  cursor: pointer;\n  background: linear-gradient(135deg, rgb(0, 255, 214) 0%, rgb(8, 226, 226) 100%);\n  transition: all 0.4s ease-in-out;\n  transform-style: preserve-3d;\n}\n.glass {\n  position: absolute;\n  inset: 8px;\n  border-radius: 55px;\n  border-left: 1px solid white;\n  border-bottom: 1px solid white;\n  transform-style: preserve-3d;\n}\n.content {\n  padding: 100px 60px 0px 30px;\n  transform: translate3d(0, 0, 26px);\n}\n.title {\n  display: block;\n  color: #008489;\n  font-weight: bold;\n  font-size: 20px;\n}\n.text {\n  display: block;\n  color: #00897ec3;\n  font-size: 15px;\n  margin-top: 20px;\n}\n.bottom {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  position: absolute;\n  bottom: 20px;\n  left: 20px;\n  right: 20px;\n  padding: 10px 12px;\n  transform-style: preserve-3d;\n  transform: translate3d(0, 0, 26px);\n}\n.bottom .view-more {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  width: 40%;\n  transition: all 0.2s ease-in-out;\n}\n.bottom .view-more:hover {\n  transform: translate3d(0, 0, 10px);\n}\n.bottom .view-more .view-more-button {\n  background: none;\n  border: 0px none rgb(0, 182, 195);\n  color: #00b6c3;\n  font-weight: bolder;\n  font-size: 12px;\n}\n.svg {\n  fill: none;\n  stroke: #00bdc3;\n  stroke-width: 3px;\n  max-height: 15px;\n}\n.social-buttons-container {\n  display: flex;\n  gap: 10px;\n  transform-style: preserve-3d;\n}\n.social-button {\n  width: 30px;\n  aspect-ratio: 1;\n  padding: 5px;\n  background: white;\n  border-radius: 50%;\n  border: none;\n  display: grid;\n  place-content: center;\n  box-shadow: rgba(5, 71, 17, 0.5) 0px 7px 5px -5px;\n}\n.logo {\n  position: absolute;\n  right: 0;\n  top: 0;\n  transform-style: preserve-3d;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "absolute",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "logo"
+          },
+          "description": "Sets style to absolute on .logo"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "right",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "logo"
+          },
+          "description": "Sets style to 0px on .logo"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "top",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "logo"
+          },
+          "description": "Sets style to 0px on .logo"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "preserve-3d",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transform-style",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "logo"
+          },
+          "description": "Sets style to preserve-3d on .logo"
+        }
+      ],
+      "questions": []
+    },
+    "class_circle": {
+      "id": "class_circle",
+      "sectionId": "card_3d",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 5",
+      "title": "Class 'circle'",
+      "body": "<h1>Class 'circle'</h1>\n<p>In this step of <strong>Chapter 5</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.layout {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n  gap: 16px;\n}</code></pre>",
+      "task": "<p>Target the <code>circle</code> class:</p><ol><li>Set <code>display</code> to <code>block</code>.</li><li>Set <code>position</code> to <code>absolute</code>.</li><li>Set <code>aspect-ratio</code> to <code>1</code>.</li><li>Set <code>border-radius</code> to <code>50%</code>.</li><li><p>Set <code>top</code> and <code>right</code> to <code>0</code>.</p><p>Add these background, transition, shadow, and blur properties:</p><pre><code class=\"language-css\">background: rgba(0, 249, 203, 0.2);\ntransition: all 0.5s ease-in-out;\nbox-shadow: rgba(100, 100, 111, 0.2) -10px 10px 20px 0px;\n-webkit-backdrop-filter: blur(5px);\nbackdrop-filter: blur(5px);</code></pre></li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.parent</code>, <code>.card</code> and set properties like <code>margin</code>, <code>padding</code>, <code>font-family</code>, <code>box-sizing</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>3D Card</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"parent\">\n    <div class=\"card\">\n      <div class=\"logo\">\n        <span class=\"circle circle1\"></span>\n        <span class=\"circle circle2\"></span>\n        <span class=\"circle circle3\"></span>\n        <span class=\"circle circle4\"></span>\n      </div>\n      <div class=\"glass\"></div>\n      <div class=\"content\">\n        <span class=\"title\">3D Card</span>\n        <span class=\"text\">Create amazing UI with CSS 3D transforms.</span>\n      </div>\n      <div class=\"bottom\">\n        <div class=\"social-buttons-container\">\n          <button class=\"social-button social-button1\"><svg viewBox=\"0 0 30 30\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M 9.9980469 3 C 6.1390469 3 3 6.1419531 3 10.001953 L 3 20.001953 C 3 23.860953 6.1419531 27 10.001953 27 L 20.001953 27 C 23.860953 27 27 23.858047 27 19.998047 L 27 9.9980469 C 27 6.1390469 23.858047 3 19.998047 3 L 9.9980469 3 z\"></path></svg></button>\n          <button class=\"social-button social-button2\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z\"></path></svg></button>\n          <button class=\"social-button social-button3\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z\"></path></svg></button>\n        </div>\n        <div class=\"view-more\">\n          <button class=\"view-more-button\">View more</button>\n          <svg class=\"svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"></path></svg>\n        </div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  font-family: Arial, sans-serif;\n  box-sizing: border-box;\n}\nbody {\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: linear-gradient(#00c3ff, black);\n}\n.parent {\n  width: 290px;\n  height: 300px;\n  perspective: 1000px;\n}\n.card {\n  height: 100%;\n  border-radius: 50px;\n  cursor: pointer;\n  background: linear-gradient(135deg, rgb(0, 255, 214) 0%, rgb(8, 226, 226) 100%);\n  transition: all 0.4s ease-in-out;\n  transform-style: preserve-3d;\n}\n.glass {\n  position: absolute;\n  inset: 8px;\n  border-radius: 55px;\n  border-left: 1px solid white;\n  border-bottom: 1px solid white;\n  transform-style: preserve-3d;\n}\n.content {\n  padding: 100px 60px 0px 30px;\n  transform: translate3d(0, 0, 26px);\n}\n.title {\n  display: block;\n  color: #008489;\n  font-weight: bold;\n  font-size: 20px;\n}\n.text {\n  display: block;\n  color: #00897ec3;\n  font-size: 15px;\n  margin-top: 20px;\n}\n.bottom {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  position: absolute;\n  bottom: 20px;\n  left: 20px;\n  right: 20px;\n  padding: 10px 12px;\n  transform-style: preserve-3d;\n  transform: translate3d(0, 0, 26px);\n}\n.bottom .view-more {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  width: 40%;\n  transition: all 0.2s ease-in-out;\n}\n.bottom .view-more:hover {\n  transform: translate3d(0, 0, 10px);\n}\n.bottom .view-more .view-more-button {\n  background: none;\n  border: 0px none rgb(0, 182, 195);\n  color: #00b6c3;\n  font-weight: bolder;\n  font-size: 12px;\n}\n.svg {\n  fill: none;\n  stroke: #00bdc3;\n  stroke-width: 3px;\n  max-height: 15px;\n}\n.social-buttons-container {\n  display: flex;\n  gap: 10px;\n  transform-style: preserve-3d;\n}\n.social-button {\n  width: 30px;\n  aspect-ratio: 1;\n  padding: 5px;\n  background: white;\n  border-radius: 50%;\n  border: none;\n  display: grid;\n  place-content: center;\n  box-shadow: rgba(5, 71, 17, 0.5) 0px 7px 5px -5px;\n}\n.logo {\n  position: absolute;\n  right: 0;\n  top: 0;\n  transform-style: preserve-3d;\n}\n.circle {\n  display: block;\n  position: absolute;\n  aspect-ratio: 1;\n  border-radius: 50%;\n  top: 0;\n  right: 0;\n  background: rgba(0, 249, 203, 0.2);\n  transition: all 0.5s ease-in-out;\n  box-shadow: rgba(100, 100, 111, 0.2) -10px 10px 20px 0px;\n  -webkit-backdrop-filter: blur(5px);\n  backdrop-filter: blur(5px);\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "block",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle"
+          },
+          "description": "Sets style to block on .circle"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "absolute",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle"
+          },
+          "description": "Sets style to absolute on .circle"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1 / 1",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "aspect-ratio",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle"
+          },
+          "description": "Sets style to 1 / 1 on .circle"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "50%",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle"
+          },
+          "description": "Sets style to 50% on .circle"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "top",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle"
+          },
+          "description": "Sets style to 0px on .circle"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "right",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle"
+          },
+          "description": "Sets style to 0px on .circle"
+        }
+      ],
+      "questions": []
+    },
+    "class_circle1": {
+      "id": "class_circle1",
+      "sectionId": "card_3d",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 5",
+      "title": "Class 'circle1'",
+      "body": "<h1>Class 'circle1'</h1>\n<p>In this step of <strong>Chapter 5</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.layout {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n  gap: 16px;\n}</code></pre>",
+      "task": "<p>Target the <code>circle1</code> class:</p><ol><li>Set <code>width</code> to <code>170px</code>.</li><li>Set <code>transform</code> to <code>translate3d(0, 0, 20px)</code>.</li><li>Set <code>top</code> and <code>right</code> to <code>8px</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.parent</code>, <code>.card</code> and set properties like <code>margin</code>, <code>padding</code>, <code>font-family</code>, <code>box-sizing</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>3D Card</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"parent\">\n    <div class=\"card\">\n      <div class=\"logo\">\n        <span class=\"circle circle1\"></span>\n        <span class=\"circle circle2\"></span>\n        <span class=\"circle circle3\"></span>\n        <span class=\"circle circle4\"></span>\n      </div>\n      <div class=\"glass\"></div>\n      <div class=\"content\">\n        <span class=\"title\">3D Card</span>\n        <span class=\"text\">Create amazing UI with CSS 3D transforms.</span>\n      </div>\n      <div class=\"bottom\">\n        <div class=\"social-buttons-container\">\n          <button class=\"social-button social-button1\"><svg viewBox=\"0 0 30 30\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M 9.9980469 3 C 6.1390469 3 3 6.1419531 3 10.001953 L 3 20.001953 C 3 23.860953 6.1419531 27 10.001953 27 L 20.001953 27 C 23.860953 27 27 23.858047 27 19.998047 L 27 9.9980469 C 27 6.1390469 23.858047 3 19.998047 3 L 9.9980469 3 z\"></path></svg></button>\n          <button class=\"social-button social-button2\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z\"></path></svg></button>\n          <button class=\"social-button social-button3\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z\"></path></svg></button>\n        </div>\n        <div class=\"view-more\">\n          <button class=\"view-more-button\">View more</button>\n          <svg class=\"svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"></path></svg>\n        </div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  font-family: Arial, sans-serif;\n  box-sizing: border-box;\n}\nbody {\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: linear-gradient(#00c3ff, black);\n}\n.parent {\n  width: 290px;\n  height: 300px;\n  perspective: 1000px;\n}\n.card {\n  height: 100%;\n  border-radius: 50px;\n  cursor: pointer;\n  background: linear-gradient(135deg, rgb(0, 255, 214) 0%, rgb(8, 226, 226) 100%);\n  transition: all 0.4s ease-in-out;\n  transform-style: preserve-3d;\n}\n.glass {\n  position: absolute;\n  inset: 8px;\n  border-radius: 55px;\n  border-left: 1px solid white;\n  border-bottom: 1px solid white;\n  transform-style: preserve-3d;\n}\n.content {\n  padding: 100px 60px 0px 30px;\n  transform: translate3d(0, 0, 26px);\n}\n.title {\n  display: block;\n  color: #008489;\n  font-weight: bold;\n  font-size: 20px;\n}\n.text {\n  display: block;\n  color: #00897ec3;\n  font-size: 15px;\n  margin-top: 20px;\n}\n.bottom {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  position: absolute;\n  bottom: 20px;\n  left: 20px;\n  right: 20px;\n  padding: 10px 12px;\n  transform-style: preserve-3d;\n  transform: translate3d(0, 0, 26px);\n}\n.bottom .view-more {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  width: 40%;\n  transition: all 0.2s ease-in-out;\n}\n.bottom .view-more:hover {\n  transform: translate3d(0, 0, 10px);\n}\n.bottom .view-more .view-more-button {\n  background: none;\n  border: 0px none rgb(0, 182, 195);\n  color: #00b6c3;\n  font-weight: bolder;\n  font-size: 12px;\n}\n.svg {\n  fill: none;\n  stroke: #00bdc3;\n  stroke-width: 3px;\n  max-height: 15px;\n}\n.social-buttons-container {\n  display: flex;\n  gap: 10px;\n  transform-style: preserve-3d;\n}\n.social-button {\n  width: 30px;\n  aspect-ratio: 1;\n  padding: 5px;\n  background: white;\n  border-radius: 50%;\n  border: none;\n  display: grid;\n  place-content: center;\n  box-shadow: rgba(5, 71, 17, 0.5) 0px 7px 5px -5px;\n}\n.logo {\n  position: absolute;\n  right: 0;\n  top: 0;\n  transform-style: preserve-3d;\n}\n.circle {\n  display: block;\n  position: absolute;\n  aspect-ratio: 1;\n  border-radius: 50%;\n  top: 0;\n  right: 0;\n  background: rgba(0, 249, 203, 0.2);\n  transition: all 0.5s ease-in-out;\n  box-shadow: rgba(100, 100, 111, 0.2) -10px 10px 20px 0px;\n  -webkit-backdrop-filter: blur(5px);\n  backdrop-filter: blur(5px);\n}\n.circle1 {\n  width: 170px;\n  transform: translate3d(0, 0, 20px);\n  top: 8px;\n  right: 8px;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "170px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle1"
+          },
+          "description": "Sets style to 170px on .circle1"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "8px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "top",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle1"
+          },
+          "description": "Sets style to 8px on .circle1"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "8px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "right",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle1"
+          },
+          "description": "Sets style to 8px on .circle1"
+        }
+      ],
+      "questions": []
+    },
+    "class_circle2": {
+      "id": "class_circle2",
+      "sectionId": "card_3d",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 5",
+      "title": "Class 'circle2'",
+      "body": "<h1>Class 'circle2'</h1>\n<p>In this step of <strong>Chapter 5</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.layout {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n  gap: 16px;\n}</code></pre>",
+      "task": "<p>Target the <code>circle2</code> class:</p><ol><li>Set <code>width</code> to <code>140px</code>.</li><li>Set <code>right</code> and <code>top</code> to <code>10px</code>.</li><li>Set <code>transition-delay</code> to <code>0.4s</code>.</li></ol><p>Add these 3D transform and blur properties:</p><pre><code class=\"language-css\">transform: translate3d(0, 0, 40px);\n-webkit-backdrop-filter: blur(1px);\nbackdrop-filter: blur(1px);\n</code></pre>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.parent</code>, <code>.card</code> and set properties like <code>margin</code>, <code>padding</code>, <code>font-family</code>, <code>box-sizing</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>3D Card</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"parent\">\n    <div class=\"card\">\n      <div class=\"logo\">\n        <span class=\"circle circle1\"></span>\n        <span class=\"circle circle2\"></span>\n        <span class=\"circle circle3\"></span>\n        <span class=\"circle circle4\"></span>\n      </div>\n      <div class=\"glass\"></div>\n      <div class=\"content\">\n        <span class=\"title\">3D Card</span>\n        <span class=\"text\">Create amazing UI with CSS 3D transforms.</span>\n      </div>\n      <div class=\"bottom\">\n        <div class=\"social-buttons-container\">\n          <button class=\"social-button social-button1\"><svg viewBox=\"0 0 30 30\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M 9.9980469 3 C 6.1390469 3 3 6.1419531 3 10.001953 L 3 20.001953 C 3 23.860953 6.1419531 27 10.001953 27 L 20.001953 27 C 23.860953 27 27 23.858047 27 19.998047 L 27 9.9980469 C 27 6.1390469 23.858047 3 19.998047 3 L 9.9980469 3 z\"></path></svg></button>\n          <button class=\"social-button social-button2\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z\"></path></svg></button>\n          <button class=\"social-button social-button3\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z\"></path></svg></button>\n        </div>\n        <div class=\"view-more\">\n          <button class=\"view-more-button\">View more</button>\n          <svg class=\"svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"></path></svg>\n        </div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  font-family: Arial, sans-serif;\n  box-sizing: border-box;\n}\nbody {\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: linear-gradient(#00c3ff, black);\n}\n.parent {\n  width: 290px;\n  height: 300px;\n  perspective: 1000px;\n}\n.card {\n  height: 100%;\n  border-radius: 50px;\n  cursor: pointer;\n  background: linear-gradient(135deg, rgb(0, 255, 214) 0%, rgb(8, 226, 226) 100%);\n  transition: all 0.4s ease-in-out;\n  transform-style: preserve-3d;\n}\n.glass {\n  position: absolute;\n  inset: 8px;\n  border-radius: 55px;\n  border-left: 1px solid white;\n  border-bottom: 1px solid white;\n  transform-style: preserve-3d;\n}\n.content {\n  padding: 100px 60px 0px 30px;\n  transform: translate3d(0, 0, 26px);\n}\n.title {\n  display: block;\n  color: #008489;\n  font-weight: bold;\n  font-size: 20px;\n}\n.text {\n  display: block;\n  color: #00897ec3;\n  font-size: 15px;\n  margin-top: 20px;\n}\n.bottom {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  position: absolute;\n  bottom: 20px;\n  left: 20px;\n  right: 20px;\n  padding: 10px 12px;\n  transform-style: preserve-3d;\n  transform: translate3d(0, 0, 26px);\n}\n.bottom .view-more {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  width: 40%;\n  transition: all 0.2s ease-in-out;\n}\n.bottom .view-more:hover {\n  transform: translate3d(0, 0, 10px);\n}\n.bottom .view-more .view-more-button {\n  background: none;\n  border: 0px none rgb(0, 182, 195);\n  color: #00b6c3;\n  font-weight: bolder;\n  font-size: 12px;\n}\n.svg {\n  fill: none;\n  stroke: #00bdc3;\n  stroke-width: 3px;\n  max-height: 15px;\n}\n.social-buttons-container {\n  display: flex;\n  gap: 10px;\n  transform-style: preserve-3d;\n}\n.social-button {\n  width: 30px;\n  aspect-ratio: 1;\n  padding: 5px;\n  background: white;\n  border-radius: 50%;\n  border: none;\n  display: grid;\n  place-content: center;\n  box-shadow: rgba(5, 71, 17, 0.5) 0px 7px 5px -5px;\n}\n.logo {\n  position: absolute;\n  right: 0;\n  top: 0;\n  transform-style: preserve-3d;\n}\n.circle {\n  display: block;\n  position: absolute;\n  aspect-ratio: 1;\n  border-radius: 50%;\n  top: 0;\n  right: 0;\n  background: rgba(0, 249, 203, 0.2);\n  transition: all 0.5s ease-in-out;\n  box-shadow: rgba(100, 100, 111, 0.2) -10px 10px 20px 0px;\n  -webkit-backdrop-filter: blur(5px);\n  backdrop-filter: blur(5px);\n}\n.circle1 {\n  width: 170px;\n  transform: translate3d(0, 0, 20px);\n  top: 8px;\n  right: 8px;\n}\n.circle2 {\n  width: 140px;\n  right: 10px;\n  top: 10px;\n  transition-delay: 0.4s;\n  transform: translate3d(0, 0, 40px);\n  -webkit-backdrop-filter: blur(1px);\n  backdrop-filter: blur(1px);\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "140px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle2"
+          },
+          "description": "Sets style to 140px on .circle2"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "10px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "top",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle2"
+          },
+          "description": "Sets style to 10px on .circle2"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "10px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "right",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle2"
+          },
+          "description": "Sets style to 10px on .circle2"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0.4s",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transition-delay",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle2"
+          },
+          "description": "Sets style to 0.4s on .circle2"
+        }
+      ],
+      "questions": []
+    },
+    "class_circle3": {
+      "id": "class_circle3",
+      "sectionId": "card_3d",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 5",
+      "title": "Class 'circle3'",
+      "body": "<h1>Class 'circle3'</h1>\n<p>In this step of <strong>Chapter 5</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.layout {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n  gap: 16px;\n}</code></pre>",
+      "task": "<p>Target the <code>circle3</code> class:</p><ol><li>Set <code>width</code> to <code>110px</code>.</li><li>Set <code>top</code> and <code>right</code> to <code>17px</code>.</li><li>Set <code>transition-delay</code> to <code>0.8s</code>.</li><li><p>Add this transform:</p><pre><code class=\"language-css\">transform: translate3d(0, 0, 60px);</code></pre></li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.parent</code>, <code>.card</code> and set properties like <code>margin</code>, <code>padding</code>, <code>font-family</code>, <code>box-sizing</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>3D Card</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"parent\">\n    <div class=\"card\">\n      <div class=\"logo\">\n        <span class=\"circle circle1\"></span>\n        <span class=\"circle circle2\"></span>\n        <span class=\"circle circle3\"></span>\n        <span class=\"circle circle4\"></span>\n      </div>\n      <div class=\"glass\"></div>\n      <div class=\"content\">\n        <span class=\"title\">3D Card</span>\n        <span class=\"text\">Create amazing UI with CSS 3D transforms.</span>\n      </div>\n      <div class=\"bottom\">\n        <div class=\"social-buttons-container\">\n          <button class=\"social-button social-button1\"><svg viewBox=\"0 0 30 30\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M 9.9980469 3 C 6.1390469 3 3 6.1419531 3 10.001953 L 3 20.001953 C 3 23.860953 6.1419531 27 10.001953 27 L 20.001953 27 C 23.860953 27 27 23.858047 27 19.998047 L 27 9.9980469 C 27 6.1390469 23.858047 3 19.998047 3 L 9.9980469 3 z\"></path></svg></button>\n          <button class=\"social-button social-button2\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z\"></path></svg></button>\n          <button class=\"social-button social-button3\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z\"></path></svg></button>\n        </div>\n        <div class=\"view-more\">\n          <button class=\"view-more-button\">View more</button>\n          <svg class=\"svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"></path></svg>\n        </div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  font-family: Arial, sans-serif;\n  box-sizing: border-box;\n}\nbody {\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: linear-gradient(#00c3ff, black);\n}\n.parent {\n  width: 290px;\n  height: 300px;\n  perspective: 1000px;\n}\n.card {\n  height: 100%;\n  border-radius: 50px;\n  cursor: pointer;\n  background: linear-gradient(135deg, rgb(0, 255, 214) 0%, rgb(8, 226, 226) 100%);\n  transition: all 0.4s ease-in-out;\n  transform-style: preserve-3d;\n}\n.glass {\n  position: absolute;\n  inset: 8px;\n  border-radius: 55px;\n  border-left: 1px solid white;\n  border-bottom: 1px solid white;\n  transform-style: preserve-3d;\n}\n.content {\n  padding: 100px 60px 0px 30px;\n  transform: translate3d(0, 0, 26px);\n}\n.title {\n  display: block;\n  color: #008489;\n  font-weight: bold;\n  font-size: 20px;\n}\n.text {\n  display: block;\n  color: #00897ec3;\n  font-size: 15px;\n  margin-top: 20px;\n}\n.bottom {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  position: absolute;\n  bottom: 20px;\n  left: 20px;\n  right: 20px;\n  padding: 10px 12px;\n  transform-style: preserve-3d;\n  transform: translate3d(0, 0, 26px);\n}\n.bottom .view-more {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  width: 40%;\n  transition: all 0.2s ease-in-out;\n}\n.bottom .view-more:hover {\n  transform: translate3d(0, 0, 10px);\n}\n.bottom .view-more .view-more-button {\n  background: none;\n  border: 0px none rgb(0, 182, 195);\n  color: #00b6c3;\n  font-weight: bolder;\n  font-size: 12px;\n}\n.svg {\n  fill: none;\n  stroke: #00bdc3;\n  stroke-width: 3px;\n  max-height: 15px;\n}\n.social-buttons-container {\n  display: flex;\n  gap: 10px;\n  transform-style: preserve-3d;\n}\n.social-button {\n  width: 30px;\n  aspect-ratio: 1;\n  padding: 5px;\n  background: white;\n  border-radius: 50%;\n  border: none;\n  display: grid;\n  place-content: center;\n  box-shadow: rgba(5, 71, 17, 0.5) 0px 7px 5px -5px;\n}\n.logo {\n  position: absolute;\n  right: 0;\n  top: 0;\n  transform-style: preserve-3d;\n}\n.circle {\n  display: block;\n  position: absolute;\n  aspect-ratio: 1;\n  border-radius: 50%;\n  top: 0;\n  right: 0;\n  background: rgba(0, 249, 203, 0.2);\n  transition: all 0.5s ease-in-out;\n  box-shadow: rgba(100, 100, 111, 0.2) -10px 10px 20px 0px;\n  -webkit-backdrop-filter: blur(5px);\n  backdrop-filter: blur(5px);\n}\n.circle1 {\n  width: 170px;\n  transform: translate3d(0, 0, 20px);\n  top: 8px;\n  right: 8px;\n}\n.circle2 {\n  width: 140px;\n  right: 10px;\n  top: 10px;\n  transition-delay: 0.4s;\n  transform: translate3d(0, 0, 40px);\n  -webkit-backdrop-filter: blur(1px);\n  backdrop-filter: blur(1px);\n}\n.circle3 {\n  width: 110px;\n  top: 17px;\n  right: 17px;\n  transition-delay: 0.8s;\n  transform: translate3d(0, 0, 60px);\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "110px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle3"
+          },
+          "description": "Sets style to 110px on .circle3"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "17px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "top",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle3"
+          },
+          "description": "Sets style to 17px on .circle3"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "17px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "right",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle3"
+          },
+          "description": "Sets style to 17px on .circle3"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0.8s",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transition-delay",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle3"
+          },
+          "description": "Sets style to 0.8s on .circle3"
+        }
+      ],
+      "questions": []
+    },
+    "class_circle4": {
+      "id": "class_circle4",
+      "sectionId": "card_3d",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 5",
+      "title": "Class 'circle4'",
+      "body": "<h1>Class 'circle4'</h1>\n<p>In this step of <strong>Chapter 5</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.layout {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n  gap: 16px;\n}</code></pre>",
+      "task": "<p>Target the <code>circle4</code> class:</p><ol><li>Set <code>width</code> to <code>80px</code>.</li><li>Set <code>top</code> and <code>right</code> to <code>23px</code>.</li><li>Set <code>transition-delay</code> to <code>1.2s</code>.</li><li><p>Add this transform:</p><pre><code class=\"language-css\">transform: translate3d(0, 0, 80px);</code></pre></li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.parent</code>, <code>.card</code> and set properties like <code>margin</code>, <code>padding</code>, <code>font-family</code>, <code>box-sizing</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>3D Card</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"parent\">\n    <div class=\"card\">\n      <div class=\"logo\">\n        <span class=\"circle circle1\"></span>\n        <span class=\"circle circle2\"></span>\n        <span class=\"circle circle3\"></span>\n        <span class=\"circle circle4\"></span>\n      </div>\n      <div class=\"glass\"></div>\n      <div class=\"content\">\n        <span class=\"title\">3D Card</span>\n        <span class=\"text\">Create amazing UI with CSS 3D transforms.</span>\n      </div>\n      <div class=\"bottom\">\n        <div class=\"social-buttons-container\">\n          <button class=\"social-button social-button1\"><svg viewBox=\"0 0 30 30\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M 9.9980469 3 C 6.1390469 3 3 6.1419531 3 10.001953 L 3 20.001953 C 3 23.860953 6.1419531 27 10.001953 27 L 20.001953 27 C 23.860953 27 27 23.858047 27 19.998047 L 27 9.9980469 C 27 6.1390469 23.858047 3 19.998047 3 L 9.9980469 3 z\"></path></svg></button>\n          <button class=\"social-button social-button2\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z\"></path></svg></button>\n          <button class=\"social-button social-button3\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z\"></path></svg></button>\n        </div>\n        <div class=\"view-more\">\n          <button class=\"view-more-button\">View more</button>\n          <svg class=\"svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"></path></svg>\n        </div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  font-family: Arial, sans-serif;\n  box-sizing: border-box;\n}\nbody {\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: linear-gradient(#00c3ff, black);\n}\n.parent {\n  width: 290px;\n  height: 300px;\n  perspective: 1000px;\n}\n.card {\n  height: 100%;\n  border-radius: 50px;\n  cursor: pointer;\n  background: linear-gradient(135deg, rgb(0, 255, 214) 0%, rgb(8, 226, 226) 100%);\n  transition: all 0.4s ease-in-out;\n  transform-style: preserve-3d;\n}\n.glass {\n  position: absolute;\n  inset: 8px;\n  border-radius: 55px;\n  border-left: 1px solid white;\n  border-bottom: 1px solid white;\n  transform-style: preserve-3d;\n}\n.content {\n  padding: 100px 60px 0px 30px;\n  transform: translate3d(0, 0, 26px);\n}\n.title {\n  display: block;\n  color: #008489;\n  font-weight: bold;\n  font-size: 20px;\n}\n.text {\n  display: block;\n  color: #00897ec3;\n  font-size: 15px;\n  margin-top: 20px;\n}\n.bottom {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  position: absolute;\n  bottom: 20px;\n  left: 20px;\n  right: 20px;\n  padding: 10px 12px;\n  transform-style: preserve-3d;\n  transform: translate3d(0, 0, 26px);\n}\n.bottom .view-more {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  width: 40%;\n  transition: all 0.2s ease-in-out;\n}\n.bottom .view-more:hover {\n  transform: translate3d(0, 0, 10px);\n}\n.bottom .view-more .view-more-button {\n  background: none;\n  border: 0px none rgb(0, 182, 195);\n  color: #00b6c3;\n  font-weight: bolder;\n  font-size: 12px;\n}\n.svg {\n  fill: none;\n  stroke: #00bdc3;\n  stroke-width: 3px;\n  max-height: 15px;\n}\n.social-buttons-container {\n  display: flex;\n  gap: 10px;\n  transform-style: preserve-3d;\n}\n.social-button {\n  width: 30px;\n  aspect-ratio: 1;\n  padding: 5px;\n  background: white;\n  border-radius: 50%;\n  border: none;\n  display: grid;\n  place-content: center;\n  box-shadow: rgba(5, 71, 17, 0.5) 0px 7px 5px -5px;\n}\n.logo {\n  position: absolute;\n  right: 0;\n  top: 0;\n  transform-style: preserve-3d;\n}\n.circle {\n  display: block;\n  position: absolute;\n  aspect-ratio: 1;\n  border-radius: 50%;\n  top: 0;\n  right: 0;\n  background: rgba(0, 249, 203, 0.2);\n  transition: all 0.5s ease-in-out;\n  box-shadow: rgba(100, 100, 111, 0.2) -10px 10px 20px 0px;\n  -webkit-backdrop-filter: blur(5px);\n  backdrop-filter: blur(5px);\n}\n.circle1 {\n  width: 170px;\n  transform: translate3d(0, 0, 20px);\n  top: 8px;\n  right: 8px;\n}\n.circle2 {\n  width: 140px;\n  right: 10px;\n  top: 10px;\n  transition-delay: 0.4s;\n  transform: translate3d(0, 0, 40px);\n  -webkit-backdrop-filter: blur(1px);\n  backdrop-filter: blur(1px);\n}\n.circle3 {\n  width: 110px;\n  top: 17px;\n  right: 17px;\n  transition-delay: 0.8s;\n  transform: translate3d(0, 0, 60px);\n}\n.circle4 {\n  width: 80px;\n  top: 23px;\n  right: 23px;\n  transition-delay: 1.2s;\n  transform: translate3d(0, 0, 80px);\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "80px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle4"
+          },
+          "description": "Sets style to 80px on .circle4"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "23px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "top",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle4"
+          },
+          "description": "Sets style to 23px on .circle4"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "23px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "right",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle4"
+          },
+          "description": "Sets style to 23px on .circle4"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1.2s",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transition-delay",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "circle4"
+          },
+          "description": "Sets style to 1.2s on .circle4"
+        }
+      ],
+      "questions": []
+    },
+    "hovering_effect__i": {
+      "id": "hovering_effect__i",
+      "sectionId": "card_3d",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 5",
+      "title": "Hovering Effect - I",
+      "body": "<p>When the user hovers over <code>.parent</code>, the card tilts and its inner layers shift along the Z-axis:</p><ul><li><code>.card</code> rotates 30 degrees around the <code>(1, 1, 0)</code> axis and gains a box shadow.</li><li><code>.social-button</code> elements translate <code>50px</code> forward along Z and gain a shadow.</li><li><code>.circle2</code> translates <code>60px</code> forward along Z.</li><li><code>.circle3</code> translates <code>80px</code> forward along Z.</li><li><code>.circle4</code> translates <code>100px</code> forward along Z.</li></ul>\n<pre><code class=\"language-css\">.layout {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n  gap: 16px;\n}</code></pre>",
+      "task": "<p>Add these hover rules:</p><pre><code class=\"language-css\">.parent:hover .card {\n  transform: rotate3d(1, 1, 0, 30deg);\n  box-shadow: rgba(5, 71, 17, 0.3) 30px 50px 25px -40px, rgba(5, 71, 17, 0.1) 0px 25px 30px 0px;\n}\n\n.parent:hover .card .bottom .social-buttons-container .social-button {\n  transform: translate3d(0, 0, 50px);\n  box-shadow: rgba(5, 71, 17, 0.2) -5px 20px 10px 0px;\n}\n\n.parent:hover .card .logo .circle2 {\n  transform: translate3d(0, 0, 60px);\n}\n\n.parent:hover .card .logo .circle3 {\n  transform: translate3d(0, 0, 80px);\n}\n\n.parent:hover .card .logo .circle4 {\n  transform: translate3d(0, 0, 100px);\n}</code></pre>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.parent</code>, <code>.card</code> and set properties like <code>margin</code>, <code>padding</code>, <code>font-family</code>, <code>box-sizing</code>.",
+        "Attach the required event listeners to the interactive elements and confirm the DOM state updates immediately after each user action."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>3D Card</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"parent\">\n    <div class=\"card\">\n      <div class=\"logo\">\n        <span class=\"circle circle1\"></span>\n        <span class=\"circle circle2\"></span>\n        <span class=\"circle circle3\"></span>\n        <span class=\"circle circle4\"></span>\n      </div>\n      <div class=\"glass\"></div>\n      <div class=\"content\">\n        <span class=\"title\">3D Card</span>\n        <span class=\"text\">Create amazing UI with CSS 3D transforms.</span>\n      </div>\n      <div class=\"bottom\">\n        <div class=\"social-buttons-container\">\n          <button class=\"social-button social-button1\"><svg viewBox=\"0 0 30 30\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M 9.9980469 3 C 6.1390469 3 3 6.1419531 3 10.001953 L 3 20.001953 C 3 23.860953 6.1419531 27 10.001953 27 L 20.001953 27 C 23.860953 27 27 23.858047 27 19.998047 L 27 9.9980469 C 27 6.1390469 23.858047 3 19.998047 3 L 9.9980469 3 z\"></path></svg></button>\n          <button class=\"social-button social-button2\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z\"></path></svg></button>\n          <button class=\"social-button social-button3\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z\"></path></svg></button>\n        </div>\n        <div class=\"view-more\">\n          <button class=\"view-more-button\">View more</button>\n          <svg class=\"svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"></path></svg>\n        </div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  font-family: Arial, sans-serif;\n  box-sizing: border-box;\n}\nbody {\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: linear-gradient(#00c3ff, black);\n}\n.parent {\n  width: 290px;\n  height: 300px;\n  perspective: 1000px;\n}\n.card {\n  height: 100%;\n  border-radius: 50px;\n  cursor: pointer;\n  background: linear-gradient(135deg, rgb(0, 255, 214) 0%, rgb(8, 226, 226) 100%);\n  transition: all 0.4s ease-in-out;\n  transform-style: preserve-3d;\n}\n.glass {\n  position: absolute;\n  inset: 8px;\n  border-radius: 55px;\n  border-left: 1px solid white;\n  border-bottom: 1px solid white;\n  transform-style: preserve-3d;\n}\n.content {\n  padding: 100px 60px 0px 30px;\n  transform: translate3d(0, 0, 26px);\n}\n.title {\n  display: block;\n  color: #008489;\n  font-weight: bold;\n  font-size: 20px;\n}\n.text {\n  display: block;\n  color: #00897ec3;\n  font-size: 15px;\n  margin-top: 20px;\n}\n.bottom {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  position: absolute;\n  bottom: 20px;\n  left: 20px;\n  right: 20px;\n  padding: 10px 12px;\n  transform-style: preserve-3d;\n  transform: translate3d(0, 0, 26px);\n}\n.bottom .view-more {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  width: 40%;\n  transition: all 0.2s ease-in-out;\n}\n.bottom .view-more:hover {\n  transform: translate3d(0, 0, 10px);\n}\n.bottom .view-more .view-more-button {\n  background: none;\n  border: 0px none rgb(0, 182, 195);\n  color: #00b6c3;\n  font-weight: bolder;\n  font-size: 12px;\n}\n.svg {\n  fill: none;\n  stroke: #00bdc3;\n  stroke-width: 3px;\n  max-height: 15px;\n}\n.social-buttons-container {\n  display: flex;\n  gap: 10px;\n  transform-style: preserve-3d;\n}\n.social-button {\n  width: 30px;\n  aspect-ratio: 1;\n  padding: 5px;\n  background: white;\n  border-radius: 50%;\n  border: none;\n  display: grid;\n  place-content: center;\n  box-shadow: rgba(5, 71, 17, 0.5) 0px 7px 5px -5px;\n}\n.logo {\n  position: absolute;\n  right: 0;\n  top: 0;\n  transform-style: preserve-3d;\n}\n.circle {\n  display: block;\n  position: absolute;\n  aspect-ratio: 1;\n  border-radius: 50%;\n  top: 0;\n  right: 0;\n  background: rgba(0, 249, 203, 0.2);\n  transition: all 0.5s ease-in-out;\n  box-shadow: rgba(100, 100, 111, 0.2) -10px 10px 20px 0px;\n  -webkit-backdrop-filter: blur(5px);\n  backdrop-filter: blur(5px);\n}\n.circle1 {\n  width: 170px;\n  transform: translate3d(0, 0, 20px);\n  top: 8px;\n  right: 8px;\n}\n.circle2 {\n  width: 140px;\n  right: 10px;\n  top: 10px;\n  transition-delay: 0.4s;\n  transform: translate3d(0, 0, 40px);\n  -webkit-backdrop-filter: blur(1px);\n  backdrop-filter: blur(1px);\n}\n.circle3 {\n  width: 110px;\n  top: 17px;\n  right: 17px;\n  transition-delay: 0.8s;\n  transform: translate3d(0, 0, 60px);\n}\n.circle4 {\n  width: 80px;\n  top: 23px;\n  right: 23px;\n  transition-delay: 1.2s;\n  transform: translate3d(0, 0, 80px);\n}\n.parent:hover .card {\n  transform: rotate3d(1, 1, 0, 30deg);\n  box-shadow: rgba(5, 71, 17, 0.3) 30px 50px 25px -40px, rgba(5, 71, 17, 0.1) 0px 25px 30px 0px;\n}\n.parent:hover .card .bottom .social-buttons-container .social-button {\n  transform: translate3d(0, 0, 50px);\n  box-shadow: rgba(5, 71, 17, 0.2) -5px 20px 10px 0px;\n}\n.parent:hover .card .logo .circle2 {\n  transform: translate3d(0, 0, 60px);\n}\n.parent:hover .card .logo .circle3 {\n  transform: translate3d(0, 0, 80px);\n}\n.parent:hover .card .logo .circle4 {\n  transform: translate3d(0, 0, 100px);\n}"
+      },
+      "tests": [
+        {
+          "description": "Hover over .parent",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": ".parent",
+            "type": "action",
+            "action": "hover"
+          }
+        },
+        {
+          "description": ".parent:hover .card rotates in 3D",
+          "expected": {
+            "type": "string",
+            "value": "rotate3d(1, 1, 0, 30deg)",
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": ".card",
+            "type": "css_prop",
+            "attr": "transform"
+          }
+        },
+        {
+          "description": ".parent:hover .card adds layered box-shadow",
+          "expected": {
+            "type": "string",
+            "value": "rgba(5, 71, 17, 0.3) 30px 50px 25px -40px, rgba(5, 71, 17, 0.1) 0px 25px 30px 0px",
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": ".card",
+            "type": "css_prop",
+            "attr": "box-shadow"
+          }
+        },
+        {
+          "description": ".social-button shifts to 50px on Z-axis on hover",
+          "expected": {
+            "type": "string",
+            "value": "translate3d(0, 0, 50px)",
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": ".social-button",
+            "type": "css_prop",
+            "attr": "transform"
+          }
+        },
+        {
+          "description": ".circle2 shifts to 60px on Z-axis on hover",
+          "expected": {
+            "type": "string",
+            "value": "translate3d(0, 0, 60px)",
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": ".circle2",
+            "type": "css_prop",
+            "attr": "transform"
+          }
+        },
+        {
+          "description": ".circle3 shifts to 80px on Z-axis on hover",
+          "expected": {
+            "type": "string",
+            "value": "translate3d(0, 0, 80px)",
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": ".circle3",
+            "type": "css_prop",
+            "attr": "transform"
+          }
+        },
+        {
+          "description": ".circle4 shifts to 100px on Z-axis on hover",
+          "expected": {
+            "type": "string",
+            "value": "translate3d(0, 0, 100px)",
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": ".circle4",
+            "type": "css_prop",
+            "attr": "transform"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why is the tilt hover selector written as .parent:hover .card rather than .card:hover?",
+          "options": [
+            "Hovering the stationary .parent prevents flicker that happens if a tilting .card rotates away from under the cursor",
+            ".card cannot receive :hover events when border-radius is 50px",
+            ".parent:hover .card runs twice as fast as .card:hover",
+            "rotate3d() is ignored unless triggered by a parent selector"
+          ],
+          "correctIndex": 0,
+          "explanation": "When a transformed element tilts or moves out from beneath the mouse pointer, :hover on the moving element can rapidly toggle on and off. Triggering from the stable .parent avoids that jitter."
+        }
+      ]
+    },
+    "hovering_effect__ii": {
+      "id": "hovering_effect__ii",
+      "sectionId": "card_3d",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 5",
+      "title": "Hovering Effect - II",
+      "body": "<p>These rules stagger the social button transitions and style their hover states and the glass layer:</p><ul><li>The first three rules stagger <code>transform</code> and <code>box-shadow</code> transitions across the three buttons (<code>0.4s</code>, <code>0.6s</code>, and <code>0.8s</code> delays).</li><li>The fourth rule sets the SVG width to <code>15px</code> and fill color to <code>#008982</code>.</li><li>The fifth and sixth rules turn the hovered button background black, set <code>cursor: pointer</code>, and change the SVG fill to white.</li><li>The <code>.glass</code> rule adds a curved top-right corner, a translucent white gradient, a <code>25px</code> Z-translation, and a <code>0.5s</code> transition.</li></ul>\n<pre><code class=\"language-css\">.layout {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n  gap: 16px;\n}</code></pre>",
+      "task": "<p>Add these styles:</p><pre><code class=\"language-css\">.bottom .social-buttons-container .social-button:first-child {\n  transition: transform 0.2s ease-in-out 0.4s, box-shadow 0.2s ease-in-out 0.4s;\n}\n\n.bottom .social-buttons-container .social-button:nth-child(2) {\n  transition: transform 0.2s ease-in-out 0.6s, box-shadow 0.2s ease-in-out 0.6s;\n}\n\n.bottom .social-buttons-container .social-button:nth-child(3) {\n  transition: transform 0.2s ease-in-out 0.8s, box-shadow 0.2s ease-in-out 0.8s;\n}\n\n.bottom .social-buttons-container .social-button .svg {\n  width: 15px;\n  fill: #008982;\n}\n\n.bottom .social-buttons-container .social-button:hover {\n  background: black;\n  cursor: pointer;\n}\n\n.bottom .social-buttons-container .social-button:hover .svg {\n  fill: white;\n}\n\n.glass{\n  border-top-right-radius: 100%;\n  background: linear-gradient(0deg, rgba(255, 255, 255, 0.349) 0%, rgba(255, 255, 255, 0.815) 100%);\n  transform: translate3d(0px, 0px, 25px);\n  transition: all 0.5s ease-in-out;\n}</code></pre>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.parent</code>, <code>.card</code> and set properties like <code>margin</code>, <code>padding</code>, <code>font-family</code>, <code>box-sizing</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>3D Card</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"parent\">\n    <div class=\"card\">\n      <div class=\"logo\">\n        <span class=\"circle circle1\"></span>\n        <span class=\"circle circle2\"></span>\n        <span class=\"circle circle3\"></span>\n        <span class=\"circle circle4\"></span>\n      </div>\n      <div class=\"glass\"></div>\n      <div class=\"content\">\n        <span class=\"title\">3D Card</span>\n        <span class=\"text\">Create amazing UI with CSS 3D transforms.</span>\n      </div>\n      <div class=\"bottom\">\n        <div class=\"social-buttons-container\">\n          <button class=\"social-button social-button1\"><svg viewBox=\"0 0 30 30\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M 9.9980469 3 C 6.1390469 3 3 6.1419531 3 10.001953 L 3 20.001953 C 3 23.860953 6.1419531 27 10.001953 27 L 20.001953 27 C 23.860953 27 27 23.858047 27 19.998047 L 27 9.9980469 C 27 6.1390469 23.858047 3 19.998047 3 L 9.9980469 3 z\"></path></svg></button>\n          <button class=\"social-button social-button2\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z\"></path></svg></button>\n          <button class=\"social-button social-button3\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" class=\"svg\"><path d=\"M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z\"></path></svg></button>\n        </div>\n        <div class=\"view-more\">\n          <button class=\"view-more-button\">View more</button>\n          <svg class=\"svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"></path></svg>\n        </div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  font-family: Arial, sans-serif;\n  box-sizing: border-box;\n}\nbody {\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: linear-gradient(#00c3ff, black);\n}\n.parent {\n  width: 290px;\n  height: 300px;\n  perspective: 1000px;\n}\n.card {\n  height: 100%;\n  border-radius: 50px;\n  cursor: pointer;\n  background: linear-gradient(135deg, rgb(0, 255, 214) 0%, rgb(8, 226, 226) 100%);\n  transition: all 0.4s ease-in-out;\n  transform-style: preserve-3d;\n}\n.glass {\n  position: absolute;\n  inset: 8px;\n  border-radius: 55px;\n  border-left: 1px solid white;\n  border-bottom: 1px solid white;\n  transform-style: preserve-3d;\n}\n.content {\n  padding: 100px 60px 0px 30px;\n  transform: translate3d(0, 0, 26px);\n}\n.title {\n  display: block;\n  color: #008489;\n  font-weight: bold;\n  font-size: 20px;\n}\n.text {\n  display: block;\n  color: #00897ec3;\n  font-size: 15px;\n  margin-top: 20px;\n}\n.bottom {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  position: absolute;\n  bottom: 20px;\n  left: 20px;\n  right: 20px;\n  padding: 10px 12px;\n  transform-style: preserve-3d;\n  transform: translate3d(0, 0, 26px);\n}\n.bottom .view-more {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  width: 40%;\n  transition: all 0.2s ease-in-out;\n}\n.bottom .view-more:hover {\n  transform: translate3d(0, 0, 10px);\n}\n.bottom .view-more .view-more-button {\n  background: none;\n  border: 0px none rgb(0, 182, 195);\n  color: #00b6c3;\n  font-weight: bolder;\n  font-size: 12px;\n}\n.svg {\n  fill: none;\n  stroke: #00bdc3;\n  stroke-width: 3px;\n  max-height: 15px;\n}\n.social-buttons-container {\n  display: flex;\n  gap: 10px;\n  transform-style: preserve-3d;\n}\n.social-button {\n  width: 30px;\n  aspect-ratio: 1;\n  padding: 5px;\n  background: white;\n  border-radius: 50%;\n  border: none;\n  display: grid;\n  place-content: center;\n  box-shadow: rgba(5, 71, 17, 0.5) 0px 7px 5px -5px;\n}\n.logo {\n  position: absolute;\n  right: 0;\n  top: 0;\n  transform-style: preserve-3d;\n}\n.circle {\n  display: block;\n  position: absolute;\n  aspect-ratio: 1;\n  border-radius: 50%;\n  top: 0;\n  right: 0;\n  background: rgba(0, 249, 203, 0.2);\n  transition: all 0.5s ease-in-out;\n  box-shadow: rgba(100, 100, 111, 0.2) -10px 10px 20px 0px;\n  -webkit-backdrop-filter: blur(5px);\n  backdrop-filter: blur(5px);\n}\n.circle1 {\n  width: 170px;\n  transform: translate3d(0, 0, 20px);\n  top: 8px;\n  right: 8px;\n}\n.circle2 {\n  width: 140px;\n  right: 10px;\n  top: 10px;\n  transition-delay: 0.4s;\n  transform: translate3d(0, 0, 40px);\n  -webkit-backdrop-filter: blur(1px);\n  backdrop-filter: blur(1px);\n}\n.circle3 {\n  width: 110px;\n  top: 17px;\n  right: 17px;\n  transition-delay: 0.8s;\n  transform: translate3d(0, 0, 60px);\n}\n.circle4 {\n  width: 80px;\n  top: 23px;\n  right: 23px;\n  transition-delay: 1.2s;\n  transform: translate3d(0, 0, 80px);\n}\n.parent:hover .card {\n  transform: rotate3d(1, 1, 0, 30deg);\n  box-shadow: rgba(5, 71, 17, 0.3) 30px 50px 25px -40px, rgba(5, 71, 17, 0.1) 0px 25px 30px 0px;\n}\n.parent:hover .card .bottom .social-buttons-container .social-button {\n  transform: translate3d(0, 0, 50px);\n  box-shadow: rgba(5, 71, 17, 0.2) -5px 20px 10px 0px;\n}\n.parent:hover .card .logo .circle2 {\n  transform: translate3d(0, 0, 60px);\n}\n.parent:hover .card .logo .circle3 {\n  transform: translate3d(0, 0, 80px);\n}\n.parent:hover .card .logo .circle4 {\n  transform: translate3d(0, 0, 100px);\n}\n.bottom .social-buttons-container .social-button:first-child {\n  transition: transform 0.2s ease-in-out 0.4s, box-shadow 0.2s ease-in-out 0.4s;\n}\n.bottom .social-buttons-container .social-button:nth-child(2) {\n  transition: transform 0.2s ease-in-out 0.6s, box-shadow 0.2s ease-in-out 0.6s;\n}\n.bottom .social-buttons-container .social-button:nth-child(3) {\n  transition: transform 0.2s ease-in-out 0.8s, box-shadow 0.2s ease-in-out 0.8s;\n}\n.bottom .social-buttons-container .social-button .svg {\n  width: 15px;\n  fill: #008982;\n}\n.bottom .social-buttons-container .social-button:hover {\n  background: black;\n  cursor: pointer;\n}\n.bottom .social-buttons-container .social-button:hover .svg {\n  fill: white;\n}\n.glass {\n  border-top-right-radius: 100%;\n  background: linear-gradient(0deg, rgba(255, 255, 255, 0.349) 0%, rgba(255, 255, 255, 0.815) 100%);\n  transform: translate3d(0px, 0px, 25px);\n  transition: all 0.5s ease-in-out;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "glass"
+          },
+          "description": "Avoids invalid style on .glass"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "all 0s ease 0s",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "transition",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "glass"
+          },
+          "description": "Does not set style to all 0s ease 0s on .glass"
+        }
+      ],
+      "questions": []
+    }
+  }
+}

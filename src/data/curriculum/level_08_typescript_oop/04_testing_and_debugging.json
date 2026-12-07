@@ -1,0 +1,824 @@
+{
+  "id": "testing_and_debugging",
+  "title": "Software Testing, TDD & Debugging",
+  "description": "Write deterministic unit tests, follow Red-Green-Refactor TDD, build mocks and spies, test async errors, use accessible locators, and debug off-by-one and async race bugs in TypeScript.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Unit Testing, TDD & Test Doubles",
+      "lessonCount": 5,
+      "lessonIds": [
+        "tdd_deterministic_assertions",
+        "tdd_pure_function_edge_cases",
+        "tdd_red_green_refactor",
+        "tdd_mocks_and_spies",
+        "tdd_async_error_testing"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Accessible Locators & Systematic Debugging",
+      "lessonCount": 5,
+      "lessonIds": [
+        "testing_accessible_locators",
+        "testing_fixture_isolation",
+        "debugging_off_by_one_and_mutation",
+        "debugging_async_race_condition",
+        "testing_and_debugging_capstone"
+      ]
+    }
+  ],
+  "lessons": {
+    "tdd_deterministic_assertions": {
+      "id": "tdd_deterministic_assertions",
+      "sectionId": "testing_and_debugging",
+      "chapterIndex": 1,
+      "chapterTitle": "Unit Testing, TDD & Test Doubles",
+      "title": "Deterministic Assertions",
+      "body": "<h1>Deterministic Assertions</h1><p>A unit test checks one behavior and produces the same pass or fail result on every run. The core building block of a unit test is an assertion helper that compares an actual value against an expected value using strict equality (<code>===</code>).</p><p>Strict equality prevents silent type coercion bugs where <code>\"5\" == 5</code> would pass by mistake. Generics (<code>&lt;T&gt;</code>) let one assertion function work safely on numbers, strings, booleans, and object references.</p><pre><code class=\"language-ts\">function assertTrue(condition: boolean, label?: string): boolean {\n  if (condition !== true) {\n    throw new Error(label ?? \"Expected condition to be true\");\n  }\n  return true;\n}\n\nassertTrue(2 + 2 === 4, \"Addition check\"); // true\nassertTrue(false, \"Feature flag check\"); // throws Error(\"Feature flag check\")</code></pre><p>When an assertion fails, throwing an <code>Error</code> with a descriptive message stops the test immediately and points directly to the mismatch.</p>",
+      "task": "<p>Implement <code>assertEqual&lt;T&gt;(actual: T, expected: T, message?: string): boolean</code>.</p><ul><li>Return <code>true</code> when <code>actual === expected</code>.</li><li>Throw an <code>Error</code> when <code>actual !== expected</code>.</li><li>Use <code>message</code> as the error message when provided; otherwise build a message containing both <code>expected</code> and <code>actual</code> (for example, <code>Expected ${String(expected)}, received ${String(actual)}</code>).</li></ul>",
+      "hints": [
+        "<p>Check mismatch first with <code>if (actual !== expected)</code> so the happy path ends cleanly with <code>return true;</code>.</p>",
+        "<p>Use nullish coalescing (<code>message ?? ...</code>) inside <code>new Error(...)</code> to fall back to a formatted message when <code>message</code> is omitted.</p>"
+      ],
+      "starterCodes": {
+        "ts": "function assertEqual<T>(actual: T, expected: T, message?: string): boolean {\n  // Compare actual and expected using strict equality.\n  // Throw an Error on mismatch, or return true when equal.\n  void actual;\n  void expected;\n  void message;\n  return false;\n}"
+      },
+      "solutionCodes": {
+        "ts": "function assertEqual<T>(actual: T, expected: T, message?: string): boolean {\n  if (actual !== expected) {\n    throw new Error(\n      message ?? `Expected ${String(expected)}, received ${String(actual)}`\n    );\n  }\n  return true;\n}"
+      },
+      "tests": [
+        {
+          "description": "Returns true when actual and expected match strictly across numbers, strings, and booleans",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { return assertEqual(42, 42) === true && assertEqual(\"WebLove\", \"WebLove\") === true && assertEqual(false, false) === true; })()"
+          }
+        },
+        {
+          "description": "Throws an Error on value mismatch and on strict type mismatch",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { let firstThrew = false; let secondThrew = false; try { assertEqual(10, 20); } catch (e) { firstThrew = e instanceof Error && e.message.includes(\"20\") && e.message.includes(\"10\"); } try { assertEqual(\"5\", 5); } catch (e) { secondThrew = e instanceof Error; } return firstThrew && secondThrew; })()"
+          }
+        },
+        {
+          "description": "Includes the custom error message when provided on mismatch",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { let msgA = \"\"; let msgB = \"\"; try { assertEqual(1, 2, \"Score mismatch\"); } catch (e) { msgA = e instanceof Error ? e.message : \"\"; } try { assertEqual(\"draft\", \"live\", \"Status check failed\"); } catch (e) { msgB = e instanceof Error ? e.message : \"\"; } return msgA.includes(\"Score mismatch\") && msgB.includes(\"Status check failed\"); })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why should a unit test assertion use strict equality (===) instead of loose equality (==)?",
+          "options": [
+            "Strict equality rejects type mismatches like \"5\" and 5 instead of coercing them",
+            "Loose equality cannot compare numbers in TypeScript",
+            "Strict equality automatically performs deep comparison on nested objects",
+            "Loose equality always throws a TypeError at runtime"
+          ],
+          "correctIndex": 0,
+          "explanation": "Strict equality checks both type and value, preventing accidental coercion from hiding real bugs."
+        },
+        {
+          "prompt": "What makes a unit test deterministic?",
+          "options": [
+            "It always runs in under one millisecond",
+            "It produces the same result every time it runs with the same inputs",
+            "It calls live network endpoints to verify production data",
+            "It avoids throwing errors when a check fails"
+          ],
+          "correctIndex": 1,
+          "explanation": "Deterministic tests depend only on controlled inputs and never fluctuate based on clocks, randomness, or external services."
+        }
+      ]
+    },
+    "tdd_pure_function_edge_cases": {
+      "id": "tdd_pure_function_edge_cases",
+      "sectionId": "testing_and_debugging",
+      "chapterIndex": 1,
+      "chapterTitle": "Unit Testing, TDD & Test Doubles",
+      "title": "Pure Function Edge Cases",
+      "body": "<h1>Pure Function Edge Cases</h1><p>A pure function depends only on its arguments and causes no side effects. Pure functions are straightforward to test, yet most production bugs hide at boundaries: zero values, maximum limits, floating-point rounding, and invalid negative inputs.</p><p>In JavaScript and TypeScript, binary floating-point math can produce extra trailing decimals such as <code>19.99 * 0.85 = 16.9915</code>. Round currency results cleanly with <code>Math.round(value * 100) / 100</code>, and guard invalid numeric ranges by throwing a <code>RangeError</code>.</p><pre><code class=\"language-ts\">function applyTax(amount: number, taxRate: number): number {\n  if (!Number.isFinite(amount) || amount &lt; 0) {\n    throw new RangeError(\"Amount must be a non-negative finite number\");\n  }\n  if (!Number.isFinite(taxRate) || taxRate &lt; 0 || taxRate &gt; 100) {\n    throw new RangeError(\"Tax rate must be between 0 and 100\");\n  }\n  return Math.round(amount * (1 + taxRate / 100) * 100) / 100;\n}</code></pre><p>Testing boundary inputs (<code>0</code>, <code>100</code>, decimals, and out-of-range numbers) locks down behavior before callers depend on the function.</p>",
+      "task": "<p>Implement <code>calculateDiscount(price: number, percent: number): number</code>.</p><ul><li>Throw a <code>RangeError</code> if <code>price</code> is negative or not finite.</li><li>Throw a <code>RangeError</code> if <code>percent</code> is less than <code>0</code>, greater than <code>100</code>, or not finite.</li><li>Return the discounted price after subtracting <code>percent</code>%, rounded to 2 decimal places.</li><li>Handle <code>0%</code> (full price) and <code>100%</code> (<code>0</code>) accurately.</li></ul>",
+      "hints": [
+        "<p>Validate both parameters first using <code>Number.isFinite(...)</code> and range comparisons, throwing <code>new RangeError(...)</code> on invalid input.</p>",
+        "<p>Compute <code>const discounted = price * (1 - percent / 100);</code> and round with <code>Math.round(discounted * 100) / 100</code>.</p>"
+      ],
+      "starterCodes": {
+        "ts": "function calculateDiscount(price: number, percent: number): number {\n  // Throw RangeError for invalid price or percent.\n  // Return the discounted price rounded to 2 decimal places.\n  void price;\n  void percent;\n  return -1;\n}"
+      },
+      "solutionCodes": {
+        "ts": "function calculateDiscount(price: number, percent: number): number {\n  if (!Number.isFinite(price) || price < 0) {\n    throw new RangeError(\"Price must be a non-negative finite number\");\n  }\n  if (!Number.isFinite(percent) || percent < 0 || percent > 100) {\n    throw new RangeError(\"Percent must be between 0 and 100\");\n  }\n  const discounted = price * (1 - percent / 100);\n  return Math.round(discounted * 100) / 100;\n}"
+      },
+      "tests": [
+        {
+          "description": "Calculates standard discounts and rounds accurately to 2 decimal places",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { return calculateDiscount(100, 25) === 75 && calculateDiscount(19.99, 15) === 16.99 && calculateDiscount(10, 33.33) === 6.67; })()"
+          }
+        },
+        {
+          "description": "Handles boundary values 0%, 100%, and 0 price",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { return calculateDiscount(49.5, 0) === 49.5 && calculateDiscount(49.5, 100) === 0 && calculateDiscount(0, 50) === 0; })()"
+          }
+        },
+        {
+          "description": "Throws RangeError for negative or non-finite prices",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { let negThrew = false; let nanThrew = false; try { calculateDiscount(-1, 10); } catch (e) { negThrew = e instanceof RangeError; } try { calculateDiscount(Number.NaN, 10); } catch (e) { nanThrew = e instanceof RangeError; } return negThrew && nanThrew; })()"
+          }
+        },
+        {
+          "description": "Throws RangeError when percent is below 0 or above 100",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { let lowThrew = false; let highThrew = false; try { calculateDiscount(50, -5); } catch (e) { lowThrew = e instanceof RangeError; } try { calculateDiscount(50, 101); } catch (e) { highThrew = e instanceof RangeError; } return lowThrew && highThrew; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Which built-in error type best signals a numeric argument outside its allowed interval (such as -5% or 120%)?",
+          "options": [
+            "SyntaxError",
+            "ReferenceError",
+            "RangeError",
+            "URIError"
+          ],
+          "correctIndex": 2,
+          "explanation": "RangeError communicates that a numeric value fell outside the valid domain expected by the function."
+        }
+      ]
+    },
+    "tdd_red_green_refactor": {
+      "id": "tdd_red_green_refactor",
+      "sectionId": "testing_and_debugging",
+      "chapterIndex": 1,
+      "chapterTitle": "Unit Testing, TDD & Test Doubles",
+      "title": "Red-Green-Refactor TDD",
+      "body": "<h1>Red-Green-Refactor TDD</h1><p>Test-Driven Development (TDD) follows a three-step loop:</p><ul><li><strong>Red:</strong> Write a failing test that defines the exact behavior you want.</li><li><strong>Green:</strong> Write the simplest code that makes the test pass.</li><li><strong>Refactor:</strong> Clean up the implementation while keeping every test green.</li></ul><p>String normalization functions like URL slug builders fit this loop well. You can start with simple lowercase conversion, then add rules for punctuation runs and edge hyphens one test at a time.</p><pre><code class=\"language-ts\">// Example: normalizing search tags\nfunction normalizeTag(raw: string): string {\n  return raw\n    .toLowerCase()\n    .replace(/[^a-z0-9]+/g, \"_\")\n    .replace(/^_+|_+$/g, \"\");\n}\n\nnormalizeTag(\"  WebLove: Unit Tests! \"); // \"weblove_unit_tests\"</code></pre><p>Notice how chaining two targeted regular expressions keeps the logic readable and avoids manual character-by-character state tracking.</p>",
+      "task": "<p>Implement <code>slugify(input: string): string</code> for URLs on <code>haydermuhib.me</code>.</p><ul><li>Convert all letters to lowercase.</li><li>Replace any run of whitespace, punctuation, or non-alphanumeric characters with a single hyphen (<code>-</code>).</li><li>Remove any leading or trailing hyphens.</li><li>Return <code>\"\"</code> for empty or punctuation-only strings.</li></ul>",
+      "hints": [
+        "<p>Call <code>input.toLowerCase()</code> first, then replace <code>/[^a-z0-9]+/g</code> with <code>\"-\"</code>.</p>",
+        "<p>Strip leading and trailing hyphens with a second replace: <code>.replace(/^-+|-+$/g, \"\")</code>.</p>"
+      ],
+      "starterCodes": {
+        "ts": "function slugify(input: string): string {\n  // Lowercase input, collapse non-alphanumeric runs into single hyphens,\n  // and trim leading or trailing hyphens.\n  void input;\n  return \"\";\n}"
+      },
+      "solutionCodes": {
+        "ts": "function slugify(input: string): string {\n  return input\n    .toLowerCase()\n    .replace(/[^a-z0-9]+/g, \"-\")\n    .replace(/^-+|-+$/g, \"\");\n}"
+      },
+      "tests": [
+        {
+          "description": "Lowercases text and collapses whitespace runs into single hyphens",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { return slugify(\"Hello World\") === \"hello-world\" && slugify(\"WebLove   Testing   Guide\") === \"weblove-testing-guide\"; })()"
+          }
+        },
+        {
+          "description": "Replaces punctuation and symbol runs with a single hyphen",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { return slugify(\"Red, Green & Refactor!\") === \"red-green-refactor\" && slugify(\"v2.0: Unit_Tests/TDD\") === \"v2-0-unit-tests-tdd\"; })()"
+          }
+        },
+        {
+          "description": "Trims leading and trailing hyphens and handles empty or symbol-only input",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { return slugify(\"  ---Hello---  \") === \"hello\" && slugify(\"!!! ???\") === \"\" && slugify(\"\") === \"\"; })()"
+          }
+        },
+        {
+          "description": "Preserves digits and leaves valid slugs unchanged",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { return slugify(\"lesson-03-tdd\") === \"lesson-03-tdd\" && slugify(\"Release 2026 Ready\") === \"release-2026-ready\"; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "In the Red-Green-Refactor cycle, what is the purpose of the Red step?",
+          "options": [
+            "Deleting slow tests before refactoring",
+            "Confirming the new test fails before implementation so you know the test actually checks the requirement",
+            "Refactoring code while tests are still failing",
+            "Running static type checks without executing any tests"
+          ],
+          "correctIndex": 1,
+          "explanation": "Seeing a test fail first proves the test can catch missing or broken behavior rather than passing vacuously."
+        }
+      ]
+    },
+    "tdd_mocks_and_spies": {
+      "id": "tdd_mocks_and_spies",
+      "sectionId": "testing_and_debugging",
+      "chapterIndex": 1,
+      "chapterTitle": "Unit Testing, TDD & Test Doubles",
+      "title": "Mocks and Spies",
+      "body": "<h1>Mocks and Spies</h1><p>Functions often call collaborators such as loggers, analytics senders, or payment gateways. Instead of calling real external systems during unit tests, you pass a <strong>spy</strong>: a wrapper function that records every call and optionally runs a fake implementation.</p><p>In TypeScript, functions are objects, so a callable function can carry properties and helper methods like <code>calls</code>, <code>callCount()</code>, and <code>reset()</code>.</p><pre><code class=\"language-ts\">interface CounterFn {\n  (step: number): number;\n  total: number;\n}\n\nfunction createCounterFn(): CounterFn {\n  const fn = ((step: number): number =&gt; {\n    fn.total += step;\n    return fn.total;\n  }) as CounterFn;\n  fn.total = 0;\n  return fn;\n}</code></pre><p>With generic tuple types (<code>TArgs extends unknown[]</code>), a spy preserves the exact parameter list recorded inside <code>calls: TArgs[]</code>.</p>",
+      "task": "<p>Implement <code>createSpy&lt;TArgs extends unknown[], TResult = void&gt;(impl?: (...args: TArgs) =&gt; TResult): SpyFn&lt;TArgs, TResult&gt;</code>.</p><ul><li>Return a callable function that pushes each invocation's argument array into <code>spy.calls</code>.</li><li>If <code>impl</code> is provided, call <code>impl(...args)</code> and return its result; otherwise return <code>undefined</code>.</li><li>Expose <code>spy.calls</code> (an array of argument tuples), <code>spy.callCount()</code> (returns the number of recorded calls), and <code>spy.reset()</code> (clears recorded calls back to empty).</li></ul>",
+      "hints": [
+        "<p>Create an arrow function cast to <code>SpyFn&lt;TArgs, TResult&gt;</code> that pushes <code>args</code> into <code>spy.calls</code> before invoking <code>impl</code>.</p>",
+        "<p>Attach <code>spy.calls = []</code>, <code>spy.callCount = () =&gt; spy.calls.length</code>, and <code>spy.reset = () =&gt; { spy.calls = []; }</code> before returning <code>spy</code>.</p>"
+      ],
+      "starterCodes": {
+        "ts": "interface SpyFn<TArgs extends unknown[], TResult> {\n  (...args: TArgs): TResult | undefined;\n  calls: TArgs[];\n  callCount(): number;\n  reset(): void;\n}\n\nfunction createSpy<TArgs extends unknown[], TResult = void>(\n  impl?: (...args: TArgs) => TResult\n): SpyFn<TArgs, TResult> {\n  void impl;\n  const spy = ((...args: TArgs): TResult | undefined => {\n    void args;\n    return undefined;\n  }) as SpyFn<TArgs, TResult>;\n  spy.calls = [];\n  spy.callCount = () => 0;\n  spy.reset = () => {};\n  return spy;\n}"
+      },
+      "solutionCodes": {
+        "ts": "interface SpyFn<TArgs extends unknown[], TResult> {\n  (...args: TArgs): TResult | undefined;\n  calls: TArgs[];\n  callCount(): number;\n  reset(): void;\n}\n\nfunction createSpy<TArgs extends unknown[], TResult = void>(\n  impl?: (...args: TArgs) => TResult\n): SpyFn<TArgs, TResult> {\n  const spy = ((...args: TArgs): TResult | undefined => {\n    spy.calls.push(args);\n    return impl ? impl(...args) : undefined;\n  }) as SpyFn<TArgs, TResult>;\n\n  spy.calls = [];\n  spy.callCount = () => spy.calls.length;\n  spy.reset = () => {\n    spy.calls = [];\n  };\n\n  return spy;\n}"
+      },
+      "tests": [
+        {
+          "description": "Records argument tuples in calls and increments callCount across invocations",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const s = createSpy(); s(\"login\", 1); s(\"logout\", 2); return s.callCount() === 2 && s.calls.length === 2 && s.calls[0][0] === \"login\" && s.calls[0][1] === 1 && s.calls[1][0] === \"logout\" && s.calls[1][1] === 2; })()"
+          }
+        },
+        {
+          "description": "Delegates to the optional implementation callback and returns its result",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const add = createSpy((a, b) => a + b); const greet = createSpy((name) => \"Hello \" + name); return add(3, 4) === 7 && add(10, -2) === 8 && add.callCount() === 2 && greet(\"WebLove\") === \"Hello WebLove\"; })()"
+          }
+        },
+        {
+          "description": "Returns undefined when created without an implementation while still recording calls",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const noop = createSpy(); const r1 = noop(\"a\"); const r2 = noop(\"b\"); return r1 === undefined && r2 === undefined && noop.callCount() === 2; })()"
+          }
+        },
+        {
+          "description": "Clears calls and resets callCount to 0 when reset() is called",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const s = createSpy((x) => x * 2); s(5); s(6); s.reset(); const afterReset = s.callCount() === 0 && s.calls.length === 0; const nextVal = s(9); return afterReset && nextVal === 18 && s.callCount() === 1 && s.calls[0][0] === 9; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why should you call spy.reset() between test cases that share a spy?",
+          "options": [
+            "To recompile TypeScript types at runtime",
+            "To clear recorded calls so earlier tests do not skew call counts in later tests",
+            "To convert synchronous callbacks into Promises",
+            "To remove the spy's implementation function permanently"
+          ],
+          "correctIndex": 1,
+          "explanation": "Resetting call history keeps each test isolated so assertions check only the calls triggered by the current test."
+        }
+      ]
+    },
+    "tdd_async_error_testing": {
+      "id": "tdd_async_error_testing",
+      "sectionId": "testing_and_debugging",
+      "chapterIndex": 1,
+      "chapterTitle": "Unit Testing, TDD & Test Doubles",
+      "title": "Testing Async Rejections",
+      "body": "<h1>Testing Async Rejections</h1><p>A common testing mistake with async code is forgetting to fail the test when an awaited Promise resolves instead of rejecting. If you place assertions only inside a <code>catch</code> block and return without checking the <code>try</code> path, a function that stops throwing passes silently.</p><p>A dedicated async rejection helper awaits <code>fn()</code> inside <code>try / catch</code>, returns <code>false</code> immediately if <code>await fn()</code> succeeds, and verifies both <code>err instanceof Error</code> and the expected message substring inside <code>catch</code>.</p><pre><code class=\"language-ts\">async function didReject(fn: () =&gt; Promise&lt;unknown&gt;): Promise&lt;boolean&gt; {\n  try {\n    await fn();\n    return false;\n  } catch (err: unknown) {\n    return err instanceof Error;\n  }\n}</code></pre><p>Typing caught errors as <code>unknown</code> forces an explicit <code>instanceof Error</code> check before reading <code>err.message</code>.</p>",
+      "task": "<p>Implement <code>expectRejects(fn: () =&gt; Promise&lt;unknown&gt;, expectedSubstring: string): Promise&lt;boolean&gt;</code>.</p><ul><li>Await <code>fn()</code> inside a <code>try</code> block and return <code>false</code> if it resolves without throwing.</li><li>In the <code>catch</code> block, return <code>true</code> only when the caught reason is an <code>Error</code> instance whose <code>message</code> includes <code>expectedSubstring</code>.</li><li>Return <code>false</code> if <code>fn()</code> rejects with a different error message or a non-<code>Error</code> value (such as a raw string).</li></ul>",
+      "hints": [
+        "<p>Place <code>await fn(); return false;</code> inside the <code>try</code> block so resolved promises never slip through.</p>",
+        "<p>In <code>catch (err: unknown)</code>, return <code>err instanceof Error &amp;&amp; err.message.includes(expectedSubstring)</code>.</p>"
+      ],
+      "starterCodes": {
+        "ts": "async function expectRejects(\n  fn: () => Promise<unknown>,\n  expectedSubstring: string\n): Promise<boolean> {\n  // Await fn() inside try/catch.\n  // Return true only when fn() rejects with an Error matching expectedSubstring.\n  void fn;\n  void expectedSubstring;\n  return false;\n}"
+      },
+      "solutionCodes": {
+        "ts": "async function expectRejects(\n  fn: () => Promise<unknown>,\n  expectedSubstring: string\n): Promise<boolean> {\n  try {\n    await fn();\n    return false;\n  } catch (err: unknown) {\n    return err instanceof Error && err.message.includes(expectedSubstring);\n  }\n}"
+      },
+      "tests": [
+        {
+          "description": "Returns true when fn rejects with an Error containing expectedSubstring",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { const a = await expectRejects(async () => { throw new Error(\"Request timed out after 5s\"); }, \"timed out\"); const b = await expectRejects(() => Promise.reject(new Error(\"HTTP 404 from haydermuhib.me\")), \"404\"); return a === true && b === true; })()"
+          }
+        },
+        {
+          "description": "Returns false when fn resolves instead of rejecting",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { const a = await expectRejects(async () => \"ok\", \"ok\"); const b = await expectRejects(() => Promise.resolve(undefined), \"\"); return a === false && b === false; })()"
+          }
+        },
+        {
+          "description": "Returns false when the rejected Error message does not contain expectedSubstring",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { const a = await expectRejects(async () => { throw new Error(\"Invalid token\"); }, \"Expired\"); return a === false; })()"
+          }
+        },
+        {
+          "description": "Returns false when fn rejects with a non-Error value such as a plain string",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { const a = await expectRejects(() => Promise.reject(\"Network failed\"), \"Network\"); const b = await expectRejects(() => Promise.reject(500), \"500\"); return a === false && b === false; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why does an async error test become a false positive if it omits a failure check after await fn() in the try block?",
+          "options": [
+            "Because Promise rejections skip catch blocks in async functions",
+            "Because if fn() stops throwing and resolves normally, the catch assertions never run and the test appears to pass",
+            "Because await converts all Error instances into strings",
+            "Because TypeScript forbids try/catch inside async functions"
+          ],
+          "correctIndex": 1,
+          "explanation": "If the function unexpectedly resolves, execution skips catch completely; returning false or failing right after await fn() prevents silent passes."
+        }
+      ]
+    },
+    "testing_accessible_locators": {
+      "id": "testing_accessible_locators",
+      "sectionId": "testing_and_debugging",
+      "chapterIndex": 2,
+      "chapterTitle": "Accessible Locators & Systematic Debugging",
+      "title": "Accessible Role and Name Locators",
+      "body": "<h1>Accessible Role and Name Locators</h1><p>UI tests that rely on brittle CSS class names or deeply nested element paths break whenever styling changes. Querying elements by their accessible <strong>ARIA role</strong> (such as <code>\"button\"</code>, <code>\"textbox\"</code>, or <code>\"link\"</code>) and <strong>accessible name</strong> tests the interface the same way assistive technology and real users interact with it.</p><p>A role locator walks the UI tree in depth-first order and returns the first node matching the requested <code>role</code>. When an optional <code>name</code> filter is supplied, it compares names after trimming extra spaces and lowercasing both values.</p><pre><code class=\"language-ts\">interface UiNode {\n  role: string;\n  name: string;\n  children?: UiNode[];\n}\n\nconst tree: UiNode[] = [\n  {\n    role: \"navigation\",\n    name: \"Main\",\n    children: [\n      { role: \"link\", name: \"WebLove Docs\" },\n      { role: \"button\", name: \"Sign In\" }\n    ]\n  }\n];</code></pre><p>Searching recursively through <code>node.children</code> lets a single query locate controls anywhere inside a dialog, form, or toolbar.</p>",
+      "task": "<p>Implement <code>findByRole(nodes: UiNode[], role: string, name?: string): UiNode | null</code>.</p><ul><li>Traverse <code>nodes</code> depth-first, checking each node before recursing into <code>node.children</code>.</li><li>Match when <code>node.role === role</code>.</li><li>If <code>name</code> is provided, also require <code>node.name.trim().toLowerCase() === name.trim().toLowerCase()</code>.</li><li>Return the first matching <code>UiNode</code>, or <code>null</code> if no node matches.</li></ul>",
+      "hints": [
+        "<p>Normalize <code>name</code> once at the top: <code>const targetName = name !== undefined ? name.trim().toLowerCase() : undefined;</code>.</p>",
+        "<p>Inside your loop over <code>nodes</code>, check the current node first; if it does not match and <code>node.children</code> exists, call <code>findByRole(node.children, role, name)</code> and return any non-null result.</p>"
+      ],
+      "starterCodes": {
+        "ts": "interface UiNode {\n  role: string;\n  name: string;\n  children?: UiNode[];\n}\n\nfunction findByRole(\n  nodes: UiNode[],\n  role: string,\n  name?: string\n): UiNode | null {\n  // Search nodes depth-first for the first node matching role\n  // and optional case-insensitive trimmed name.\n  void nodes;\n  void role;\n  void name;\n  return null;\n}"
+      },
+      "solutionCodes": {
+        "ts": "interface UiNode {\n  role: string;\n  name: string;\n  children?: UiNode[];\n}\n\nfunction findByRole(\n  nodes: UiNode[],\n  role: string,\n  name?: string\n): UiNode | null {\n  const targetName = name !== undefined ? name.trim().toLowerCase() : undefined;\n\n  for (const node of nodes) {\n    const roleMatches = node.role === role;\n    const nameMatches =\n      targetName === undefined ||\n      node.name.trim().toLowerCase() === targetName;\n\n    if (roleMatches && nameMatches) {\n      return node;\n    }\n\n    if (node.children && node.children.length > 0) {\n      const found = findByRole(node.children, role, name);\n      if (found) {\n        return found;\n      }\n    }\n  }\n\n  return null;\n}"
+      },
+      "tests": [
+        {
+          "description": "Finds the first matching node by role when name is omitted",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const nodes = [{ role: \"heading\", name: \"WebLove\" }, { role: \"button\", name: \"Save\" }, { role: \"button\", name: \"Cancel\" }]; const btn = findByRole(nodes, \"button\"); const heading = findByRole(nodes, \"heading\"); return btn !== null && btn.name === \"Save\" && heading !== null && heading.name === \"WebLove\"; })()"
+          }
+        },
+        {
+          "description": "Filters by role and optional case-insensitive trimmed name",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const nodes = [{ role: \"button\", name: \"Save Draft\" }, { role: \"button\", name: \"  Publish Post  \" }]; const found = findByRole(nodes, \"button\", \"publish post\"); return found !== null && found.name === \"  Publish Post  \"; })()"
+          }
+        },
+        {
+          "description": "Searches nested children trees depth-first",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const tree = [{ role: \"dialog\", name: \"Settings\", children: [{ role: \"form\", name: \"Profile\", children: [{ role: \"textbox\", name: \"Email\" }, { role: \"button\", name: \"Update\" }] }] }, { role: \"button\", name: \"Update\" }]; const input = findByRole(tree, \"textbox\", \"email\"); const btn = findByRole(tree, \"button\", \"Update\"); return input !== null && input.name === \"Email\" && btn === tree[0].children[0].children[1]; })()"
+          }
+        },
+        {
+          "description": "Returns null when no node matches role or name, or when tree is empty",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const nodes = [{ role: \"link\", name: \"Home\" }]; return findByRole(nodes, \"button\") === null && findByRole(nodes, \"link\", \"About\") === null && findByRole([], \"link\") === null; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why are role and accessible name queries preferred over CSS class selectors in UI tests?",
+          "options": [
+            "CSS selectors cannot locate button elements in browsers",
+            "Role and name queries stay stable across styling refactors and also verify accessibility semantics",
+            "Role queries bypass DOM rendering completely",
+            "Accessible names are automatically generated from CSS class names"
+          ],
+          "correctIndex": 1,
+          "explanation": "Querying by role and accessible name decouples tests from visual class names while confirming that interactive elements remain accessible."
+        }
+      ]
+    },
+    "testing_fixture_isolation": {
+      "id": "testing_fixture_isolation",
+      "sectionId": "testing_and_debugging",
+      "chapterIndex": 2,
+      "chapterTitle": "Accessible Locators & Systematic Debugging",
+      "title": "Test Fixture Isolation",
+      "body": "<h1>Test Fixture Isolation</h1><p>Shared mutable state is a leading cause of flaky test suites. When Test 1 pushes an item onto a shared fixture object, Test 2 suddenly sees stale data and fails only when run after Test 1.</p><p>A shallow copy (<code>{ ...seed }</code>) only copies top-level keys, so nested arrays and objects still point to the same memory reference. For plain JSON data fixtures, serializing a snapshot with <code>JSON.stringify(seed)</code> and cloning with <code>JSON.parse(snapshot)</code> guarantees deep isolation on every reset.</p><pre><code class=\"language-ts\">const original = { user: { name: \"Haider\" }, roles: [\"editor\"] };\nconst snapshot = JSON.stringify(original);\nconst copy = JSON.parse(snapshot) as typeof original;\n\ncopy.roles.push(\"admin\");\nconsole.log(original.roles); // [\"editor\"]</code></pre><p>Taking the JSON snapshot when the fixture is created also protects future resets even if external code later mutates the original <code>seed</code> object.</p>",
+      "task": "<p>Implement <code>createIsolatedFixture&lt;T&gt;(seed: T): IsolatedFixture&lt;T&gt;</code> returning <code>{ getState(): T; reset(): void }</code>.</p><ul><li>Capture a serialized deep snapshot of <code>seed</code> using <code>JSON.stringify(seed)</code> on creation.</li><li>Initialize the internal state from <code>JSON.parse(snapshot) as T</code> so <code>getState()</code> never shares nested references with <code>seed</code>.</li><li>In <code>reset()</code>, replace the internal state with a fresh <code>JSON.parse(snapshot) as T</code> copy.</li></ul>",
+      "hints": [
+        "<p>Store <code>const snapshot = JSON.stringify(seed);</code> once inside <code>createIsolatedFixture</code> so external changes to <code>seed</code> cannot corrupt it.</p>",
+        "<p>Keep <code>let state: T = JSON.parse(snapshot) as T;</code> and reassign <code>state = JSON.parse(snapshot) as T;</code> inside <code>reset()</code>.</p>"
+      ],
+      "starterCodes": {
+        "ts": "interface IsolatedFixture<T> {\n  getState(): T;\n  reset(): void;\n}\n\nfunction createIsolatedFixture<T>(seed: T): IsolatedFixture<T> {\n  // Deep-clone seed using JSON.parse(JSON.stringify(...)) so mutations\n  // never leak into seed or across reset() calls.\n  return {\n    getState(): T {\n      return seed;\n    },\n    reset(): void {},\n  };\n}"
+      },
+      "solutionCodes": {
+        "ts": "interface IsolatedFixture<T> {\n  getState(): T;\n  reset(): void;\n}\n\nfunction createIsolatedFixture<T>(seed: T): IsolatedFixture<T> {\n  const snapshot = JSON.stringify(seed);\n  let state: T = JSON.parse(snapshot) as T;\n\n  return {\n    getState(): T {\n      return state;\n    },\n    reset(): void {\n      state = JSON.parse(snapshot) as T;\n    },\n  };\n}"
+      },
+      "tests": [
+        {
+          "description": "Returns a deep clone of seed with distinct nested object and array references",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const seed = { user: { name: \"Amina\" }, items: [1, 2] }; const fx = createIsolatedFixture(seed); const st = fx.getState(); return st !== seed && st.user !== seed.user && st.items !== seed.items && st.user.name === \"Amina\" && st.items.length === 2; })()"
+          }
+        },
+        {
+          "description": "Mutating state returned by getState() does not mutate the original seed",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const seed = { config: { theme: \"light\" }, tags: [\"ts\"] }; const fx = createIsolatedFixture(seed); fx.getState().config.theme = \"dark\"; fx.getState().tags.push(\"tdd\"); return seed.config.theme === \"light\" && seed.tags.length === 1; })()"
+          }
+        },
+        {
+          "description": "reset() restores nested properties and arrays to their initial seed values",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const seed = { count: 1, nested: { active: true }, list: [\"a\"] }; const fx = createIsolatedFixture(seed); fx.getState().count = 99; fx.getState().nested.active = false; fx.getState().list.push(\"b\"); fx.reset(); const fresh = fx.getState(); return fresh.count === 1 && fresh.nested.active === true && fresh.list.length === 1 && fresh.list[0] === \"a\"; })()"
+          }
+        },
+        {
+          "description": "Mutating the external seed after fixture creation does not pollute future reset() calls",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const seed = { host: \"haydermuhib.me\", ports: [80] }; const fx = createIsolatedFixture(seed); seed.host = \"changed.example\"; seed.ports.push(443); fx.reset(); return fx.getState().host === \"haydermuhib.me\" && fx.getState().ports.length === 1; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why is an object spread ({ ...seed }) insufficient for isolating a fixture that contains nested arrays or objects?",
+          "options": [
+            "Object spread throws an error on TypeScript interfaces",
+            "Object spread creates a shallow copy, so nested objects and arrays still share references with the original seed",
+            "Object spread removes all numeric properties",
+            "Object spread freezes every property permanently"
+          ],
+          "correctIndex": 1,
+          "explanation": "A shallow copy duplicates only top-level references; mutating a nested array or object still alters the original fixture."
+        }
+      ]
+    },
+    "debugging_off_by_one_and_mutation": {
+      "id": "debugging_off_by_one_and_mutation",
+      "sectionId": "testing_and_debugging",
+      "chapterIndex": 2,
+      "chapterTitle": "Accessible Locators & Systematic Debugging",
+      "title": "Debugging Off-by-One and Mutation Bugs",
+      "body": "<h1>Debugging Off-by-One and Mutation Bugs</h1><p>Systematic debugging starts by reproducing the failure with a small input, comparing actual output to expected output, and checking both return values and side effects on inputs.</p><p>Two frequent array bugs often appear together:</p><ul><li><strong>Off-by-one indexing:</strong> Converting 1-based page numbers directly with <code>page * pageSize</code> skips the entire first page instead of starting at <code>(page - 1) * pageSize</code>.</li><li><strong>Accidental mutation:</strong> Calling <code>Array.prototype.splice(start, count)</code> removes items from the original array in place, whereas <code>Array.prototype.slice(start, end)</code> returns a new array without modifying the source.</li></ul><pre><code class=\"language-ts\">const lessons = [\"L1\", \"L2\", \"L3\", \"L4\"];\n\n// Non-mutating slice: end index is start + count\nconst pageOne = lessons.slice(0, 2); // [\"L1\", \"L2\"]\nconsole.log(lessons.length);         // 4 (unchanged)</code></pre><p>Notice the signature difference too: <code>splice</code> takes <code>(start, deleteCount)</code>, while <code>slice</code> takes <code>(start, end)</code>.</p>",
+      "task": "<p>The starter code defines <code>paginateItems&lt;T&gt;(items: T[], page: number, pageSize: number): T[]</code>, which compiles cleanly but contains two bugs.</p><ul><li>Fix the off-by-one start index so 1-based <code>page = 1</code> starts at index <code>0</code>.</li><li>Replace the mutating <code>splice</code> call with non-mutating <code>slice(startIndex, startIndex + pageSize)</code> so <code>items</code> is never modified.</li><li>Keep returning <code>[]</code> whenever <code>page &lt; 1</code> or <code>pageSize &lt;= 0</code>.</li></ul>",
+      "hints": [
+        "<p>For 1-based pagination, compute <code>const startIndex = (page - 1) * pageSize;</code> so page 1 begins at index 0 and page 2 begins at index <code>pageSize</code>.</p>",
+        "<p>Because <code>slice</code> expects an exclusive end index rather than a count, return <code>items.slice(startIndex, startIndex + pageSize)</code>.</p>"
+      ],
+      "starterCodes": {
+        "ts": "function paginateItems<T>(items: T[], page: number, pageSize: number): T[] {\n  if (page < 1 || pageSize <= 0) {\n    return [];\n  }\n  const startIndex = page * pageSize;\n  return items.splice(startIndex, pageSize);\n}"
+      },
+      "solutionCodes": {
+        "ts": "function paginateItems<T>(items: T[], page: number, pageSize: number): T[] {\n  if (page < 1 || pageSize <= 0) {\n    return [];\n  }\n  const startIndex = (page - 1) * pageSize;\n  return items.slice(startIndex, startIndex + pageSize);\n}"
+      },
+      "tests": [
+        {
+          "description": "Returns the first 1-based page accurately across different inputs and page sizes",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const a = paginateItems([\"a\", \"b\", \"c\", \"d\", \"e\"], 1, 2); const b = paginateItems([10, 20, 30, 40], 1, 3); return JSON.stringify(a) === JSON.stringify([\"a\", \"b\"]) && JSON.stringify(b) === JSON.stringify([10, 20, 30]); })()"
+          }
+        },
+        {
+          "description": "Returns middle, partial final, and out-of-range pages accurately",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const list = [\"a\", \"b\", \"c\", \"d\", \"e\"]; const p2 = paginateItems(list, 2, 2); const p3 = paginateItems(list, 3, 2); const p4 = paginateItems(list, 4, 2); return JSON.stringify(p2) === JSON.stringify([\"c\", \"d\"]) && JSON.stringify(p3) === JSON.stringify([\"e\"]) && JSON.stringify(p4) === JSON.stringify([]); })()"
+          }
+        },
+        {
+          "description": "Does not mutate the caller's items array across repeated pagination calls",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const original = [1, 2, 3, 4, 5]; paginateItems(original, 1, 2); paginateItems(original, 2, 2); paginateItems(original, 3, 2); return original.length === 5 && JSON.stringify(original) === JSON.stringify([1, 2, 3, 4, 5]); })()"
+          }
+        },
+        {
+          "description": "Returns an empty array for page < 1 or pageSize <= 0 without mutating items",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const original = [\"x\", \"y\"]; const r1 = paginateItems(original, 0, 2); const r2 = paginateItems(original, 1, 0); const r3 = paginateItems(original, -2, 2); return r1.length === 0 && r2.length === 0 && r3.length === 0 && original.length === 2; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What is the key behavioral difference between items.splice(start, count) and items.slice(start, end)?",
+          "options": [
+            "slice mutates the original array in place while splice returns a shallow copy",
+            "splice mutates the original array and takes a delete count, while slice leaves the original array untouched and takes an end index",
+            "Both methods mutate the original array identically",
+            "slice only works on arrays of strings"
+          ],
+          "correctIndex": 1,
+          "explanation": "splice edits the array in place using a count, whereas slice creates a new array from start up to (not including) end without modifying the input."
+        }
+      ]
+    },
+    "debugging_async_race_condition": {
+      "id": "debugging_async_race_condition",
+      "sectionId": "testing_and_debugging",
+      "chapterIndex": 2,
+      "chapterTitle": "Accessible Locators & Systematic Debugging",
+      "title": "Debugging Async Race Conditions",
+      "body": "<h1>Debugging Async Race Conditions</h1><p>Async race conditions occur when two overlapping requests finish out of order. In a live search box, the user types <code>\"ts\"</code> (Request 1, slow) and then <code>\"tdd\"</code> (Request 2, fast). Request 2 renders fresh results, and 300ms later Request 1 arrives and overwrites the screen with outdated results.</p><p>You can eliminate this race deterministically with a monotonic request counter:</p><pre><code class=\"language-ts\">let latestTicket = 0;\n\nasync function fetchIfLatest(load: () =&gt; Promise&lt;string&gt;): Promise&lt;boolean&gt; {\n  latestTicket += 1;\n  const myTicket = latestTicket;\n  await load();\n  return myTicket === latestTicket;\n}</code></pre><p>Capturing <code>myTicket</code> before <code>await</code> and comparing it to <code>latestTicket</code> after <code>await</code> detects whether any newer request started while this one was in flight.</p>",
+      "task": "<p>Fix <code>createLatestRunner&lt;T&gt;()</code> so its <code>run(task: () =&gt; Promise&lt;T&gt;)</code> method detects stale responses.</p><ul><li>Maintain a monotonic numeric counter inside <code>createLatestRunner</code> that increments every time <code>run</code> is called.</li><li>Capture the request's own ID before awaiting <code>task()</code>.</li><li>Return <code>{ stale: requestId !== latestId, value }</code> so older overlapping requests resolve with <code>stale: true</code> and only the newest request resolves with <code>stale: false</code>.</li></ul>",
+      "hints": [
+        "<p>Declare <code>let latestId = 0;</code> inside <code>createLatestRunner</code> before returning the runner object.</p>",
+        "<p>Inside <code>async run(task)</code>, increment <code>latestId += 1</code>, store <code>const requestId = latestId;</code>, await <code>task()</code>, and compute <code>stale: requestId !== latestId</code>.</p>"
+      ],
+      "starterCodes": {
+        "ts": "interface RunResult<T> {\n  stale: boolean;\n  value: T;\n}\n\ninterface LatestRunner<T> {\n  run(task: () => Promise<T>): Promise<RunResult<T>>;\n}\n\nfunction createLatestRunner<T>(): LatestRunner<T> {\n  // Track a monotonic request ID so older overlapping tasks resolve\n  // with stale: true and only the newest resolves with stale: false.\n  return {\n    async run(task: () => Promise<T>): Promise<RunResult<T>> {\n      const value = await task();\n      return { stale: false, value };\n    },\n  };\n}"
+      },
+      "solutionCodes": {
+        "ts": "interface RunResult<T> {\n  stale: boolean;\n  value: T;\n}\n\ninterface LatestRunner<T> {\n  run(task: () => Promise<T>): Promise<RunResult<T>>;\n}\n\nfunction createLatestRunner<T>(): LatestRunner<T> {\n  let latestId = 0;\n\n  return {\n    async run(task: () => Promise<T>): Promise<RunResult<T>> {\n      latestId += 1;\n      const requestId = latestId;\n      const value = await task();\n      return {\n        stale: requestId !== latestId,\n        value,\n      };\n    },\n  };\n}"
+      },
+      "tests": [
+        {
+          "description": "Marks a single completed request as non-stale and preserves its resolved value",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { const runner = createLatestRunner(); const res = await runner.run(async () => \"WebLove\"); return res.stale === false && res.value === \"WebLove\"; })()"
+          }
+        },
+        {
+          "description": "Marks an older slower request as stale when a newer request starts before it finishes",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { const runner = createLatestRunner(); let resolveSlow; let resolveFast; const p1 = runner.run(() => new Promise((r) => { resolveSlow = r; })); const p2 = runner.run(() => new Promise((r) => { resolveFast = r; })); resolveFast(\"fresh\"); const r2 = await p2; resolveSlow(\"old\"); const r1 = await p1; return r2.stale === false && r2.value === \"fresh\" && r1.stale === true && r1.value === \"old\"; })()"
+          }
+        },
+        {
+          "description": "Marks only the newest request as non-stale across three overlapping out-of-order tasks",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { const runner = createLatestRunner(); let rA; let rB; let rC; const pA = runner.run(() => new Promise((r) => { rA = r; })); const pB = runner.run(() => new Promise((r) => { rB = r; })); const pC = runner.run(() => new Promise((r) => { rC = r; })); rC(3); rA(1); rB(2); const [a, b, c] = await Promise.all([pA, pB, pC]); return a.stale === true && a.value === 1 && b.stale === true && b.value === 2 && c.stale === false && c.value === 3; })()"
+          }
+        },
+        {
+          "description": "Marks sequential non-overlapping requests as non-stale",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { const runner = createLatestRunner(); const first = await runner.run(async () => \"step-1\"); const second = await runner.run(async () => \"step-2\"); return first.stale === false && first.value === \"step-1\" && second.stale === false && second.value === \"step-2\"; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why does comparing a captured requestId against a shared latestId after await reliably detect stale responses?",
+          "options": [
+            "Because JavaScript cancels older Promises automatically when latestId increments",
+            "Because if any newer call started while the task was awaiting, latestId increased and no longer equals requestId",
+            "Because await guarantees Promises always settle in the exact order they started",
+            "Because requestId resets to 0 whenever a Promise resolves"
+          ],
+          "correctIndex": 1,
+          "explanation": "Each call snapshots its own ticket before awaiting; if another call starts later, latestId moves ahead so the older call sees requestId !== latestId."
+        }
+      ]
+    },
+    "testing_and_debugging_capstone": {
+      "id": "testing_and_debugging_capstone",
+      "sectionId": "testing_and_debugging",
+      "chapterIndex": 2,
+      "chapterTitle": "Accessible Locators & Systematic Debugging",
+      "title": "Capstone: Mini Async Test Runner",
+      "body": "<h1>Capstone: Mini Async Test Runner</h1><p>Every concept in this track comes together inside a test runner: isolated setup hooks (<code>beforeEach</code>), registered test cases (synchronous or async), deterministic sequential execution, and structured failure reporting.</p><p>When a test throws synchronously or returns a rejected Promise, the runner must catch the error, record the failing test name, and continue running the remaining tests so developers see the complete report in one pass.</p><pre><code class=\"language-ts\">async function runTaskSafely(fn: () =&gt; void | Promise&lt;void&gt;): Promise&lt;boolean&gt; {\n  try {\n    await fn();\n    return true;\n  } catch {\n    return false;\n  }\n}</code></pre><p>Notice that <code>await fn()</code> works identically whether <code>fn</code> returns <code>void</code> or a <code>Promise&lt;void&gt;</code>, catching both synchronous throws and async rejections inside the same <code>try / catch</code> block.</p>",
+      "task": "<p>Implement <code>createTestRunner(): TestRunner</code> with three methods:</p><ul><li><code>beforeEach(fn: () =&gt; void)</code>: registers a setup hook that runs before every test case in registration order.</li><li><code>test(name: string, fn: () =&gt; void | Promise&lt;void&gt;)</code>: registers a named test case.</li><li><code>runAll(): Promise&lt;{ passed: number; failed: number; failedNames: string[] }&gt;</code>: runs registered tests sequentially; for each test, executes all <code>beforeEach</code> hooks and awaits the test function inside <code>try / catch</code>, incrementing <code>passed</code> on success or incrementing <code>failed</code> and pushing <code>name</code> to <code>failedNames</code> on error.</li></ul>",
+      "hints": [
+        "<p>Store <code>const hooks: Array&lt;() =&gt; void&gt; = [];</code> and <code>const tests: Array&lt;{ name: string; fn: () =&gt; void | Promise&lt;void&gt; }&gt; = [];</code> inside <code>createTestRunner()</code>.</p>",
+        "<p>Loop with <code>for (const item of tests)</code> inside <code>async runAll()</code>, run every hook and <code>await item.fn()</code> inside <code>try</code>, and update <code>failed</code> and <code>failedNames</code> inside <code>catch</code>.</p>"
+      ],
+      "starterCodes": {
+        "ts": "interface TestSummary {\n  passed: number;\n  failed: number;\n  failedNames: string[];\n}\n\ninterface TestRunner {\n  beforeEach(fn: () => void): void;\n  test(name: string, fn: () => void | Promise<void>): void;\n  runAll(): Promise<TestSummary>;\n}\n\nfunction createTestRunner(): TestRunner {\n  // Register beforeEach hooks and test cases, then execute them sequentially in runAll().\n  return {\n    beforeEach(fn: () => void): void {\n      void fn;\n    },\n    test(name: string, fn: () => void | Promise<void>): void {\n      void name;\n      void fn;\n    },\n    async runAll(): Promise<TestSummary> {\n      return { passed: 0, failed: 0, failedNames: [] };\n    },\n  };\n}"
+      },
+      "solutionCodes": {
+        "ts": "interface TestSummary {\n  passed: number;\n  failed: number;\n  failedNames: string[];\n}\n\ninterface TestRunner {\n  beforeEach(fn: () => void): void;\n  test(name: string, fn: () => void | Promise<void>): void;\n  runAll(): Promise<TestSummary>;\n}\n\nfunction createTestRunner(): TestRunner {\n  const hooks: Array<() => void> = [];\n  const tests: Array<{ name: string; fn: () => void | Promise<void> }> = [];\n\n  return {\n    beforeEach(fn: () => void): void {\n      hooks.push(fn);\n    },\n    test(name: string, fn: () => void | Promise<void>): void {\n      tests.push({ name, fn });\n    },\n    async runAll(): Promise<TestSummary> {\n      let passed = 0;\n      let failed = 0;\n      const failedNames: string[] = [];\n\n      for (const item of tests) {\n        try {\n          for (const hook of hooks) {\n            hook();\n          }\n          await item.fn();\n          passed += 1;\n        } catch {\n          failed += 1;\n          failedNames.push(item.name);\n        }\n      }\n\n      return { passed, failed, failedNames };\n    },\n  };\n}"
+      },
+      "tests": [
+        {
+          "description": "Runs sync and async passing tests sequentially and reports passed count",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { const runner = createTestRunner(); const order = []; runner.test(\"sync test\", () => { order.push(1); }); runner.test(\"async test\", async () => { await Promise.resolve(); order.push(2); }); const summary = await runner.runAll(); return summary.passed === 2 && summary.failed === 0 && summary.failedNames.length === 0 && JSON.stringify(order) === JSON.stringify([1, 2]); })()"
+          }
+        },
+        {
+          "description": "Runs beforeEach hooks before every test so state resets between cases",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { const runner = createTestRunner(); let items = []; runner.beforeEach(() => { items = [\"seed\"]; }); runner.test(\"first modifies items\", () => { items.push(\"one\"); if (items.length !== 2) throw new Error(\"wrong length\"); }); runner.test(\"second sees fresh items\", () => { if (items.length !== 1 || items[0] !== \"seed\") throw new Error(\"leaked state\"); }); const summary = await runner.runAll(); return summary.passed === 2 && summary.failed === 0; })()"
+          }
+        },
+        {
+          "description": "Catches sync throws and async rejections, records failedNames, and continues running remaining tests",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { const runner = createTestRunner(); runner.test(\"passes one\", () => {}); runner.test(\"sync failure\", () => { throw new Error(\"boom\"); }); runner.test(\"async failure\", async () => { throw new Error(\"rejected\"); }); runner.test(\"passes two\", async () => { await Promise.resolve(); }); const summary = await runner.runAll(); return summary.passed === 2 && summary.failed === 2 && JSON.stringify(summary.failedNames) === JSON.stringify([\"sync failure\", \"async failure\"]); })()"
+          }
+        },
+        {
+          "description": "Isolates hooks and tests across separate createTestRunner instances",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { const r1 = createTestRunner(); const r2 = createTestRunner(); r1.test(\"suite A ok\", () => {}); r2.test(\"suite B fails\", () => { throw new Error(\"fail\"); }); const s1 = await r1.runAll(); const s2 = await r2.runAll(); return s1.passed === 1 && s1.failed === 0 && s2.passed === 0 && s2.failed === 1 && JSON.stringify(s2.failedNames) === JSON.stringify([\"suite B fails\"]); })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why does a test runner catch errors inside the per-test loop instead of letting the first thrown Error abort runAll()?",
+          "options": [
+            "So remaining tests still execute and the final summary reports every failing test in one run",
+            "Because JavaScript cannot catch errors thrown inside async functions",
+            "So failing tests can be counted as passed when beforeEach succeeds",
+            "Because Promise rejections do not affect test outcomes"
+          ],
+          "correctIndex": 0,
+          "explanation": "Catching errors per test isolates each failure and gives developers a full picture of all passing and failing tests in a single run."
+        },
+        {
+          "prompt": "What happens when you await a synchronous function call like await item.fn() inside an async function?",
+          "options": [
+            "It throws a TypeError because the return value is void instead of a Promise",
+            "It resolves immediately on completion, and any synchronous throw is caught by the surrounding try/catch block",
+            "It skips executing the function body",
+            "It forces the function to run on a separate background thread"
+          ],
+          "correctIndex": 1,
+          "explanation": "await accepts both Promises and non-Promise values, and a try/catch around await item.fn() handles both synchronous throws and async rejections uniformly."
+        }
+      ]
+    }
+  }
+}

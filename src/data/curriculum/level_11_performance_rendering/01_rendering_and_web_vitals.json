@@ -1,0 +1,628 @@
+{
+  "id": "rendering_performance",
+  "title": "Browser Rendering Internals & Performance",
+  "description": "Learn how browsers render pixels, avoid layout thrashing, implement debouncing and throttling, and measure Core Web Vitals.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 1,
+      "lessonIds": [
+        "layout_thrashing_and_forced_reflows"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 9,
+      "lessonIds": [
+        "debounce_and_throttle",
+        "core_web_vitals_lcp_cls_inp",
+        "request_animation_frame_loop",
+        "lazy_loading_and_intersection_observer",
+        "memoization_and_expensive_computations",
+        "virtual_list_rendering",
+        "web_workers_off_main_thread",
+        "resource_hints_and_code_splitting",
+        "proj_virtual_search_feed"
+      ]
+    }
+  ],
+  "lessons": {
+    "layout_thrashing_and_forced_reflows": {
+      "id": "layout_thrashing_and_forced_reflows",
+      "sectionId": "rendering_performance",
+      "chapterIndex": 1,
+      "chapterTitle": "The Critical Rendering Path",
+      "title": "Layout thrashing and forced synchronous reflows",
+      "body": "<h2>Layout Thrashing &amp; Forced Synchronous Reflows</h2>\n<p>Reading a layout property like <code>el.offsetWidth</code> immediately after writing <code>el.style.width</code> inside a loop forces the browser to recalculate layout synchronously on every iteration.</p>\n<h3>Read Batching Pattern</h3>\n<p>Batch all DOM reads first, then perform all DOM writes together:</p>\n<pre><code class=\"language-js\">// Good: read all widths first, then write\nconst widths = elements.map((el) => el.offsetWidth);\nelements.forEach((el, i) => {\n  el.style.width = `${widths[i] + increment}px`;\n});</code></pre>",
+      "task": "<p>Implement <code>batchResizeElements(elements, increment)</code> by reading all <code>offsetWidth</code> values into an array first, then updating each element's <code>style.width</code> in a second loop.</p>",
+      "hints": [
+        "First pass: const currentWidths = elements.map(el => el.offsetWidth);",
+        "Second pass: elements.forEach((el, i) => el.style.width = (currentWidths[i] + increment) + 'px');"
+      ],
+      "starterCodes": {
+        "js": "function batchResizeElements(elements, increment = 10) {\n  // Batch reads, then batch writes\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function batchResizeElements(elements, increment = 10) {\n  const widths = elements.map(el => el.offsetWidth);\n  elements.forEach((el, i) => {\n    el.style.width = `${widths[i] + increment}px`;\n  });\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Increases each element style.width by increment pixels",
+          "expected": {
+            "type": "string",
+            "value": "110px,210px",
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const els = [{ offsetWidth: 100, style: {} }, { offsetWidth: 200, style: {} }]; batchResizeElements(els, 10); return els.map(e => e.style.width).join(\",\"); })()"
+          }
+        },
+        {
+          "description": "Performs all offsetWidth reads before any style.width writes",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const ops = []; const mk = (w) => ({ get offsetWidth() { ops.push(\"R\"); return w; }, style: { set width(v) { ops.push(\"W\"); this._w = v; } } }); batchResizeElements([mk(50), mk(80)], 5); return ops.join(\"\") === \"RRWW\"; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "A loop over 200 cards executes 'el.style.width = (el.offsetWidth + 10) + \"px\"' for each card. Why does this cause severe frame drops?",
+          "options": [
+            "offsetWidth triggers an HTTP request to recompute font metrics",
+            "Setting style.width inside a loop disables CSS hardware acceleration permanently",
+            "JavaScript cannot read offsetWidth more than 60 times per second",
+            "Interleaving DOM writes with layout reads invalidates geometry and forces a synchronous reflow on every single iteration"
+          ],
+          "correctIndex": 3,
+          "explanation": "Writing style.width marks layout dirty, and reading offsetWidth on the next element forces the browser to flush layout synchronously instead of deferring it to the end of the frame."
+        },
+        {
+          "prompt": "How does batchResizeElements(elements, increment) eliminate forced synchronous reflows?",
+          "options": [
+            "It reads all offsetWidth values in one pass and applies all style.width writes in a separate second pass",
+            "It replaces offsetWidth with innerHTML so layout is skipped",
+            "It wraps each element's write inside setTimeout(..., 0)",
+            "It mutates elements in reverse DOM order from last child to first"
+          ],
+          "correctIndex": 0,
+          "explanation": "Separating the read phase from the write phase lets the browser read cached layout once and batch all style mutations into a single reflow at paint time."
+        }
+      ]
+    },
+    "debounce_and_throttle": {
+      "id": "debounce_and_throttle",
+      "sectionId": "rendering_performance",
+      "chapterIndex": 2,
+      "chapterTitle": "Event Optimization & Core Web Vitals",
+      "title": "Debouncing & Throttling Events",
+      "body": "<h2>Debouncing &amp; Throttling Events</h2>\n<p><strong>Debouncing</strong> delays execution until <code>delay</code> ms pass without another call (using <code>clearTimeout</code> + <code>setTimeout</code>). <strong>Throttling</strong> executes immediately and ignores subsequent calls until <code>limit</code> ms elapse:</p>\n<pre><code class=\"language-js\">function debounce(fn, delay) {\n  let timer;\n  return (...args) => {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn(...args), delay);\n  };\n}\n\nfunction throttle(fn, limit) {\n  let waiting = false;\n  return (...args) => {\n    if (waiting) return;\n    fn(...args);\n    waiting = true;\n    setTimeout(() => { waiting = false; }, limit);\n  };\n}</code></pre>",
+      "task": "<p>Write <code>debounce(fn, delay)</code> and <code>throttle(fn, limit)</code> to control high-frequency event handlers.</p>",
+      "hints": [
+        "Declare let timer = null inside debounce.",
+        "In the returned function: clearTimeout(timer); timer = setTimeout(() => fn.apply(this, args), delay);",
+        "For throttle, track a boolean waiting flag: run fn(...args), set waiting = true, and reset it inside setTimeout(() => { waiting = false; }, limit)."
+      ],
+      "starterCodes": {
+        "js": "function debounce(fn, delay) {\n  // Write code here\n}\n\nfunction throttle(fn, limit) {\n  // Write code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function debounce(fn, delay) {\n  let timer;\n  return (...args) => {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn(...args), delay);\n  };\n}\n\nfunction throttle(fn, limit) {\n  let waiting = false;\n  return (...args) => {\n    if (waiting) return;\n    fn(...args);\n    waiting = true;\n    setTimeout(() => { waiting = false; }, limit);\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Debounces rapid calls and invokes only the final arguments after delay",
+          "expected": {
+            "type": "string",
+            "value": "1:b",
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { const calls = []; const d = debounce((v) => calls.push(v), 20); d(\"a\"); d(\"b\"); await new Promise(r => setTimeout(r, 45)); return `${calls.length}:${calls.join(\",\")}`; })()"
+          }
+        },
+        {
+          "description": "Throttles rapid calls to run immediately once per window",
+          "expected": {
+            "type": "string",
+            "value": "1:x",
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const calls = []; const t = throttle((v) => calls.push(v), 100); t(\"x\"); t(\"y\"); return `${calls.length}:${calls.join(\",\")}`; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "A debounced handler debounce(fetchResults, 300) is invoked 5 times at 0 ms, 100 ms, 200 ms, 300 ms, and 400 ms, then stops. How many times does fetchResults run and when?",
+          "options": [
+            "5 times, each delayed by 300 ms",
+            "Twice, at 300 ms and 700 ms",
+            "Once, at 700 ms (300 ms after the final call at 400 ms)",
+            "Once, immediately at 0 ms"
+          ],
+          "correctIndex": 2,
+          "explanation": "Each call cancels the pending timer with clearTimeout and schedules a fresh 300 ms delay, so fetchResults runs once after 300 ms of quiet."
+        },
+        {
+          "prompt": "Why is throttle usually a better fit than debounce for updating a reading-progress bar while the user scrolls down a long article?",
+          "options": [
+            "throttle runs inside a Web Worker while debounce blocks the main thread",
+            "throttle delivers regular updates during continuous scrolling, whereas debounce would not update until scrolling stops",
+            "debounce cannot accept event arguments in JavaScript",
+            "throttle guarantees every single scroll event fires at 1000 Hz"
+          ],
+          "correctIndex": 1,
+          "explanation": "Throttling bounds execution to at most once per interval while keeping UI feedback alive during continuous gestures; debouncing waits for the gesture to pause."
+        }
+      ]
+    },
+    "core_web_vitals_lcp_cls_inp": {
+      "id": "core_web_vitals_lcp_cls_inp",
+      "sectionId": "rendering_performance",
+      "chapterIndex": 2,
+      "chapterTitle": "Event Optimization & Core Web Vitals",
+      "title": "Core Web Vitals: LCP, CLS, and INP",
+      "body": "<h2>Core Web Vitals: LCP, CLS, and INP</h2>\n<p>Google measures user experience with three Core Web Vitals:</p>\n<ol>\n  <li><strong>LCP (Largest Contentful Paint):</strong> Loading speed. Good threshold: <code>&lt;= 2500</code> ms.</li>\n  <li><strong>CLS (Cumulative Layout Shift):</strong> Visual stability. Good threshold: <code>&lt;= 0.1</code>.</li>\n  <li><strong>INP (Interaction to Next Paint):</strong> Input responsiveness. Good threshold: <code>&lt;= 200</code> ms.</li>\n</ol>\n<pre><code class=\"language-js\">function isGoodVitalsScore(metric, value) {\n  if (metric === \"lcp\") return value &lt;= 2500;\n  if (metric === \"cls\") return value &lt;= 0.1;\n  if (metric === \"inp\") return value &lt;= 200;\n  return false;\n}</code></pre>",
+      "task": "<p>Write <code>isGoodVitalsScore(metricName, value)</code> returning <code>true</code> if <code>value</code> meets the Good threshold (LCP <code>&lt;= 2500</code> ms, CLS <code>&lt;= 0.1</code>, INP <code>&lt;= 200</code> ms) and <code>false</code> otherwise.</p>",
+      "hints": [
+        "Handle 'lcp' (<= 2500), 'cls' (<= 0.1), and 'inp' (<= 200)."
+      ],
+      "starterCodes": {
+        "js": "function isGoodVitalsScore(metricName, value) {\n  // Your code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function isGoodVitalsScore(metricName, value) {\n  const metric = metricName.toLowerCase().trim();\n  if (metric === 'lcp') return value <= 2500;\n  if (metric === 'cls') return value <= 0.1;\n  if (metric === 'inp') return value <= 200;\n  return false;\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Accepts scores at the Good threshold boundary for LCP, CLS, and INP",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "isGoodVitalsScore(\"lcp\", 2500) === true && isGoodVitalsScore(\"cls\", 0.1) === true && isGoodVitalsScore(\"inp\", 200) === true"
+          }
+        },
+        {
+          "description": "Rejects LCP above 2500ms",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "isGoodVitalsScore(\"lcp\", 3200) === false"
+          }
+        },
+        {
+          "description": "Rejects CLS above 0.1",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "isGoodVitalsScore(\"cls\", 0.25) === false"
+          }
+        },
+        {
+          "description": "Rejects INP above 200ms",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "isGoodVitalsScore(\"inp\", 250) === false"
+          }
+        },
+        {
+          "description": "Returns false for unknown metric names",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "isGoodVitalsScore(\"unknown\", 10) === false"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "An article hero image loads without width or height attributes and suddenly pushes the visible text down by 200 px after rendering starts. Which Core Web Vital degrades directly?",
+          "options": [
+            "CLS (Cumulative Layout Shift), which measures unexpected visual movement and targets <= 0.1",
+            "INP (Interaction to Next Paint), which measures network image compression",
+            "LCP (Largest Contentful Paint), which only counts elements shifted by CSS",
+            "TTFB (Time to First Byte), which measures DOM element height"
+          ],
+          "correctIndex": 0,
+          "explanation": "Images without reserved dimensions trigger unexpected layout shifts once decoded, directly increasing CLS above its 0.1 Good threshold."
+        },
+        {
+          "prompt": "When a user clicks a sort button, a heavy synchronous loop blocks the main thread for 420 ms before the browser paints the updated rows. Which Core Web Vital fails its Good threshold?",
+          "options": [
+            "CLS, because sorting rows changes text content",
+            "LCP, because the sort button is the largest element",
+            "None, because Good responsiveness allows up to 1000 ms",
+            "INP (Interaction to Next Paint), because 420 ms exceeds its Good threshold of <= 200 ms"
+          ],
+          "correctIndex": 3,
+          "explanation": "INP measures the latency from user interaction to the next visual paint; blocking the main thread for 420 ms misses the <= 200 ms Good target."
+        }
+      ]
+    },
+    "request_animation_frame_loop": {
+      "id": "request_animation_frame_loop",
+      "title": "Smooth 60fps Frames with requestAnimationFrame",
+      "body": "<h2>Smooth 60fps Frames with <code>requestAnimationFrame</code></h2>\n<p><code>requestAnimationFrame(callback)</code> schedules your animation update right before the browser&#39;s next repaint (typically 60fps) and returns a numeric frame ID that can be passed to <code>cancelAnimationFrame(id)</code>:</p>\n<pre><code class=\"language-js\">function animateOnce(stepFn) {\n  return requestAnimationFrame(stepFn);\n}</code></pre>",
+      "task": "<p>Write <code>animateOnce(stepFn)</code> that schedules <code>stepFn</code> using <code>requestAnimationFrame</code> and returns the animation frame ID.</p>",
+      "hints": [
+        "Return requestAnimationFrame(stepFn)."
+      ],
+      "starterCodes": {
+        "js": "function animateOnce(stepFn) {\n  \n}"
+      },
+      "solutionCodes": {
+        "js": "function animateOnce(stepFn) {\n  return requestAnimationFrame(stepFn);\n}"
+      },
+      "tests": [
+        {
+          "description": "Delegates callback to requestAnimationFrame and returns its frame ID",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const orig = globalThis.requestAnimationFrame; let nextId = 41; const seen = []; globalThis.requestAnimationFrame = (fn) => { seen.push(fn); return ++nextId; }; try { const cb1 = () => {}; const cb2 = () => {}; const id1 = animateOnce(cb1); const id2 = animateOnce(cb2); return seen[0] === cb1 && seen[1] === cb2 && id1 === 42 && id2 === 43; } finally { globalThis.requestAnimationFrame = orig; } })()"
+          }
+        }
+      ],
+      "sectionId": "rendering_performance",
+      "chapterIndex": 2,
+      "chapterTitle": "Event Optimization & Core Web Vitals",
+      "questions": [
+        {
+          "prompt": "Why should smooth DOM or canvas animations use requestAnimationFrame instead of setInterval(step, 16)?",
+          "options": [
+            "requestAnimationFrame automatically moves CSS painting to a background CPU thread",
+            "requestAnimationFrame aligns callbacks with the display's next repaint cycle and pauses automatically in hidden tabs",
+            "setInterval cannot run faster than 100 ms in modern browsers",
+            "requestAnimationFrame cannot be cancelled once started"
+          ],
+          "correctIndex": 1,
+          "explanation": "Syncing frame updates to the compositor's repaint cadence prevents mid-frame tearing and avoids wasting battery when the tab is not visible."
+        }
+      ]
+    },
+    "lazy_loading_and_intersection_observer": {
+      "id": "lazy_loading_and_intersection_observer",
+      "title": "Lazy Loading with IntersectionObserver",
+      "body": "<h2>Lazy Loading with <code>IntersectionObserver</code></h2>\n<p><code>new IntersectionObserver(callback)</code> watches target elements asynchronously without scroll-event overhead. When <code>entry.isIntersecting</code> is <code>true</code>, run your callback with <code>entry.target</code> and call <code>observer.disconnect()</code> if it only needs to trigger once:</p>\n<pre><code class=\"language-js\">const observer = new IntersectionObserver((entries) => {\n  for (const entry of entries) {\n    if (entry.isIntersecting) {\n      loadImage(entry.target);\n      observer.disconnect();\n    }\n  }\n});\nobserver.observe(imgEl);</code></pre>",
+      "task": "<p>Write <code>observeOnce(el, onVisible)</code> that creates an <code>IntersectionObserver</code>, calls <code>onVisible(entry.target)</code> when <code>entry.isIntersecting</code> is true, and then disconnects.</p>",
+      "hints": [
+        "Call observer.disconnect() right after onVisible(entry.target)."
+      ],
+      "starterCodes": {
+        "js": "function observeOnce(el, onVisible) {\n  \n}"
+      },
+      "solutionCodes": {
+        "js": "function observeOnce(el, onVisible) {\n  const observer = new IntersectionObserver((entries) => {\n    for (const entry of entries) {\n      if (entry.isIntersecting) {\n        onVisible(entry.target);\n        observer.disconnect();\n      }\n    }\n  });\n  observer.observe(el);\n}"
+      },
+      "tests": [
+        {
+          "description": "Observes target element, invokes onVisible once intersecting, and disconnects",
+          "expected": {
+            "type": "string",
+            "value": "observed:visible:disconnected",
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const orig = globalThis.IntersectionObserver; const log = []; let cbRef; const target = { id: \"img1\" }; globalThis.IntersectionObserver = class { constructor(cb) { cbRef = cb; } observe(el) { if (el === target) log.push(\"observed\"); } disconnect() { log.push(\"disconnected\"); } }; try { observeOnce(target, (el) => { if (el === target) log.push(\"visible\"); }); cbRef([{ isIntersecting: false, target }]); cbRef([{ isIntersecting: true, target }]); return log.join(\":\"); } finally { globalThis.IntersectionObserver = orig; } })()"
+          }
+        }
+      ],
+      "sectionId": "rendering_performance",
+      "chapterIndex": 2,
+      "chapterTitle": "Event Optimization & Core Web Vitals",
+      "questions": [
+        {
+          "prompt": "Why is IntersectionObserver preferred over a window scroll listener calling getBoundingClientRect() to lazy-load below-the-fold images?",
+          "options": [
+            "getBoundingClientRect() does not work on <img> elements",
+            "IntersectionObserver downloads images before the HTML document parses",
+            "IntersectionObserver reports visibility asynchronously without running layout reads on the main thread on every scroll tick",
+            "Scroll listeners do not fire when users scroll with a keyboard"
+          ],
+          "correctIndex": 2,
+          "explanation": "Calling getBoundingClientRect() during scroll events forces main-thread layout calculations repeatedly, whereas IntersectionObserver lets the browser track intersections efficiently."
+        }
+      ]
+    },
+    "memoization_and_expensive_computations": {
+      "id": "memoization_and_expensive_computations",
+      "title": "Memoization & Caching Expensive Computations",
+      "body": "<h2>Memoization &amp; Caching Expensive Computations</h2>\n<p>Wrap a pure function in a closure backed by a <code>Map</code>. Check <code>cache.has(arg)</code> first to return the cached result without recomputing; otherwise compute, store with <code>cache.set(arg, result)</code>, and return it:</p>\n<pre><code class=\"language-js\">function memoize(fn) {\n  const cache = new Map();\n  return (arg) => {\n    if (cache.has(arg)) return cache.get(arg);\n    const res = fn(arg);\n    cache.set(arg, res);\n    return res;\n  };\n}</code></pre>",
+      "task": "<p>Write <code>memoize(fn)</code> that caches results in a <code>Map</code> keyed by the single argument <code>x</code> and returns the cached value on repeat calls.</p>",
+      "hints": [
+        "Use const cache = new Map(); and check cache.has(x)."
+      ],
+      "starterCodes": {
+        "js": "function memoize(fn) {\n  \n}"
+      },
+      "solutionCodes": {
+        "js": "function memoize(fn) {\n  const cache = new Map();\n  return (x) => {\n    if (cache.has(x)) return cache.get(x);\n    const val = fn(x);\n    cache.set(x, val);\n    return val;\n  };\n}"
+      },
+      "tests": [
+        {
+          "description": "Caches computed values in a Map and skips recomputation on repeat inputs",
+          "expected": {
+            "type": "string",
+            "value": "10,10,12,12:2",
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { let c = 0; const m = memoize((x) => { c++; return x * 2; }); const r = [m(5), m(5), m(6), m(6)]; return `${r.join(\",\")}:${c}`; })()"
+          }
+        }
+      ],
+      "sectionId": "rendering_performance",
+      "chapterIndex": 2,
+      "chapterTitle": "Event Optimization & Core Web Vitals",
+      "questions": [
+        {
+          "prompt": "Spot the bug: in memoize(fn), why must you check 'if (cache.has(x))' instead of 'if (cache.get(x))' before returning a cached value?",
+          "options": [
+            "If fn(x) validly returns a falsy value like 0, false, '', or undefined, 'if (cache.get(x))' treats it as a miss and recomputes every time",
+            "Map.prototype.get() throws a KeyError when x is not present",
+            "cache.has(x) automatically evicts stale entries after 10 seconds",
+            "Map keys can only be looked up after calling cache.has(x) first"
+          ],
+          "correctIndex": 0,
+          "explanation": "Checking cache.has(x) tests key presence accurately regardless of whether the cached return value is truthy or falsy."
+        }
+      ]
+    },
+    "virtual_list_rendering": {
+      "id": "virtual_list_rendering",
+      "title": "Virtualizing Long Lists for Constant DOM Size",
+      "body": "<h2>Virtualizing Long Lists for Constant DOM Size</h2>\n<p>Instead of rendering thousands of DOM rows, calculate the visible <code>start</code> index with <code>Math.floor(scrollTop / itemHeight)</code> and <code>end</code> with <code>Math.ceil((scrollTop + viewportHeight) / itemHeight)</code>, clamping both to <code>[0, totalItems]</code>:</p>\n<pre><code class=\"language-js\">function getVisibleRange(scrollTop, viewportHeight, itemHeight, totalItems) {\n  const start = Math.max(0, Math.floor(scrollTop / itemHeight));\n  const end = Math.min(totalItems, Math.ceil((scrollTop + viewportHeight) / itemHeight));\n  return { start, end };\n}</code></pre>",
+      "task": "<p>Write <code>getVisibleRange(scrollTop, viewportHeight, rowHeight, totalItems)</code> returning <code>{ start, end }</code> indices clamped to <code>[0, totalItems]</code>.</p>",
+      "hints": [
+        "start = Math.floor(scrollTop / rowHeight), end = Math.min(totalItems, Math.ceil((scrollTop + viewportHeight) / rowHeight))."
+      ],
+      "starterCodes": {
+        "js": "function getVisibleRange(scrollTop, viewportHeight, rowHeight, totalItems) {\n  \n}"
+      },
+      "solutionCodes": {
+        "js": "function getVisibleRange(scrollTop, viewportHeight, rowHeight, totalItems) {\n  const start = Math.max(0, Math.floor(scrollTop / rowHeight));\n  const end = Math.min(totalItems, Math.ceil((scrollTop + viewportHeight) / rowHeight));\n  return { start, end };\n}"
+      },
+      "tests": [
+        {
+          "description": "Computes start and end indices for a scrolled viewport",
+          "expected": {
+            "type": "string",
+            "value": "5:15",
+            "inverse": false
+          },
+          "properties": {
+            "code": "const r = getVisibleRange(200, 400, 40, 100); `${r.start}:${r.end}`"
+          }
+        },
+        {
+          "description": "Clamps negative scrollTop to 0 and end to totalItems",
+          "expected": {
+            "type": "string",
+            "value": "0:9",
+            "inverse": false
+          },
+          "properties": {
+            "code": "const r = getVisibleRange(-40, 400, 40, 10); `${r.start}:${r.end}`"
+          }
+        }
+      ],
+      "sectionId": "rendering_performance",
+      "chapterIndex": 2,
+      "chapterTitle": "Event Optimization & Core Web Vitals",
+      "questions": [
+        {
+          "prompt": "With scrollTop = 125, viewportHeight = 200, rowHeight = 50, and totalItems = 1000, what does getVisibleRange return?",
+          "options": [
+            "{ start: 3, end: 6 }",
+            "{ start: 2, end: 6 }",
+            "{ start: 3, end: 7 }",
+            "{ start: 2, end: 7 }"
+          ],
+          "correctIndex": 3,
+          "explanation": "Math.floor(125 / 50) gives start = 2 to include the partially scrolled top row, and Math.ceil((125 + 200) / 50) gives end = 7 to include the partially visible bottom row."
+        }
+      ]
+    },
+    "web_workers_off_main_thread": {
+      "id": "web_workers_off_main_thread",
+      "sectionId": "rendering_performance",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Offloading Work with Web Workers",
+      "body": "<h2>Offloading Work with Web Workers</h2>\n<p>Web Workers run CPU-heavy tasks on a background thread and communicate via structured messages passed to <code>worker.postMessage({ type, payload, timestamp })</code>:</p>\n<pre><code class=\"language-js\">function createWorkerMessage(type, payload) {\n  return { type, payload, timestamp: Date.now() };\n}</code></pre>",
+      "task": "<p>Write <code>createWorkerMessage(type, payload)</code> returning <code>{ type, payload, timestamp }</code> for structured Worker communication.</p>",
+      "hints": [
+        "Return an object with type, payload, and Date.now() as timestamp."
+      ],
+      "starterCodes": {
+        "js": "function createWorkerMessage(type, payload) {\n  // Write code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function createWorkerMessage(type, payload) {\n  return { type, payload, timestamp: Date.now() };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Creates structured worker message with array payload and numeric timestamp",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "const m = createWorkerMessage(\"COMPUTE\", [1, 2]); m.type === \"COMPUTE\" && m.payload.length === 2 && typeof m.timestamp === \"number\""
+          }
+        },
+        {
+          "description": "Creates structured worker message with object payload and numeric timestamp",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "const m = createWorkerMessage(\"DONE\", { ok: true }); m.type === \"DONE\" && m.payload.ok === true && typeof m.timestamp === \"number\""
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What architectural rule applies when moving heavy JSON parsing or search indexing into a Web Worker?",
+          "options": [
+            "The Worker mutates DOM elements directly so the main thread stays idle",
+            "The Worker runs on a background thread without DOM access and exchanges data with the main thread via postMessage()",
+            "The Worker shares mutable JavaScript closures directly with UI event handlers",
+            "The Worker executes synchronously so postMessage() blocks until a result returns"
+          ],
+          "correctIndex": 1,
+          "explanation": "Web Workers isolate CPU-intensive work off the UI thread and have no DOM access; results return asynchronously through structured message passing."
+        }
+      ]
+    },
+    "resource_hints_and_code_splitting": {
+      "id": "resource_hints_and_code_splitting",
+      "sectionId": "rendering_performance",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Resource Hints & Lazy Code Splitting",
+      "body": "<h2>Resource Hints &amp; Lazy Code Splitting</h2>\n<p>Use <code>&lt;link rel=\"preload\" href=\"...\" as=\"...\"&gt;</code> in HTML to fetch critical assets early, and dynamic <code>import(\"./chart.js\")</code> in JS to split non-critical code:</p>\n<pre><code class=\"language-html\">&lt;link rel=\"preload\" href=\"/app.css\" as=\"style\"&gt;</code></pre>\n<pre><code class=\"language-js\">const mod = await import(\"./heavyChart.js\");</code></pre>",
+      "task": "<p>Write <code>buildPreloadLink(href, asType)</code> returning <code>&lt;link rel=\"preload\" href=\"...\" as=\"...\" /&gt;</code>.</p>",
+      "hints": [
+        "Return a template string with rel=\"preload\", href, and as attributes."
+      ],
+      "starterCodes": {
+        "js": "function buildPreloadLink(href, asType) {\n  // Write code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function buildPreloadLink(href, asType) {\n  return `<link rel=\"preload\" href=\"${href}\" as=\"${asType}\" />`;\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Builds preload link tag",
+          "expected": {
+            "type": "string",
+            "value": "<link rel=\"preload\" href=\"/app.css\" as=\"style\" />"
+          },
+          "properties": {
+            "code": "buildPreloadLink(\"/app.css\", \"style\")"
+          }
+        },
+        {
+          "description": "Builds preload link tag for script assets",
+          "expected": {
+            "type": "string",
+            "value": "<link rel=\"preload\" href=\"/app.js\" as=\"script\" />",
+            "inverse": false
+          },
+          "properties": {
+            "code": "buildPreloadLink(\"/app.js\", \"script\")"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why must '<link rel=\"preload\" href=\"/app.css\" as=\"style\" />' include the 'as' attribute?",
+          "options": [
+            "Without 'as', HTML ignores the href attribute completely",
+            "The 'as' attribute instructs Vite to inline the file into index.html",
+            "The browser uses 'as' to set fetch priority, enforce matching CSP rules, and match the cached preload so the file is not downloaded twice",
+            "Without 'as', dynamic import() stops working across the page"
+          ],
+          "correctIndex": 2,
+          "explanation": "The 'as' destination lets the browser prioritize the preload properly, apply the right security headers, and reuse the preloaded entry when the stylesheet tag is parsed."
+        }
+      ]
+    },
+    "proj_virtual_search_feed": {
+      "id": "proj_virtual_search_feed",
+      "sectionId": "rendering_performance",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Proj: Virtualized Search Feed",
+      "body": "<h2>Virtualized Search Feed</h2>\n<p>Slice only the visible window of items based on <code>scrollTop</code>, <code>rowHeight</code>, and <code>viewportHeight</code> so large feeds keep a constant number of DOM nodes. Compute <code>start = Math.max(0, Math.floor(scrollTop / rowHeight))</code> and <code>end = Math.min(items.length, Math.ceil((scrollTop + viewportHeight) / rowHeight))</code> so partially scrolled rows at the top and bottom are included:</p>\n<pre><code class=\"language-js\">function getVisibleSlice(items, scrollTop, rowHeight, viewportHeight) {\n  const start = Math.max(0, Math.floor(scrollTop / rowHeight));\n  const end = Math.min(items.length, Math.ceil((scrollTop + viewportHeight) / rowHeight));\n  return items.slice(start, end);\n}</code></pre>",
+      "task": "<p>Write <code>getVisibleSlice(items, scrollTop, rowHeight, viewportHeight)</code> returning <code>items.slice(start, end)</code> where <code>start = Math.max(0, Math.floor(scrollTop / rowHeight))</code> and <code>end = Math.min(items.length, Math.ceil((scrollTop + viewportHeight) / rowHeight))</code>.</p>",
+      "hints": [
+        "Compute start = Math.max(0, Math.floor(scrollTop / rowHeight)) and end = Math.min(items.length, Math.ceil((scrollTop + viewportHeight) / rowHeight)), then return items.slice(start, end)."
+      ],
+      "starterCodes": {
+        "js": "function getVisibleSlice(items, scrollTop, rowHeight, viewportHeight) {\n  // Write code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function getVisibleSlice(items, scrollTop, rowHeight, viewportHeight) {\n  const start = Math.max(0, Math.floor(scrollTop / rowHeight));\n  const end = Math.min(items.length, Math.ceil((scrollTop + viewportHeight) / rowHeight));\n  return items.slice(start, end);\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Slices exact visible window aligned on row boundaries",
+          "expected": {
+            "type": "string",
+            "value": "c,d"
+          },
+          "properties": {
+            "code": "getVisibleSlice([\"a\", \"b\", \"c\", \"d\", \"e\"], 100, 50, 100).join(\",\")"
+          }
+        },
+        {
+          "description": "Includes partially visible boundary rows when scrollTop is mid-row",
+          "expected": {
+            "type": "string",
+            "value": "a,b,c",
+            "inverse": false
+          },
+          "properties": {
+            "code": "getVisibleSlice([\"a\", \"b\", \"c\", \"d\"], 25, 50, 100).join(\",\")"
+          }
+        },
+        {
+          "description": "Clamps negative scrollTop to 0 and end to items.length",
+          "expected": {
+            "type": "string",
+            "value": "a,b|d,e",
+            "inverse": false
+          },
+          "properties": {
+            "code": "`${getVisibleSlice([\"a\", \"b\", \"c\", \"d\"], -20, 50, 100).join(\",\")}|${getVisibleSlice([\"a\", \"b\", \"c\", \"d\", \"e\"], 150, 50, 200).join(\",\")}`"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why does getVisibleSlice clamp start with Math.max(0, ...) and end with Math.min(items.length, ...)?",
+          "options": [
+            "Overscroll bounce can yield negative scrollTop values and scrolling to the bottom can push end past items.length, so clamping keeps slice indices valid",
+            "Array.prototype.slice() throws a RangeError if end exceeds items.length",
+            "Clamping prevents items from being garbage-collected during scrolling",
+            "Math.floor() can return NaN when scrollTop is 0"
+          ],
+          "correctIndex": 0,
+          "explanation": "Negative start indices passed to Array.prototype.slice() count backward from the end of the array, causing wrong rows to render during elastic overscroll."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=WebLove
+Comment=Offline-first learning platform for web and desktop development
+Exec=weblove
+Icon=com.weblove.studio
+Terminal=false
+Type=Application
+Categories=Development;Education;IDE;
+StartupWMClass=WebLove

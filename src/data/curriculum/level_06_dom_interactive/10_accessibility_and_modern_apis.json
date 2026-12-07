@@ -1,0 +1,954 @@
+{
+  "id": "wcag_a11y_and_web_apis",
+  "title": "Accessibility (WCAG 2.2) & Modern Web APIs",
+  "description": "Build WCAG 2.2 accessible interfaces with semantic landmarks, keyboard navigation, native dialog and popover controls, AbortController fetch patterns, custom errors, and URL state.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "WCAG 2.2 & Accessible Components",
+      "lessonCount": 5,
+      "lessonIds": [
+        "wcag_landmarks_and_skip_link",
+        "wcag_keyboard_roving_tabindex",
+        "wcag_accessible_form_errors",
+        "web_native_dialog_modal",
+        "web_details_and_popover"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Modern Browser APIs & Resilience",
+      "lessonCount": 5,
+      "lessonIds": [
+        "web_es_modules_patterns",
+        "web_fetch_abort_controller",
+        "web_custom_error_subclasses",
+        "web_url_search_params_state",
+        "wcag_accessible_tabs_capstone"
+      ]
+    }
+  ],
+  "lessons": {
+    "wcag_landmarks_and_skip_link": {
+      "id": "wcag_landmarks_and_skip_link",
+      "sectionId": "wcag_a11y_and_web_apis",
+      "chapterIndex": 1,
+      "chapterTitle": "WCAG 2.2 & Accessible Components",
+      "title": "Semantic Landmarks and Skip Links",
+      "body": "<h1>Semantic Landmarks and Skip Links</h1><p>Screen reader and keyboard users rely on HTML landmark elements to jump directly to major page regions. Replacing generic <code>&lt;div&gt;</code> wrappers with <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, and <code>&lt;footer&gt;</code> exposes an automatic region map to assistive technology.</p><h2>Bypass Blocks (WCAG 2.2 SC 2.4.1)</h2><p>A skip link is the first focusable link on the page. When a keyboard user presses Tab, the skip link appears and lets them jump straight to <code>&lt;main id=\"main-content\"&gt;</code> without tabbing through every navigation item.</p><p>Add an <code>aria-label</code> attribute to <code>&lt;nav&gt;</code> when a page may hold more than one navigation block so assistive tools announce its purpose clearly.</p><pre><code class=\"language-html\">&lt;a href=\"#main-content\" class=\"skip-link\"&gt;Skip to main content&lt;/a&gt;\n&lt;header&gt;\n  &lt;strong&gt;WebLove&lt;/strong&gt;\n  &lt;nav aria-label=\"Primary\"&gt;\n    &lt;a href=\"https://haydermuhib.me/courses\"&gt;Courses&lt;/a&gt;\n    &lt;a href=\"https://haydermuhib.me/projects\"&gt;Projects&lt;/a&gt;\n  &lt;/nav&gt;\n&lt;/header&gt;\n&lt;main id=\"main-content\"&gt;\n  &lt;h1&gt;Learn Accessibility&lt;/h1&gt;\n  &lt;p&gt;Build pages that work with both keyboard and screen readers.&lt;/p&gt;\n&lt;/main&gt;\n&lt;footer&gt;\n  &lt;p&gt;WebLove on haydermuhib.me&lt;/p&gt;\n&lt;/footer&gt;</code></pre>",
+      "task": "<p>Convert the WebLove page layout from generic <code>&lt;div&gt;</code> blocks into WCAG 2.2 semantic landmarks:</p><ol><li>Add a skip link <code>&lt;a href=\"#main-content\" class=\"skip-link\"&gt;Skip to main content&lt;/a&gt;</code> at the top of the markup.</li><li>Replace the top wrapper with <code>&lt;header&gt;</code> and wrap the links inside <code>&lt;nav aria-label=\"Primary\"&gt;</code>.</li><li>Replace the content wrapper with <code>&lt;main id=\"main-content\"&gt;</code>.</li><li>Replace the bottom wrapper with <code>&lt;footer&gt;</code>.</li><li>Add a <code>.skip-link:focus</code> CSS rule so the skip link becomes visible on keyboard focus.</li></ol>",
+      "hints": [
+        "<p>Start the HTML with an anchor element that has <code>class=\"skip-link\"</code> and <code>href=\"#main-content\"</code> pointing to the <code>id</code> on your <code>&lt;main&gt;</code> landmark.</p>",
+        "<p>Nest <code>&lt;nav aria-label=\"Primary\"&gt;</code> inside <code>&lt;header&gt;</code>, and move the bottom copyright line into a <code>&lt;footer&gt;</code> element.</p>"
+      ],
+      "starterCodes": {
+        "html": "<div class=\"site-top\">\n  <strong>WebLove</strong>\n  <div class=\"site-links\">\n    <a href=\"https://haydermuhib.me/courses\">Courses</a>\n    <a href=\"https://haydermuhib.me/projects\">Projects</a>\n  </div>\n</div>\n<div class=\"page-body\">\n  <h1>WebLove Accessibility Studio</h1>\n  <p>Practice WCAG 2.2 landmarks and keyboard workflows.</p>\n</div>\n<div class=\"site-bottom\">\n  <p>WebLove at haydermuhib.me</p>\n</div>",
+        "css": ".skip-link {\n  position: absolute;\n  left: -9999px;\n}\nheader, main, footer {\n  padding: 12px;\n}"
+      },
+      "solutionCodes": {
+        "html": "<a href=\"#main-content\" class=\"skip-link\">Skip to main content</a>\n<header>\n  <strong>WebLove</strong>\n  <nav aria-label=\"Primary\">\n    <a href=\"https://haydermuhib.me/courses\">Courses</a>\n    <a href=\"https://haydermuhib.me/projects\">Projects</a>\n  </nav>\n</header>\n<main id=\"main-content\">\n  <h1>WebLove Accessibility Studio</h1>\n  <p>Practice WCAG 2.2 landmarks and keyboard workflows.</p>\n</main>\n<footer>\n  <p>WebLove at haydermuhib.me</p>\n</footer>",
+        "css": ".skip-link {\n  position: absolute;\n  left: -9999px;\n}\n.skip-link:focus {\n  position: static;\n  display: inline-block;\n  padding: 8px 12px;\n  background: #111827;\n  color: #ffffff;\n}\nheader, main, footer {\n  padding: 12px;\n}"
+      },
+      "tests": [
+        {
+          "description": "Skip link uses class skip-link and targets #main-content",
+          "expected": {
+            "type": "string",
+            "value": "#main-content",
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": "a.skip-link",
+            "type": "attr",
+            "attr": "href"
+          }
+        },
+        {
+          "description": "Header landmark wraps a nav element with a non-empty aria-label",
+          "expected": {
+            "type": "string",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": "header nav",
+            "type": "attr",
+            "attr": "aria-label"
+          }
+        },
+        {
+          "description": "Main landmark defines id=\"main-content\" for the skip link target",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": "main#main-content",
+            "type": "exist"
+          }
+        },
+        {
+          "description": "Page closes with a semantic footer landmark",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": "footer",
+            "type": "exist"
+          }
+        },
+        {
+          "description": "CSS reveals the skip link on keyboard focus",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "css",
+            "type": "regex",
+            "regex": "\\.skip-link:focus\\s*\\{"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why should a skip link appear before the site navigation in the DOM?",
+          "options": [
+            "So keyboard users reach it on the first Tab press and can bypass repeated navigation links.",
+            "Because browsers ignore anchor elements placed inside a footer.",
+            "So CSS automatically hides the header landmark from screen readers.",
+            "Because HTML forbids placing links inside a nav element without a skip link."
+          ],
+          "correctIndex": 0,
+          "explanation": "Placing the skip link first lets keyboard users jump directly to #main-content without stepping through every header link."
+        },
+        {
+          "prompt": "What is the purpose of adding aria-label to a nav element?",
+          "options": [
+            "It styles the links horizontally without Flexbox.",
+            "It gives the navigation landmark an accessible name so screen readers can distinguish multiple nav regions.",
+            "It disables keyboard focus on links inside the nav.",
+            "It automatically generates a skip link target."
+          ],
+          "correctIndex": 1,
+          "explanation": "An aria-label names the navigation landmark (for example, Primary or Breadcrumb) so assistive technology users know which menu they are entering."
+        }
+      ]
+    },
+    "wcag_keyboard_roving_tabindex": {
+      "id": "wcag_keyboard_roving_tabindex",
+      "sectionId": "wcag_a11y_and_web_apis",
+      "chapterIndex": 1,
+      "chapterTitle": "WCAG 2.2 & Accessible Components",
+      "title": "Keyboard Navigation with Roving Tabindex",
+      "body": "<h1>Keyboard Navigation with Roving Tabindex</h1><p>Composite widgets such as toolbars, tablists, and radio groups should act as a single Tab stop. With the roving <code>tabindex</code> pattern, only the active item has <code>tabIndex = 0</code> while every sibling has <code>tabIndex = -1</code>.</p><p>Arrow keys move focus inside the group, and <code>Home</code> or <code>End</code> jump to the first or last item. Because inactive items use <code>tabIndex = -1</code>, they remain programmatically focusable via <code>element.focus()</code> without cluttering the Tab order.</p><pre><code class=\"language-js\">function moveFocus(items, nextIndex) {\n  for (let i = 0; i &lt; items.length; i++) {\n    items[i].tabIndex = i === nextIndex ? 0 : -1;\n  }\n  if (typeof items[nextIndex].focus === 'function') {\n    items[nextIndex].focus();\n  }\n  return nextIndex;\n}</code></pre>",
+      "task": "<p>Implement <code>moveRovingFocus(items, currentIndex, key)</code>:</p><ol><li>Return <code>-1</code> when <code>items</code> is empty.</li><li>Compute the target index for <code>\"ArrowRight\"</code> (wrap to <code>0</code> after the last item), <code>\"ArrowLeft\"</code> (wrap to <code>items.length - 1</code> before <code>0</code>), <code>\"Home\"</code> (<code>0</code>), and <code>\"End\"</code> (<code>items.length - 1</code>).</li><li>For any other key, return <code>currentIndex</code> without modifying <code>tabIndex</code> or calling <code>focus()</code>.</li><li>For handled keys, set <code>tabIndex = 0</code> on the target item, set <code>tabIndex = -1</code> on all other items, call <code>items[nextIndex].focus()</code> when available, and return <code>nextIndex</code>.</li></ol>",
+      "hints": [
+        "<p>Use modulo arithmetic to wrap indices cleanly: <code>(currentIndex + 1) % items.length</code> for <code>ArrowRight</code> and <code>(currentIndex - 1 + items.length) % items.length</code> for <code>ArrowLeft</code>.</p>",
+        "<p>Loop through every element in <code>items</code> to assign <code>tabIndex = i === nextIndex ? 0 : -1</code>, then invoke <code>focus()</code> on <code>items[nextIndex]</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function moveRovingFocus(items, currentIndex, key) {\n  // Handle ArrowRight, ArrowLeft, Home, and End keys\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function moveRovingFocus(items, currentIndex, key) {\n  if (!items || items.length === 0) {\n    return -1;\n  }\n\n  const len = items.length;\n  let nextIndex;\n\n  if (key === 'ArrowRight') {\n    nextIndex = (currentIndex + 1) % len;\n  } else if (key === 'ArrowLeft') {\n    nextIndex = (currentIndex - 1 + len) % len;\n  } else if (key === 'Home') {\n    nextIndex = 0;\n  } else if (key === 'End') {\n    nextIndex = len - 1;\n  } else {\n    return currentIndex;\n  }\n\n  for (let i = 0; i < len; i++) {\n    items[i].tabIndex = i === nextIndex ? 0 : -1;\n  }\n\n  if (typeof items[nextIndex].focus === 'function') {\n    items[nextIndex].focus();\n  }\n\n  return nextIndex;\n}\n"
+      },
+      "tests": [
+        {
+          "description": "ArrowRight advances focus, wraps around the end, and updates tabIndex values",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const make = () => [0, 1, 2].map((i) => ({ id: i, tabIndex: i === 0 ? 0 : -1, calls: 0, focus() { this.calls++; } })); const list1 = make(); const idx1 = moveRovingFocus(list1, 0, 'ArrowRight'); const list2 = make(); const idx2 = moveRovingFocus(list2, 2, 'ArrowRight'); return idx1 === 1 && list1.map((x) => x.tabIndex).join(',') === '-1,0,-1' && list1[1].calls === 1 && idx2 === 0 && list2.map((x) => x.tabIndex).join(',') === '0,-1,-1' && list2[0].calls === 1; })()"
+          }
+        },
+        {
+          "description": "ArrowLeft moves backward and wraps from index 0 to the last item",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const make = () => [0, 1, 2, 3].map((i) => ({ tabIndex: -1, calls: 0, focus() { this.calls++; } })); const list1 = make(); const idx1 = moveRovingFocus(list1, 2, 'ArrowLeft'); const list2 = make(); const idx2 = moveRovingFocus(list2, 0, 'ArrowLeft'); return idx1 === 1 && list1[1].tabIndex === 0 && list1[2].tabIndex === -1 && list1[1].calls === 1 && idx2 === 3 && list2.map((x) => x.tabIndex).join(',') === '-1,-1,-1,0' && list2[3].calls === 1; })()"
+          }
+        },
+        {
+          "description": "Home and End jump to the first and last items and update tabIndex",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const make = () => [0, 1, 2, 3].map(() => ({ tabIndex: -1, calls: 0, focus() { this.calls++; } })); const listA = make(); const homeIdx = moveRovingFocus(listA, 2, 'Home'); const listB = make(); const endIdx = moveRovingFocus(listB, 0, 'End'); return homeIdx === 0 && listA.map((x) => x.tabIndex).join(',') === '0,-1,-1,-1' && listA[0].calls === 1 && endIdx === 3 && listB.map((x) => x.tabIndex).join(',') === '-1,-1,-1,0' && listB[3].calls === 1; })()"
+          }
+        },
+        {
+          "description": "Unhandled keys and empty item lists return safely without focusing",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const list = [0, 1, 2].map((i) => ({ tabIndex: i === 1 ? 0 : -1, calls: 0, focus() { this.calls++; } })); const stayed = moveRovingFocus(list, 1, 'Escape'); const empty = moveRovingFocus([], 0, 'ArrowRight'); return stayed === 1 && list.every((x) => x.calls === 0) && list[1].tabIndex === 0 && empty === -1; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why do inactive items in a roving tabindex group use tabIndex = -1 instead of removing tabindex?",
+          "options": [
+            "tabIndex = -1 removes the item from the sequential Tab order while still allowing JavaScript to call element.focus() on it.",
+            "tabIndex = -1 hides the element visually from the page.",
+            "Removing tabindex causes arrow key events to stop firing on the parent.",
+            "Browsers only allow focus() on elements with positive tabindex values."
+          ],
+          "correctIndex": 0,
+          "explanation": "Setting tabIndex = -1 keeps inactive buttons out of the Tab sequence while still letting arrow key handlers focus them programmatically."
+        },
+        {
+          "prompt": "What should happen when a user presses ArrowLeft on the first item (index 0) of a 4-item toolbar?",
+          "options": [
+            "Focus should stay locked at -1.",
+            "Focus should wrap to the last item (index 3) and set its tabIndex to 0.",
+            "The browser should close the toolbar.",
+            "All four items should receive tabIndex = 0."
+          ],
+          "correctIndex": 1,
+          "explanation": "Wrapping from index 0 to length - 1 keeps arrow navigation continuous in both directions."
+        }
+      ]
+    },
+    "wcag_accessible_form_errors": {
+      "id": "wcag_accessible_form_errors",
+      "sectionId": "wcag_a11y_and_web_apis",
+      "chapterIndex": 1,
+      "chapterTitle": "WCAG 2.2 & Accessible Components",
+      "title": "Accessible Form Validation and Error Alerts",
+      "body": "<h1>Accessible Form Validation and Error Alerts</h1><p>WCAG 2.2 Error Identification (SC 3.3.1) requires form errors to be described in text and programmatically linked to the failing field. Color alone is not enough for screen reader or color-blind users.</p><ul><li>Connect every <code>&lt;label for=\"...\"&gt;</code> to its control's <code>id</code>.</li><li>Link the input to its error container with <code>aria-describedby</code>.</li><li>Toggle <code>aria-invalid=\"true\"</code> when validation fails and <code>aria-invalid=\"false\"</code> when valid.</li><li>Mark the error container with <code>role=\"alert\"</code> so screen readers announce error text as soon as it appears.</li></ul><pre><code class=\"language-html\">&lt;label for=\"user-email\"&gt;Email&lt;/label&gt;\n&lt;input id=\"user-email\" type=\"email\" aria-describedby=\"user-email-error\" aria-invalid=\"false\"&gt;\n&lt;p id=\"user-email-error\" role=\"alert\"&gt;&lt;/p&gt;</code></pre><pre><code class=\"language-js\">function checkEmail(input, errorEl) {\n  const valid = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(input.value.trim());\n  input.setAttribute('aria-invalid', valid ? 'false' : 'true');\n  errorEl.textContent = valid ? '' : 'Enter a valid email address.';\n  return valid;\n}</code></pre>",
+      "task": "<p>Make the WebLove newsletter form accessible and validate email input on submit:</p><ol><li>Connect <code>&lt;label for=\"email-input\"&gt;</code> to <code>&lt;input id=\"email-input\"&gt;</code>, add <code>aria-describedby=\"email-error\"</code> and <code>aria-invalid=\"false\"</code> on the input, and add <code>role=\"alert\"</code> to <code>&lt;p id=\"email-error\"&gt;</code>.</li><li>Write <code>validateEmailField(input, errorEl)</code> to check that the trimmed value is a valid email address.</li><li>When invalid, set <code>aria-invalid</code> to <code>\"true\"</code>, write a clear error message to <code>errorEl.textContent</code>, and return <code>false</code>.</li><li>When valid, set <code>aria-invalid</code> to <code>\"false\"</code>, clear <code>errorEl.textContent</code> to <code>\"\"</code>, and return <code>true</code>.</li><li>Listen for the <code>submit</code> event on <code>#signup-form</code>, call <code>event.preventDefault()</code>, and run <code>validateEmailField(emailInput, emailError)</code>.</li></ol>",
+      "hints": [
+        "<p>Add <code>for=\"email-input\"</code> on the <code>&lt;label&gt;</code>, <code>aria-describedby=\"email-error\"</code> on <code>#email-input</code>, and <code>role=\"alert\"</code> on <code>#email-error</code>.</p>",
+        "<p>Use <code>/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(input.value.trim())</code> inside <code>validateEmailField</code>, then update <code>aria-invalid</code> and <code>errorEl.textContent</code> before returning the boolean result.</p>"
+      ],
+      "starterCodes": {
+        "html": "<form id=\"signup-form\" novalidate>\n  <label>Email address</label>\n  <input id=\"email-input\" type=\"email\" name=\"email\">\n  <p id=\"email-error\"></p>\n  <button type=\"submit\">Join WebLove</button>\n</form>",
+        "css": "#signup-form { display: grid; gap: 8px; max-width: 320px; }\n#email-error { color: #b91c1c; min-height: 20px; margin: 0; }\ninput[aria-invalid=\"true\"] { border: 2px solid #b91c1c; }",
+        "js": "function validateEmailField(input, errorEl) {\n  // Validate email and update aria-invalid and errorEl.textContent\n}\n"
+      },
+      "solutionCodes": {
+        "html": "<form id=\"signup-form\" novalidate>\n  <label for=\"email-input\">Email address</label>\n  <input id=\"email-input\" type=\"email\" name=\"email\" aria-describedby=\"email-error\" aria-invalid=\"false\">\n  <p id=\"email-error\" role=\"alert\"></p>\n  <button type=\"submit\">Join WebLove</button>\n</form>",
+        "css": "#signup-form { display: grid; gap: 8px; max-width: 320px; }\n#email-error { color: #b91c1c; min-height: 20px; margin: 0; }\ninput[aria-invalid=\"true\"] { border: 2px solid #b91c1c; }",
+        "js": "function validateEmailField(input, errorEl) {\n  const value = String(input.value || '').trim();\n  const isValid = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value);\n\n  if (!isValid) {\n    input.setAttribute('aria-invalid', 'true');\n    errorEl.textContent = 'Enter a valid email address.';\n    return false;\n  }\n\n  input.setAttribute('aria-invalid', 'false');\n  errorEl.textContent = '';\n  return true;\n}\n\nconst signupForm = document.getElementById('signup-form');\nif (signupForm) {\n  signupForm.addEventListener('submit', (event) => {\n    event.preventDefault();\n    const emailInput = document.getElementById('email-input');\n    const emailError = document.getElementById('email-error');\n    if (emailInput && emailError) {\n      validateEmailField(emailInput, emailError);\n    }\n  });\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Label connects to #email-input via the for attribute",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": "label[for=\"email-input\"]",
+            "type": "exist"
+          }
+        },
+        {
+          "description": "Input links to #email-error via aria-describedby and #email-error has role=\"alert\"",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const root = document.getElementById('__learnnishkaam_sandbox__') || document; const input = root.querySelector('#email-input'); const err = root.querySelector('#email-error'); return Boolean(input && err && input.getAttribute('aria-describedby') === 'email-error' && err.getAttribute('role') === 'alert'); })()"
+          }
+        },
+        {
+          "description": "validateEmailField marks invalid emails with aria-invalid=\"true\" and error text",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const samples = ['', 'bad-email', 'learner@', 'no-dot@haydermuhib']; return samples.every((val) => { const inp = document.createElement('input'); inp.value = val; const err = document.createElement('p'); const ok = validateEmailField(inp, err); return ok === false && inp.getAttribute('aria-invalid') === 'true' && err.textContent.trim().length > 0; }); })()"
+          }
+        },
+        {
+          "description": "validateEmailField clears errors and sets aria-invalid=\"false\" for valid emails",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const samples = ['learner@haydermuhib.me', '  team@haydermuhib.me  ']; return samples.every((val) => { const inp = document.createElement('input'); inp.setAttribute('aria-invalid', 'true'); inp.value = val; const err = document.createElement('p'); err.textContent = 'Previous error'; const ok = validateEmailField(inp, err); return ok === true && inp.getAttribute('aria-invalid') === 'false' && err.textContent.trim() === ''; }); })()"
+          }
+        },
+        {
+          "description": "Submitting #signup-form validates the live DOM field and updates #email-error",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const root = document.getElementById('__learnnishkaam_sandbox__') || document; const form = root.querySelector('#signup-form'); const input = root.querySelector('#email-input'); const err = root.querySelector('#email-error'); if (!form || !input || !err) return false; input.value = 'invalid'; form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); const failedState = input.getAttribute('aria-invalid') === 'true' && err.textContent.trim().length > 0; input.value = 'alex@haydermuhib.me'; form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); const validState = input.getAttribute('aria-invalid') === 'false' && err.textContent.trim() === ''; return failedState && validState; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why does an accessible form error container use role=\"alert\" alongside aria-describedby?",
+          "options": [
+            "role=\"alert\" announces the message live when it appears, while aria-describedby reads it again when the user focuses the input.",
+            "role=\"alert\" prevents the browser from submitting any form.",
+            "aria-describedby replaces the need for a visible label element.",
+            "role=\"alert\" applies red border styling automatically."
+          ],
+          "correctIndex": 0,
+          "explanation": "Combining role=\"alert\" and aria-describedby gives both immediate live announcement on submit and persistent context when returning to the invalid field."
+        },
+        {
+          "prompt": "When should aria-invalid be set back to \"false\"?",
+          "options": [
+            "Never, once an error occurs it stays true forever.",
+            "As soon as the user submits or enters a valid value and the error message is cleared.",
+            "Before the page loads only.",
+            "Only when the input is disabled."
+          ],
+          "correctIndex": 1,
+          "explanation": "Resetting aria-invalid to \"false\" and clearing the error text lets assistive technology report that the field is now valid."
+        }
+      ]
+    },
+    "web_native_dialog_modal": {
+      "id": "web_native_dialog_modal",
+      "sectionId": "wcag_a11y_and_web_apis",
+      "chapterIndex": 1,
+      "chapterTitle": "WCAG 2.2 & Accessible Components",
+      "title": "Native Dialog Modals",
+      "body": "<h1>Native Dialog Modals</h1><p>The native HTML <code>&lt;dialog&gt;</code> element renders modals in the browser top layer, handles the Escape key, and makes background content inert when opened with <code>dialog.showModal()</code>. Pair it with <code>aria-labelledby</code> pointing to the dialog heading so screen readers announce the modal title.</p><h2>Safe Cross-Environment Helpers</h2><p>In full browsers, <code>dialog.showModal()</code> and <code>dialog.close()</code> manage modal state. In lightweight test DOM environments where those methods may be missing, falling back to <code>setAttribute('open', '')</code> and <code>removeAttribute('open')</code> keeps your helper reliable everywhere.</p><pre><code class=\"language-html\">&lt;button id=\"open-btn\" type=\"button\"&gt;Open Notice&lt;/button&gt;\n&lt;dialog id=\"notice-dialog\" aria-labelledby=\"notice-title\"&gt;\n  &lt;h2 id=\"notice-title\"&gt;Saved Progress&lt;/h2&gt;\n  &lt;p&gt;Your WebLove lessons are backed up.&lt;/p&gt;\n  &lt;button id=\"close-btn\" type=\"button\"&gt;Close&lt;/button&gt;\n&lt;/dialog&gt;</code></pre><pre><code class=\"language-js\">function openModal(dialog) {\n  if (!dialog) return;\n  if (typeof dialog.showModal === 'function') {\n    if (!dialog.open) dialog.showModal();\n  } else {\n    dialog.setAttribute('open', '');\n  }\n}\n\nfunction closeModal(dialog) {\n  if (!dialog) return;\n  if (typeof dialog.close === 'function') {\n    dialog.close();\n  } else {\n    dialog.removeAttribute('open');\n  }\n}</code></pre>",
+      "task": "<p>Build a native accessible modal for WebLove:</p><ol><li>Create <code>&lt;dialog id=\"confirm-dialog\" aria-labelledby=\"dialog-title\"&gt;</code> containing an <code>&lt;h2 id=\"dialog-title\"&gt;</code> heading and a close button <code>#close-modal-btn</code>.</li><li>Implement <code>openModal(dialog)</code> to call <code>dialog.showModal()</code> when it is a function (guarding against calling it if already open) and fall back to <code>dialog.setAttribute('open', '')</code> otherwise.</li><li>Implement <code>closeModal(dialog)</code> to call <code>dialog.close()</code> when it is a function and fall back to <code>dialog.removeAttribute('open')</code> otherwise.</li><li>Wire <code>#open-modal-btn</code> to call <code>openModal</code> and <code>#close-modal-btn</code> to call <code>closeModal</code> on <code>#confirm-dialog</code>.</li></ol>",
+      "hints": [
+        "<p>Check <code>typeof dialog.showModal === 'function'</code> before calling it, and check <code>!dialog.open</code> so calling <code>openModal</code> on an already open dialog never throws.</p>",
+        "<p>Attach click listeners to <code>#open-modal-btn</code> and <code>#close-modal-btn</code> that pass <code>document.getElementById('confirm-dialog')</code> to <code>openModal</code> and <code>closeModal</code>.</p>"
+      ],
+      "starterCodes": {
+        "html": "<button id=\"open-modal-btn\" type=\"button\">Reset Progress</button>\n<div id=\"confirm-dialog\">\n  <h2 id=\"dialog-title\">Confirm Reset</h2>\n  <p>This clears your saved draft for this WebLove exercise.</p>\n  <button id=\"close-modal-btn\" type=\"button\">Cancel</button>\n</div>",
+        "css": "dialog { border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; }\ndialog::backdrop { background: rgba(15, 23, 42, 0.55); }",
+        "js": "function openModal(dialog) {\n  // Open the dialog safely\n}\n\nfunction closeModal(dialog) {\n  // Close the dialog safely\n}\n"
+      },
+      "solutionCodes": {
+        "html": "<button id=\"open-modal-btn\" type=\"button\">Reset Progress</button>\n<dialog id=\"confirm-dialog\" aria-labelledby=\"dialog-title\">\n  <h2 id=\"dialog-title\">Confirm Reset</h2>\n  <p>This clears your saved draft for this WebLove exercise.</p>\n  <button id=\"close-modal-btn\" type=\"button\">Cancel</button>\n</dialog>",
+        "css": "dialog { border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; }\ndialog::backdrop { background: rgba(15, 23, 42, 0.55); }",
+        "js": "function openModal(dialog) {\n  if (!dialog) return;\n  if (typeof dialog.showModal === 'function') {\n    if (!dialog.open) {\n      dialog.showModal();\n    }\n  } else {\n    dialog.setAttribute('open', '');\n  }\n}\n\nfunction closeModal(dialog) {\n  if (!dialog) return;\n  if (typeof dialog.close === 'function') {\n    dialog.close();\n  } else {\n    dialog.removeAttribute('open');\n  }\n}\n\nconst dialogEl = document.getElementById('confirm-dialog');\nconst openBtn = document.getElementById('open-modal-btn');\nconst closeBtn = document.getElementById('close-modal-btn');\n\nif (openBtn && dialogEl) {\n  openBtn.addEventListener('click', () => openModal(dialogEl));\n}\n\nif (closeBtn && dialogEl) {\n  closeBtn.addEventListener('click', () => closeModal(dialogEl));\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Markup uses a native <dialog id=\"confirm-dialog\"> labeled by #dialog-title",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const root = document.getElementById('__learnnishkaam_sandbox__') || document; const dlg = root.querySelector('dialog#confirm-dialog'); const title = dlg && dlg.querySelector('#dialog-title'); return Boolean(dlg && title && dlg.getAttribute('aria-labelledby') === 'dialog-title'); })()"
+          }
+        },
+        {
+          "description": "openModal calls showModal when available and falls back to setting open attribute",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { let showCalls = 0; const nativeMock = { open: false, showModal() { showCalls++; this.open = true; } }; openModal(nativeMock); openModal(nativeMock); const fallbackEl = document.createElement('div'); openModal(fallbackEl); return showCalls === 1 && nativeMock.open === true && fallbackEl.hasAttribute('open'); })()"
+          }
+        },
+        {
+          "description": "closeModal calls close when available and falls back to removing open attribute",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { let closeCalls = 0; const nativeMock = { open: true, close() { closeCalls++; this.open = false; } }; closeModal(nativeMock); const fallbackEl = document.createElement('div'); fallbackEl.setAttribute('open', ''); closeModal(fallbackEl); return closeCalls === 1 && nativeMock.open === false && !fallbackEl.hasAttribute('open'); })()"
+          }
+        },
+        {
+          "description": "Clicking #open-modal-btn opens #confirm-dialog and #close-modal-btn closes it",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const root = document.getElementById('__learnnishkaam_sandbox__') || document; const dlg = root.querySelector('dialog#confirm-dialog'); const openBtn = root.querySelector('#open-modal-btn'); const closeBtn = root.querySelector('#close-modal-btn'); if (!dlg || !openBtn || !closeBtn) return false; openBtn.click(); const opened = dlg.hasAttribute('open'); closeBtn.click(); const closed = !dlg.hasAttribute('open'); return opened && closed; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What key advantage does dialog.showModal() give over simply toggling display: block on a div?",
+          "options": [
+            "It places the dialog in the top layer, renders a ::backdrop, supports Escape to close, and makes background elements inert.",
+            "It automatically sends form data to a remote database.",
+            "It prevents CSS styles from applying inside the dialog.",
+            "It disables all buttons inside the dialog."
+          ],
+          "correctIndex": 0,
+          "explanation": "showModal() activates native modal behavior: top-layer stacking, Escape key dismissal, ::backdrop styling, and background inertness."
+        },
+        {
+          "prompt": "Why does openModal check !dialog.open before calling dialog.showModal()?",
+          "options": [
+            "Because browsers throw an InvalidStateError if showModal() is called on a dialog that is already open.",
+            "Because showModal() closes the dialog when it is already open.",
+            "Because dialog.open is a method that must be called first.",
+            "Because showModal() only works on closed div elements."
+          ],
+          "correctIndex": 0,
+          "explanation": "Calling showModal() on an already open modal dialog throws an InvalidStateError in browsers, so guarding with !dialog.open keeps repeated calls safe."
+        }
+      ]
+    },
+    "web_details_and_popover": {
+      "id": "web_details_and_popover",
+      "sectionId": "wcag_a11y_and_web_apis",
+      "chapterIndex": 1,
+      "chapterTitle": "WCAG 2.2 & Accessible Components",
+      "title": "Native Disclosure and Popover Controls",
+      "body": "<h1>Native Disclosure and Popover Controls</h1><p>Modern HTML gives you accessible disclosure widgets and lightweight popovers without writing custom toggle JavaScript.</p><h2>Disclosure with &lt;details&gt; and &lt;summary&gt;</h2><p>The <code>&lt;details&gt;</code> element creates an expandable FAQ item. Its first child, <code>&lt;summary&gt;</code>, acts as a keyboard-accessible button that toggles the <code>open</code> attribute automatically.</p><h2>Native Popover API</h2><p>Add the <code>popover</code> attribute to a container with an <code>id</code>, and connect a trigger button with <code>popovertarget=\"tip-box\"</code>. Browsers render the popover in the top layer and dismiss it automatically when the user presses Escape or clicks outside.</p><pre><code class=\"language-html\">&lt;details class=\"faq-item\"&gt;\n  &lt;summary&gt;How does WebLove save progress?&lt;/summary&gt;\n  &lt;p&gt;Progress saves locally in your browser.&lt;/p&gt;\n&lt;/details&gt;\n\n&lt;button type=\"button\" popovertarget=\"tip-box\"&gt;Show tip&lt;/button&gt;\n&lt;div id=\"tip-box\" popover&gt;\n  &lt;p&gt;Press Escape to close this popover.&lt;/p&gt;\n&lt;/div&gt;</code></pre><pre><code class=\"language-css\">details[open] {\n  border-color: #2563eb;\n}\n[popover] {\n  padding: 12px;\n  border: 1px solid #cbd5e1;\n}</code></pre>",
+      "task": "<p>Replace the custom <code>&lt;div&gt;</code> FAQ and tooltip with native HTML disclosure and popover elements:</p><ol><li>Build an FAQ item using <code>&lt;details&gt;</code> with a <code>&lt;summary&gt;</code> question and a <code>&lt;p&gt;</code> answer inside it.</li><li>Add a trigger button <code>&lt;button type=\"button\" popovertarget=\"tip-box\"&gt;</code>.</li><li>Add a popover container <code>&lt;div id=\"tip-box\" popover&gt;</code> with helpful tip text.</li><li>Add a CSS rule targeting <code>details[open]</code> so expanded FAQ items show a clear visual state.</li></ol>",
+      "hints": [
+        "<p>Place the FAQ question text directly inside <code>&lt;summary&gt;...&lt;/summary&gt;</code> as the first child of <code>&lt;details&gt;</code>, followed by the answer <code>&lt;p&gt;</code>.</p>",
+        "<p>Set <code>popovertarget=\"tip-box\"</code> on the button and the boolean <code>popover</code> attribute on <code>&lt;div id=\"tip-box\" popover&gt;</code>.</p>"
+      ],
+      "starterCodes": {
+        "html": "<div class=\"faq-item\">\n  <div class=\"faq-title\">Where can I find WebLove guides?</div>\n  <p>Read the WebLove guides on haydermuhib.me.</p>\n</div>\n<button type=\"button\">Show shortcut tip</button>\n<div id=\"tip-box\">\n  <p>Press Tab to move between interactive controls.</p>\n</div>",
+        "css": ".faq-item {\n  border: 1px solid #cbd5e1;\n  border-radius: 6px;\n  padding: 10px;\n}\n[popover] {\n  padding: 12px;\n  border: 1px solid #94a3b8;\n  border-radius: 6px;\n}"
+      },
+      "solutionCodes": {
+        "html": "<details class=\"faq-item\">\n  <summary>Where can I find WebLove guides?</summary>\n  <p>Read the WebLove guides on haydermuhib.me.</p>\n</details>\n<button type=\"button\" popovertarget=\"tip-box\">Show shortcut tip</button>\n<div id=\"tip-box\" popover>\n  <p>Press Tab to move between interactive controls.</p>\n</div>",
+        "css": ".faq-item {\n  border: 1px solid #cbd5e1;\n  border-radius: 6px;\n  padding: 10px;\n}\ndetails[open] {\n  border-color: #2563eb;\n}\n[popover] {\n  padding: 12px;\n  border: 1px solid #94a3b8;\n  border-radius: 6px;\n}"
+      },
+      "tests": [
+        {
+          "description": "FAQ uses a native <details> element containing a direct <summary> child",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": "details > summary",
+            "type": "exist"
+          }
+        },
+        {
+          "description": "Disclosure <details> includes non-empty answer text in a paragraph",
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": "details > p",
+            "type": "text"
+          }
+        },
+        {
+          "description": "Button wires popovertarget to tip-box",
+          "expected": {
+            "type": "string",
+            "value": "tip-box",
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": "button[popovertarget=\"tip-box\"]",
+            "type": "attr",
+            "attr": "popovertarget"
+          }
+        },
+        {
+          "description": "Popover container #tip-box declares the native popover attribute",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": "#tip-box",
+            "type": "attr",
+            "attr": "popover"
+          }
+        },
+        {
+          "description": "CSS styles the open disclosure state using details[open]",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "css",
+            "type": "regex",
+            "regex": "details\\[open\\]"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What default dismissal behavior do elements with the popover attribute support?",
+          "options": [
+            "Light-dismiss via pressing Escape or clicking outside the popover.",
+            "They require a custom window keydown listener to close.",
+            "They lock the entire page behind a modal backdrop.",
+            "They reload the page when closed."
+          ],
+          "correctIndex": 0,
+          "explanation": "Auto popovers (declared with the bare popover attribute) support built-in light-dismiss on Escape or outside clicks."
+        },
+        {
+          "prompt": "How does a keyboard user toggle a native <details> disclosure?",
+          "options": [
+            "By pressing Enter or Space while the <summary> element has focus.",
+            "Only by clicking with a mouse.",
+            "By writing a custom onclick handler on <details>.",
+            "By pressing Ctrl+D."
+          ],
+          "correctIndex": 0,
+          "explanation": "The <summary> element is natively focusable and toggles the parent <details> open state on Enter or Space."
+        }
+      ]
+    },
+    "web_es_modules_patterns": {
+      "id": "web_es_modules_patterns",
+      "sectionId": "wcag_a11y_and_web_apis",
+      "chapterIndex": 2,
+      "chapterTitle": "Modern Browser APIs & Resilience",
+      "title": "Encapsulated Module State with Factory Functions",
+      "body": "<h1>Encapsulated Module State with Factory Functions</h1><p>Modern ES modules avoid leaking mutable variables onto the global object. A clean way to structure reusable module state is a factory function that keeps its backing object private inside a closure and returns a small public API.</p><p>Copy the incoming <code>defaults</code> object on initialization and return a fresh shallow copy from <code>snapshot()</code> so callers cannot accidentally mutate internal state from outside the module.</p><pre><code class=\"language-js\">function createCounter(initial = 0) {\n  let value = initial;\n  return {\n    get() {\n      return value;\n    },\n    increment() {\n      value += 1;\n      return value;\n    }\n  };\n}</code></pre>",
+      "task": "<p>Write a factory function <code>createConfigStore(defaults)</code> that encapsulates configuration state without leaking globals:</p><ol><li>Copy <code>defaults</code> into a private object (defaulting to <code>{}</code> if omitted) so later mutations to the caller's object do not change store state.</li><li>Return an object with exactly three methods: <code>get(key)</code>, <code>set(key, value)</code>, and <code>snapshot()</code>.</li><li><code>get(key)</code> returns the stored value for <code>key</code>.</li><li><code>set(key, value)</code> updates the private value for <code>key</code> and returns the stored value.</li><li><code>snapshot()</code> returns a new shallow copy of the current state so editing the returned object does not alter internal state.</li></ol>",
+      "hints": [
+        "<p>Initialize the private object with <code>const state = { ...(defaults || {}) };</code> inside <code>createConfigStore</code>.</p>",
+        "<p>In <code>snapshot()</code>, return <code>{ ...state }</code> instead of returning <code>state</code> directly.</p>"
+      ],
+      "starterCodes": {
+        "js": "function createConfigStore(defaults = {}) {\n  // Keep state private and return { get, set, snapshot }\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function createConfigStore(defaults = {}) {\n  const state = { ...(defaults || {}) };\n\n  return {\n    get(key) {\n      return state[key];\n    },\n    set(key, value) {\n      state[key] = value;\n      return state[key];\n    },\n    snapshot() {\n      return { ...state };\n    }\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Creates isolated store instances with independent defaults",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const a = createConfigStore({ theme: 'dark', fontSize: 16 }); const b = createConfigStore({ theme: 'light', lang: 'en' }); return a.get('theme') === 'dark' && a.get('fontSize') === 16 && b.get('theme') === 'light' && b.get('lang') === 'en' && a.get('lang') === undefined; })()"
+          }
+        },
+        {
+          "description": "Updates keys with set() without mutating the original defaults object",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const base = { theme: 'dark', reducedMotion: false }; const store = createConfigStore(base); store.set('theme', 'high-contrast'); store.set('reducedMotion', true); base.theme = 'broken'; return store.get('theme') === 'high-contrast' && store.get('reducedMotion') === true; })()"
+          }
+        },
+        {
+          "description": "snapshot() returns a defensive copy that cannot mutate private state",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const store = createConfigStore({ theme: 'dark', fontSize: 16 }); const copy = store.snapshot(); copy.fontSize = 99; copy.extra = 'leaked'; const fresh = store.snapshot(); return store.get('fontSize') === 16 && store.get('extra') === undefined && fresh.fontSize === 16 && fresh.extra === undefined; })()"
+          }
+        },
+        {
+          "description": "Exposes only get, set, and snapshot on the returned store API",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const store = createConfigStore({ site: 'WebLove' }); return Object.keys(store).sort().join(',') === 'get,set,snapshot'; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why should snapshot() return { ...state } instead of returning state directly?",
+          "options": [
+            "Returning a copy stops callers from mutating the store's private internal object directly.",
+            "JavaScript functions cannot return objects defined with const.",
+            "Spreading an object automatically saves it to localStorage.",
+            "Returning state directly throws a TypeError in strict mode."
+          ],
+          "correctIndex": 0,
+          "explanation": "A defensive shallow copy preserves encapsulation so all updates go through set()."
+        },
+        {
+          "prompt": "Why does createConfigStore copy the defaults parameter on startup?",
+          "options": [
+            "So changes to the caller's defaults object later do not leak into the store, and set() does not mutate the caller's object.",
+            "Because function parameters are read-only strings.",
+            "To convert every value into a number.",
+            "So all store instances share the same reference."
+          ],
+          "correctIndex": 0,
+          "explanation": "Cloning the input decouples the store from external references held by the caller."
+        }
+      ]
+    },
+    "web_fetch_abort_controller": {
+      "id": "web_fetch_abort_controller",
+      "sectionId": "wcag_a11y_and_web_apis",
+      "chapterIndex": 2,
+      "chapterTitle": "Modern Browser APIs & Resilience",
+      "title": "Canceling Requests with AbortController",
+      "body": "<h1>Canceling Requests with AbortController</h1><p>A plain <code>fetch()</code> call has no built-in timeout, and it only rejects on network failures or aborts, not on HTTP 404 or 500 responses. Use <code>AbortController</code> to cancel slow requests cleanly and check <code>response.ok</code> before parsing JSON.</p><p>Always clear the timeout timer inside a <code>finally</code> block so completed requests do not leave dangling timers behind.</p><pre><code class=\"language-js\">async function loadJson(url, fetchImpl, timeoutMs) {\n  const controller = new AbortController();\n  const timerId = setTimeout(() =&gt; controller.abort(), timeoutMs);\n  try {\n    const res = await fetchImpl(url, { signal: controller.signal });\n    if (!res.ok) {\n      throw new Error('Request failed with status ' + res.status);\n    }\n    return await res.json();\n  } finally {\n    clearTimeout(timerId);\n  }\n}</code></pre>",
+      "task": "<p>Implement <code>async function fetchWithTimeout(url, fetchImpl, timeoutMs)</code>:</p><ol><li>Create an <code>AbortController</code> and schedule <code>controller.abort()</code> after <code>timeoutMs</code> milliseconds.</li><li>Call <code>fetchImpl(url, { signal: controller.signal })</code>.</li><li>Check <code>response.ok</code>; if it is <code>false</code>, throw an <code>Error</code> containing the HTTP status code.</li><li>When <code>response.ok</code> is <code>true</code>, return <code>await response.json()</code>.</li><li>Clear the timeout in a <code>finally</code> block whether the request succeeds or fails.</li></ol>",
+      "hints": [
+        "<p>Create <code>const controller = new AbortController();</code> and pass <code>{ signal: controller.signal }</code> as the second argument to <code>fetchImpl</code>.</p>",
+        "<p>Wrap the <code>await fetchImpl(...)</code> call and <code>if (!response.ok)</code> check inside <code>try { ... } finally { clearTimeout(timerId); }</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "async function fetchWithTimeout(url, fetchImpl, timeoutMs) {\n  // Use AbortController, check res.ok, parse JSON, and clear the timer\n}\n"
+      },
+      "solutionCodes": {
+        "js": "async function fetchWithTimeout(url, fetchImpl, timeoutMs) {\n  const controller = new AbortController();\n  const timerId = setTimeout(() => {\n    controller.abort();\n  }, timeoutMs);\n\n  try {\n    const response = await fetchImpl(url, { signal: controller.signal });\n    if (!response.ok) {\n      throw new Error('HTTP error: ' + response.status);\n    }\n    return await response.json();\n  } finally {\n    clearTimeout(timerId);\n  }\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Passes AbortSignal to fetchImpl and resolves parsed JSON on 200 OK",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { const seen = []; const mockFetch = async (url, opts) => { seen.push({ url, hasSignal: Boolean(opts && opts.signal && typeof opts.signal.aborted === 'boolean') }); return { ok: true, status: 200, json: async () => ({ endpoint: url, ok: true }) }; }; const a = await fetchWithTimeout('https://haydermuhib.me/api/courses', mockFetch, 500); const b = await fetchWithTimeout('https://haydermuhib.me/api/tracks', mockFetch, 500); return seen.length === 2 && seen.every((s) => s.hasSignal) && a.endpoint === 'https://haydermuhib.me/api/courses' && b.endpoint === 'https://haydermuhib.me/api/tracks'; })()"
+          }
+        },
+        {
+          "description": "Throws an Error when response.ok is false for 404 or 503 responses",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { const checkStatus = async (status) => { const mockFetch = async () => ({ ok: false, status, json: async () => ({}) }); try { await fetchWithTimeout('https://haydermuhib.me/api/missing', mockFetch, 500); return false; } catch (err) { return err instanceof Error && String(err.message).includes(String(status)); } }; return (await checkStatus(404)) && (await checkStatus(503)); })()"
+          }
+        },
+        {
+          "description": "Aborts the signal and rejects when the request takes longer than timeoutMs",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { let wasAborted = false; const slowFetch = (_url, opts) => new Promise((_resolve, reject) => { if (!opts || !opts.signal) { reject(new Error('Missing signal')); return; } opts.signal.addEventListener('abort', () => { wasAborted = true; const e = new Error('Timed out'); e.name = 'AbortError'; reject(e); }); }); try { await fetchWithTimeout('https://haydermuhib.me/api/slow', slowFetch, 25); return false; } catch (err) { return wasAborted && err.name === 'AbortError'; } })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why must you check response.ok after awaiting fetch()?",
+          "options": [
+            "fetch() resolves normally for HTTP 404 and 500 responses instead of rejecting.",
+            "response.ok automatically converts the response body into JSON.",
+            "fetch() throws an error unless response.ok is read.",
+            "response.ok triggers AbortController.abort() automatically."
+          ],
+          "correctIndex": 0,
+          "explanation": "fetch() only rejects on network failures or aborts, so application code must check response.ok to handle HTTP error status codes."
+        },
+        {
+          "prompt": "Why should clearTimeout(timerId) run inside a finally block?",
+          "options": [
+            "So the timeout is cleaned up whether the request resolves or rejects, avoiding lingering timers.",
+            "Because clearTimeout only works inside catch or finally.",
+            "To retry the request automatically once.",
+            "Because finally runs before fetchImpl is called."
+          ],
+          "correctIndex": 0,
+          "explanation": "Running clearTimeout in finally guarantees cleanup on both success and failure paths."
+        }
+      ]
+    },
+    "web_custom_error_subclasses": {
+      "id": "web_custom_error_subclasses",
+      "sectionId": "wcag_a11y_and_web_apis",
+      "chapterIndex": 2,
+      "chapterTitle": "Modern Browser APIs & Resilience",
+      "title": "Custom Error Subclasses and Error Classification",
+      "body": "<h1>Custom Error Subclasses and Error Classification</h1><p>Throwing plain strings or generic <code>Error</code> instances forces callers to parse error message text to decide how to recover. Subclassing <code>Error</code> lets you attach structured fields like <code>status</code> and <code>url</code> while preserving stack traces and <code>instanceof</code> checks.</p><pre><code class=\"language-js\">class HttpError extends Error {\n  constructor(message, status, url) {\n    super(message);\n    this.name = 'HttpError';\n    this.status = status;\n    this.url = url;\n  }\n}</code></pre><p>UI layers can then inspect <code>err instanceof HttpError</code> and <code>err.name</code> to show specific recovery messages for auth, missing resources, timeouts, or server outages.</p>",
+      "task": "<p>Build structured HTTP error handling for WebLove:</p><ol><li>Define <code>class HttpError extends Error</code> with constructor parameters <code>(message, status, url)</code>. Call <code>super(message)</code> and set <code>this.name = 'HttpError'</code>, <code>this.status = status</code>, and <code>this.url = url</code>.</li><li>Implement <code>classifyError(err)</code> returning:<ul><li><code>\"auth\"</code> when <code>err instanceof HttpError</code> and <code>err.status</code> is <code>401</code> or <code>403</code>.</li><li><code>\"not_found\"</code> when <code>err instanceof HttpError</code> and <code>err.status</code> is <code>404</code>.</li><li><code>\"server\"</code> when <code>err instanceof HttpError</code> and <code>err.status &gt;= 500</code>.</li><li><code>\"client\"</code> for other <code>HttpError</code> statuses.</li><li><code>\"timeout\"</code> when <code>err</code> has <code>err.name === 'AbortError'</code>.</li><li><code>\"unknown\"</code> for all other errors or nullish values.</li></ul></li></ol>",
+      "hints": [
+        "<p>Inside <code>HttpError</code>, call <code>super(message)</code> before accessing <code>this</code> to assign <code>name</code>, <code>status</code>, and <code>url</code>.</p>",
+        "<p>In <code>classifyError(err)</code>, check <code>if (err instanceof HttpError)</code> first, then check <code>if (err &amp;&amp; err.name === 'AbortError')</code>, and return <code>'unknown'</code> as the fallback.</p>"
+      ],
+      "starterCodes": {
+        "js": "class HttpError extends Error {\n  // Initialize message, name, status, and url\n}\n\nfunction classifyError(err) {\n  // Return 'auth', 'not_found', 'server', 'client', 'timeout', or 'unknown'\n}\n"
+      },
+      "solutionCodes": {
+        "js": "class HttpError extends Error {\n  constructor(message, status, url) {\n    super(message);\n    this.name = 'HttpError';\n    this.status = status;\n    this.url = url;\n  }\n}\n\nfunction classifyError(err) {\n  if (err instanceof HttpError) {\n    if (err.status === 401 || err.status === 403) return 'auth';\n    if (err.status === 404) return 'not_found';\n    if (err.status >= 500) return 'server';\n    return 'client';\n  }\n  if (err && err.name === 'AbortError') {\n    return 'timeout';\n  }\n  return 'unknown';\n}\n"
+      },
+      "tests": [
+        {
+          "description": "HttpError extends Error and stores name, message, status, and url",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const e1 = new HttpError('Course missing', 404, 'https://haydermuhib.me/courses/99'); const e2 = new HttpError('Gateway down', 502, 'https://haydermuhib.me/api/status'); return e1 instanceof Error && e1 instanceof HttpError && e1.name === 'HttpError' && e1.message === 'Course missing' && e1.status === 404 && e1.url === 'https://haydermuhib.me/courses/99' && e2.status === 502 && e2.url === 'https://haydermuhib.me/api/status'; })()"
+          }
+        },
+        {
+          "description": "classifyError maps HttpError status codes to auth, not_found, server, and client",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const u = 'https://haydermuhib.me/api'; return classifyError(new HttpError('Unauthorized', 401, u)) === 'auth' && classifyError(new HttpError('Forbidden', 403, u)) === 'auth' && classifyError(new HttpError('Not Found', 404, u)) === 'not_found' && classifyError(new HttpError('Validation', 422, u)) === 'client' && classifyError(new HttpError('Internal', 500, u)) === 'server' && classifyError(new HttpError('Unavailable', 503, u)) === 'server'; })()"
+          }
+        },
+        {
+          "description": "classifyError returns timeout for AbortError and unknown for other values",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const abortErr = new Error('Aborted'); abortErr.name = 'AbortError'; return classifyError(abortErr) === 'timeout' && classifyError({ name: 'AbortError' }) === 'timeout' && classifyError(new Error('Other')) === 'unknown' && classifyError(null) === 'unknown'; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why should a custom Error subclass set this.name = 'HttpError' in its constructor?",
+          "options": [
+            "Otherwise inherited Error.prototype.name remains 'Error', making logs and name checks less specific.",
+            "JavaScript forbids calling super(message) unless this.name is changed.",
+            "Setting this.name automatically converts status into an integer.",
+            "It prevents try/catch blocks from catching the error."
+          ],
+          "correctIndex": 0,
+          "explanation": "By default, subclasses inherit name = 'Error'; overriding this.name makes stack traces, logs, and error checks identify HttpError clearly."
+        },
+        {
+          "prompt": "Why is attaching structured fields like status and url to an Error subclass better than parsing err.message?",
+          "options": [
+            "Message wording can change for localization or copy edits, while numeric status codes stay stable for branching logic.",
+            "err.message is always empty in modern browsers.",
+            "String methods cannot run on err.message.",
+            "Structured fields skip the call stack."
+          ],
+          "correctIndex": 0,
+          "explanation": "Structured properties let recovery code branch reliably on err.status without breaking when user-facing message text changes."
+        }
+      ]
+    },
+    "web_url_search_params_state": {
+      "id": "web_url_search_params_state",
+      "sectionId": "wcag_a11y_and_web_apis",
+      "chapterIndex": 2,
+      "chapterTitle": "Modern Browser APIs & Resilience",
+      "title": "Managing Filter State with URL and URLSearchParams",
+      "body": "<h1>Managing Filter State with URL and URLSearchParams</h1><p>Storing filter and search state in query parameters makes views shareable and bookmarkable. Avoid string concatenation with <code>?</code> and <code>&amp;</code>, which breaks easily when parameters already exist or contain spaces.</p><p>Use the native <code>URL</code> and <code>URLSearchParams</code> APIs to parse, update, encode, and delete query parameters safely.</p><pre><code class=\"language-js\">const url = new URL('https://haydermuhib.me/courses?level=beginner');\nurl.searchParams.set('topic', 'accessibility');\nurl.searchParams.delete('level');\n// Result: 'https://haydermuhib.me/courses?topic=accessibility'\nconst nextUrl = url.toString();</code></pre>",
+      "task": "<p>Implement <code>updateQueryFilter(urlString, key, value)</code> using <code>URL</code> and <code>URLSearchParams</code>:</p><ol><li>Parse <code>urlString</code> with <code>new URL(urlString)</code> (for example, <code>https://haydermuhib.me/courses</code>).</li><li>When <code>value</code> is <code>null</code>, <code>undefined</code>, or an empty/whitespace-only string, remove <code>key</code> with <code>url.searchParams.delete(key)</code>.</li><li>Otherwise, set <code>key</code> to the trimmed string value with <code>url.searchParams.set(key, trimmed)</code>.</li><li>Return <code>url.toString()</code>.</li></ol>",
+      "hints": [
+        "<p>Construct <code>const url = new URL(urlString);</code> so <code>url.searchParams</code> handles encoding and <code>?</code>/<code>&amp;</code> separators for you.</p>",
+        "<p>Check <code>if (value === null || value === undefined || String(value).trim() === '')</code> to call <code>url.searchParams.delete(key)</code>, otherwise call <code>url.searchParams.set(key, String(value).trim())</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function updateQueryFilter(urlString, key, value) {\n  // Use URL and URLSearchParams to set or delete the filter parameter\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function updateQueryFilter(urlString, key, value) {\n  const url = new URL(urlString);\n  if (value === null || value === undefined || String(value).trim() === '') {\n    url.searchParams.delete(key);\n  } else {\n    url.searchParams.set(key, String(value).trim());\n  }\n  return url.toString();\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Adds new query parameters to https://haydermuhib.me/courses cleanly",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const u1 = updateQueryFilter('https://haydermuhib.me/courses', 'level', 'intermediate'); const u2 = updateQueryFilter('https://haydermuhib.me/courses?level=beginner', 'topic', 'a11y'); return u1 === 'https://haydermuhib.me/courses?level=intermediate' && u2 === 'https://haydermuhib.me/courses?level=beginner&topic=a11y'; })()"
+          }
+        },
+        {
+          "description": "Replaces an existing parameter value without duplicating keys",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const updated = updateQueryFilter('https://haydermuhib.me/courses?level=beginner&topic=css', 'level', '  advanced  '); const parsed = new URL(updated); return parsed.searchParams.get('level') === 'advanced' && parsed.searchParams.get('topic') === 'css' && parsed.searchParams.getAll('level').length === 1; })()"
+          }
+        },
+        {
+          "description": "Deletes the parameter when value is empty, whitespace, null, or undefined",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const a = updateQueryFilter('https://haydermuhib.me/courses?level=beginner&topic=css', 'level', ''); const b = updateQueryFilter('https://haydermuhib.me/courses?level=beginner&topic=css', 'topic', null); const c = updateQueryFilter('https://haydermuhib.me/courses?level=beginner', 'level', undefined); const d = updateQueryFilter('https://haydermuhib.me/courses?level=beginner', 'level', '   '); return a === 'https://haydermuhib.me/courses?topic=css' && b === 'https://haydermuhib.me/courses?level=beginner' && c === 'https://haydermuhib.me/courses' && d === 'https://haydermuhib.me/courses'; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why is URLSearchParams preferred over manual string concatenation for query strings?",
+          "options": [
+            "It handles URL encoding, existing parameters, replacement without duplicates, and clean removal of trailing ? characters.",
+            "Manual strings cannot contain the ? character in JavaScript.",
+            "URLSearchParams encrypts query parameters automatically.",
+            "URLSearchParams works only on local file paths."
+          ],
+          "correctIndex": 0,
+          "explanation": "URL and URLSearchParams prevent duplicate keys, malformed separators, and encoding bugs automatically."
+        },
+        {
+          "prompt": "What does url.toString() return after deleting the only query parameter on https://haydermuhib.me/courses?level=beginner?",
+          "options": [
+            "https://haydermuhib.me/courses?",
+            "https://haydermuhib.me/courses",
+            "https://haydermuhib.me/courses?level=",
+            "An empty string"
+          ],
+          "correctIndex": 1,
+          "explanation": "When no query parameters remain, URL.prototype.toString() omits the question mark cleanly."
+        }
+      ]
+    },
+    "wcag_accessible_tabs_capstone": {
+      "id": "wcag_accessible_tabs_capstone",
+      "sectionId": "wcag_a11y_and_web_apis",
+      "chapterIndex": 2,
+      "chapterTitle": "Modern Browser APIs & Resilience",
+      "title": "Accessible Tabs Capstone",
+      "body": "<h1>Accessible Tabs Capstone</h1><p>An accessible tab component combines semantic ARIA roles, state attributes, roving <code>tabindex</code>, and panel visibility toggling:</p><ul><li>Wrap tab buttons inside <code>&lt;div role=\"tablist\" aria-label=\"...\"&gt;</code>.</li><li>Give each button <code>role=\"tab\"</code>, <code>aria-selected</code> (<code>\"true\"</code> or <code>\"false\"</code>), and <code>aria-controls=\"panel-id\"</code>.</li><li>Give each content panel <code>role=\"tabpanel\"</code>, a matching <code>id</code>, and <code>aria-labelledby=\"tab-id\"</code>.</li><li>Toggle the boolean <code>hidden</code> property on panels so inactive panels are hidden both visually and from assistive tools.</li></ul><pre><code class=\"language-html\">&lt;div role=\"tablist\" aria-label=\"Course Sections\"&gt;\n  &lt;button role=\"tab\" id=\"tab-one\" aria-selected=\"true\" aria-controls=\"panel-one\" tabindex=\"0\"&gt;One&lt;/button&gt;\n  &lt;button role=\"tab\" id=\"tab-two\" aria-selected=\"false\" aria-controls=\"panel-two\" tabindex=\"-1\"&gt;Two&lt;/button&gt;\n&lt;/div&gt;\n&lt;section role=\"tabpanel\" id=\"panel-one\" aria-labelledby=\"tab-one\"&gt;First panel&lt;/section&gt;\n&lt;section role=\"tabpanel\" id=\"panel-two\" aria-labelledby=\"tab-two\" hidden&gt;Second panel&lt;/section&gt;</code></pre><pre><code class=\"language-js\">function selectTab(tabs, panels, activeTab) {\n  const targetId = activeTab.getAttribute('aria-controls');\n  tabs.forEach((tab) =&gt; {\n    const isSelected = tab === activeTab;\n    tab.setAttribute('aria-selected', String(isSelected));\n    tab.tabIndex = isSelected ? 0 : -1;\n  });\n  panels.forEach((panel) =&gt; {\n    panel.hidden = panel.id !== targetId;\n  });\n}</code></pre>",
+      "task": "<p>Build the accessible WebLove course tabs widget:</p><ol><li>Add <code>role=\"tablist\"</code> and an <code>aria-label</code> to the tab container.</li><li>Give the three tab buttons (<code>#tab-overview</code>, <code>#tab-syllabus</code>, <code>#tab-projects</code>) <code>role=\"tab\"</code>, matching <code>aria-controls</code> (<code>panel-overview</code>, <code>panel-syllabus</code>, <code>panel-projects</code>), initial <code>aria-selected</code> (<code>\"true\"</code> for the first tab, <code>\"false\"</code> for the others), and roving <code>tabindex</code> (<code>0</code> vs <code>-1</code>).</li><li>Give the three panels <code>role=\"tabpanel\"</code>, matching <code>aria-labelledby</code>, and add the <code>hidden</code> attribute to <code>#panel-syllabus</code> and <code>#panel-projects</code>.</li><li>In JavaScript, handle clicks on every <code>[role=\"tab\"]</code> button to update <code>aria-selected</code>, <code>tabIndex</code>, and each panel's <code>hidden</code> property.</li></ol>",
+      "hints": [
+        "<p>Link each button's <code>aria-controls</code> to its panel's <code>id</code> (for example, <code>#tab-syllabus</code> controls <code>panel-syllabus</code>) and hide inactive panels with the HTML <code>hidden</code> attribute.</p>",
+        "<p>In your click handler, loop over all <code>[role=\"tab\"]</code> elements to set <code>aria-selected</code> and <code>tabIndex</code>, then loop over all <code>[role=\"tabpanel\"]</code> elements to set <code>panel.hidden = panel.id !== targetId</code>.</p>"
+      ],
+      "starterCodes": {
+        "html": "<div class=\"tabs-bar\">\n  <button id=\"tab-overview\" type=\"button\">Overview</button>\n  <button id=\"tab-syllabus\" type=\"button\">Syllabus</button>\n  <button id=\"tab-projects\" type=\"button\">Projects</button>\n</div>\n<section id=\"panel-overview\">\n  <p>WebLove course overview on haydermuhib.me.</p>\n</section>\n<section id=\"panel-syllabus\">\n  <p>Ten lessons covering WCAG 2.2 and modern browser APIs.</p>\n</section>\n<section id=\"panel-projects\">\n  <p>Build accessible modals, forms, and tabs.</p>\n</section>",
+        "css": "[role=\"tablist\"] { display: flex; gap: 8px; margin-bottom: 12px; }\n[role=\"tab\"] { padding: 8px 14px; border: 1px solid #cbd5e1; background: #ffffff; cursor: pointer; }\n[role=\"tab\"][aria-selected=\"true\"] { background: #1e293b; color: #ffffff; border-color: #1e293b; }\n[role=\"tabpanel\"] { padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; }\n[role=\"tabpanel\"][hidden] { display: none; }",
+        "js": "// Wire click handlers on [role=\"tab\"] buttons to update aria-selected, tabIndex, and panel.hidden\n"
+      },
+      "solutionCodes": {
+        "html": "<div class=\"tabs-bar\" role=\"tablist\" aria-label=\"Course Sections\">\n  <button id=\"tab-overview\" type=\"button\" role=\"tab\" aria-selected=\"true\" aria-controls=\"panel-overview\" tabindex=\"0\">Overview</button>\n  <button id=\"tab-syllabus\" type=\"button\" role=\"tab\" aria-selected=\"false\" aria-controls=\"panel-syllabus\" tabindex=\"-1\">Syllabus</button>\n  <button id=\"tab-projects\" type=\"button\" role=\"tab\" aria-selected=\"false\" aria-controls=\"panel-projects\" tabindex=\"-1\">Projects</button>\n</div>\n<section id=\"panel-overview\" role=\"tabpanel\" aria-labelledby=\"tab-overview\">\n  <p>WebLove course overview on haydermuhib.me.</p>\n</section>\n<section id=\"panel-syllabus\" role=\"tabpanel\" aria-labelledby=\"tab-syllabus\" hidden>\n  <p>Ten lessons covering WCAG 2.2 and modern browser APIs.</p>\n</section>\n<section id=\"panel-projects\" role=\"tabpanel\" aria-labelledby=\"tab-projects\" hidden>\n  <p>Build accessible modals, forms, and tabs.</p>\n</section>",
+        "css": "[role=\"tablist\"] { display: flex; gap: 8px; margin-bottom: 12px; }\n[role=\"tab\"] { padding: 8px 14px; border: 1px solid #cbd5e1; background: #ffffff; cursor: pointer; }\n[role=\"tab\"][aria-selected=\"true\"] { background: #1e293b; color: #ffffff; border-color: #1e293b; }\n[role=\"tabpanel\"] { padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; }\n[role=\"tabpanel\"][hidden] { display: none; }",
+        "js": "function activateTab(activeTab) {\n  const tabs = Array.from(document.querySelectorAll('[role=\"tab\"]'));\n  const panels = Array.from(document.querySelectorAll('[role=\"tabpanel\"]'));\n  const targetId = activeTab.getAttribute('aria-controls');\n\n  tabs.forEach((tab) => {\n    const selected = tab === activeTab;\n    tab.setAttribute('aria-selected', selected ? 'true' : 'false');\n    tab.tabIndex = selected ? 0 : -1;\n  });\n\n  panels.forEach((panel) => {\n    panel.hidden = panel.id !== targetId;\n  });\n}\n\nconst tabButtons = document.querySelectorAll('[role=\"tab\"]');\ntabButtons.forEach((tab) => {\n  tab.addEventListener('click', () => activateTab(tab));\n});\n"
+      },
+      "tests": [
+        {
+          "description": "Markup defines role=\"tablist\", three role=\"tab\" buttons, and linked role=\"tabpanel\" sections",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const root = document.getElementById('__learnnishkaam_sandbox__') || document; const list = root.querySelector('[role=\"tablist\"]'); const tabs = Array.from(root.querySelectorAll('[role=\"tab\"]')); const panels = Array.from(root.querySelectorAll('[role=\"tabpanel\"]')); if (!list || tabs.length !== 3 || panels.length !== 3) return false; const linked = tabs.every((t) => { const targetId = t.getAttribute('aria-controls'); return Boolean(targetId && root.querySelector('#' + targetId + '[role=\"tabpanel\"]')); }); const initialSelected = tabs[0].getAttribute('aria-selected') === 'true' && tabs[1].getAttribute('aria-selected') === 'false' && tabs[2].getAttribute('aria-selected') === 'false'; const initialHidden = !panels[0].hidden && panels[1].hidden && panels[2].hidden; return linked && initialSelected && initialHidden; })()"
+          }
+        },
+        {
+          "description": "Clicking #tab-syllabus selects it, updates tabindex, and shows only #panel-syllabus",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const root = document.getElementById('__learnnishkaam_sandbox__') || document; const t1 = root.querySelector('#tab-overview'); const t2 = root.querySelector('#tab-syllabus'); const t3 = root.querySelector('#tab-projects'); const p1 = root.querySelector('#panel-overview'); const p2 = root.querySelector('#panel-syllabus'); const p3 = root.querySelector('#panel-projects'); if (!t1 || !t2 || !t3 || !p1 || !p2 || !p3) return false; t2.click(); return t2.getAttribute('aria-selected') === 'true' && t2.tabIndex === 0 && t1.getAttribute('aria-selected') === 'false' && t1.tabIndex === -1 && t3.getAttribute('aria-selected') === 'false' && p1.hidden === true && p2.hidden === false && p3.hidden === true; })()"
+          }
+        },
+        {
+          "description": "Clicking #tab-projects switches selection and shows only #panel-projects",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const root = document.getElementById('__learnnishkaam_sandbox__') || document; const t1 = root.querySelector('#tab-overview'); const t2 = root.querySelector('#tab-syllabus'); const t3 = root.querySelector('#tab-projects'); const p1 = root.querySelector('#panel-overview'); const p2 = root.querySelector('#panel-syllabus'); const p3 = root.querySelector('#panel-projects'); if (!t1 || !t2 || !t3 || !p1 || !p2 || !p3) return false; t3.click(); return t3.getAttribute('aria-selected') === 'true' && t3.tabIndex === 0 && t2.getAttribute('aria-selected') === 'false' && t2.tabIndex === -1 && t1.getAttribute('aria-selected') === 'false' && p1.hidden === true && p2.hidden === true && p3.hidden === false; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why should inactive tab panels use the hidden attribute instead of opacity: 0?",
+          "options": [
+            "The hidden attribute removes inactive panels from both visual rendering and the accessibility tree, whereas opacity: 0 leaves them readable and focusable.",
+            "opacity: 0 is not supported on section elements.",
+            "The hidden attribute deletes the element from the DOM permanently.",
+            "opacity: 0 removes aria-controls from the tab buttons."
+          ],
+          "correctIndex": 0,
+          "explanation": "Setting panel.hidden = true hides inactive panels visually and prevents keyboard and screen reader users from landing inside hidden tab content."
+        },
+        {
+          "prompt": "Which ARIA attribute connects a tab button to the id of the tabpanel it controls?",
+          "options": [
+            "aria-labelledby",
+            "aria-controls",
+            "aria-invalid",
+            "aria-live"
+          ],
+          "correctIndex": 1,
+          "explanation": "Each role=\"tab\" button uses aria-controls=\"panel-id\" to point to its panel, while the panel uses aria-labelledby=\"tab-id\" to point back to its tab."
+        }
+      ]
+    }
+  }
+}

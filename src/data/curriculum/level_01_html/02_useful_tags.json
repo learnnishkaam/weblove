@@ -1,0 +1,1216 @@
+{
+  "id": "cool_tags",
+  "title": "Modern & Cool Tags in HTML",
+  "description": "Use lesser-known HTML tags including abbr, details, meter, progress, fieldset, datalist, and mark.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 1,
+      "lessonIds": [
+        "abbr_tag"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 2,
+      "lessonIds": [
+        "introduction1",
+        "practice1"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3",
+      "lessonCount": 1,
+      "lessonIds": [
+        "meter_tag"
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Chapter 4",
+      "lessonCount": 2,
+      "lessonIds": [
+        "introduction3",
+        "practice3"
+      ]
+    },
+    {
+      "index": 5,
+      "title": "Chapter 5",
+      "lessonCount": 2,
+      "lessonIds": [
+        "introduction4",
+        "practice4"
+      ]
+    },
+    {
+      "index": 6,
+      "title": "Chapter 6",
+      "lessonCount": 2,
+      "lessonIds": [
+        "introduction5",
+        "native_media_tags"
+      ]
+    },
+    {
+      "index": 7,
+      "title": "Chapter 7",
+      "lessonCount": 5,
+      "lessonIds": [
+        "web_skills_showdown",
+        "movie_rating_form",
+        "figure_and_figcaption",
+        "dialog_and_time_tags",
+        "proj_semantic_article_html"
+      ]
+    }
+  ],
+  "lessons": {
+    "introduction1": {
+      "id": "introduction1",
+      "sectionId": "cool_tags",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Expandable Accordions with <details>",
+      "body": "<p>The <code>&lt;details&gt;</code> element creates a native, interactive disclosure widget (accordion) that users can expand or collapse without any JavaScript.</p>\n<ul>\n  <li><strong><code>&lt;summary&gt;</code>:</strong> Must be the <strong>first child</strong> of <code>&lt;details&gt;</code>; it acts as the clickable heading.</li>\n  <li><strong><code>open</code> attribute:</strong> Add the boolean <code>open</code> attribute (<code>&lt;details open&gt;</code>) if you want it expanded by default.</li>\n</ul>\n<pre><code class=\"language-html\">&lt;details&gt;\n  &lt;summary&gt;What is HTML?&lt;/summary&gt;\n  &lt;p&gt;HTML structures content on the web.&lt;/p&gt;\n&lt;/details&gt;</code></pre>",
+      "task": "<p>Create a <code>&lt;details&gt;</code> element with a <code>&lt;summary&gt;</code> that says <code>Click to Toggle Details</code>. Inside <code>&lt;details&gt;</code>, add a <code>&lt;p&gt;</code> tag with additional text.</p>",
+      "hints": [
+        "<p>Place the <code>&lt;summary&gt;</code> and <code>&lt;p&gt;</code> elements directly inside <code>&lt;details&gt;</code>, as shown in the example.</p>"
+      ],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <details>\n            <summary>Click to Toggle Details</summary>\n            <p>This is some additional information that can be shown or hidden.</p>\n        </details>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "details"
+          },
+          "description": "Renders <details>"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "summary"
+          },
+          "description": "Renders <summary>"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "p"
+          },
+          "description": "Renders <p>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Click to Toggle Details",
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "text",
+            "byValue": "summary"
+          },
+          "description": "Displays \"Click to Toggle Details\" inside <summary>"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "When building a native accordion with <details>, what role does the <summary> element play?",
+          "options": [
+            "It must be placed after the <details> tag to style the border",
+            "It requires a JavaScript click listener before it can expand the panel",
+            "It acts as the clickable heading inside <details> that toggles the rest of the content open or closed",
+            "It hides the entire <details> block from search engines"
+          ],
+          "correctIndex": 2,
+          "explanation": "<summary> sits as the first child of <details> and provides the visible interactive label that expands or collapses the disclosure widget natively without JavaScript."
+        }
+      ]
+    },
+    "practice1": {
+      "id": "practice1",
+      "sectionId": "cool_tags",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Practice: Product FAQ Accordion",
+      "body": "<h1>Practice: Product FAQ Accordion</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<p>Create a <code>&lt;details&gt;</code> accordion for product details:</p><ol><li>Add a <code>&lt;summary&gt;</code> tag with the text <code>Product - Laptop</code>.</li><li>Inside a <code>&lt;p&gt;</code> tag, list these details separated by <code>&lt;br&gt;</code> tags:<ul><li><code>Brand: XYZ</code></li><li><code>Processor: Intel Core i7</code></li><li><code>RAM: 16GB</code></li><li><code>Storage: 512GB SSD</code></li><li><code>Price: $1200</code></li></ul></li></ol>",
+      "hints": [
+        "<p>Use <code>&lt;br&gt;</code> tags to put each detail on its own line.</p>",
+        "<p>Wrap the product details inside a <code>&lt;p&gt;</code> tag inside <code>&lt;details&gt;</code>.</p>"
+      ],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n        <details>\n          <summary>Product - Laptop</summary>\n          <p>\n            Brand: XYZ<br>\n            Processor: Intel Core i7<br>\n            RAM: 16GB<br>\n            Storage: 512GB SSD<br>\n            Price: $1200\n          </p>\n        </details>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "details"
+          },
+          "description": "Renders <details>"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "summary"
+          },
+          "description": "Renders <summary>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Product - Laptop",
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "text",
+            "byValue": "summary"
+          },
+          "description": "Displays \"Product - Laptop\" inside <summary>"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "br"
+          },
+          "description": "Renders <br>"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "p"
+          },
+          "description": "Renders <p>"
+        }
+      ],
+      "questions": []
+    },
+    "introduction3": {
+      "id": "introduction3",
+      "sectionId": "cool_tags",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Grouping Form Controls with <fieldset>",
+      "body": "<p>The <code>&lt;fieldset&gt;</code> element groups related form controls together, drawing a semantic box around them and helping screen readers announce the group context.</p>\n<ul>\n  <li><strong><code>&lt;legend&gt;</code>:</strong> Placed as the <strong>first child</strong> of <code>&lt;fieldset&gt;</code> to provide the group&#39;s caption.</li>\n  <li><strong><code>disabled</code> attribute:</strong> Adding <code>disabled</code> to <code>&lt;fieldset&gt;</code> disables all form inputs inside it at once.</li>\n</ul>\n<pre><code class=\"language-html\">&lt;form&gt;\n  &lt;fieldset&gt;\n    &lt;legend&gt;Contact Info&lt;/legend&gt;\n    &lt;label for=\"name\"&gt;Name:&lt;/label&gt;\n    &lt;input id=\"name\" type=\"text\" /&gt;\n  &lt;/fieldset&gt;\n&lt;/form&gt;</code></pre>",
+      "task": "<p>Wrap the address inputs in a <code>&lt;fieldset&gt;</code> tag, and replace the plain <code>Address</code> text with a <code>&lt;legend&gt;</code> tag containing <code>Address</code>.</p>",
+      "hints": [
+        "<p>Wrap all the address labels and inputs inside <code>&lt;fieldset&gt;...&lt;/fieldset&gt;</code>, and put <code>&lt;legend&gt;Address&lt;/legend&gt;</code> at the top.</p>"
+      ],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Edit code here -->\n        Address <br/>\n            <label for=\"street\">Street:</label><br>\n            <input type=\"text\" id=\"street\" name=\"street\" /><br />\n\n            <label for=\"city\">City:</label><br>\n            <input type=\"text\" id=\"city\" name=\"city\" /><br />\n\n            <label for=\"zip\">ZIP Code:</label><br>\n            <input type=\"text\" id=\"zip\" name=\"zip\" /><br />\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Edit code here -->\n        <fieldset>\n        <legend>Address</legend> <br>\n            <label for=\"street\">Street:</label><br/>\n            <input type=\"text\" id=\"street\" name=\"street\" /><br />\n\n            <label for=\"city\">City:</label><br>\n            <input type=\"text\" id=\"city\" name=\"city\" /><br />\n\n            <label for=\"zip\">ZIP Code:</label><br>\n            <input type=\"text\" id=\"zip\" name=\"zip\" /><br />\n        </fieldset>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "fieldset"
+          },
+          "description": "Renders <fieldset>"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "legend"
+          },
+          "description": "Renders <legend>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Address",
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "text",
+            "byValue": "legend"
+          },
+          "description": "Displays \"Address\" inside <legend>"
+        }
+      ],
+      "questions": []
+    },
+    "practice3": {
+      "id": "practice3",
+      "sectionId": "cool_tags",
+      "chapterIndex": 4,
+      "chapterTitle": "Chapter 4",
+      "title": "Practice: Survey Fieldsets",
+      "body": "<h1>Practice: Survey Fieldsets</h1>\n<p>In this step of <strong>Chapter 4</strong>, you apply HTML structure to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<p>Wrap the radio buttons in a <code>&lt;fieldset&gt;</code> tag and replace <code>&lt;p&gt;Preferred Programming Language&lt;/p&gt;</code> with a <code>&lt;legend&gt;</code> tag containing <code>Preferred Programming Language</code>.</p>",
+      "hints": [
+        "<p>Place <code>Preferred Programming Language</code> inside a <code>&lt;legend&gt;</code> tag at the start of <code>&lt;fieldset&gt;</code>.</p>"
+      ],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Edit code here -->\n        <form>\n            <p>Preferred Programming Language</p>\n            <label>\n                <input type=\"radio\" name=\"language\" value=\"python\">\n                Python\n            </label><br />\n\n            <label>\n                <input type=\"radio\" name=\"language\" value=\"javascript\">\n                JavaScript\n            </label><br />\n\n            <label>\n                <input type=\"radio\" name=\"language\" value=\"java\">\n                Java\n            </label><br />\n\n            <label>\n                <input type=\"radio\" name=\"language\" value=\"csharp\">\n                C#\n            </label><br />\n\n            <label>\n                <input type=\"radio\" name=\"language\" value=\"ruby\">\n                Ruby\n            </label><br />\n\n            <input type=\"submit\" value=\"Submit\" />\n        </form>\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Edit code here -->\n        <form>\n        <fieldset>\n            <legend>Preferred Programming Language</legend>\n            <label>\n                <input type=\"radio\" name=\"language\" value=\"python\">\n                Python\n            </label><br />\n\n            <label>\n                <input type=\"radio\" name=\"language\" value=\"javascript\">\n                JavaScript\n            </label><br />\n\n            <label>\n                <input type=\"radio\" name=\"language\" value=\"java\">\n                Java\n            </label><br />\n\n            <label>\n                <input type=\"radio\" name=\"language\" value=\"csharp\">\n                C#\n            </label><br />\n\n            <label>\n                <input type=\"radio\" name=\"language\" value=\"ruby\">\n                Ruby\n            </label><br />\n        </fieldset>\n\n        <input type=\"submit\" value=\"Submit\" />\n    </form>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "fieldset"
+          },
+          "description": "Renders <fieldset>"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "legend"
+          },
+          "description": "Renders <legend>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Preferred Programming Language",
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "text",
+            "byValue": "legend"
+          },
+          "description": "Displays \"Preferred Programming Language\" inside <legend>"
+        }
+      ],
+      "questions": []
+    },
+    "introduction4": {
+      "id": "introduction4",
+      "sectionId": "cool_tags",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Autocomplete Lists with <datalist>",
+      "body": "<p>The <code>&lt;datalist&gt;</code> element provides autocomplete suggestions for an <code>&lt;input&gt;</code>. Unlike <code>&lt;select&gt;</code> (which restricts users to fixed choices), <code>&lt;datalist&gt;</code> still lets users type any custom value.</p>\n<ul>\n  <li>Link the input to the list by matching <code>&lt;input list=\"my-id\"&gt;</code> with <code>&lt;datalist id=\"my-id\"&gt;</code>.</li>\n  <li>Each suggestion is an <code>&lt;option value=\"...\"&gt;</code> inside <code>&lt;datalist&gt;</code>.</li>\n</ul>\n<pre><code class=\"language-html\">&lt;input list=\"browsers\" /&gt;\n&lt;datalist id=\"browsers\"&gt;\n  &lt;option value=\"Firefox\"&gt;\n  &lt;option value=\"Chrome\"&gt;\n&lt;/datalist&gt;</code></pre>",
+      "task": "<p>Inside the <code>&lt;form&gt;</code>, create a text <code>&lt;input&gt;</code> with <code>list=\"days\"</code> and a matching <code>&lt;datalist id=\"days\"&gt;</code> containing <code>&lt;option&gt;</code> elements for all seven days of the week:</p><ul><li><code>Monday</code></li><li><code>Tuesday</code></li><li><code>Wednesday</code></li><li><code>Thursday</code></li><li><code>Friday</code></li><li><code>Saturday</code></li><li><code>Sunday</code></li></ul>",
+      "hints": [
+        "<p>Set each <code>&lt;option&gt;</code> element's <code>value</code> attribute to the day name.</p>",
+        "<p>The <code>&lt;input&gt;</code> <code>list</code> attribute and the <code>&lt;datalist&gt;</code> <code>id</code> attribute must both be <code>days</code>.</p>"
+      ],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <form>\n            <!-- Write code here -->\n            \n        </form>\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n    <form>\n        <!-- Write code here -->\n        <label>Choose a day: </label>\n        <input type=\"text\" list=\"days\" >\n    \n        <datalist id=\"days\">\n          <option value=\"Monday\">Monday</option>\n          <option value=\"Tuesday\">Tuesday</option>\n          <option value=\"Wednesday\">Wednesday</option>\n          <option value=\"Thursday\">Thursday</option>\n          <option value=\"Friday\">Friday</option>\n          <option value=\"Saturday\">Saturday</option>\n          <option value=\"Sunday\">Sunday</option>\n        </datalist>\n    </form>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "datalist"
+          },
+          "description": "Renders <datalist>"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "option"
+          },
+          "description": "Renders <option>"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "attr": "list",
+            "by": "id",
+            "type": "exist",
+            "byValue": "days"
+          },
+          "description": "Renders #days"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "days",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "list",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "input"
+          },
+          "description": "Sets list=\"days\" on <input>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {
+            "attr": "value",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "option"
+          },
+          "description": "Includes value attribute on <option>"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "How does an <input> paired with a <datalist> differ from a <select> dropdown?",
+          "options": [
+            "<datalist> offers autocomplete suggestions while still letting the user type any custom value",
+            "<datalist> forces the user to pick only from the listed <option> values",
+            "<datalist> connects to the input through matching name attributes instead of list and id",
+            "<select> cannot contain <option> elements inside a <form>"
+          ],
+          "correctIndex": 0,
+          "explanation": "Linking <input list=\"days\"> to <datalist id=\"days\"> suggests matching options as the user types, but still allows free-form entry. <select> restricts input strictly to its options."
+        }
+      ]
+    },
+    "practice4": {
+      "id": "practice4",
+      "sectionId": "cool_tags",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5",
+      "title": "Practice: Pizza Toppings Datalist",
+      "body": "<h1>Practice: Pizza Toppings Datalist</h1>\n<p>In this step of <strong>Chapter 5</strong>, you apply HTML structure to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<p>Below the input in the form, add a <code>&lt;datalist&gt;</code> with <code>id=\"toppings\"</code> and <code>&lt;option&gt;</code> elements for:</p><ul><li><code>Bell Peppers</code></li><li><code>Onions</code></li><li><code>Olives</code></li><li><code>Mushrooms</code></li><li><code>Pepperoni</code></li></ul>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;datalist&gt;</code>, <code>&lt;option&gt;</code>.",
+        "Verify every required HTML attribute (<code>value</code>, <code>multiple</code>, <code>id</code>) matches the exact values in the task."
+      ],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <form>\n            <label for=\"pizza-toppings\">Choose your pizza toppings: </label>\n            <input type=\"text\" id=\"pizza-toppings\" list=\"toppings\" multiple>\n            <!-- write your code below -->\n            \n        </form>\n    </body>\n</html>\n"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <form>\n            <label for=\"pizza-toppings\">Choose your pizza toppings: </label>\n            <input type=\"text\" id=\"pizza-toppings\" list=\"toppings\" multiple>\n            <!-- write your code below -->\n            <datalist id=\"toppings\">\n              <option value=\"Pepperoni\">Pepperoni</option>\n              <option value=\"Mushrooms\">Mushrooms</option>\n              <option value=\"Olives\">Olives</option>\n              <option value=\"Onions\">Onions</option>\n              <option value=\"Bell Peppers\">Bell Peppers</option>\n            </datalist>\n        </form>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {
+            "attr": "value",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "option"
+          },
+          "description": "Includes value attribute on <option>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "true",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "multiple",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "input"
+          },
+          "description": "Includes multiple attribute on <input>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "toppings",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "id",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "datalist"
+          },
+          "description": "Sets id=\"toppings\" on <datalist>"
+        }
+      ],
+      "questions": []
+    },
+    "introduction5": {
+      "id": "introduction5",
+      "sectionId": "cool_tags",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Highlighting Text with <mark>",
+      "body": "<p>The <code>&lt;mark&gt;</code> element highlights text for reference or relevance (such as matching search keywords or a punchline), unlike <code>&lt;strong&gt;</code> (importance) or <code>&lt;em&gt;</code> (emphasis).</p>\n<pre><code class=\"language-html\">&lt;p&gt;Search results for &lt;mark&gt;semantic HTML&lt;/mark&gt;.&lt;/p&gt;</code></pre>",
+      "task": "<p>Wrap the punchline <code>Because he was outstanding in his field!</code> inside a <code>&lt;mark&gt;</code> tag.</p>",
+      "hints": [
+        "<p>Place <code>&lt;mark&gt;</code> and <code>&lt;/mark&gt;</code> around <code>Because he was outstanding in his field!</code> inside the existing <code>&lt;p&gt;</code> tag.</p>"
+      ],
+      "starterCodes": {
+        "html": "<p>Why did the scarecrow win an award? Because he was outstanding in his field!</p>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n  <body>\n    <p>Why did the scarecrow win an award? <mark>Because he was outstanding in his field!</mark></p>\n  </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "by": "tag",
+            "byValue": "mark",
+            "type": "exist"
+          },
+          "description": "Has <mark> tag"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Because he was outstanding in his field!"
+          },
+          "properties": {
+            "by": "tag",
+            "byValue": "mark",
+            "type": "text"
+          },
+          "description": "Marks the punchline"
+        }
+      ],
+      "questions": []
+    },
+    "web_skills_showdown": {
+      "id": "web_skills_showdown",
+      "sectionId": "cool_tags",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "Web Skills Showdown",
+      "body": "<p>Build a page comparing programming language popularity using <code>&lt;abbr&gt;</code>, <code>&lt;details&gt;</code>, <code>&lt;progress&gt;</code>, <code>&lt;meter&gt;</code>, and <code>&lt;mark&gt;</code>.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<ol><li>Create the basic HTML document structure.</li><li>Inside <code>&lt;body&gt;</code>, add an <code>&lt;h1&gt;</code> heading with the text <code>Programming Languages Popularity</code>.</li><li>Add a <code>&lt;details&gt;</code> element with a <code>&lt;summary&gt;</code> that says <code>JavaScript</code>.</li><li>Inside the JavaScript <code>&lt;details&gt;</code> element, include:<ul><li>An <code>&lt;abbr&gt;</code> tag for <code>ECMAScript</code>.</li><li>A <code>&lt;progress&gt;</code> bar showing popularity (for example, 70%).</li><li>A <code>&lt;meter&gt;</code> element showing browser compatibility (for example, 90%).</li><li>The word <code>asynchronous</code> wrapped in a <code>&lt;mark&gt;</code> tag.</li></ul></li><li>Repeat steps 3 and 4 for two more programming languages of your choice (such as Python and Ruby).</li></ol>",
+      "hints": [
+        "<p>Use <code>&lt;h1&gt;</code>, <code>&lt;abbr&gt;</code>, <code>&lt;details&gt;</code>, <code>&lt;summary&gt;</code>, <code>&lt;meter&gt;</code>, <code>&lt;progress&gt;</code>, and <code>&lt;mark&gt;</code>.</p>"
+      ],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n        <h1>Programming Languages Popularity</h1>\n        <details>\n            <summary>JavaScript</summary>\n            <p>JavaScript, also known as <abbr title=\"ECMAScript\">ES</abbr>, is a widely used programming language.</p>\n            <p>Popularity: <progress max=\"100\" value=\"70\">70%</progress></p>\n            <p>Browser Compatibility: <meter min=\"0\" max=\"100\" value=\"90\">90%</meter></p>\n            <p>JavaScript is known for its <mark>asynchronous</mark> capabilities.</p>\n        </details>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "h1"
+          },
+          "description": "Renders <h1>"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "details"
+          },
+          "description": "Renders <details>"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "summary"
+          },
+          "description": "Renders <summary>"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "mark"
+          },
+          "description": "Renders <mark>"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "progress"
+          },
+          "description": "Renders <progress>"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "meter"
+          },
+          "description": "Renders <meter>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "JavaScript",
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "text",
+            "byValue": "summary"
+          },
+          "description": "Displays \"JavaScript\" inside <summary>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Programming Languages Popularity",
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "text",
+            "byValue": "h1"
+          },
+          "description": "Displays \"Programming Languages Popularity\" inside <h1>"
+        }
+      ],
+      "questions": []
+    },
+    "movie_rating_form": {
+      "id": "movie_rating_form",
+      "sectionId": "cool_tags",
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7",
+      "title": "Movie Rating Form",
+      "body": "<p>Build a movie rating form using <code>&lt;fieldset&gt;</code>, <code>&lt;legend&gt;</code>, <code>&lt;datalist&gt;</code>, <code>&lt;option&gt;</code>, and <code>&lt;progress&gt;</code>.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<ol><li>Inside <code>&lt;form&gt;</code>, add a <code>&lt;fieldset&gt;</code> element.</li><li>Add a <code>&lt;legend&gt;</code> inside the fieldset with the text <code>Rate Your Favorite Movie</code>.</li><li>Add a text <code>&lt;input&gt;</code> with a <code>&lt;label&gt;</code> for the movie name.</li><li>Add a <code>&lt;datalist&gt;</code> with at least three movie title <code>&lt;option&gt;</code> elements and link it to the text input.</li><li>Add a range slider (<code>&lt;input type=\"range\"&gt;</code>) with a <code>&lt;label&gt;</code> to rate the movie from 1 to 5.</li><li>Add a <code>&lt;progress&gt;</code> element to display the rating.</li></ol><blockquote><p>Add <code>&lt;br&gt;</code> tags between fields for cleaner spacing.</p></blockquote>",
+      "hints": [
+        "<p>Link the text <code>&lt;input&gt;</code> to the <code>&lt;datalist&gt;</code> by matching the input's <code>list</code> attribute to the datalist's <code>id</code>.</p>"
+      ],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <form>\n            <!-- Write code here -->\n        </form>\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <form>\n        <fieldset>\n            <!-- Write code here -->\n            <legend>Rate Your Favorite Movie</legend>\n            <label for=\"movie\">Movie Name:</label>\n            <input type=\"text\" id=\"movie\" list=\"movie-suggestions\">\n            <datalist id=\"movie-suggestions\">\n                <option value=\"The Shawshank Redemption\">\n                <option value=\"The Godfather\">\n                <option value=\"Pulp Fiction\">\n            </datalist>\n            <br>\n            <label for=\"rating\">Rating (1-5):</label>\n            <input type=\"range\" id=\"rating\" min=\"1\" max=\"5\" step=\"1\" value=\"3\">\n            <br>\n            <progress id=\"rating-progress\" max=\"5\" value=\"3\"></progress>\n        </fieldset>\n    </form>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "fieldset"
+          },
+          "description": "Renders <fieldset>"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "legend"
+          },
+          "description": "Renders <legend>"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "datalist"
+          },
+          "description": "Renders <datalist>"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "option"
+          },
+          "description": "Renders <option>"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "progress"
+          },
+          "description": "Renders <progress>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {
+            "attr": "type",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "input"
+          },
+          "description": "Includes type attribute on <input>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Rate Your Favorite Movie",
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "text",
+            "byValue": "legend"
+          },
+          "description": "Displays \"Rate Your Favorite Movie\" inside <legend>"
+        }
+      ],
+      "questions": []
+    },
+    "abbr_tag": {
+      "id": "abbr_tag",
+      "sectionId": "cool_tags",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Abbreviations with <abbr>",
+      "body": "<p>The <code>&lt;abbr&gt;</code> tag marks an abbreviation or acronym. Adding a <code>title</code> attribute provides the full expansion on hover and for assistive technologies (browsers typically style it with a dotted underline).</p>\n<pre><code class=\"language-html\">&lt;p&gt;&lt;abbr title=\"HyperText Markup Language\"&gt;HTML&lt;/abbr&gt; structures the web.&lt;/p&gt;</code></pre>",
+      "task": "<p>Inside a <code>&lt;p&gt;</code> tag, write <code>HTML stands for HTML.</code> and wrap the second <code>HTML</code> in an <code>&lt;abbr&gt;</code> tag with <code>title=\"HyperText Markup Language\"</code>.</p>\n<p>Inside a <code>&lt;p&gt;</code> tag, write <code>My PIN is 123</code> and wrap <code>PIN</code> in an <code>&lt;abbr&gt;</code> tag with <code>title=\"Personal Identification Number\"</code>.</p>",
+      "hints": [
+        "<p>Match the structure in the example: place <code>&lt;abbr title=\"HyperText Markup Language\"&gt;HTML&lt;/abbr&gt;</code> inside <code>&lt;p&gt;</code>.</p>"
+      ],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<p>HTML stands for HyperText Markup Language. <abbr title=\"HyperText Markup Language\">HTML</abbr> is fun to learn!</p>\n<p>My <abbr title=\"Personal Identification Number\">PIN</abbr> is 123</p>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "abbr"
+          },
+          "description": "Renders <abbr>"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "p"
+          },
+          "description": "Renders <p>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "HyperText Markup Language",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "title",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "abbr"
+          },
+          "description": "Sets title=\"HyperText Markup Language\" on <abbr>"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "(//abbr)[2]"
+          },
+          "description": "Renders abbr)[2]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Personal Identification Number",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "title",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "(//abbr)[2]"
+          },
+          "description": "Sets title=\"Personal Identification Number\" on abbr)[2]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "My PIN is 123",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "title",
+            "by": "xpath",
+            "type": "text",
+            "byValue": "(//p)[2]"
+          },
+          "description": "Displays \"My PIN is 123\" inside p)[2]"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What does the title attribute provide on <abbr title=\"HyperText Markup Language\">HTML</abbr>?",
+          "options": [
+            "It turns the abbreviation into a clickable external hyperlink",
+            "It supplies the full expansion shown on hover and exposed to assistive tools",
+            "It replaces the visible text \"HTML\" on screen with the full phrase",
+            "It forces the abbreviation to render in bold uppercase letters"
+          ],
+          "correctIndex": 1,
+          "explanation": "The title attribute on <abbr> carries the expanded meaning of the abbreviation without replacing the short visible text inside the tags."
+        }
+      ]
+    },
+    "meter_tag": {
+      "id": "meter_tag",
+      "sectionId": "cool_tags",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Measurements with <meter>",
+      "body": "<p>The <code>&lt;meter&gt;</code> element represents a scalar measurement within a known range (like disk usage, battery level, or temperature); use <code>&lt;progress&gt;</code> for task completion instead.</p>\n<ul>\n  <li><strong><code>min</code>, <code>max</code>, <code>value</code>:</strong> Define the scale and current reading.</li>\n  <li><strong><code>low</code>, <code>high</code>, <code>optimum</code>:</strong> Optional thresholds that color-code whether the value is optimal, warning, or critical.</li>\n</ul>\n<pre><code class=\"language-html\">&lt;meter value=\"72\" min=\"0\" max=\"100\" low=\"30\" high=\"80\" optimum=\"50\"&gt;72%&lt;/meter&gt;</code></pre>",
+      "task": "<p>Below the heading and paragraph, add a <code>&lt;meter&gt;</code> tag representing 25°C on a scale from 0 to 100 (<code>min=\"0\"</code>, <code>max=\"100\"</code>, <code>value=\"25\"</code>).</p>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;br&gt;</code>, <code>&lt;meter&gt;</code>.",
+        "Verify every required HTML attribute (<code>value</code>, <code>max</code>, <code>min</code>) matches the exact values in the task."
+      ],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<body>\n  <h1>Temperature Monitoring</h1>\n  <p>Current Temperature:</p>\n</body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <h1>Temperature Monitoring</h1>\n        <p>Current Temperature:</p>\n        <br>\n        <meter min=\"0\" max=\"100\" value=\"25\"></meter>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "meter"
+          },
+          "description": "Renders <meter>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "25",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "value",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "meter"
+          },
+          "description": "Sets value=\"25\" on <meter>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "100",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "max",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "meter"
+          },
+          "description": "Sets max=\"100\" on <meter>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "min",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "meter"
+          },
+          "description": "Sets min=\"0\" on <meter>"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "When should you use <meter> instead of <progress> in HTML?",
+          "options": [
+            "Whenever the numeric value can exceed the maximum without a defined scale",
+            "When tracking step-by-step completion of a file upload or download",
+            "Whenever you need the bar to animate continuously with an unknown end time",
+            "When showing a scalar measurement within a known range, such as disk usage or temperature"
+          ],
+          "correctIndex": 3,
+          "explanation": "<meter> represents a gauge or measurement within a known min-to-max range (like 25 out of 100 degrees). <progress> is specifically for tracking completion progress of a task."
+        }
+      ]
+    },
+    "native_media_tags": {
+      "id": "native_media_tags",
+      "sectionId": "cool_tags",
+      "chapterIndex": 6,
+      "chapterTitle": "Chapter 6",
+      "title": "Native Audio & Video (<audio>, <video>)",
+      "body": "<p>HTML5 embeds audio and video natively without third-party plugins using <code>&lt;audio&gt;</code> and <code>&lt;video&gt;</code>:</p>\n<ul>\n  <li><strong><code>controls</code>:</strong> Displays play/pause, volume, and seek controls.</li>\n  <li><strong><code>src</code> or <code>&lt;source&gt;</code>:</strong> Points to the media file; nested <code>&lt;source&gt;</code> tags let the browser pick the first format it supports.</li>\n  <li><strong>Optional attributes:</strong> <code>width</code>/<code>height</code> (on <code>&lt;video&gt;</code>), <code>autoplay</code>, <code>muted</code>, and <code>loop</code>.</li>\n</ul>\n<pre><code class=\"language-html\">&lt;video width=\"400\" controls&gt;\n  &lt;source src=\"clip.mp4\" type=\"video/mp4\" /&gt;\n&lt;/video&gt;\n&lt;audio controls src=\"track.mp3\"&gt;&lt;/audio&gt;</code></pre>",
+      "task": "<p>Add an <code>&lt;audio&gt;</code> element with <code>controls</code> and a <code>src</code> of <code>audio.mp3</code>, plus a <code>&lt;video&gt;</code> element with <code>controls</code> and <code>width=\"320\"</code>.</p>",
+      "hints": [
+        "Add the boolean controls attribute to both <audio> and <video>."
+      ],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n  <body>\n    \n  </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n  <body>\n    <audio controls src=\"audio.mp3\"></audio>\n    <video controls width=\"320\" src=\"video.mp4\"></video>\n  </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "by": "tag",
+            "byValue": "audio",
+            "type": "exist"
+          },
+          "description": "Has <audio> element"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "by": "tag",
+            "byValue": "video",
+            "type": "exist"
+          },
+          "description": "Has <video> element"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "320"
+          },
+          "properties": {
+            "by": "tag",
+            "byValue": "video",
+            "type": "attr",
+            "attr": "width"
+          },
+          "description": "Video width is 320"
+        }
+      ],
+      "questions": []
+    },
+    "figure_and_figcaption": {
+      "id": "figure_and_figcaption",
+      "sectionId": "cool_tags",
+      "title": "Figures & Captions (<figure>, <figcaption>)",
+      "body": "<p>When an image, chart, or diagram needs a caption that belongs to it semantically, wrap both in a <code>&lt;figure&gt;</code> element and place the caption inside <code>&lt;figcaption&gt;</code>:</p>\n<ul>\n  <li><strong><code>&lt;figure&gt;</code>:</strong> Groups the media and its caption as a single self-contained unit.</li>\n  <li><strong><code>&lt;figcaption&gt;</code>:</strong> Provides the visible caption linked to that figure.</li>\n</ul>\n<pre><code class=\"language-html\">&lt;figure&gt;\n  &lt;img src=\"diagram.png\" alt=\"Architecture diagram\" /&gt;\n  &lt;figcaption&gt;System overview&lt;/figcaption&gt;\n&lt;/figure&gt;</code></pre>",
+      "task": "<p>Create a <code>&lt;figure&gt;</code> containing an <code>&lt;img src=\"chart.png\" alt=\"Sales chart\" /&gt;</code> and a <code>&lt;figcaption&gt;</code> with text.</p>",
+      "hints": [
+        "Place both <img> and <figcaption> inside <figure>."
+      ],
+      "starterCodes": {
+        "html": "<!-- Add <figure> with <img> and <figcaption> -->\n"
+      },
+      "solutionCodes": {
+        "html": "<figure>\n  <img src=\"chart.png\" alt=\"Sales chart\" />\n  <figcaption>Quarterly growth</figcaption>\n</figure>\n"
+      },
+      "tests": [
+        {
+          "description": "Includes <figure> element",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "type": "exist",
+            "by": "tag",
+            "byValue": "figure"
+          }
+        },
+        {
+          "description": "Includes <figcaption> element",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "type": "exist",
+            "by": "tag",
+            "byValue": "figcaption"
+          }
+        }
+      ],
+      "questions": [],
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7"
+    },
+    "dialog_and_time_tags": {
+      "id": "dialog_and_time_tags",
+      "sectionId": "cool_tags",
+      "title": "Native Modals & Dates (<dialog>, <time>)",
+      "body": "<p>HTML includes dedicated semantic tags for native modal dialogs and machine-readable dates:</p>\n<ul>\n  <li><strong><code>&lt;dialog&gt;</code>:</strong> Creates a native dialog/modal box. Add the boolean <code>open</code> attribute to make it visible without JavaScript (or control it with <code>.showModal()</code>).</li>\n  <li><strong><code>&lt;time datetime=\"...\"&gt;</code>:</strong> Pairs human-friendly text with a standardized ISO 8601 <code>datetime</code> attribute (e.g. <code>2026-05-01</code>) for search engines and calendars.</li>\n</ul>\n<pre><code class=\"language-html\">&lt;dialog open&gt;\n  &lt;p&gt;Scheduled for &lt;time datetime=\"2026-05-01\"&gt;May 1, 2026&lt;/time&gt;.&lt;/p&gt;\n&lt;/dialog&gt;</code></pre>",
+      "task": "<p>Add a <code>&lt;time datetime=\"2026-12-04\"&gt;Dec 4, 2026&lt;/time&gt;</code> and a <code>&lt;dialog open&gt;Notice&lt;/dialog&gt;</code>.</p>",
+      "hints": [
+        "Include both <time datetime=\"...\"> and <dialog open>."
+      ],
+      "starterCodes": {
+        "html": "<!-- Add <time> and <dialog> -->\n"
+      },
+      "solutionCodes": {
+        "html": "<time datetime=\"2026-12-04\">Dec 4, 2026</time>\n<dialog open>Notice</dialog>\n"
+      },
+      "tests": [
+        {
+          "description": "Includes <time> element",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "type": "exist",
+            "by": "tag",
+            "byValue": "time"
+          }
+        },
+        {
+          "description": "Includes <dialog> element",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "type": "exist",
+            "by": "tag",
+            "byValue": "dialog"
+          }
+        }
+      ],
+      "questions": [],
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7"
+    },
+    "proj_semantic_article_html": {
+      "id": "proj_semantic_article_html",
+      "sectionId": "cool_tags",
+      "title": "Proj: Semantic Article Page",
+      "body": "<p>Combine semantic HTML5 elements into a complete, accessible article layout.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<p>Build an <code>&lt;article&gt;</code> containing an <code>&lt;h1&gt;</code>, a <code>&lt;time&gt;</code>, a <code>&lt;figure&gt;</code> with <code>&lt;figcaption&gt;</code>, and a <code>&lt;details&gt;</code> block with <code>&lt;summary&gt;</code>.</p>",
+      "hints": [
+        "Nest h1, time, figure > figcaption, and details > summary inside <article>."
+      ],
+      "starterCodes": {
+        "html": "<article>\n  <!-- Build semantic article -->\n</article>\n"
+      },
+      "solutionCodes": {
+        "html": "<article>\n  <h1>Web Standards</h1>\n  <time datetime=\"2026-12-04\">Dec 4, 2026</time>\n  <figure>\n    <img src=\"diagram.png\" alt=\"DOM Tree\" />\n    <figcaption>DOM hierarchy</figcaption>\n  </figure>\n  <details>\n    <summary>References</summary>\n    <p>HTML Living Standard</p>\n  </details>\n</article>\n"
+      },
+      "tests": [
+        {
+          "description": "Includes <article> element",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "type": "exist",
+            "by": "tag",
+            "byValue": "article"
+          }
+        },
+        {
+          "description": "Includes <figure> and <details>",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "type": "exist",
+            "by": "tag",
+            "byValue": "details"
+          }
+        }
+      ],
+      "questions": [],
+      "chapterIndex": 7,
+      "chapterTitle": "Chapter 7"
+    }
+  }
+}

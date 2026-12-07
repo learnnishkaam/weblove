@@ -1,0 +1,628 @@
+{
+  "id": "offline_first",
+  "title": "Offline-First & Client-Side Storage",
+  "description": "Build web apps that work offline with IndexedDB, transactions, Service Workers, and caching.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 3,
+      "lessonIds": [
+        "opening_indexeddb_and_schema_upgrades",
+        "indexeddb_transactions_and_crud",
+        "indexeddb_indexes_and_cursor_queries"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 7,
+      "lessonIds": [
+        "service_worker_lifecycle",
+        "the_cache_storage_api",
+        "cache_versioning_and_cleanup",
+        "offline_caching_strategies_cookbook",
+        "offline_detection_and_storage",
+        "background_sync_queue",
+        "proj_offline_notes_sync"
+      ]
+    }
+  ],
+  "lessons": {
+    "opening_indexeddb_and_schema_upgrades": {
+      "id": "opening_indexeddb_and_schema_upgrades",
+      "sectionId": "offline_first",
+      "chapterIndex": 1,
+      "chapterTitle": "IndexedDB Deep Dive",
+      "title": "Opening IndexedDB and schema upgrades",
+      "body": "<h1>Why IndexedDB over localStorage?</h1>\n<p><code>localStorage</code> works for small key-value pairs, but it breaks down for offline-capable apps because:</p>\n<ol><li>It is synchronous and runs on the main UI thread. Reading or writing large values freezes clicks and animations.</li><li>Most browsers cap <code>localStorage</code> at 5MB.</li><li>It stores only strings, so Blobs, Files, ArrayBuffers, and nested objects require repeated <code>JSON.parse</code> and <code>JSON.stringify</code> calls.</li></ol>\n<h3>What IndexedDB provides</h3>\n<ul><li>Asynchronous operations that do not block the UI thread.</li><li>Large storage quotas (hundreds of megabytes or gigabytes, depending on disk space).</li><li>Native storage for <code>Blob</code>, <code>File</code>, <code>ArrayBuffer</code>, Dates, and nested objects.</li><li>ACID transactions that protect data integrity if the app closes mid-write.</li></ul>\n<h1>Opening IndexedDB and schema upgrades</h1>\n<p>IndexedDB is a transactional object database built into the browser.</p>\n<p>Call <code>indexedDB.open(dbName, version)</code> to open a database. Schema changes (creating or deleting object stores) can run only inside the <code>onupgradeneeded</code> event handler:</p>\n<pre><code class=\"language-js\">const request = indexedDB.open(&#x27;AppDatabase&#x27;, 1);\n\nrequest.onupgradeneeded = (event) =&gt; {\n  const db = event.target.result;\n  if (!db.objectStoreNames.contains(&#x27;notes&#x27;)) {\n    db.createObjectStore(&#x27;notes&#x27;, { keyPath: &#x27;id&#x27;, autoIncrement: true });\n  }\n};</code></pre>\n<p>Wrap <code>indexedDB.open()</code> in a <code>new Promise</code>, resolving with <code>req.result</code> inside <code>req.onsuccess</code> and rejecting with <code>req.error</code> inside <code>req.onerror</code>:</p>\n<pre><code class=\"language-js\">function openDb(name, version) {\n  return new Promise((resolve, reject) => {\n    const req = indexedDB.open(name, version);\n    req.onsuccess = () => resolve(req.result);\n    req.onerror = () => reject(req.error);\n  });\n}</code></pre>",
+      "task": "<p>Implement <code>openAppDatabase(dbName, version)</code> to return a Promise that resolves with the opened <code>IDBDatabase</code> instance on <code>onsuccess</code> and rejects with <code>req.error</code> on <code>onerror</code>.</p>",
+      "hints": [
+        "Wrap indexedDB.open in a new Promise((resolve, reject) => ...).",
+        "Set req.onsuccess = () => resolve(req.result); and req.onerror = () => reject(req.error);"
+      ],
+      "starterCodes": {
+        "js": "function openAppDatabase(dbName, version = 1) {\n  // Return a promise resolving the opened database\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function openAppDatabase(dbName, version = 1) {\n  return new Promise((resolve, reject) => {\n    const req = indexedDB.open(dbName, version);\n    req.onsuccess = () => resolve(req.result);\n    req.onerror = () => reject(req.error);\n  });\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Opens IndexedDB with dbName and version and resolves with req.result on success",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { const ownDesc = Object.getOwnPropertyDescriptor(globalThis, 'indexedDB'); let seenName = null; let seenVer = null; const fakeDb = { name: 'NotesDB', version: 2 }; const mockIdb = { open(name, ver) { seenName = name; seenVer = ver; const req = {}; Promise.resolve().then(() => { req.result = fakeDb; if (req.onsuccess) req.onsuccess({ target: req }); }); return req; } }; const desc = { value: mockIdb, configurable: true }; Object.defineProperty(globalThis, 'indexedDB', desc); try { const db = await openAppDatabase('NotesDB', 2); return db === fakeDb && seenName === 'NotesDB' && seenVer === 2; } finally { if (ownDesc) Object.defineProperty(globalThis, 'indexedDB', ownDesc); else delete globalThis.indexedDB; } })()"
+          }
+        },
+        {
+          "description": "Rejects the returned Promise with req.error when IndexedDB fails to open",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { const ownDesc = Object.getOwnPropertyDescriptor(globalThis, 'indexedDB'); const mockIdb = { open() { const req = {}; Promise.resolve().then(() => { req.error = new Error('quota exceeded'); if (req.onerror) req.onerror({ target: req }); }); return req; } }; const desc = { value: mockIdb, configurable: true }; Object.defineProperty(globalThis, 'indexedDB', desc); try { await openAppDatabase('BrokenDB', 1); return false; } catch (err) { return Boolean(err && err.message === 'quota exceeded'); } finally { if (ownDesc) Object.defineProperty(globalThis, 'indexedDB', ownDesc); else delete globalThis.indexedDB; } })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "When does request.onupgradeneeded fire after calling indexedDB.open('WebLoveNotes', 2), and why does it matter?",
+          "options": [
+            "It fires on every page load so you can refresh cached records",
+            "It fires only when the database is newly created or its existing version is lower than 2, and it is the only place you can create or modify object stores and indexes",
+            "It fires only after request.onsuccess resolves and the first transaction completes",
+            "It fires only when the user clears browser cookies"
+          ],
+          "correctIndex": 1,
+          "explanation": "IndexedDB restricts schema mutations (createObjectStore, createIndex) to the versionchange transaction inside onupgradeneeded, which runs only when initializing or upgrading to a higher version."
+        },
+        {
+          "prompt": "Why is IndexedDB a better fit than localStorage for an offline WebLove app storing hundreds of notes and binary attachments?",
+          "options": [
+            "IndexedDB encrypts all records with AES-256-GCM automatically",
+            "localStorage cannot be read inside click event handlers",
+            "IndexedDB automatically syncs records to a remote SQL server",
+            "IndexedDB is asynchronous, supports large quotas, stores Blobs and objects natively, and provides ACID transactions without blocking the UI thread"
+          ],
+          "correctIndex": 3,
+          "explanation": "localStorage runs synchronously on the main thread, caps out near 5MB, and accepts only strings; IndexedDB avoids UI freezes and stores structured and binary data transactionally."
+        }
+      ]
+    },
+    "indexeddb_transactions_and_crud": {
+      "id": "indexeddb_transactions_and_crud",
+      "sectionId": "offline_first",
+      "chapterIndex": 1,
+      "chapterTitle": "IndexedDB Deep Dive",
+      "title": "Transactions and CRUD operations",
+      "body": "<h1>Transactions and CRUD operations</h1>\n<p>Every read or write in IndexedDB runs inside a <strong>transaction</strong>:</p>\n<pre><code class=\"language-js\">// 1. Start a transaction on the &#x27;notes&#x27; store\nconst tx = db.transaction(&#x27;notes&#x27;, &#x27;readwrite&#x27;);\nconst store = tx.objectStore(&#x27;notes&#x27;);\n\n// 2. Add an item\nstore.add({ title: &#x27;My Note&#x27;, content: &#x27;Offline works!&#x27; });\n\n// 3. Wait for transaction completion\ntx.oncomplete = () =&gt; console.log(&#x27;Saved successfully!&#x27;);</code></pre>\n<p>Capture the <code>IDBRequest</code> returned by <code>store.add(item)</code> and wrap it in a <code>Promise</code> using <code>req.onsuccess = () => resolve(req.result)</code> and <code>req.onerror = () => reject(req.error)</code>:</p>\n<pre><code class=\"language-js\">function addItem(db, storeName, item) {\n  return new Promise((resolve, reject) => {\n    const tx = db.transaction(storeName, \"readwrite\");\n    const req = tx.objectStore(storeName).add(item);\n    req.onsuccess = () => resolve(req.result);\n    req.onerror = () => reject(req.error);\n  });\n}</code></pre>",
+      "task": "<p>Write <code>addRecord(db, storeName, item)</code> that opens a <code>readwrite</code> transaction on <code>storeName</code>, adds <code>item</code>, resolves with the generated record key on <code>onsuccess</code>, and rejects on <code>onerror</code>.</p>",
+      "hints": [
+        "const tx = db.transaction(storeName, 'readwrite');",
+        "const req = tx.objectStore(storeName).add(item);",
+        "Resolve with req.result inside req.onsuccess."
+      ],
+      "starterCodes": {
+        "js": "function addRecord(db, storeName, item) {\n  // Your code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function addRecord(db, storeName, item) {\n  return new Promise((resolve, reject) => {\n    const tx = db.transaction(storeName, 'readwrite');\n    const store = tx.objectStore(storeName);\n    const req = store.add(item);\n    req.onsuccess = () => resolve(req.result);\n    req.onerror = () => reject(req.error);\n  });\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Opens a readwrite transaction, adds the item, and resolves with the new key",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { let txStore = null; let txMode = null; let added = null; const mockDb = { transaction(store, mode) { txStore = store; txMode = mode; return { objectStore(s) { return { add(item) { added = { store: s, item }; const req = {}; Promise.resolve().then(() => { req.result = 42; if (req.onsuccess) req.onsuccess({ target: req }); }); return req; } }; } }; } }; const key = await addRecord(mockDb, 'notes', { title: 'Offline Note' }); return key === 42 && txStore === 'notes' && txMode === 'readwrite' && added && added.store === 'notes' && added.item.title === 'Offline Note'; })()"
+          }
+        },
+        {
+          "description": "Rejects when the IndexedDB add request triggers onerror",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { const mockDb = { transaction() { return { objectStore() { return { add() { const req = {}; Promise.resolve().then(() => { req.error = new Error('constraint error'); if (req.onerror) req.onerror({ target: req }); }); return req; } }; } }; } }; try { await addRecord(mockDb, 'notes', { id: 1 }); return false; } catch (err) { return Boolean(err && err.message === 'constraint error'); } })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Spot the bug: inside an IndexedDB 'readwrite' transaction, your code runs 'const data = await fetch(\"/api/note\").then(r => r.json()); store.add(data);'. What happens?",
+          "options": [
+            "IndexedDB pauses the transaction until fetch resolves, then writes data cleanly",
+            "The browser upgrades the transaction to versionchange mode automatically",
+            "The transaction auto-commits while waiting on the network await, so store.add(data) throws TransactionInactiveError",
+            "store.add(data) succeeds, but the record is saved into localStorage instead"
+          ],
+          "correctIndex": 2,
+          "explanation": "IndexedDB transactions auto-commit as soon as control returns to the event loop with no pending IDB requests. Async work like fetch() must finish before opening the transaction."
+        },
+        {
+          "prompt": "What is the practical difference between req.onsuccess on store.add(item) and tx.oncomplete on its parent transaction?",
+          "options": [
+            "req.onsuccess means that request succeeded within the transaction, while tx.oncomplete guarantees the entire transaction committed atomically",
+            "req.onsuccess fires only for readonly queries, while tx.oncomplete fires only for errors",
+            "tx.oncomplete fires before any store.add() requests execute",
+            "They are aliases for the exact same event and always fire simultaneously"
+          ],
+          "correctIndex": 0,
+          "explanation": "A later failure in the same transaction can still abort earlier succeeded requests; tx.oncomplete confirms all writes in the transaction are durably committed."
+        }
+      ]
+    },
+    "indexeddb_indexes_and_cursor_queries": {
+      "id": "indexeddb_indexes_and_cursor_queries",
+      "sectionId": "offline_first",
+      "chapterIndex": 1,
+      "chapterTitle": "IndexedDB Deep Dive",
+      "title": "Indexes and fast querying",
+      "body": "<h1>Indexes and fast querying</h1>\n<p>By default, IndexedDB looks up records by their primary <code>keyPath</code>. To query by another field (such as <code>tag</code> on notes or <code>email</code> on users), create an <strong>index</strong>:</p>\n<pre><code class=\"language-js\">store.createIndex(&#x27;tag_idx&#x27;, &#x27;tag&#x27;, { unique: false });\n\n// Querying by index:\nconst index = store.index(&#x27;tag_idx&#x27;);\nconst request = index.getAll(&#x27;work&#x27;);</code></pre>\n<p>Open a <code>\"readonly\"</code> transaction, grab the index via <code>store.index(indexName)</code>, and wrap <code>index.getAll(value)</code> in a <code>Promise</code>:</p>\n<pre><code class=\"language-js\">function queryByIndex(db, storeName, indexName, value) {\n  return new Promise((resolve, reject) => {\n    const tx = db.transaction(storeName, \"readonly\");\n    const req = tx.objectStore(storeName).index(indexName).getAll(value);\n    req.onsuccess = () => resolve(req.result);\n    req.onerror = () => reject(req.error);\n  });\n}</code></pre>",
+      "task": "<p>Implement <code>queryByIndex(db, storeName, indexName, value)</code> opening a <code>readonly</code> transaction and returning a Promise that resolves with all matching records from <code>index.getAll(value)</code> (or rejects on <code>onerror</code>).</p>",
+      "hints": [
+        "const tx = db.transaction(storeName, 'readonly');",
+        "const req = tx.objectStore(storeName).index(indexName).getAll(value);"
+      ],
+      "starterCodes": {
+        "js": "function queryByIndex(db, storeName, indexName, value) {\n  // Your code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function queryByIndex(db, storeName, indexName, value) {\n  return new Promise((resolve, reject) => {\n    const tx = db.transaction(storeName, 'readonly');\n    const store = tx.objectStore(storeName);\n    const idx = store.index(indexName);\n    const req = idx.getAll(value);\n    req.onsuccess = () => resolve(req.result);\n    req.onerror = () => reject(req.error);\n  });\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Queries the index in a readonly transaction and resolves with matching records",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { let txStore = null; let txMode = null; let seenIdx = null; let seenVal = null; const rows = [{ id: 1, tag: 'work' }, { id: 2, tag: 'work' }]; const mockDb = { transaction(store, mode) { txStore = store; txMode = mode; return { objectStore() { return { index(name) { seenIdx = name; return { getAll(v) { seenVal = v; const req = {}; Promise.resolve().then(() => { req.result = rows; if (req.onsuccess) req.onsuccess({ target: req }); }); return req; } }; } }; } }; } }; const res = await queryByIndex(mockDb, 'notes', 'tag_idx', 'work'); return txStore === 'notes' && txMode === 'readonly' && seenIdx === 'tag_idx' && seenVal === 'work' && Array.isArray(res) && res.length === 2 && res[1].id === 2; })()"
+          }
+        },
+        {
+          "description": "Rejects when the index query request triggers onerror",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { const mockDb = { transaction() { return { objectStore() { return { index() { return { getAll() { const req = {}; Promise.resolve().then(() => { req.error = new Error('missing index'); if (req.onerror) req.onerror({ target: req }); }); return req; } }; } }; } }; } }; try { await queryByIndex(mockDb, 'notes', 'bad_idx', 'x'); return false; } catch (err) { return Boolean(err && err.message === 'missing index'); } })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why should queryByIndex(db, 'notes', 'tag_idx', 'work') open a 'readonly' transaction instead of a 'readwrite' transaction?",
+          "options": [
+            "store.index().getAll() throws an error inside readwrite transactions",
+            "Multiple readonly transactions can run concurrently on the same store, whereas readwrite transactions hold an exclusive lock",
+            "readonly transactions bypass the database schema version check",
+            "readwrite transactions delete matching records after returning them"
+          ],
+          "correctIndex": 1,
+          "explanation": "Using the narrowest transaction mode lets concurrent reads overlap cleanly without serializing behind write locks."
+        }
+      ]
+    },
+    "service_worker_lifecycle": {
+      "id": "service_worker_lifecycle",
+      "sectionId": "offline_first",
+      "chapterIndex": 2,
+      "chapterTitle": "Service Workers & Caching Strategies",
+      "title": "The Service Worker lifecycle",
+      "body": "<h1>The Service Worker lifecycle</h1>\n<p>A <strong>Service Worker</strong> is a background script that sits between your web app and the network and can intercept outgoing HTTP requests.</p>\n<h3>Lifecycle stages</h3>\n<ol><li>Registration: <code>navigator.serviceWorker.register('/sw.js')</code>.</li><li>Install: pre-cache CSS, JS, and HTML shells with <code>event.waitUntil(caches.open('v1')...)</code>.</li><li>Activate: delete outdated cache versions.</li><li>Fetch: intercept outgoing requests and respond from the cache or the network.</li></ol>\n<p>Always feature-detect <code>\"serviceWorker\" in navigator</code> before calling <code>navigator.serviceWorker.register(scriptUrl)</code>, and reject when unsupported:</p>\n<pre><code class=\"language-js\">function registerServiceWorker(scriptUrl) {\n  if (!(\"serviceWorker\" in navigator)) {\n    return Promise.reject(new Error(\"Service workers not supported\"));\n  }\n  return navigator.serviceWorker.register(scriptUrl);\n}</code></pre>",
+      "task": "<p>Write <code>registerServiceWorker(swPath)</code> that checks <code>'serviceWorker' in navigator</code>, registers the service worker and returns its Promise when supported, or returns a rejected Promise when unsupported.</p>",
+      "hints": [
+        "Check if navigator && 'serviceWorker' in navigator, then call navigator.serviceWorker.register(swPath)."
+      ],
+      "starterCodes": {
+        "js": "function registerServiceWorker(swPath = '/sw.js') {\n  // Your code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function registerServiceWorker(swPath = '/sw.js') {\n  if ('serviceWorker' in navigator) {\n    return navigator.serviceWorker.register(swPath);\n  }\n  return Promise.reject(new Error('Service workers not supported'));\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Registers the provided service worker path and defaults to /sw.js",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { const ownDesc = Object.getOwnPropertyDescriptor(globalThis, 'navigator'); const calls = []; const mockNav = { serviceWorker: { async register(path) { calls.push(path); return { scope: path, active: true }; } } }; const desc = { value: mockNav, configurable: true }; Object.defineProperty(globalThis, 'navigator', desc); try { const r1 = await registerServiceWorker('/app-sw.js'); const r2 = await registerServiceWorker(); return r1 && r1.scope === '/app-sw.js' && r2 && r2.scope === '/sw.js' && calls.join(',') === '/app-sw.js,/sw.js'; } finally { if (ownDesc) Object.defineProperty(globalThis, 'navigator', ownDesc); else delete globalThis.navigator; } })()"
+          }
+        },
+        {
+          "description": "Rejects when serviceWorker is not supported on navigator",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { const ownDesc = Object.getOwnPropertyDescriptor(globalThis, 'navigator'); Object.defineProperty(globalThis, 'navigator', { value: {}, configurable: true }); try { await registerServiceWorker('/sw.js'); return false; } catch (err) { return err instanceof Error; } finally { if (ownDesc) Object.defineProperty(globalThis, 'navigator', ownDesc); else delete globalThis.navigator; } })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "You deploy an updated /sw.js while the user still has an active tab open on https://haydermuhib.me. Without skipWaiting(), what state does the new Service Worker enter after install succeeds?",
+          "options": [
+            "It immediately replaces the old worker mid-session and reloads the page",
+            "It deletes itself and retries registration after 24 hours",
+            "It runs in parallel with the old worker, splitting fetch events 50/50",
+            "It enters the waiting state until all tabs controlled by the old Service Worker close or navigate cleanly"
+          ],
+          "correctIndex": 3,
+          "explanation": "Waiting prevents a new Service Worker from suddenly serving incompatible cached assets to an already-loaded page that expects the previous version."
+        }
+      ]
+    },
+    "the_cache_storage_api": {
+      "id": "the_cache_storage_api",
+      "sectionId": "offline_first",
+      "chapterIndex": 2,
+      "chapterTitle": "Service Workers & Caching Strategies",
+      "title": "The Cache Storage API",
+      "body": "<h1>The Cache Storage API</h1>\n<p>Inside Service Workers, <code>caches</code> exposes the <strong>Cache Storage API</strong>, which stores request/response pairs:</p>\n<pre><code class=\"language-js\">// Open or create cache bucket\nconst cache = await caches.open(&#x27;static-v1&#x27;);\n\n// Cache an array of asset URLs\nawait cache.addAll([\n  &#x27;/&#x27;,\n  &#x27;/styles.css&#x27;,\n  &#x27;/app.js&#x27;,\n  &#x27;/logo.svg&#x27;\n]);</code></pre>\n<p>Both <code>caches.open(name)</code> and <code>cache.addAll(urls)</code> return Promises, and <code>addAll</code> fetches and stores every URL atomically (failing if any request fails).</p>",
+      "task": "<p>Implement <code>cacheCoreAssets(cacheName, assetUrls)</code> that opens <code>cacheName</code> via <code>caches.open()</code>, awaits <code>cache.addAll(assetUrls)</code>, and returns <code>true</code>.</p>",
+      "hints": [
+        "Use const cache = await caches.open(cacheName); await cache.addAll(assetUrls); return true;"
+      ],
+      "starterCodes": {
+        "js": "async function cacheCoreAssets(cacheName, assetUrls) {\n  // Your code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "async function cacheCoreAssets(cacheName, assetUrls) {\n  const cache = await caches.open(cacheName);\n  await cache.addAll(assetUrls);\n  return true;\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Opens the named cache, calls cache.addAll with assetUrls, and resolves true",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { const ownDesc = Object.getOwnPropertyDescriptor(globalThis, 'caches'); let opened = null; let added = null; const mockCaches = { async open(name) { opened = name; return { async addAll(urls) { added = [...urls]; } }; } }; const desc = { value: mockCaches, configurable: true }; Object.defineProperty(globalThis, 'caches', desc); try { const res = await cacheCoreAssets('static-v2', ['/', '/app.js']); return res === true && opened === 'static-v2' && Array.isArray(added) && added.join(',') === '/,/app.js'; } finally { if (ownDesc) Object.defineProperty(globalThis, 'caches', ownDesc); else delete globalThis.caches; } })()"
+          }
+        },
+        {
+          "description": "Propagates rejection when cache.addAll fails",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { const ownDesc = Object.getOwnPropertyDescriptor(globalThis, 'caches'); const mockCaches = { async open() { return { async addAll() { throw new Error('404 asset'); } }; } }; const desc = { value: mockCaches, configurable: true }; Object.defineProperty(globalThis, 'caches', desc); try { await cacheCoreAssets('static-v2', ['/missing.js']); return false; } catch (err) { return Boolean(err && err.message === '404 asset'); } finally { if (ownDesc) Object.defineProperty(globalThis, 'caches', ownDesc); else delete globalThis.caches; } })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "During a Service Worker install event, await cache.addAll(['/', '/app.js', '/missing.css']) encounters a 404 for '/missing.css'. What happens?",
+          "options": [
+            "cache.addAll() rejects atomically without committing the batch, causing the Service Worker install to fail",
+            "cache.addAll() caches '/' and '/app.js' and logs a warning for '/missing.css'",
+            "cache.addAll() caches the 404 HTML page under '/missing.css' and resolves true",
+            "The browser retries '/missing.css' every second until it returns 200"
+          ],
+          "correctIndex": 0,
+          "explanation": "cache.addAll() is all-or-nothing: if any asset fails to fetch or returns a non-OK status, the Promise rejects so a half-populated app shell is not installed."
+        }
+      ]
+    },
+    "cache_versioning_and_cleanup": {
+      "id": "cache_versioning_and_cleanup",
+      "sectionId": "offline_first",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Cache Versioning & Cleanup",
+      "body": "<h2>Cache Versioning &amp; Cleanup</h2>\n<p>During Service Worker <code>activate</code>, compare <code>await caches.keys()</code> against your current cache name and delete outdated caches with <code>caches.delete(key)</code>:</p>\n<pre><code class=\"language-js\">function getStaleCaches(existingKeys, activeKey) {\n  return existingKeys.filter((k) => k !== activeKey);\n}</code></pre>",
+      "task": "<p>Write <code>getStaleCaches(existingKeys, activeKey)</code> that returns an array of cache names in <code>existingKeys</code> that are not equal to <code>activeKey</code>.</p>",
+      "hints": [
+        "Use existingKeys.filter((k) => k !== activeKey)."
+      ],
+      "starterCodes": {
+        "js": "function getStaleCaches(existingKeys, activeKey) {\n  // Write code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function getStaleCaches(existingKeys, activeKey) {\n  return existingKeys.filter((k) => k !== activeKey);\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Filters out activeKey and returns stale cache names",
+          "expected": {
+            "type": "string",
+            "value": "v1,v2"
+          },
+          "properties": {
+            "code": "getStaleCaches([\"v1\", \"v2\", \"v3\"], \"v3\").join(\",\")"
+          }
+        },
+        {
+          "description": "Returns an empty array when only the active cache exists",
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "code": "getStaleCaches([\"v3\"], \"v3\").join(\",\")"
+          }
+        },
+        {
+          "description": "Preserves order of stale caches around the active cache",
+          "expected": {
+            "type": "string",
+            "value": "old-a,old-b",
+            "inverse": false
+          },
+          "properties": {
+            "code": "getStaleCaches([\"old-a\", \"cur\", \"old-b\"], \"cur\").join(\",\")"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why should outdated caches returned by getStaleCaches(existingKeys, activeKey) be deleted in the Service Worker 'activate' event rather than during 'install'?",
+          "options": [
+            "caches.delete() is undefined during the install event",
+            "caches.keys() returns an empty array until activate fires",
+            "Deleting old caches during install could break open tabs still controlled by the previous Service Worker",
+            "Browsers automatically restore any cache deleted during install"
+          ],
+          "correctIndex": 2,
+          "explanation": "During install, the previous Service Worker may still be serving active tabs from the old cache. Cleaning up in activate waits until the new worker owns control."
+        }
+      ]
+    },
+    "offline_caching_strategies_cookbook": {
+      "id": "offline_caching_strategies_cookbook",
+      "sectionId": "offline_first",
+      "chapterIndex": 2,
+      "chapterTitle": "Service Workers & Caching Strategies",
+      "title": "Offline caching strategies",
+      "body": "<h1>Offline caching strategies</h1>\n<p>Different resources need different caching strategies:</p>\n<ol><li>Cache First (static assets): check the cache first; if missing, fetch from the network.</li><li>Network First (live data): fetch from the network; if offline or the request fails, fall back to the cached copy.</li><li>Stale While Revalidate (fast UI with background refresh): return the cached response immediately, then fetch an updated copy in the background and update the cache.</li></ol>\n<p>In a <strong>Cache First</strong> strategy, check <code>await cache.match(request)</code> first. On a miss, fetch from the network and store <code>fresh.clone()</code> with <code>await cache.put(request, fresh.clone())</code> because a <code>Response</code> body stream can only be read once:</p>\n<pre><code class=\"language-js\">async function cacheFirstStrategy(cache, request) {\n  const cached = await cache.match(request);\n  if (cached) return cached;\n  const fresh = await fetch(request);\n  await cache.put(request, fresh.clone());\n  return fresh;\n}</code></pre>",
+      "task": "<p>Implement <code>cacheFirstStrategy(cache, request)</code> to check <code>cache.match(request)</code> first; if missing, fetch from the network, store <code>response.clone()</code> with <code>await cache.put(request, response.clone())</code>, and return the response.</p>",
+      "hints": [
+        "const cached = await cache.match(request); if (cached) return cached;",
+        "const res = await fetch(request); await cache.put(request, res.clone()); return res;"
+      ],
+      "starterCodes": {
+        "js": "async function cacheFirstStrategy(cache, request) {\n  // Your code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "async function cacheFirstStrategy(cache, request) {\n  const cachedResponse = await cache.match(request);\n  if (cachedResponse) {\n    return cachedResponse;\n  }\n  const networkResponse = await fetch(request);\n  await cache.put(request, networkResponse.clone());\n  return networkResponse;\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Returns cached response on hit without calling fetch",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { const ownDesc = Object.getOwnPropertyDescriptor(globalThis, 'fetch'); let fetchCalls = 0; const cached = { id: 'cached-asset' }; const cache = { async match(req) { return req === '/app.js' ? cached : undefined; }, async put() {} }; const mockFetch = async () => { fetchCalls++; return { id: 'network', clone() { return { id: 'clone' }; } }; }; const desc = { value: mockFetch, configurable: true }; Object.defineProperty(globalThis, 'fetch', desc); try { const res = await cacheFirstStrategy(cache, '/app.js'); return res === cached && fetchCalls === 0; } finally { if (ownDesc) Object.defineProperty(globalThis, 'fetch', ownDesc); else delete globalThis.fetch; } })()"
+          }
+        },
+        {
+          "description": "Fetches on cache miss, stores a clone via cache.put, and returns the network response",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { const ownDesc = Object.getOwnPropertyDescriptor(globalThis, 'fetch'); let putReq = null; let putRes = null; const cloned = { id: 'cloned-resp' }; const fresh = { id: 'fresh-resp', clone() { return cloned; } }; const cache = { async match() { return undefined; }, async put(req, res) { putReq = req; putRes = res; } }; const mockFetch = async (req) => { return req === '/data.json' ? fresh : null; }; const desc = { value: mockFetch, configurable: true }; Object.defineProperty(globalThis, 'fetch', desc); try { const res = await cacheFirstStrategy(cache, '/data.json'); return res === fresh && putReq === '/data.json' && putRes === cloned; } finally { if (ownDesc) Object.defineProperty(globalThis, 'fetch', ownDesc); else delete globalThis.fetch; } })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "In cacheFirstStrategy(cache, request), why must you pass fresh.clone() to cache.put(request, fresh.clone()) before returning fresh?",
+          "options": [
+            "cache.put() only accepts plain JSON objects created by clone()",
+            "clone() strips authentication headers from the cached response",
+            "Returning an uncloned Response disables offline mode on the next request",
+            "A Response body stream can only be consumed once, so both caching and returning it require separate copies"
+          ],
+          "correctIndex": 3,
+          "explanation": "Fetch Response streams are single-use. Cloning creates an independent stream for Cache Storage while leaving the original Response intact for the browser."
+        },
+        {
+          "prompt": "Which caching strategy best fits a live inbox endpoint where users need fresh responses whenever online and a cached fallback only when offline?",
+          "options": [
+            "Cache Only",
+            "Network First with cache fallback",
+            "Cache First with no revalidation",
+            "Network Only without storing responses"
+          ],
+          "correctIndex": 1,
+          "explanation": "Network First attempts the live server first so online users see up-to-date data, falling back to Cache Storage only if the network request fails."
+        }
+      ]
+    },
+    "offline_detection_and_storage": {
+      "id": "offline_detection_and_storage",
+      "title": "Offline Detection & Storage Strategy",
+      "body": "<h2>Offline Detection &amp; Cleanup</h2>\n<p>Listen to <code>window</code> <code>\"online\"</code> and <code>\"offline\"</code> events with named handler references so the returned cleanup function can remove the exact same handlers via <code>window.removeEventListener()</code>:</p>\n<pre><code class=\"language-js\">function createNetworkTracker(onChange) {\n  const onOnline = () => onChange(true);\n  const onOffline = () => onChange(false);\n  window.addEventListener(\"online\", onOnline);\n  window.addEventListener(\"offline\", onOffline);\n  return () => {\n    window.removeEventListener(\"online\", onOnline);\n    window.removeEventListener(\"offline\", onOffline);\n  };\n}</code></pre>",
+      "task": "<p>Write <code>createNetworkTracker(onChange)</code> that registers <code>online</code> and <code>offline</code> listeners on <code>window</code> and returns a cleanup function that removes both listeners.</p>",
+      "hints": [
+        "Store named handler functions so removeEventListener can detach them."
+      ],
+      "starterCodes": {
+        "js": "function createNetworkTracker(onChange) {\n  \n}"
+      },
+      "solutionCodes": {
+        "js": "function createNetworkTracker(onChange) {\n  const handleOnline = () => onChange(true);\n  const handleOffline = () => onChange(false);\n  window.addEventListener(\"online\", handleOnline);\n  window.addEventListener(\"offline\", handleOffline);\n  return () => {\n    window.removeEventListener(\"online\", handleOnline);\n    window.removeEventListener(\"offline\", handleOffline);\n  };\n}"
+      },
+      "tests": [
+        {
+          "description": "Returns cleanup function",
+          "expected": {
+            "type": "string",
+            "value": "function"
+          },
+          "properties": {
+            "code": "typeof createNetworkTracker(() => {})"
+          }
+        },
+        {
+          "description": "Notifies on offline/online events and stops after cleanup runs",
+          "expected": {
+            "type": "string",
+            "value": "false,true",
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const events = []; const stop = createNetworkTracker(v => events.push(v)); window.dispatchEvent(new Event(\"offline\")); window.dispatchEvent(new Event(\"online\")); stop(); window.dispatchEvent(new Event(\"offline\")); return events.join(\",\"); })()"
+          }
+        }
+      ],
+      "sectionId": "offline_first",
+      "chapterIndex": 2,
+      "chapterTitle": "Service Workers & Caching Strategies",
+      "questions": [
+        {
+          "prompt": "Why does createNetworkTracker(onChange) store handleOnline and handleOffline in variables instead of passing inline arrow functions to addEventListener and removeEventListener?",
+          "options": [
+            "removeEventListener only removes a listener when given the exact same function reference that was registered",
+            "Inline arrow functions cannot read boolean literals like true or false",
+            "window.addEventListener rejects anonymous functions on the 'offline' event",
+            "Named variables make the event fire synchronously before the network changes"
+          ],
+          "correctIndex": 0,
+          "explanation": "Two identical-looking arrow function literals are distinct objects in memory, so passing a new arrow to removeEventListener fails to detach the original listener and leaks it."
+        }
+      ]
+    },
+    "background_sync_queue": {
+      "id": "background_sync_queue",
+      "title": "Offline Mutation Queue & Background Sync",
+      "body": "<h2>Offline Mutation Queue &amp; Background Sync</h2>\n<p>When replaying queued offline mutations, use <code>await sendFn(item)</code> sequentially inside a <code>for...of</code> loop instead of <code>Promise.all()</code> so requests execute in strict FIFO order:</p>\n<pre><code class=\"language-js\">async function flushQueue(queue, sendFn) {\n  let flushed = 0;\n  for (const item of queue) {\n    await sendFn(item);\n    flushed++;\n  }\n  return flushed;\n}</code></pre>",
+      "task": "<p>Write <code>flushQueue(queue, sendFn)</code> as an async function that sends each queued item in order using <code>await sendFn(item)</code> and returns the count of flushed items.</p>",
+      "hints": [
+        "Loop with for (const item of queue) { await sendFn(item); count++; }."
+      ],
+      "starterCodes": {
+        "js": "async function flushQueue(queue, sendFn) {\n  \n}"
+      },
+      "solutionCodes": {
+        "js": "async function flushQueue(queue, sendFn) {\n  let flushed = 0;\n  for (const item of queue) {\n    await sendFn(item);\n    flushed++;\n  }\n  return flushed;\n}"
+      },
+      "tests": [
+        {
+          "description": "Returns 0 for an empty queue",
+          "expected": {
+            "type": "integer",
+            "value": 0
+          },
+          "properties": {
+            "code": "(async () => await flushQueue([], async () => {}))()"
+          }
+        },
+        {
+          "description": "Awaits each queued item sequentially in strict FIFO order",
+          "expected": {
+            "type": "string",
+            "value": "2:a,b",
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { const seen = []; const n = await flushQueue([\"a\", \"b\"], async (x) => { if (x === \"a\") await new Promise(r => setTimeout(r, 15)); seen.push(x); }); return `${n}:${seen.join(\",\")}`; })()"
+          }
+        }
+      ],
+      "sectionId": "offline_first",
+      "chapterIndex": 2,
+      "chapterTitle": "Service Workers & Caching Strategies",
+      "questions": [
+        {
+          "prompt": "Why does flushQueue(queue, sendFn) await sendFn(item) sequentially inside a for...of loop instead of using Promise.all(queue.map(sendFn))?",
+          "options": [
+            "Promise.all does not work with async functions in JavaScript",
+            "for...of loops automatically retry rejected HTTP requests three times",
+            "Sequential awaiting preserves strict FIFO order so dependent mutations like create then update then delete do not race out of order",
+            "Promise.all discards return values from POST requests"
+          ],
+          "correctIndex": 2,
+          "explanation": "Running queued mutations concurrently lets a later update or delete reach the server before an earlier create, corrupting remote state."
+        }
+      ]
+    },
+    "proj_offline_notes_sync": {
+      "id": "proj_offline_notes_sync",
+      "sectionId": "offline_first",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Proj: Offline Notes & Sync Queue",
+      "body": "<h2>Offline Notes &amp; Sync Queue</h2>\n<p>Maintain a private in-memory queue array with <code>enqueue(action)</code>, <code>pendingCount()</code>, and an async <code>flush(sendFn)</code> method that replays items in FIFO order, clears the queue, and returns the flushed count:</p>\n<pre><code class=\"language-js\">const q = createSyncQueue();\nq.enqueue({ type: \"save\", id: 1 });\nawait q.flush(sendToServer);</code></pre>",
+      "task": "<p>Write <code>createSyncQueue()</code> returning <code>{ enqueue(action), pendingCount(), flush(sendFn) }</code>. <code>flush(sendFn)</code> runs <code>await sendFn(item)</code> on each queued item in FIFO order, clears the queue, and returns the count of flushed items.</p>",
+      "hints": [
+        "Store items in a private array. In async flush(sendFn), await sendFn(item) for each item in order, clear the array, and return the count."
+      ],
+      "starterCodes": {
+        "js": "function createSyncQueue() {\n  // Write code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function createSyncQueue() {\n  const queue = [];\n  return {\n    enqueue(action) { queue.push(action); },\n    pendingCount() { return queue.length; },\n    async flush(sendFn) {\n      const count = queue.length;\n      for (const item of queue) {\n        await sendFn(item);\n      }\n      queue.length = 0;\n      return count;\n    }\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Tracks pending items in the sync queue",
+          "expected": {
+            "type": "integer",
+            "value": 2
+          },
+          "properties": {
+            "code": "(() => { const q = createSyncQueue(); q.enqueue({ id: 1 }); q.enqueue({ id: 2 }); return q.pendingCount(); })()"
+          }
+        },
+        {
+          "description": "Flushes items sequentially in FIFO order, clears the queue, and returns flushed count",
+          "expected": {
+            "type": "string",
+            "value": "2:1,2:0",
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { const q = createSyncQueue(); q.enqueue(1); q.enqueue(2); const sent = []; const count = await q.flush(async (x) => { if (x === 1) await new Promise(r => setTimeout(r, 15)); sent.push(x); }); return `${count}:${sent.join(\",\")}:${q.pendingCount()}`; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "In createSyncQueue(), what bug occurs if flush(sendFn) sets queue.length = 0 before awaiting sendFn(item) and the second request fails offline?",
+          "options": [
+            "The first request is automatically rolled back on the server",
+            "Remaining unsent mutations are permanently discarded even though they never reached the server",
+            "pendingCount() becomes negative and throws a RangeError",
+            "JavaScript restores queue.length automatically when an async function throws"
+          ],
+          "correctIndex": 1,
+          "explanation": "Clearing the queue before requests succeed drops unsent offline changes on network failure; items should only be removed once confirmed sent."
+        }
+      ]
+    }
+  }
+}

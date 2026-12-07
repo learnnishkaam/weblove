@@ -1,0 +1,943 @@
+{
+  "id": "stopwatch_project",
+  "title": "Project: Millisecond Stopwatch",
+  "description": "Build a stopwatch using HTML, CSS, and JavaScript.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 2",
+      "lessonCount": 3,
+      "lessonIds": [
+        "container",
+        "paragraph",
+        "buttons"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 3",
+      "lessonCount": 3,
+      "lessonIds": [
+        "body",
+        "time",
+        "buttons_1"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 4",
+      "lessonCount": 3,
+      "lessonIds": [
+        "basic_start_and_stop",
+        "working_stopwatch",
+        "reset"
+      ]
+    }
+  ],
+  "lessons": {
+    "container": {
+      "id": "container",
+      "sectionId": "stopwatch_project",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Container",
+      "body": "<p>Build a stopwatch using HTML, CSS, and JavaScript with these features:</p><ul><li><strong>Start/Stop Button:</strong> Starts and pauses the stopwatch.</li><li><strong>Reset Button:</strong> Resets the timer to zero.</li><li><strong>Time Display:</strong> Shows elapsed time in hours, minutes, and seconds.</li></ul><p>This project covers:</p><ul><li>Structuring the page with HTML.</li><li>Styling elements with CSS.</li><li>Adding interactivity with JavaScript.</li></ul>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<p>In the HTML file, create a <code>div</code> container for the stopwatch with <code>class=\"stopwatch-container\"</code>.</p>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;div&gt;</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<div class=\"stopwatch-container\"></div>",
+        "css": "",
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "div"
+          },
+          "description": "Renders <div>"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "class",
+            "type": "exist",
+            "byValue": "stopwatch-container"
+          },
+          "description": "Renders .stopwatch-container"
+        }
+      ],
+      "questions": []
+    },
+    "paragraph": {
+      "id": "paragraph",
+      "sectionId": "stopwatch_project",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Paragraph",
+      "body": "<h1>Paragraph</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<p>Inside the container, add a <code>p</code> tag with the text <code>00:00:00</code> and <code>id=\"stopwatch\"</code>.</p>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;div&gt;</code>, <code>&lt;p&gt;</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<div class=\"stopwatch-container\">\n  <p id=\"stopwatch\">00:00:00</p>\n</div>",
+        "css": "",
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "p"
+          },
+          "description": "Renders <p>"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "exist",
+            "byValue": "stopwatch"
+          },
+          "description": "Renders #stopwatch"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//div/p"
+          },
+          "description": "Renders p"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "00:00:00",
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "text",
+            "byValue": "stopwatch"
+          },
+          "description": "Displays \"00:00:00\" inside #stopwatch"
+        }
+      ],
+      "questions": []
+    },
+    "buttons": {
+      "id": "buttons",
+      "sectionId": "stopwatch_project",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Buttons",
+      "body": "<h1>Buttons</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<p>Below the paragraph, add a <code>div</code> with <code>class=\"buttons\"</code> containing two buttons:</p><ol><li>A button with the text <code>Start</code> and <code>id=\"startStop\"</code></li><li>A button with the text <code>Reset</code> and <code>id=\"reset\"</code></li></ol>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;div&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;button&gt;</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<div class=\"stopwatch-container\">\n  <p id=\"stopwatch\">00:00:00</p>\n  <div class=\"buttons\">\n    <button id=\"startStop\">Start</button>\n    <button id=\"reset\">Reset</button>\n  </div>\n</div>",
+        "css": "",
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "class",
+            "type": "exist",
+            "byValue": "buttons"
+          },
+          "description": "Renders .buttons"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//div/div"
+          },
+          "description": "Renders div"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//div/div/button[1]"
+          },
+          "description": "Renders button[1]"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//div/div/button[2]"
+          },
+          "description": "Renders button[2]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Start",
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "text",
+            "byValue": "startStop"
+          },
+          "description": "Displays \"Start\" inside #startStop"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Reset",
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "text",
+            "byValue": "reset"
+          },
+          "description": "Displays \"Reset\" inside #reset"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why do the Start and Reset buttons have unique id attributes (id=\"startStop\" and id=\"reset\") inside <div class=\"buttons\">?",
+          "options": [
+            "HTML forbids placing two <button> elements inside the same div unless both have IDs.",
+            "CSS flexbox only aligns buttons that carry an id attribute.",
+            "Buttons without an id cannot receive click events.",
+            "Unique IDs let JavaScript select each control directly with document.getElementById() to attach its specific timer behavior."
+          ],
+          "correctIndex": 3,
+          "explanation": "Giving each interactive control a unique id provides a direct, unambiguous handle for document.getElementById() in the stopwatch script."
+        }
+      ]
+    },
+    "body": {
+      "id": "body",
+      "sectionId": "stopwatch_project",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Body",
+      "body": "<p>Next, add CSS styles. Apply the required rules below and customize the rest.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>In the CSS file, target <code>body</code> and set:</p><ol><li>a font family of your choice</li><li><code>margin</code> to <code>0</code></li><li>a non-default background</li><li><code>height</code> to <code>100vh</code></li><li>flexbox centering for child elements</li></ol>",
+      "hints": [
+        "<p>Center elements with flexbox:</p><pre><code class=\"language-css\">display: flex;\njustify-content: center;\nalign-items: center;</code></pre>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<div class=\"stopwatch-container\">\n  <p id=\"stopwatch\">00:00:00</p>\n  <div class=\"buttons\">\n    <button id=\"startStop\">Start</button>\n    <button id=\"reset\">Reset</button>\n  </div>\n</div>",
+        "css": "body {\n  font-family: Arial, sans-serif;\n  margin: 0;\n  background-color: #f4f4f9;\n  height: 100vh;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}",
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "body"
+          },
+          "description": "Sets style to 0px on <body>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "body"
+          },
+          "description": "Does not set style to rgba(0, 0, 0, 0) none repeat scro... on <body>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "body"
+          },
+          "description": "Sets style to flex on <body>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "body"
+          },
+          "description": "Sets style to center on <body>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "body"
+          },
+          "description": "Sets style to center on <body>"
+        }
+      ],
+      "questions": []
+    },
+    "time": {
+      "id": "time",
+      "sectionId": "stopwatch_project",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Time",
+      "body": "<h1>Time</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>In the CSS file, target <code>.stopwatch-container</code> and set:</p><ol><li><code>text-align</code> to <code>center</code></li></ol><p>Target <code>#stopwatch</code> and set:</p><ol><li>a larger <code>font-size</code></li><li>a non-default <code>margin-bottom</code></li><li>optional: color, border, or other styles</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.stopwatch-container</code>, <code>#stopwatch</code> and set properties like <code>font-family</code>, <code>margin</code>, <code>background-color</code>, <code>height</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<div class=\"stopwatch-container\">\n  <p id=\"stopwatch\">00:00:00</p>\n  <div class=\"buttons\">\n    <button id=\"startStop\">Start</button>\n    <button id=\"reset\">Reset</button>\n  </div>\n</div>",
+        "css": "body {\n  font-family: Arial, sans-serif;\n  margin: 0;\n  background-color: #f4f4f9;\n  height: 100vh;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n.stopwatch-container {\n  text-align: center;\n}\n#stopwatch {\n  font-size: 48px;\n  margin-bottom: 20px;\n}",
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "text-align",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "stopwatch-container"
+          },
+          "description": "Sets style to center on .stopwatch-container"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "16px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "font-size",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "stopwatch"
+          },
+          "description": "Does not set style to 16px on #stopwatch"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "16px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "margin-bottom",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "stopwatch"
+          },
+          "description": "Does not set style to 16px on #stopwatch"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "In the stopwatch CSS, why is #stopwatch styled with a large font-size and margin-bottom inside .stopwatch-container { text-align: center; }?",
+          "options": [
+            "It establishes clear visual hierarchy for the live timer readout and separates it vertically from the action buttons below.",
+            "margin-bottom is required for text-align: center to work on paragraphs.",
+            "Setting font-size on #stopwatch speeds up JavaScript DOM text updates.",
+            "text-align: center only centers elements that have a margin-bottom."
+          ],
+          "correctIndex": 0,
+          "explanation": "Making the elapsed time large and adding bottom margin keeps the primary readout easy to scan while giving comfortable breathing room above the Start and Reset buttons."
+        }
+      ]
+    },
+    "buttons_1": {
+      "id": "buttons_1",
+      "sectionId": "stopwatch_project",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Buttons",
+      "body": "<h1>Buttons</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>Style the <code>button</code> tag with these required rules:</p><ol><li><code>cursor: pointer</code></li><li>non-default <code>padding</code></li><li>non-default <code>background-color</code></li><li>optional: a hover effect</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.stopwatch-container</code>, <code>#stopwatch</code> and set properties like <code>font-family</code>, <code>margin</code>, <code>background-color</code>, <code>height</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<div class=\"stopwatch-container\">\n  <p id=\"stopwatch\">00:00:00</p>\n  <div class=\"buttons\">\n    <button id=\"startStop\">Start</button>\n    <button id=\"reset\">Reset</button>\n  </div>\n</div>",
+        "css": "body {\n  font-family: Arial, sans-serif;\n  margin: 0;\n  background-color: #f4f4f9;\n  height: 100vh;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n.stopwatch-container {\n  text-align: center;\n}\n#stopwatch {\n  font-size: 48px;\n  margin-bottom: 20px;\n}\nbutton {\n  cursor: pointer;\n  padding: 10px 20px;\n  background-color: #007bff;\n  color: #ffffff;\n  border: none;\n  border-radius: 5px;\n}\nbutton:hover {\n  background-color: #0056b3;\n}",
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "pointer",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "cursor",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "button"
+          },
+          "description": "Sets style to pointer on <button>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(239, 239, 239) none repeat scroll 0% 0% / auto padding-box border-box",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "button"
+          },
+          "description": "Does not set style to rgb(239, 239, 239) none repeat sc... on <button>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1px 6px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "button"
+          },
+          "description": "Does not set style to 1px 6px on <button>"
+        }
+      ],
+      "questions": []
+    },
+    "basic_start_and_stop": {
+      "id": "basic_start_and_stop",
+      "sectionId": "stopwatch_project",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Basic Start and Stop",
+      "body": "<p>Add the JavaScript logic step by step.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>In the JS file:</p><ul><li>Add a <code>click</code> event listener to the start/stop button.</li><li>On click, change the button text to <code>Stop</code>.</li><li>On the next click, change the button text back to <code>Start</code>, alternating on each click.</li></ul><p>Use a variable outside the listener to track the running state.</p>",
+      "hints": [
+        "<p>Select the button with <code>document.getElementById()</code>:</p><pre><code class=\"language-js\">const startStopButton = document.getElementById('startStop');\r</code></pre>",
+        "<p>Attach a click listener:</p><pre><code class=\"language-js\">startStopButton.addEventListener('click', () =&gt; {\n    // Listener code here\n});</code></pre>",
+        "<p>Update the element text:</p><pre><code class=\"language-js\">element.textContent = 'Something';</code></pre>",
+        "<p>Toggle a state variable:</p><pre><code class=\"language-js\">let isRunning = false;\n\n// More code here\n\nstartStopButton.addEventListener('click', () =&gt; {\n    if (isRunning) {\n        // More code here\n    } else {\n        // More code here\n    }\n    isRunning = !isRunning;\n});</code></pre>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<div class=\"stopwatch-container\">\n  <p id=\"stopwatch\">00:00:00</p>\n  <div class=\"buttons\">\n    <button id=\"startStop\">Start</button>\n    <button id=\"reset\">Reset</button>\n  </div>\n</div>",
+        "css": "body {\n  font-family: Arial, sans-serif;\n  margin: 0;\n  background-color: #f4f4f9;\n  height: 100vh;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n.stopwatch-container {\n  text-align: center;\n}\n#stopwatch {\n  font-size: 48px;\n  margin-bottom: 20px;\n}\nbutton {\n  cursor: pointer;\n  padding: 10px 20px;\n  background-color: #007bff;\n  color: #ffffff;\n  border: none;\n  border-radius: 5px;\n}\nbutton:hover {\n  background-color: #0056b3;\n}",
+        "js": "const startStopBtn = document.getElementById(\"startStop\");\nlet isRunning = false;\n\nstartStopBtn.addEventListener(\"click\", () => {\n  isRunning = !isRunning;\n  startStopBtn.textContent = isRunning ? \"Stop\" : \"Start\";\n});"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Start",
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "text",
+            "byValue": "startStop"
+          },
+          "description": "Displays \"Start\" inside #startStop"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "click",
+            "by": "id",
+            "type": "action",
+            "byValue": "startStop"
+          },
+          "description": "Clicks #startStop to trigger interaction"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Stop",
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "text",
+            "byValue": "startStop"
+          },
+          "description": "Displays \"Stop\" inside #startStop"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "click",
+            "by": "id",
+            "type": "action",
+            "byValue": "startStop"
+          },
+          "description": "Clicks #startStop to trigger interaction"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Start",
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "text",
+            "byValue": "startStop"
+          },
+          "description": "Displays \"Start\" inside #startStop"
+        }
+      ],
+      "questions": []
+    },
+    "working_stopwatch": {
+      "id": "working_stopwatch",
+      "sectionId": "stopwatch_project",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Working Stopwatch",
+      "body": "<p>Now add the timer logic using <code>setInterval</code>:</p><pre><code class=\"language-js\">const interval = setInterval(func, milliseconds)</code></pre><p><code>setInterval</code> takes a function and a delay in milliseconds, then runs that function repeatedly at the given interval.</p><p>Example:</p><pre><code class=\"language-js\">let count = 0\n\nfunction updateCount() {\n\tcount += 1;\n}\n\nconst interval = setInterval(updateCount, 1000)</code></pre><p>This increments <code>count</code> by 1 every second.</p><p>To stop an interval, pass its return value to <code>clearInterval</code>:</p><pre><code class=\"language-js\">const interval = setInterval(updateCount, 1000)\nclearInterval(interval)</code></pre>\n<p>Format elapsed seconds into <code>HH:MM:SS</code> using <code>Math.floor</code>, <code>%</code>, and <code>String(n).padStart(2, \"0\")</code>.</p>",
+      "task": "<p>Update your JS file:</p><ul><li>When the start/stop button is clicked to start, start an interval that updates the stopwatch text every second, <strong>formatted as <code>HH:MM:SS</code></strong>.</li><li>When the start/stop button is clicked <strong>again</strong>, clear the running interval.</li></ul>",
+      "hints": [
+        "Work in the HTML and CSS and JS tab and define or update <code>formatTime</code>, <code>stopwatch</code>, <code>startStopBtn</code>, <code>isRunning</code>.",
+        "Attach the required event listeners to the interactive elements and confirm the DOM state updates immediately after each user action."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<div class=\"stopwatch-container\">\n  <p id=\"stopwatch\">00:00:00</p>\n  <div class=\"buttons\">\n    <button id=\"startStop\">Start</button>\n    <button id=\"reset\">Reset</button>\n  </div>\n</div>",
+        "css": "body {\n  font-family: Arial, sans-serif;\n  margin: 0;\n  background-color: #f4f4f9;\n  height: 100vh;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n.stopwatch-container {\n  text-align: center;\n}\n#stopwatch {\n  font-size: 48px;\n  margin-bottom: 20px;\n}\nbutton {\n  cursor: pointer;\n  padding: 10px 20px;\n  background-color: #007bff;\n  color: #ffffff;\n  border: none;\n  border-radius: 5px;\n}\nbutton:hover {\n  background-color: #0056b3;\n}",
+        "js": "const stopwatch = document.getElementById(\"stopwatch\");\nconst startStopBtn = document.getElementById(\"startStop\");\nlet isRunning = false;\nlet seconds = 0;\nlet intervalId = null;\n\nfunction formatTime(totalSeconds) {\n  const hrs = String(Math.floor(totalSeconds / 3600)).padStart(2, \"0\");\n  const mins = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, \"0\");\n  const secs = String(totalSeconds % 60).padStart(2, \"0\");\n  return `${hrs}:${mins}:${secs}`;\n}\n\nstartStopBtn.addEventListener(\"click\", () => {\n  if (!isRunning) {\n    isRunning = true;\n    startStopBtn.textContent = \"Stop\";\n    intervalId = setInterval(() => {\n      seconds++;\n      stopwatch.textContent = formatTime(seconds);\n    }, 1000);\n  } else {\n    isRunning = false;\n    startStopBtn.textContent = \"Start\";\n    clearInterval(intervalId);\n  }\n});"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "00:00:00",
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "text",
+            "byValue": "stopwatch"
+          },
+          "description": "Displays \"00:00:00\" inside #stopwatch"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "click",
+            "by": "id",
+            "type": "action",
+            "byValue": "startStop"
+          },
+          "description": "Clicks #startStop to trigger interaction"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "delay",
+            "by": "id",
+            "actionValue": 2200,
+            "type": "action",
+            "byValue": "startStop"
+          },
+          "description": "Waits 2200ms to inspect updated state"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "00:00:02",
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "text",
+            "byValue": "stopwatch"
+          },
+          "description": "Displays \"00:00:02\" inside #stopwatch"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "click",
+            "by": "id",
+            "type": "action",
+            "byValue": "startStop"
+          },
+          "description": "Clicks #startStop to trigger interaction"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "delay",
+            "by": "id",
+            "actionValue": 2200,
+            "type": "action",
+            "byValue": "startStop"
+          },
+          "description": "Waits 2200ms to inspect updated state"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "00:00:02",
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "text",
+            "byValue": "stopwatch"
+          },
+          "description": "Displays \"00:00:02\" inside #stopwatch"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "click",
+            "by": "id",
+            "type": "action",
+            "byValue": "startStop"
+          },
+          "description": "Clicks #startStop to trigger interaction"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "delay",
+            "by": "id",
+            "actionValue": 2200,
+            "type": "action",
+            "byValue": "startStop"
+          },
+          "description": "Waits 2200ms to inspect updated state"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "00:00:04",
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "text",
+            "byValue": "stopwatch"
+          },
+          "description": "Displays \"00:00:04\" inside #stopwatch"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What bug occurs in a stopwatch if clicking Start creates a new setInterval without checking whether an interval is already running (or clearing the old one)?",
+          "options": [
+            "The second setInterval automatically cancels the first one.",
+            "Multiple intervals run concurrently, causing the timer to tick multiple times per second and leaving earlier interval IDs impossible to stop.",
+            "JavaScript throws a RangeError if two intervals exist on the same page.",
+            "The stopwatch freezes at 00:00:01."
+          ],
+          "correctIndex": 1,
+          "explanation": "Every setInterval call registers a separate timer. Tracking isRunning and storing intervalId so you can call clearInterval(intervalId) prevents overlapping runaway timers."
+        }
+      ]
+    },
+    "reset": {
+      "id": "reset",
+      "sectionId": "stopwatch_project",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Reset",
+      "body": "<h1>Reset</h1>\n<p>In this step of <strong>Chapter 4</strong>, you apply HTML structure and CSS styling and JavaScript behavior to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>Wire up the reset button. When clicked, it should:</p><ul><li>stop the interval if one is running</li><li>reset the display text to <code>00:00:00</code></li><li>set the start/stop button text to <code>Start</code></li></ul>",
+      "hints": [
+        "Work in the HTML and CSS and JS tab and define or update <code>formatTime</code>, <code>stopwatch</code>, <code>startStopBtn</code>, <code>resetBtn</code>.",
+        "Attach the required event listeners to the interactive elements and confirm the DOM state updates immediately after each user action."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<div class=\"stopwatch-container\">\n  <p id=\"stopwatch\">00:00:00</p>\n  <div class=\"buttons\">\n    <button id=\"startStop\">Start</button>\n    <button id=\"reset\">Reset</button>\n  </div>\n</div>",
+        "css": "body {\n  font-family: Arial, sans-serif;\n  margin: 0;\n  background-color: #f4f4f9;\n  height: 100vh;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n.stopwatch-container {\n  text-align: center;\n}\n#stopwatch {\n  font-size: 48px;\n  margin-bottom: 20px;\n}\nbutton {\n  cursor: pointer;\n  padding: 10px 20px;\n  background-color: #007bff;\n  color: #ffffff;\n  border: none;\n  border-radius: 5px;\n}\nbutton:hover {\n  background-color: #0056b3;\n}",
+        "js": "const stopwatch = document.getElementById(\"stopwatch\");\nconst startStopBtn = document.getElementById(\"startStop\");\nconst resetBtn = document.getElementById(\"reset\");\nlet isRunning = false;\nlet seconds = 0;\nlet intervalId = null;\n\nfunction formatTime(totalSeconds) {\n  const hrs = String(Math.floor(totalSeconds / 3600)).padStart(2, \"0\");\n  const mins = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, \"0\");\n  const secs = String(totalSeconds % 60).padStart(2, \"0\");\n  return `${hrs}:${mins}:${secs}`;\n}\n\nstartStopBtn.addEventListener(\"click\", () => {\n  if (!isRunning) {\n    isRunning = true;\n    startStopBtn.textContent = \"Stop\";\n    intervalId = setInterval(() => {\n      seconds++;\n      stopwatch.textContent = formatTime(seconds);\n    }, 1000);\n  } else {\n    isRunning = false;\n    startStopBtn.textContent = \"Start\";\n    clearInterval(intervalId);\n  }\n});\n\nresetBtn.addEventListener(\"click\", () => {\n  clearInterval(intervalId);\n  isRunning = false;\n  seconds = 0;\n  stopwatch.textContent = \"00:00:00\";\n  startStopBtn.textContent = \"Start\";\n});"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "click",
+            "by": "id",
+            "type": "action",
+            "byValue": "startStop"
+          },
+          "description": "Clicks #startStop to trigger interaction"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "delay",
+            "by": "id",
+            "actionValue": 2200,
+            "type": "action",
+            "byValue": "startStop"
+          },
+          "description": "Waits 2200ms to inspect updated state"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "00:00:02",
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "text",
+            "byValue": "stopwatch"
+          },
+          "description": "Displays \"00:00:02\" inside #stopwatch"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Stop",
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "text",
+            "byValue": "startStop"
+          },
+          "description": "Displays \"Stop\" inside #startStop"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "click",
+            "by": "id",
+            "type": "action",
+            "byValue": "reset"
+          },
+          "description": "Clicks #reset to trigger interaction"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "00:00:00",
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "text",
+            "byValue": "stopwatch"
+          },
+          "description": "Displays \"00:00:00\" inside #stopwatch"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Start",
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "text",
+            "byValue": "startStop"
+          },
+          "description": "Displays \"Start\" inside #startStop"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "delay",
+            "by": "id",
+            "actionValue": 2200,
+            "type": "action",
+            "byValue": "startStop"
+          },
+          "description": "Waits 2200ms to inspect updated state"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "00:00:00",
+            "inverse": false
+          },
+          "properties": {
+            "by": "id",
+            "type": "text",
+            "byValue": "stopwatch"
+          },
+          "description": "Displays \"00:00:00\" inside #stopwatch"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "When the user clicks Reset while the stopwatch is running, what happens if your reset handler sets stopwatch.textContent = \"00:00:00\" and calls clearInterval(intervalId) but forgets to reset seconds = 0 and isRunning = false?",
+          "options": [
+            "clearInterval automatically resets all local variables in the file to 0.",
+            "The display immediately changes back to 00:00:00 permanently and cannot start again.",
+            "The next click on Start will either fail to start (because isRunning is still true) or jump straight back to the old elapsed seconds instead of 00:00:01.",
+            "The browser reloads the page to resync the DOM and state."
+          ],
+          "correctIndex": 2,
+          "explanation": "Updating only the DOM text leaves JavaScript state out of sync. Resetting seconds, isRunning, the interval, the display text, and the button label together keeps state consistent."
+        }
+      ]
+    }
+  }
+}

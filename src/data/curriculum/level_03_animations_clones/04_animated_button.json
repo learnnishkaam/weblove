@@ -1,0 +1,437 @@
+{
+  "id": "fancy_button",
+  "title": "UI Drill: Micro-Interaction Fancy Button",
+  "description": "Build a custom animated button with HTML and CSS.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 1,
+      "lessonIds": [
+        "html_part"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 6,
+      "lessonIds": [
+        "sizes",
+        "colors",
+        "border_and_radius",
+        "shadows",
+        "hover_effect",
+        "final_styling"
+      ]
+    }
+  ],
+  "lessons": {
+    "html_part": {
+      "id": "html_part",
+      "sectionId": "fancy_button",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "HTML part",
+      "body": "<p>Build a custom <strong>fancy button</strong> using HTML and CSS.</p><p>Buttons are core interactive elements on websites. You should already know the basics of HTML and CSS before starting.</p>\n<p>You will work in two files:</p><ul><li>index.html</li><li>styles.css</li></ul><p><code>index.html</code> already includes the starter structure and links to <code>styles.css</code>.</p><blockquote><p><i>Click the reset button in the upper-right corner to restore the default code at any time.</i></p></blockquote>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<p>Add a <code>button</code> tag inside <code>body</code> with the <code>class</code> attribute set to <code>\"fancyButton\"</code>.</p><blockquote><p>Add any text you want inside the <code>button</code>.</p></blockquote>",
+      "hints": [
+        "<p>Fill in the missing tag:</p><pre><code class=\"language-html\">&lt;... class=\"fancyButton\" ...</code></pre>",
+        "<p>Place text inside the button tags:</p><pre><code class=\"language-html\">&lt;button&gt;my text&lt;/button&gt;</code></pre>"
+      ],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Animated Button</title>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  \n</body>\n</html>",
+        "css": ""
+      },
+      "solutionCodes": {
+        "html": "<button class=\"fancyButton\">Click Me</button>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "button"
+          },
+          "description": "Renders <button>"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "class",
+            "type": "exist",
+            "byValue": "fancyButton"
+          },
+          "description": "Renders .fancyButton"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "by": "class",
+            "type": "text",
+            "byValue": "fancyButton"
+          },
+          "description": "Keeps .fancyButton text clear"
+        }
+      ],
+      "questions": []
+    },
+    "sizes": {
+      "id": "sizes",
+      "sectionId": "fancy_button",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Sizes",
+      "body": "<p>Start by adjusting the button size.</p><p>Changing <code>width</code> or <code>height</code> directly can push the label off-center. Use <code>padding</code> instead.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p>Tasks:</p><ol><li>Set the button font size to any value other than the default (<code>14px</code>).</li><li>Set vertical padding to <code>8px</code> and horizontal padding to <code>16px</code>.</li><li>Set any <code>margin</code> you want.</li></ol><blockquote><p>Style your button in <code>styles.css</code>.</p></blockquote>",
+      "hints": [
+        "<p>Select your button with:</p><pre><code class=\"language-css\">.fancyButton {\n\n}</code></pre>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<button class=\"fancyButton\">Click Me</button>",
+        "css": ".fancyButton {\n  font-size: 18px;\n  padding: 8px 16px;\n  margin: 12px;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "14px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "font-size",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "fancyButton"
+          },
+          "description": "Does not set style to 14px on .fancyButton"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "8px 16px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "fancyButton"
+          },
+          "description": "Sets style to 8px 16px on .fancyButton"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why is padding generally better than fixed width and height for sizing a button?",
+          "options": [
+            "Padding automatically adds a drop shadow and rounded corners",
+            "Buttons in HTML ignore CSS width and height declarations",
+            "Padding keeps the button label naturally centered and lets the button expand if the text changes",
+            "Fixed width disables the :hover pseudo-class on <button> elements"
+          ],
+          "correctIndex": 2,
+          "explanation": "Using padding (such as 8px 16px) gives consistent breathing room around the label regardless of text length, whereas fixed dimensions can clip longer labels or push text off-center."
+        }
+      ]
+    },
+    "colors": {
+      "id": "colors",
+      "sectionId": "fancy_button",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Colors",
+      "body": "<p>Choose a background color and text color with enough contrast to keep the label readable. Dark backgrounds pair best with bright text.</p><p>Examples of dark colors:</p><ul><li>black</li><li>blue</li><li>red</li><li>brown</li></ul><p>Examples of bright colors:</p><ul><li>white</li><li>yellow</li><li>pink</li></ul>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p>Tasks:</p><ul><li>Set the button text color to <code>white</code>.</li><li>Set the background color to a dark color with clear contrast.</li></ul><p><strong>Tip:</strong></p><p>You can use a linear gradient background:</p><pre><code class=\"language-css\">background: linear-gradient(rgb(6, 6, 209), rgb(46, 46, 219));</code></pre><p>Or specify an angle, such as 45 degrees:</p><pre><code class=\"language-css\">background: linear-gradient(45deg, rgb(6, 6, 209), rgb(46, 46, 219));</code></pre>",
+      "hints": [
+        "<p>Use the <code>color</code> CSS property to set text color.</p>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<button class=\"fancyButton\">Click Me</button>",
+        "css": ".fancyButton {\n  font-size: 18px;\n  padding: 8px 16px;\n  margin: 12px;\n  color: #ffffff;\n  background-color: #1e3a8a;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "fancyButton"
+          },
+          "description": "Sets style to rgb(255, 255, 255) on .fancyButton"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 255)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "fancyButton"
+          },
+          "description": "Does not set style to rgb(255, 255, 255) on .fancyButton"
+        }
+      ],
+      "questions": []
+    },
+    "border_and_radius": {
+      "id": "border_and_radius",
+      "sectionId": "fancy_button",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Border and Radius",
+      "body": "<p>HTML <code>button</code> elements include a default border.</p><p>Round the corners with <code>border-radius</code> (using the same units as <code>padding</code> or <code>margin</code>):</p><pre><code class=\"language-css\">#rounded {\n\tborder-radius: 8px;\n}</code></pre><p>Remove the border completely with:</p><pre><code class=\"language-css\">#no-border {\n\tborder: none;\n}</code></pre><blockquote><p>Tip: a large <code>border-radius</code> turns the button into a pill or circle.</p></blockquote>",
+      "task": "<p>Tasks:</p><ol><li>Set <code>border-radius</code> to a value greater than 0.</li><li>Change <code>border</code> from the default.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>.fancyButton</code> and set properties like <code>font-size</code>, <code>padding</code>, <code>margin</code>, <code>color</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<button class=\"fancyButton\">Click Me</button>",
+        "css": ".fancyButton {\n  font-size: 18px;\n  padding: 8px 16px;\n  margin: 12px;\n  color: #ffffff;\n  background-color: #1e3a8a;\n  border-radius: 8px;\n  border: 2px solid #3b82f6;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "fancyButton"
+          },
+          "description": "Does not set style to 0px on .fancyButton"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2px outset rgb(118, 118, 118)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "fancyButton"
+          },
+          "description": "Does not set style to 2px outset rgb(118, 118, 118) on .fancyButton"
+        }
+      ],
+      "questions": []
+    },
+    "shadows": {
+      "id": "shadows",
+      "sectionId": "fancy_button",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Shadows",
+      "body": "<p>Adding a shadow gives a button depth so it looks clickable.</p><p>Use the <code>box-shadow</code> property:</p><pre><code class=\"language-css\">#with-shadow {\n\tbox-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);\n}</code></pre><p><a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow\">Read more</a></p>",
+      "task": "<p>Add a shadow to your button.</p><blockquote><p>Tip: <code>rgba(0, 0, 0, 0.25)</code> works well as a shadow color. Adjust the alpha (0.25) to change the strength.</p></blockquote>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>.fancyButton</code> and set properties like <code>font-size</code>, <code>padding</code>, <code>margin</code>, <code>color</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<button class=\"fancyButton\">Click Me</button>",
+        "css": ".fancyButton {\n  font-size: 18px;\n  padding: 8px 16px;\n  margin: 12px;\n  color: #ffffff;\n  background-color: #1e3a8a;\n  border-radius: 8px;\n  border: 2px solid #3b82f6;\n  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "box-shadow",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "fancyButton"
+          },
+          "description": "Does not set style to none on .fancyButton"
+        }
+      ],
+      "questions": []
+    },
+    "hover_effect": {
+      "id": "hover_effect",
+      "sectionId": "fancy_button",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Hover effect",
+      "body": "<p>Style the hovered state using the <code>:hover</code> pseudo-class:</p><pre><code class=\"language-css\">.fancyButton:hover {\n\tbackground-color: red;\n}</code></pre><p>This turns the button red when the cursor moves over it.</p><p>Add <code>transition</code> to animate the change smoothly:</p><pre><code class=\"language-css\">.fancyButton {\n\t...\n\ttransition: all 0.2s;\n}</code></pre><p>Adjust the duration (<code>0.2s</code>) as needed.</p>\n<p>Put <code>transition</code> on the base selector (<code>.fancyButton</code>) rather than <code>:hover</code> so both hover-in and hover-out animate smoothly. Use <code>opacity</code> (from <code>0</code> to <code>1</code>) to fade elements on hover.</p>",
+      "task": "<p>Add a hover effect to your button.</p><p>Required:</p><ol><li>Add a <code>transition</code> property to your button with a duration of 1 second or less.</li><li>Add <code>opacity: 0.8;</code> to the hover rule.</li></ol><p>Optional properties to change on hover:</p><ul><li>shadows (<code>box-shadow</code>)</li><li>background color</li></ul>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>.fancyButton</code>, <code>.fancyButton:hover</code> and set properties like <code>font-size</code>, <code>padding</code>, <code>margin</code>, <code>color</code>.",
+        "Attach the required event listeners to the interactive elements and confirm the DOM state updates immediately after each user action."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<button class=\"fancyButton\">Click Me</button>",
+        "css": ".fancyButton {\n  font-size: 18px;\n  padding: 8px 16px;\n  margin: 12px;\n  color: #ffffff;\n  background-color: #1e3a8a;\n  border-radius: 8px;\n  border: 2px solid #3b82f6;\n  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);\n  transition: opacity 0.3s ease, box-shadow 0.3s ease;\n  opacity: 1;\n}\n.fancyButton:hover {\n  opacity: 0.8;\n  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "all 0s ease 0s",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "transition",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "fancyButton"
+          },
+          "description": "Does not set style to all 0s ease 0s on .fancyButton"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "opacity",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "fancyButton"
+          },
+          "description": "Sets style to 1 on .fancyButton"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "hover",
+            "by": "class",
+            "type": "action",
+            "byValue": "fancyButton",
+            "attr": "opacity"
+          },
+          "description": "Hovers over .fancyButton"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "delay",
+            "by": "class",
+            "actionValue": null,
+            "type": "action",
+            "byValue": "fancyButton",
+            "attr": "opacity"
+          },
+          "description": "Waits 500ms to inspect updated state"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0.8",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "opacity",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "fancyButton"
+          },
+          "description": "Sets style to 0.8 on .fancyButton"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What does adding cursor: pointer; alongside :hover opacity feedback communicate on a custom-styled button?",
+          "options": [
+            "It makes the button clickable; without it, click events do not fire",
+            "It overrides the button's opacity value back to 1.0",
+            "It prevents text inside the button from wrapping onto two lines",
+            "It gives a clear visual cue that the element is interactive when hovered"
+          ],
+          "correctIndex": 3,
+          "explanation": "Click events still work on a <button> regardless of cursor, but cursor: pointer paired with a smooth hover transition signals interactivity clearly to pointer users."
+        }
+      ]
+    },
+    "final_styling": {
+      "id": "final_styling",
+      "sectionId": "fancy_button",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Final styling",
+      "body": "<p>Set the hover cursor to a pointer so users know the button is clickable:</p><pre><code class=\"language-css\">.fancyButton {\n\t...\n\tcursor: pointer;\n}</code></pre>",
+      "task": "<p>Add <code>cursor: pointer</code> on the button along with <strong>any final styling you want</strong>.</p><p>When you are ready, run the code to finish the project.</p><blockquote><p>You can view the solution afterward to compare your button.</p></blockquote>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>.fancyButton</code>, <code>.fancyButton:hover</code> and set properties like <code>font-size</code>, <code>padding</code>, <code>margin</code>, <code>color</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<button class=\"fancyButton\">Click Me</button>",
+        "css": ".fancyButton {\n  font-size: 18px;\n  padding: 8px 16px;\n  margin: 12px;\n  color: #ffffff;\n  background-color: #1e3a8a;\n  border-radius: 8px;\n  border: 2px solid #3b82f6;\n  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);\n  transition: opacity 0.3s ease, box-shadow 0.3s ease;\n  cursor: pointer;\n}\n.fancyButton:hover {\n  opacity: 0.8;\n  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "pointer",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "cursor",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "fancyButton"
+          },
+          "description": "Sets style to pointer on .fancyButton"
+        }
+      ],
+      "questions": []
+    }
+  }
+}

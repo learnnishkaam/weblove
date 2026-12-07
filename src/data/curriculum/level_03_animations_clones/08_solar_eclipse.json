@@ -1,0 +1,739 @@
+{
+  "id": "solar_eclipse",
+  "title": "UI Drill: Solar Eclipse Animation",
+  "description": "Build a \"Solar Eclipse\" animation using HTML and CSS.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 2,
+      "lessonIds": [
+        "code_setup",
+        "the_moon_container"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 7,
+      "lessonIds": [
+        "universal_tag",
+        "html_tag",
+        "body_tag",
+        "moon_class",
+        "moon_class_pseudoelement",
+        "eclipse_animation",
+        "responsiveness"
+      ]
+    }
+  ],
+  "lessons": {
+    "code_setup": {
+      "id": "code_setup",
+      "sectionId": "solar_eclipse",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Code setup",
+      "body": "<p>Build a \"Solar Eclipse\" animation using HTML and CSS.</p>\n<p>Set up the page title and stylesheet link.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<p>In the HTML file:</p><ol><li>Create a <code>title</code> tag with any text (for example, \"Solar Eclipse Animation\").</li><li><p>Below the <code>title</code> tag, add this <code>link</code> tag:</p><pre><code class=\"language-html\">&lt;link rel=\"stylesheet\" href=\"styles.css\"&gt;</code></pre></li></ol>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;link&gt;</code>.",
+        "Verify every required HTML attribute (<code>rel</code>) matches the exact values in the task."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Solar Eclipse Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body></body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "title"
+          },
+          "description": "Renders <title>"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "link"
+          },
+          "description": "Renders <link>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "stylesheet",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "rel",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "link"
+          },
+          "description": "Sets rel=\"stylesheet\" on <link>"
+        }
+      ],
+      "questions": []
+    },
+    "the_moon_container": {
+      "id": "the_moon_container",
+      "sectionId": "solar_eclipse",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "The moon container",
+      "body": "<h1>The moon container</h1>\n<p>In this step of <strong>Chapter 1</strong>, you apply HTML structure to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<p>Inside the HTML body:</p><ol><li>Create a <code>div</code> tag for the moon.</li><li>Give it the class name <code>moon</code>.</li></ol>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;link&gt;</code>.",
+        "Verify every required HTML attribute (<code>class</code>) matches the exact values in the task."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Solar Eclipse Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"moon\"></div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//body/div"
+          },
+          "description": "Renders div"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "moon",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div"
+          },
+          "description": "Sets class=\"moon\" on div"
+        }
+      ],
+      "questions": []
+    },
+    "universal_tag": {
+      "id": "universal_tag",
+      "sectionId": "solar_eclipse",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Universal tag",
+      "body": "<p>Style the moon with CSS.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p>In the CSS file, target the universal selector (<code>*</code>):</p><ol><li>Set margin and padding to <code>0px</code>.</li><li>Set <code>box-sizing</code> to <code>inherit</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: check the selectors requested in the task and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Solar Eclipse Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"moon\"></div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": "*"
+          },
+          "description": "Renders *"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "*"
+          },
+          "description": "Sets style to 0px on *"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "*"
+          },
+          "description": "Sets style to 0px on *"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "inherit",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "box-sizing",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "*"
+          },
+          "description": "Sets style to inherit on *"
+        }
+      ],
+      "questions": []
+    },
+    "html_tag": {
+      "id": "html_tag",
+      "sectionId": "solar_eclipse",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "html tag",
+      "body": "<h1>html tag</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p>In the CSS file, target the <code>html</code> tag:</p><ol><li>Set margin and padding to <code>0px</code>.</li><li>Set height to <code>100%</code>.</li><li>Set <code>box-sizing</code> to <code>border-box</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>html</code> and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>, <code>height</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Solar Eclipse Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"moon\"></div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": "html"
+          },
+          "description": "Renders html"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "html"
+          },
+          "description": "Sets style to 0px on html"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "html"
+          },
+          "description": "Sets style to 0px on html"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "100%",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "html"
+          },
+          "description": "Sets style to 100% on html"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "border-box",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "box-sizing",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "html"
+          },
+          "description": "Sets style to border-box on html"
+        }
+      ],
+      "questions": []
+    },
+    "body_tag": {
+      "id": "body_tag",
+      "sectionId": "solar_eclipse",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "body tag",
+      "body": "<h1>body tag</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>In the CSS file, target the <code>body</code> tag:</p><ol><li>Set <code>display</code> to <code>flex</code>, and set <code>align-items</code> and <code>justify-content</code> to <code>center</code>.</li><li>Set height to <code>600px</code>.</li><li>Set <code>background-image</code> to <code>linear-gradient(30deg, #182C51, #09101e)</code>.</li><li>Set <code>overflow</code> to <code>hidden</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>html</code>, <code>body</code> and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>, <code>height</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Solar Eclipse Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"moon\"></div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  height: 600px;\n  background-image: linear-gradient(30deg, #182C51, #09101e);\n  overflow: hidden;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": "body"
+          },
+          "description": "Renders body"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "body"
+          },
+          "description": "Sets style to flex on body"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "body"
+          },
+          "description": "Sets style to center on body"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "body"
+          },
+          "description": "Sets style to center on body"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "600px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "body"
+          },
+          "description": "Sets style to 600px on body"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "linear-gradient(30deg, rgb(24, 44, 81), rgb(9, 16, 30))",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-image",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "body"
+          },
+          "description": "Sets style to linear-gradient(30deg, rgb(24, 44... on body"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "hidden",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "overflow",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "body"
+          },
+          "description": "Sets style to hidden on body"
+        }
+      ],
+      "questions": []
+    },
+    "moon_class": {
+      "id": "moon_class",
+      "sectionId": "solar_eclipse",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "moon class",
+      "body": "<h1>moon class</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>In the CSS file, target the <code>moon</code> class:</p><ol><li>Set width and height to <code>220px</code>.</li><li>Set <code>border-radius</code> to <code>50%</code>.</li><li>Set <code>position</code> to <code>relative</code>.</li><li>Set <code>background-image</code> to <code>linear-gradient(30deg, #13223f, #0e1a30)</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>html</code>, <code>body</code>, <code>.moon</code> and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>, <code>height</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Solar Eclipse Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"moon\"></div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  height: 600px;\n  background-image: linear-gradient(30deg, #182C51, #09101e);\n  overflow: hidden;\n}\n.moon {\n  width: 220px;\n  height: 220px;\n  border-radius: 50%;\n  position: relative;\n  background-image: linear-gradient(30deg, #13223f, #0e1a30);\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": ".moon"
+          },
+          "description": "Renders .moon"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "220px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".moon"
+          },
+          "description": "Sets style to 220px on .moon"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "220px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".moon"
+          },
+          "description": "Sets style to 220px on .moon"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "50%",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".moon"
+          },
+          "description": "Sets style to 50% on .moon"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "linear-gradient(30deg, rgb(19, 34, 63), rgb(14, 26, 48))",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-image",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".moon"
+          },
+          "description": "Sets style to linear-gradient(30deg, rgb(19, 34... on .moon"
+        }
+      ],
+      "questions": []
+    },
+    "moon_class_pseudoelement": {
+      "id": "moon_class_pseudoelement",
+      "sectionId": "solar_eclipse",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "moon class pseudo-element",
+      "body": "<h1>moon class pseudo-element</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>In the CSS file, target the <code>.moon::before</code> pseudo-element:</p><ol><li>Set <code>content</code> to <code>\"\"</code>.</li><li>Set <code>background-color</code> to <code>rgba(0, 0, 0, 0)</code>.</li><li>Set <code>border-radius</code> to <code>50%</code>.</li><li>Set <code>z-index</code> to <code>-1</code>.</li><li>Set width and height to <code>100%</code>.</li><li>Set <code>position</code> to <code>absolute</code> and <code>display</code> to <code>block</code>.</li><li>Add an animation named <code>eclipse-animation</code> with a <code>3.2s</code> duration, <code>linear</code> timing, <code>infinite</code> repetition, and <code>alternate</code> direction.</li></ol>",
+      "hints": [
+        "<p>Target the <code>::before</code> pseudo-element on <code>.moon</code>:</p><pre><code class=\"language-css\">.moon::before {\n  /* CSS declarations */\n}</code></pre>",
+        "<p>Add the animation:</p><pre><code class=\"language-css\">animation: 3.2s eclipse-animation linear infinite alternate;</code></pre>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Solar Eclipse Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"moon\"></div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  height: 600px;\n  background-image: linear-gradient(30deg, #182C51, #09101e);\n  overflow: hidden;\n}\n.moon {\n  width: 220px;\n  height: 220px;\n  border-radius: 50%;\n  position: relative;\n  background-image: linear-gradient(30deg, #13223f, #0e1a30);\n}\n.moon::before {\n  content: \"\";\n  background-color: rgba(0, 0, 0, 0);\n  border-radius: 50%;\n  z-index: -1;\n  width: 100%;\n  height: 100%;\n  position: absolute;\n  display: block;\n  animation: eclipse-animation 3.2s linear infinite alternate;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": ".moon"
+          },
+          "description": "Renders .moon"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "normal",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "content",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".moon"
+          },
+          "description": "Sets style to normal on .moon"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".moon"
+          },
+          "description": "Sets style to rgba(0, 0, 0, 0) on .moon"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "auto",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "z-index",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".moon"
+          },
+          "description": "Sets style to auto on .moon"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none 0s ease 0s 1 normal none running",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "animation",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".moon"
+          },
+          "description": "Sets style to none 0s ease 0s 1 normal none run... on .moon"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why is z-index: -1; set on .moon::before in the solar eclipse animation?",
+          "options": [
+            "It stacks the animated corona glow behind the .moon disc instead of covering the moon's surface",
+            "It hides .moon::before completely until hover",
+            "It reverses the direction of eclipse-animation",
+            "It prevents border-radius: 50% from affecting the parent .moon"
+          ],
+          "correctIndex": 0,
+          "explanation": "Giving the absolutely positioned ::before layer z-index: -1 places the expanding glow behind the moon element so the dark disc remains crisp in front."
+        }
+      ]
+    },
+    "eclipse_animation": {
+      "id": "eclipse_animation",
+      "sectionId": "solar_eclipse",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Eclipse animation",
+      "body": "<h1>Eclipse animation</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">@keyframes pulse {\n  0% { transform: scale(1); }\n  50% { transform: scale(1.05); }\n  100% { transform: scale(1); }\n}\n\n.badge {\n  animation: pulse 1.2s ease-in-out infinite;\n}</code></pre>",
+      "task": "<p>In the CSS file, create a <code>@keyframes</code> animation:</p><ol><li>Name the animation <code>eclipse-animation</code>.</li><li>Add three keyframe selectors: <code>0%</code>, <code>50%</code>, and <code>100%</code>.</li><li><p>At <code>0%</code>:</p><p>1. Set <code>box-shadow</code> to <code>none</code>.</p><p>2. Set <code>transform</code> to <code>translate(-30px, 30px) scale(0.9)</code>.</p></li><li><p>At <code>50%</code>:</p><p>1. Set <code>transform</code> to <code>translate(0px, 0px) scale(1.02)</code>.</p><p>2. Set <code>box-shadow</code> to <code>0 0 10px #f9f3f2, 0 0 80px 8px #C7938B</code>.</p><p>3. Set <code>background-color</code> to <code>#efdbd8</code>.</p></li><li><p>At <code>100%</code>:</p><p>1. Set <code>transform</code> to <code>translate(30px, -30px) scale(0.9)</code>.</p><p>2. Set <code>box-shadow</code> to <code>none</code>.</p></li></ol>",
+      "hints": [
+        "<p>Use this <code>@keyframes</code> skeleton:</p><pre><code class=\"language-css\">@keyframes eclipse-animation {\n  0% {\n    /* CSS declarations */\n  }\n  50% {\n    /* CSS declarations */\n  }\n  100% {\n    /* CSS declarations */\n  }\n}</code></pre>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Solar Eclipse Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"moon\"></div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  height: 600px;\n  background-image: linear-gradient(30deg, #182C51, #09101e);\n  overflow: hidden;\n}\n.moon {\n  width: 220px;\n  height: 220px;\n  border-radius: 50%;\n  position: relative;\n  background-image: linear-gradient(30deg, #13223f, #0e1a30);\n}\n.moon::before {\n  content: \"\";\n  background-color: rgba(0, 0, 0, 0);\n  border-radius: 50%;\n  z-index: -1;\n  width: 100%;\n  height: 100%;\n  position: absolute;\n  display: block;\n  animation: eclipse-animation 3.2s linear infinite alternate;\n}\n@keyframes eclipse-animation {\n  0% {\n    box-shadow: none;\n    transform: translate(-30px, 30px) scale(0.9);\n  }\n  50% {\n    transform: translate(0px, 0px) scale(1.02);\n    box-shadow: 0 0 10px #f9f3f2, 0 0 80px 8px #C7938B;\n    background-color: #efdbd8;\n  }\n  100% {\n    transform: translate(30px, -30px) scale(0.9);\n    box-shadow: none;\n  }\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": ".moon"
+          },
+          "description": "Renders .moon"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "box-shadow",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".moon"
+          },
+          "description": "Sets style to none on .moon"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".moon"
+          },
+          "description": "Sets style to rgba(0, 0, 0, 0) on .moon"
+        }
+      ],
+      "questions": []
+    },
+    "responsiveness": {
+      "id": "responsiveness",
+      "sectionId": "solar_eclipse",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Responsiveness",
+      "body": "<h1>Responsiveness</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">@keyframes pulse {\n  0% { transform: scale(1); }\n  50% { transform: scale(1.05); }\n  100% { transform: scale(1); }\n}\n\n.badge {\n  animation: pulse 1.2s ease-in-out infinite;\n}</code></pre>",
+      "task": "<ol><li>Write a media query for <code>max-width: 768px</code>.</li><li><p>Inside the <code>@media</code> query:</p><p>1. Target the <code>moon</code> class.</p><p>2. Set width and height to <code>160px</code>.</p></li></ol><p>Resizing the screen now scales the moon.</p>",
+      "hints": [
+        "<p>Use this <code>@media</code> syntax:</p><pre><code class=\"language-css\">@media (/* width condition */) {\n  /* css selector */ {\n    /* CSS declarations */\n  }\n}</code></pre>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Solar Eclipse Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"moon\"></div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  height: 600px;\n  background-image: linear-gradient(30deg, #182C51, #09101e);\n  overflow: hidden;\n}\n.moon {\n  width: 220px;\n  height: 220px;\n  border-radius: 50%;\n  position: relative;\n  background-image: linear-gradient(30deg, #13223f, #0e1a30);\n}\n.moon::before {\n  content: \"\";\n  background-color: rgba(0, 0, 0, 0);\n  border-radius: 50%;\n  z-index: -1;\n  width: 100%;\n  height: 100%;\n  position: absolute;\n  display: block;\n  animation: eclipse-animation 3.2s linear infinite alternate;\n}\n@keyframes eclipse-animation {\n  0% {\n    box-shadow: none;\n    transform: translate(-30px, 30px) scale(0.9);\n  }\n  50% {\n    transform: translate(0px, 0px) scale(1.02);\n    box-shadow: 0 0 10px #f9f3f2, 0 0 80px 8px #C7938B;\n    background-color: #efdbd8;\n  }\n  100% {\n    transform: translate(30px, -30px) scale(0.9);\n    box-shadow: none;\n  }\n}\n@media (max-width: 768px) {\n  .moon {\n    width: 160px;\n    height: 160px;\n  }\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": ".moon"
+          },
+          "description": "Renders .moon"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "The base rule sets .moon to 220px by 220px, and @media (max-width: 768px) sets .moon to 160px by 160px. What size is .moon on a 1024px desktop viewport?",
+          "options": [
+            "160px by 160px, because the media query comes later in the file",
+            "220px by 220px, because 1024px exceeds the 768px max-width condition",
+            "380px by 380px, because both declarations add together",
+            "0px, because .moon has no min-width rule"
+          ],
+          "correctIndex": 1,
+          "explanation": "A @media (max-width: 768px) block only takes effect when the viewport width is 768px or smaller. At 1024px, the base 220px rule remains active."
+        }
+      ]
+    }
+  }
+}

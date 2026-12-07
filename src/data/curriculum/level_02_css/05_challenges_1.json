@@ -1,0 +1,1515 @@
+{
+  "id": "css_challenges_pack1",
+  "title": "CSS Drills & Challenges Pack I",
+  "description": "Practice HTML and CSS with hands-on challenges.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 1,
+      "lessonIds": [
+        "example"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 6,
+      "lessonIds": [
+        "button",
+        "paragraph",
+        "header",
+        "anchor",
+        "div",
+        "input"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 3",
+      "lessonCount": 3,
+      "lessonIds": [
+        "center",
+        "text",
+        "spaced"
+      ]
+    }
+  ],
+  "lessons": {
+    "example": {
+      "id": "example",
+      "sectionId": "css_challenges_pack1",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Example",
+      "body": "<p>These challenges test your HTML and CSS skills.</p><p>Each challenge gives you <strong>guidelines</strong> and a <strong>picture</strong>. Recreate the picture using HTML and CSS.</p><blockquote><p>Note: Follow every guideline. A result that looks similar to the picture will not pass if it misses a required rule.</p></blockquote>\n<p>Start with a simple example.</p><blockquote><p>This example includes a solution. Later challenges do not.</p></blockquote>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p><strong>Guidelines:</strong></p><ul><li>One <code>&lt;div&gt;</code> element.</li><li>Red background (<code>background-color: red</code>).</li><li>Solid black border (<code>border: 2px solid black</code>).</li><li>Defined width and height (e.g. <code>100px</code>).</li></ul><svg viewBox=\"0 0 100 100\" class=\"w-24 h-24 my-3\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"90\" height=\"90\" fill=\"#FF0000\" stroke=\"#000000\" stroke-width=\"3\"/></svg>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>div</code> and set properties like <code>background-color</code>, <code>border</code>, <code>width</code>, <code>height</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<div class=\"box\"></div>",
+        "css": "div {\n  background-color: red;\n  border: 2px solid black;\n  width: 105px;\n  height: 105px;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "div"
+          },
+          "description": "Renders <div>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "div"
+          },
+          "description": "Sets style to rgb(255, 0, 0) on <div>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "div"
+          },
+          "description": "Sets style to rgb(0, 0, 0) on <div>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border-width",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "div"
+          },
+          "description": "Does not set style to 0px on <div>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "solid",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-style",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "div"
+          },
+          "description": "Sets style to solid on <div>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "width",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "div"
+          },
+          "description": "Does not set style to 0px on <div>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "height",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "div"
+          },
+          "description": "Does not set style to 0px on <div>"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Spot the bug in this border rule: .box { border: 2px black; }. Why is no border visible?",
+          "options": [
+            "The color must come before the thickness in border shorthand",
+            "border-style (such as solid, dashed, or dotted) was omitted, so it defaults to none",
+            "Borders only appear when border-radius is also declared",
+            "2px is too thin for browsers to paint on a <div>"
+          ],
+          "correctIndex": 1,
+          "explanation": "The border-style sub-property defaults to none. Without a style keyword like solid in border: 2px solid black;, no border is drawn even when width and color are given."
+        }
+      ]
+    },
+    "button": {
+      "id": "button",
+      "sectionId": "css_challenges_pack1",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Button",
+      "body": "<h1>Button</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p><strong>Guidelines:</strong></p><ul><li>One <code>&lt;button&gt;</code> element with text <code>CONTINUE</code>.</li><li>Blue background (<code>background-color: blue</code>) and white text (<code>color: white</code>).</li><li>No border (<code>border: none</code>), rounded corners (<code>border-radius</code>), and box-shadow.</li><li>Custom padding (e.g. <code>10px 20px</code>).</li></ul><blockquote><p>Bonus: Add a hover effect!</p></blockquote><svg viewBox=\"0 0 140 44\" class=\"w-36 h-11 my-3\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"2\" y=\"2\" width=\"136\" height=\"38\" rx=\"6\" fill=\"#0000FF\" filter=\"drop-shadow(0 3px 4px rgba(0,0,0,0.3))\"/><text x=\"70\" y=\"25\" fill=\"#FFFFFF\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\">CONTINUE</text></svg>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>button</code>, <code>button:hover</code> and set properties like <code>background-color</code>, <code>color</code>, <code>border</code>, <code>border-radius</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<button>CONTINUE</button>",
+        "css": "button {\n  background-color: blue;\n  color: white;\n  border: none;\n  border-radius: 8px;\n  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);\n  padding: 12px 24px;\n  cursor: pointer;\n}\n\nbutton:hover {\n  opacity: 0.9;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "button"
+          },
+          "description": "Renders <button>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "CONTINUE",
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "text",
+            "byValue": "button"
+          },
+          "description": "Displays \"CONTINUE\" inside <button>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 0, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "button"
+          },
+          "description": "Sets style to rgb(0, 0, 255) on <button>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "button"
+          },
+          "description": "Sets style to rgb(255, 255, 255) on <button>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-style",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "button"
+          },
+          "description": "Sets style to none on <button>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "button"
+          },
+          "description": "Does not set style to 0px on <button>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "box-shadow",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "button"
+          },
+          "description": "Does not set style to none on <button>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1px 6px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "button"
+          },
+          "description": "Does not set style to 1px 6px on <button>"
+        }
+      ],
+      "questions": []
+    },
+    "paragraph": {
+      "id": "paragraph",
+      "sectionId": "css_challenges_pack1",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Paragraph",
+      "body": "<h1>Paragraph</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p>Create a <code>&lt;p&gt;</code> element and style it with a custom font family (not <code>Times New Roman</code>, e.g. <code>Arial, sans-serif</code>), a <code>font-size</code> larger than <code>16px</code> (e.g. <code>18px</code>), and <code>color: black</code>.</p>",
+      "hints": [
+        "<p>Make the text bigger!</p>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<p>This is a <b>paragraph</b></p>",
+        "css": "p {\n  font-family: Arial, sans-serif;\n  font-size: 18px;\n  color: black;\n}\n\np > b {\n  color: brown;\n  text-decoration: underline rgb(165, 42, 42);\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "p"
+          },
+          "description": "Renders <p>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "This is a paragraph",
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "text",
+            "byValue": "p"
+          },
+          "description": "Displays \"This is a paragraph\" inside <p>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "16px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "font-size",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "p"
+          },
+          "description": "Does not set style to 16px on <p>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"Times New Roman\"",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "font-family",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "p"
+          },
+          "description": "Does not set style to \"Times New Roman\" on <p>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "p"
+          },
+          "description": "Sets style to rgb(0, 0, 0) on <p>"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": "p > b"
+          },
+          "description": "Renders p > b"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(165, 42, 42)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "p > b"
+          },
+          "description": "Sets style to rgb(165, 42, 42) on p > b"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "underline rgb(165, 42, 42)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "text-decoration",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "p > b"
+          },
+          "description": "Sets style to underline rgb(165, 42, 42) on p > b"
+        }
+      ],
+      "questions": []
+    },
+    "header": {
+      "id": "header",
+      "sectionId": "css_challenges_pack1",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Header",
+      "body": "<h1>Header</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p>Create an <code>&lt;h1&gt;</code> heading containing a <code>&lt;span&gt;</code> element, and style the <code>&lt;span&gt;</code> with a <code>font-size</code> larger than <code>32px</code> (e.g. <code>36px</code>).</p>",
+      "hints": [
+        "<p>Make the <code>span</code> font size larger than the default.</p>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<h1>Code = <span>Hapiness</span></h1>",
+        "css": "h1 {\n  color: red;\n}\n\nh1 > span {\n  font-size: 36px;\n  color: purple;\n  font-style: italic;\n  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "h1"
+          },
+          "description": "Renders <h1>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Code = Hapiness",
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "text",
+            "byValue": "h1"
+          },
+          "description": "Displays \"Code = Hapiness\" inside <h1>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "h1"
+          },
+          "description": "Sets style to rgb(255, 0, 0) on <h1>"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": "h1 > span"
+          },
+          "description": "Renders h1 > span"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "32px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "font-size",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "h1 > span"
+          },
+          "description": "Does not set style to 32px on h1 > span"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(128, 0, 128)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "h1 > span"
+          },
+          "description": "Sets style to rgb(128, 0, 128) on h1 > span"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "text-shadow",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "h1 > span"
+          },
+          "description": "Does not set style to none on h1 > span"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "italic",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-style",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "h1 > span"
+          },
+          "description": "Sets style to italic on h1 > span"
+        }
+      ],
+      "questions": []
+    },
+    "anchor": {
+      "id": "anchor",
+      "sectionId": "css_challenges_pack1",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Anchor",
+      "body": "<h1>Anchor</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p><strong>Guidelines:</strong></p><ul><li>One <code>&lt;a&gt;</code> element with an <code>href</code> link.</li><li>Text color <code>blue</code> (<code>color: blue</code>).</li><li>Dashed red underline (<code>text-decoration: underline dashed red</code>).</li></ul><svg viewBox=\"0 0 160 36\" class=\"w-40 h-9 my-3\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"10\" y=\"24\" font-family=\"sans-serif\" font-size=\"16\" fill=\"blue\" text-decoration=\"underline\" stroke=\"red\" stroke-dasharray=\"3,3\">Click here</text></svg>",
+      "hints": [
+        "Use text-decoration-style: dashed; and text-decoration-color: red; (or the text-decoration shorthand) on the a selector."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<a href=\"https://example.com\">Click here</a>",
+        "css": "a {\n  color: blue;\n  text-decoration: underline dashed red;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "a"
+          },
+          "description": "Renders <a>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "href",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "a"
+          },
+          "description": "Omits href attribute on <a>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 0, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "a"
+          },
+          "description": "Sets style to rgb(0, 0, 255) on <a>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "text-decoration-color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "a"
+          },
+          "description": "Sets style to rgb(255, 0, 0) on <a>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "dashed",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "text-decoration-style",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "a"
+          },
+          "description": "Sets style to dashed on <a>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "underline",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "text-decoration-line",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "a"
+          },
+          "description": "Sets style to underline on <a>"
+        }
+      ],
+      "questions": []
+    },
+    "div": {
+      "id": "div",
+      "sectionId": "css_challenges_pack1",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Div",
+      "body": "<h1>Div</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p><strong>Guidelines:</strong></p><ul><li>One <code>&lt;div&gt;</code> element.</li><li>Black dotted border (<code>border: 2px dotted black</code>).</li><li>Rounded corners (<code>border-radius</code>), with width and height specified.</li></ul><svg viewBox=\"0 0 100 100\" class=\"w-24 h-24 my-3\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"90\" height=\"90\" rx=\"15\" fill=\"#FFFFFF\" stroke=\"#000000\" stroke-width=\"2\" stroke-dasharray=\"3,3\"/></svg>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>div</code> and set properties like <code>border</code>, <code>border-radius</code>, <code>width</code>, <code>height</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<div></div>",
+        "css": "div {\n  border: 2px dotted black;\n  border-radius: 12px;\n  width: 125px;\n  height: 125px;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "div"
+          },
+          "description": "Renders <div>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "div"
+          },
+          "description": "Does not set style to 0px on <div>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "width",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "div"
+          },
+          "description": "Does not set style to 0px on <div>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "height",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "div"
+          },
+          "description": "Does not set style to 0px on <div>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border-width",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "div"
+          },
+          "description": "Does not set style to 1px on <div>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "div"
+          },
+          "description": "Sets style to rgb(0, 0, 0) on <div>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "dotted",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-style",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "div"
+          },
+          "description": "Sets style to dotted on <div>"
+        }
+      ],
+      "questions": []
+    },
+    "input": {
+      "id": "input",
+      "sectionId": "css_challenges_pack1",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Input",
+      "body": "<h1>Input</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p><strong>Guidelines:</strong></p><ul><li>One password input element (<code>&lt;input type=\"password\"&gt;</code>).</li><li>Solid gray border (<code>border: 1px solid gray</code>), rounded corners, and custom padding.</li><li>Visible keyboard focus ring with <code>input:focus-visible</code> and a non-none <code>outline</code> (for example, <code>outline: 2px solid #2563eb; outline-offset: 2px;</code>).</li></ul><svg viewBox=\"0 0 180 36\" class=\"w-48 h-9 my-3\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"2\" y=\"2\" width=\"176\" height=\"32\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"gray\" stroke-width=\"1.5\"/><circle cx=\"20\" cy=\"18\" r=\"3\" fill=\"#000\"/><circle cx=\"32\" cy=\"18\" r=\"3\" fill=\"#000\"/><circle cx=\"44\" cy=\"18\" r=\"3\" fill=\"#000\"/><circle cx=\"56\" cy=\"18\" r=\"3\" fill=\"#000\"/></svg>\n<p>Also set custom <code>letter-spacing</code> (such as <code>2px</code>) on the <code>&lt;input&gt;</code>.</p>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>input</code>, <code>input:focus-visible</code> and set properties like <code>border</code>, <code>border-radius</code>, <code>padding</code>, <code>letter-spacing</code>.",
+        "Verify every required HTML attribute (<code>type</code>) matches the exact values in the task."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<input type=\"password\" placeholder=\"Password\">",
+        "css": "input {\n  border: 1px solid gray;\n  border-radius: 8px;\n  padding: 8px 12px;\n  letter-spacing: 2px;\n}\n\ninput:focus-visible {\n  outline: 2px solid #2563eb;\n  outline-offset: 2px;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "input"
+          },
+          "description": "Renders <input>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "password",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "type",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "input"
+          },
+          "description": "Sets type=\"password\" on <input>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "input"
+          },
+          "description": "Does not set style to 0px on <input>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(128, 128, 128)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "input"
+          },
+          "description": "Sets style to rgb(128, 128, 128) on <input>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border-width",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "input"
+          },
+          "description": "Does not set style to 0px on <input>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "solid",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-style",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "input"
+          },
+          "description": "Sets style to solid on <input>"
+        },
+        {
+          "description": "Define a visible outline on :focus-visible instead of removing keyboard focus",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "css",
+            "type": "regex",
+            "regex": ":focus-visible\\s*\\{[^}]*outline\\s*:(?!\\s*(?:none|0(?:px)?)\\s*[;}])"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1px 2px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "input"
+          },
+          "description": "Does not set style to 1px 2px on <input>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "normal",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "letter-spacing",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "input"
+          },
+          "description": "Does not set style to normal on <input>"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why is styling input:focus-visible with a clear outline better than writing input:focus { outline: none; } with no replacement?",
+          "options": [
+            ":focus-visible automatically validates password strength on every keystroke",
+            "outline: none prevents users from typing characters into a password input",
+            "Removing the focus indicator without a replacement makes keyboard navigation inaccessible because users cannot see which field is active",
+            "Browsers disable the border property whenever outline is set to none"
+          ],
+          "correctIndex": 2,
+          "explanation": "Keyboard users rely on a visible focus ring to know which control is active. Using :focus-visible with a high-contrast outline keeps keyboard focus clear without cluttering mouse clicks."
+        }
+      ]
+    },
+    "center": {
+      "id": "center",
+      "sectionId": "css_challenges_pack1",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Center",
+      "body": "<h1>Center</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p><strong>Guidelines:</strong></p><ul><li>Three nested <code>&lt;div&gt;</code> elements: outer green box, middle red box, inner blue box.</li><li>Use Flexbox on each container to center its child (<code>display: flex</code>, <code>justify-content: center</code>, <code>align-items: center</code>).</li><li>Give each box fixed dimensions (e.g. <code>300px</code>, <code>200px</code>, <code>100px</code>).</li></ul><svg viewBox=\"0 0 140 140\" class=\"w-32 h-32 my-3\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"130\" height=\"130\" fill=\"green\" rx=\"6\"/><rect x=\"25\" y=\"25\" width=\"90\" height=\"90\" fill=\"red\" rx=\"4\"/><rect x=\"45\" y=\"45\" width=\"50\" height=\"50\" fill=\"blue\" rx=\"2\"/></svg>\n<p>Give both boxes rounded corners using <code>border-radius</code>.</p>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>.outer</code>, <code>.middle</code>, <code>.inner</code> and set properties like <code>width</code>, <code>height</code>, <code>background-color</code>, <code>border-radius</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<div class=\"outer\">\n  <div class=\"middle\">\n    <div class=\"inner\"></div>\n  </div>\n</div>",
+        "css": ".outer {\n  width: 305px;\n  height: 305px;\n  background-color: green;\n  border-radius: 12px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n\n.middle {\n  width: 205px;\n  height: 205px;\n  background-color: red;\n  border-radius: 12px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n\n.inner {\n  width: 105px;\n  height: 105px;\n  background-color: blue;\n  border-radius: 12px;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "width",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div"
+          },
+          "description": "Does not set style to 0px on div"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "height",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div"
+          },
+          "description": "Does not set style to 0px on div"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 128, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div"
+          },
+          "description": "Sets style to rgb(0, 128, 0) on div"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div"
+          },
+          "description": "Does not set style to 0px on div"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div"
+          },
+          "description": "Sets style to flex on div"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div"
+          },
+          "description": "Sets style to center on div"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div"
+          },
+          "description": "Sets style to center on div"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "width",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div"
+          },
+          "description": "Does not set style to 0px on div"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "height",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div"
+          },
+          "description": "Does not set style to 0px on div"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div"
+          },
+          "description": "Does not set style to 0px on div"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div"
+          },
+          "description": "Sets style to rgb(255, 0, 0) on div"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div"
+          },
+          "description": "Sets style to flex on div"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div"
+          },
+          "description": "Sets style to center on div"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div"
+          },
+          "description": "Sets style to center on div"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "width",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div/div"
+          },
+          "description": "Does not set style to 0px on div"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "height",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div/div"
+          },
+          "description": "Does not set style to 0px on div"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 0, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div/div"
+          },
+          "description": "Sets style to rgb(0, 0, 255) on div"
+        }
+      ],
+      "questions": []
+    },
+    "text": {
+      "id": "text",
+      "sectionId": "css_challenges_pack1",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Text",
+      "body": "<h1>Text</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p><strong>Guidelines:</strong></p><ul><li>One <code>&lt;div&gt;</code> containing three <code>&lt;p&gt;</code> elements with texts <code>This</code>, <code>is</code>, and <code>Cool</code>.</li><li>Black text color.</li><li>Align only the middle paragraph to the center using <code>text-align: center</code>.</li></ul><svg viewBox=\"0 0 160 90\" class=\"w-40 h-24 my-3\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"2\" y=\"2\" width=\"156\" height=\"86\" fill=\"#F9FAFB\" stroke=\"#E5E7EB\" rx=\"4\"/><text x=\"10\" y=\"24\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#000\">This</text><text x=\"80\" y=\"50\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#000\" text-anchor=\"middle\">is</text><text x=\"10\" y=\"74\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#000\">Cool</text></svg>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>p</code>, <code>.mid</code> and set properties like <code>color</code>, <code>text-align</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<div>\n  <p>This</p>\n  <p class=\"mid\">is</p>\n  <p>Cool</p>\n</div>",
+        "css": "p {\n  color: black;\n}\n\n.mid {\n  text-align: center;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "div"
+          },
+          "description": "Renders <div>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "This",
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//div/p[1]"
+          },
+          "description": "Displays \"This\" inside p[1]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "is",
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//div/p[2]"
+          },
+          "description": "Displays \"is\" inside p[2]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Cool",
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//div/p[3]"
+          },
+          "description": "Displays \"Cool\" inside p[3]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {
+            "attr": "text-align",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//div/p[1]"
+          },
+          "description": "Configures style on p[1]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "text-align",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//div/p[2]"
+          },
+          "description": "Sets style to center on p[2]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {
+            "attr": "text-align",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//div/p[3]"
+          },
+          "description": "Configures style on p[3]"
+        }
+      ],
+      "questions": []
+    },
+    "spaced": {
+      "id": "spaced",
+      "sectionId": "css_challenges_pack1",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 3",
+      "title": "Spaced",
+      "body": "<h1>Spaced</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p><strong>Guidelines:</strong></p><ul><li>One <code>&lt;div&gt;</code> with background <code>aliceblue</code> containing three <code>&lt;button&gt;</code> elements: <code>Home</code>, <code>About</code>, and <code>Pricing</code>.</li><li>Distribute buttons using Flexbox (<code>display: flex</code>, <code>justify-content: space-around</code>).</li><li>Buttons have transparent backgrounds and solid gray bottom borders (<code>border-bottom: 2px solid gray</code>).</li></ul><svg viewBox=\"0 0 240 44\" class=\"w-60 h-11 my-3\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"2\" y=\"2\" width=\"236\" height=\"40\" fill=\"aliceblue\" rx=\"4\"/><text x=\"40\" y=\"26\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#000\" text-anchor=\"middle\">Home</text><line x1=\"22\" y1=\"32\" x2=\"58\" y2=\"32\" stroke=\"gray\" stroke-width=\"2\"/><text x=\"120\" y=\"26\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#000\" text-anchor=\"middle\">About</text><line x1=\"102\" y1=\"32\" x2=\"138\" y2=\"32\" stroke=\"gray\" stroke-width=\"2\"/><text x=\"200\" y=\"26\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#000\" text-anchor=\"middle\">Pricing</text><line x1=\"180\" y1=\"32\" x2=\"220\" y2=\"32\" stroke=\"gray\" stroke-width=\"2\"/></svg>\n<p>Add custom <code>padding</code> to the buttons.</p>",
+      "hints": [
+        "<p>Set the <code>div</code> background color to <code>aliceblue</code> and the button background color to <code>transparent</code>.</p>",
+        "<p>Add padding to the buttons, not the <code>div</code>.</p>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<div>\n  <button>Home</button>\n  <button>About</button>\n  <button>Pricing</button>\n</div>",
+        "css": "div {\n  display: flex;\n  justify-content: space-around;\n  background-color: aliceblue;\n  padding: 12px;\n}\n\nbutton {\n  background-color: rgba(0, 0, 0, 0);\n  border-style: none none solid;\n  border-bottom-width: 2px;\n  border-bottom-color: gray;\n  padding: 8px 16px;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Home",
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//div/button[1]"
+          },
+          "description": "Displays \"Home\" inside button[1]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "About",
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//div/button[2]"
+          },
+          "description": "Displays \"About\" inside button[2]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Pricing",
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//div/button[3]"
+          },
+          "description": "Displays \"Pricing\" inside button[3]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "div"
+          },
+          "description": "Sets style to flex on <div>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "space-around",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "div"
+          },
+          "description": "Sets style to space-around on <div>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(240, 248, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "div"
+          },
+          "description": "Sets style to rgb(240, 248, 255) on <div>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "button"
+          },
+          "description": "Sets style to rgba(0, 0, 0, 0) on <button>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none none solid",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-style",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "button"
+          },
+          "description": "Sets style to none none solid on <button>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "button"
+          },
+          "description": "Does not set style to 0px on <button>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "solid",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-bottom-style",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "button"
+          },
+          "description": "Sets style to solid on <button>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(128, 128, 128)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-bottom-color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "button"
+          },
+          "description": "Sets style to rgb(128, 128, 128) on <button>"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "In a flex row with three buttons (Home, About, Pricing), how does justify-content: space-between; differ from space-evenly?",
+          "options": [
+            "space-between and space-evenly render identically whenever there are three items",
+            "space-between stacks buttons vertically, while space-evenly keeps them in a row",
+            "space-between leaves larger gaps on the outside than between items",
+            "space-between puts the first and last buttons flush against the container edges, while space-evenly adds equal gaps on the outer edges too"
+          ],
+          "correctIndex": 3,
+          "explanation": "space-between places the outer items at the start and end edges and splits remaining space only between items. space-evenly distributes identical space between items and at both outer edges."
+        }
+      ]
+    }
+  }
+}

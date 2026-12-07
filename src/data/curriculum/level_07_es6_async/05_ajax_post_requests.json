@@ -1,0 +1,440 @@
+{
+  "id": "ajax_post",
+  "title": "AJAX & HTTP POST Requests",
+  "description": "Build GET, POST, PATCH, and DELETE requests with the Fetch API, URLSearchParams, FormData, and HTTP error handling.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Modern Fetch API & Mutations",
+      "lessonCount": 5,
+      "lessonIds": [
+        "fetch_get_and_query",
+        "fetch_post_payloads",
+        "fetch_error_handling",
+        "fetch_put_and_delete",
+        "proj_crud_api_client"
+      ]
+    }
+  ],
+  "lessons": {
+    "fetch_get_and_query": {
+      "id": "fetch_get_and_query",
+      "sectionId": "ajax_post",
+      "chapterIndex": 1,
+      "chapterTitle": "Modern Fetch API & Mutations",
+      "title": "Building GET Requests & Query Strings",
+      "body": "<p>Use <code>URLSearchParams</code> to build safe query strings for <code>fetch()</code> GET requests.</p><pre><code class=\"language-js\">const qs = new URLSearchParams({ page: \"1\", q: \"js\" }).toString();\nconst url = `/api/items?${qs}`;</code></pre>\n<p><code>URLSearchParams</code> automatically percent-encodes keys and values. If <code>toString()</code> is empty (<code>\"\"</code>), return <code>baseUrl</code> without a trailing <code>?</code>.</p>",
+      "task": "<p>Write <code>buildGetUrl(baseUrl, params)</code> that appends serialized <code>URLSearchParams</code> from <code>params</code> to <code>baseUrl</code> using <code>?</code>.</p>\n<p>If <code>params</code> is empty, return <code>baseUrl</code> unchanged without a trailing <code>?</code>.</p>",
+      "hints": [
+        "Create new URLSearchParams(params).toString() and return `${baseUrl}?${query}`."
+      ],
+      "starterCodes": {
+        "js": "function buildGetUrl(baseUrl, params) {\n  // Write code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function buildGetUrl(baseUrl, params) {\n  const query = new URLSearchParams(params).toString();\n  return query ? `${baseUrl}?${query}` : baseUrl;\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Serializes query parameters onto base URL",
+          "expected": {
+            "type": "string",
+            "value": "https://api.dev/posts?page=2&tag=async"
+          },
+          "properties": {
+            "code": "buildGetUrl(\"https://api.dev/posts\", { page: \"2\", tag: \"async\" })"
+          }
+        },
+        {
+          "description": "Returns baseUrl unchanged when params are empty",
+          "expected": {
+            "type": "string",
+            "value": "https://api.dev/posts"
+          },
+          "properties": {
+            "code": "buildGetUrl(\"https://api.dev/posts\", {})"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why should you construct query strings with URLSearchParams instead of string concatenation like `/api/search?q=${query}`?",
+          "options": [
+            "fetch() refuses URLs built with template literals",
+            "URLSearchParams automatically encrypts query parameters",
+            "URLSearchParams percent-encodes special characters like &, =, and spaces so inputs cannot break the query structure",
+            "URLSearchParams sends parameters in the HTTP request body instead of the URL"
+          ],
+          "correctIndex": 2,
+          "explanation": "Raw concatenation breaks when a value contains characters like & or #. URLSearchParams safely encodes keys and values into a valid query string."
+        }
+      ]
+    },
+    "fetch_post_payloads": {
+      "id": "fetch_post_payloads",
+      "sectionId": "ajax_post",
+      "chapterIndex": 1,
+      "chapterTitle": "Modern Fetch API & Mutations",
+      "title": "Sending JSON & FormData with POST",
+      "body": "<h2>Sending JSON &amp; FormData with POST</h2>\n<p>To send JSON, set <code>method: \"POST\"</code>, <code>headers: { \"Content-Type\": \"application/json\" }</code>, and serialize the body with <code>JSON.stringify(data)</code>. For <code>FormData</code>, append fields with <code>formData.append(key, value)</code> and omit <code>Content-Type</code> so the browser sets the multipart boundary automatically:</p>\n<pre><code class=\"language-js\">const jsonOpts = {\n  method: \"POST\",\n  headers: { \"Content-Type\": \"application/json\" },\n  body: JSON.stringify({ name: \"Ada\" })\n};\n\nconst fd = new FormData();\nfd.append(\"name\", \"Ada\");</code></pre>",
+      "task": "<p>Write <code>buildPostOptions(payload)</code> returning <code>{ method: \"POST\", headers: { \"Content-Type\": \"application/json\" }, body: JSON.stringify(payload) }</code>, and <code>buildFormRequest(name, email)</code> returning <code>{ method: \"POST\", body: formData }</code> with <code>name</code> and <code>email</code> appended.</p>",
+      "hints": [
+        "Set Content-Type to application/json for JSON, and let the browser set headers for FormData."
+      ],
+      "starterCodes": {
+        "js": "function buildPostOptions(payload) {\n  // Write code here\n}\n\nfunction buildFormRequest(name, email) {\n  // Write code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function buildPostOptions(payload) {\n  return {\n    method: \"POST\",\n    headers: { \"Content-Type\": \"application/json\" },\n    body: JSON.stringify(payload)\n  };\n}\n\nfunction buildFormRequest(name, email) {\n  const formData = new FormData();\n  formData.append(\"name\", name);\n  formData.append(\"email\", email);\n  return { method: \"POST\", body: formData };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Sets POST method and JSON body",
+          "expected": {
+            "type": "string",
+            "value": "{\"title\":\"Hi\"}"
+          },
+          "properties": {
+            "code": "buildPostOptions({ title: \"Hi\" }).body"
+          }
+        },
+        {
+          "description": "Creates FormData request with name and email",
+          "expected": {
+            "type": "string",
+            "value": "Ada"
+          },
+          "properties": {
+            "code": "buildFormRequest(\"Ada\", \"ada@dev.io\").body.get(\"name\")"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "POST",
+            "inverse": false
+          },
+          "properties": {
+            "code": "buildPostOptions({ a: 1 }).method"
+          },
+          "description": "Evaluates buildPostOptions({ a: 1 }) to POST"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "application/json",
+            "inverse": false
+          },
+          "properties": {
+            "code": "buildPostOptions({ a: 1 }).headers[\"Content-Type\"]"
+          },
+          "description": "Evaluates buildPostOptions({ a: 1 }) to application/json"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "POST",
+            "inverse": false
+          },
+          "properties": {
+            "code": "buildFormRequest(\"Lin\", \"lin@dev.io\").method"
+          },
+          "description": "Evaluates buildFormRequest(\"Lin\", \"lin@dev.io\") to POST"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "lin@dev.io",
+            "inverse": false
+          },
+          "properties": {
+            "code": "buildFormRequest(\"Lin\", \"lin@dev.io\").body.get(\"email\")"
+          },
+          "description": "Evaluates buildFormRequest(\"Lin\", \"lin@dev.io\") to lin@dev.io"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "When sending a JSON payload with fetch() using POST, what happens if you pass a plain JavaScript object directly to body without JSON.stringify()?",
+          "options": [
+            "fetch() automatically serializes plain objects to JSON",
+            "The body is coerced to the string '[object Object]', so the server receives invalid JSON",
+            "fetch() converts the object into FormData automatically",
+            "The browser strips the body and converts the request to GET"
+          ],
+          "correctIndex": 1,
+          "explanation": "fetch() does not auto-serialize plain objects. You must serialize with JSON.stringify(payload) and set the Content-Type header to application/json."
+        },
+        {
+          "prompt": "Why should you omit the Content-Type header when sending a FormData instance in fetch()?",
+          "options": [
+            "The browser must generate the multipart/form-data header along with its unique boundary token automatically",
+            "FormData requests do not support HTTP headers at all",
+            "Setting Content-Type causes fetch() to send a GET request",
+            "FormData is always parsed as application/json by servers"
+          ],
+          "correctIndex": 0,
+          "explanation": "Multipart form payloads require a generated boundary parameter in Content-Type. Manually setting Content-Type without that boundary prevents the server from parsing the fields."
+        }
+      ]
+    },
+    "fetch_error_handling": {
+      "id": "fetch_error_handling",
+      "sectionId": "ajax_post",
+      "chapterIndex": 1,
+      "chapterTitle": "Modern Fetch API & Mutations",
+      "title": "Handling HTTP Status Codes & Errors",
+      "body": "<h2>Handling HTTP Status Codes &amp; Errors</h2>\n<p><code>fetch()</code> only rejects on network failures, not HTTP 4xx/5xx responses. Always check <code>res.ok</code> (true for 200 to 299) and throw <code>new Error(`HTTP ${res.status}`)</code> before calling <code>await res.json()</code>:</p>\n<pre><code class=\"language-js\">async function parseResponse(res) {\n  if (!res.ok) throw new Error(`HTTP ${res.status}`);\n  return await res.json();\n}</code></pre>",
+      "task": "<p>Write an async function <code>parseResponse(res)</code> that throws an <code>Error(\"HTTP \" + res.status)</code> if <code>!res.ok</code>, otherwise returns <code>await res.json()</code>.</p>",
+      "hints": [
+        "Check if (!res.ok) throw new Error(`HTTP ${res.status}`);"
+      ],
+      "starterCodes": {
+        "js": "async function parseResponse(res) {\n  \n}"
+      },
+      "solutionCodes": {
+        "js": "async function parseResponse(res) {\n  if (!res.ok) {\n    throw new Error(`HTTP ${res.status}`);\n  }\n  return await res.json();\n}"
+      },
+      "tests": [
+        {
+          "description": "Returns parsed JSON data when response.ok is true (200)",
+          "expected": {
+            "type": "string",
+            "value": "7:Ava",
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { const data = await parseResponse({ ok: true, status: 200, json: async () => ({ id: 7, name: \"Ava\" }) }); return data.id + \":\" + data.name; })()"
+          }
+        },
+        {
+          "description": "Throws Error('HTTP 404') when response.ok is false and status is 404",
+          "expected": {
+            "type": "string",
+            "value": "HTTP 404",
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { try { await parseResponse({ ok: false, status: 404, json: async () => ({}) }); return \"no-error\"; } catch (e) { return e.message; } })()"
+          }
+        },
+        {
+          "description": "Throws Error('HTTP 500') when response.ok is false and status is 500",
+          "expected": {
+            "type": "string",
+            "value": "HTTP 500",
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { try { await parseResponse({ ok: false, status: 500, json: async () => ({}) }); return \"no-error\"; } catch (e) { return e.message; } })()"
+          }
+        },
+        {
+          "description": "Does not call res.json() when response.ok is false",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "(async () => { let called = false; try { await parseResponse({ ok: false, status: 403, json: async () => { called = true; return {}; } }); } catch (e) {} return !called; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Your code calls fetch('https://haydermuhib.me/api/missing') and the server responds with HTTP 404 Not Found. What happens to the Promise returned by fetch()?",
+          "options": [
+            "It rejects with an HttpError(404)",
+            "It stays pending until a timeout occurs",
+            "It resolves with a Response whose ok property is false and status is 404",
+            "It resolves with null"
+          ],
+          "correctIndex": 2,
+          "explanation": "fetch() only rejects on network failures or aborted requests, not HTTP 4xx or 5xx responses. Always inspect res.ok before treating the response as successful."
+        },
+        {
+          "prompt": "Why is checking if (!res.ok) before calling await res.json() important in production API clients?",
+          "options": [
+            "res.ok becomes undefined once res.json() is called",
+            "Error responses often return plain text or HTML instead of JSON, which would mask the HTTP status behind a JSON parse error",
+            "res.json() throws a TypeError on all 2xx responses unless res.ok is read first",
+            "Checking res.ok automatically retries 500 errors"
+          ],
+          "correctIndex": 1,
+          "explanation": "When a server returns a 502 HTML page or empty 404 body, calling res.json() first throws a SyntaxError instead of surfacing the actual HTTP status code."
+        }
+      ]
+    },
+    "fetch_put_and_delete": {
+      "id": "fetch_put_and_delete",
+      "sectionId": "ajax_post",
+      "chapterIndex": 1,
+      "chapterTitle": "Modern Fetch API & Mutations",
+      "title": "Updating & Deleting Resources (PUT / DELETE)",
+      "body": "<h2>Updating &amp; Deleting Resources (<code>PATCH</code> / <code>PUT</code> / <code>DELETE</code>)</h2>\n<p>Use <code>PUT</code> to replace a resource, <code>PATCH</code> for partial updates (sending JSON with <code>Content-Type: application/json</code>), and <code>DELETE</code> without a request body:</p>\n<pre><code class=\"language-js\">fetch(\"/api/users/1\", { method: \"DELETE\" });\nfetch(\"/api/users/1\", {\n  method: \"PATCH\",\n  headers: { \"Content-Type\": \"application/json\" },\n  body: JSON.stringify({ active: true })\n});</code></pre>",
+      "task": "<p>Write <code>buildDeleteOptions()</code> returning <code>{ method: \"DELETE\" }</code> and <code>buildUpdateOptions(data)</code> returning <code>{ method: \"PATCH\", headers: { \"Content-Type\": \"application/json\" }, body: JSON.stringify(data) }</code>.</p>",
+      "hints": [
+        "Return plain options objects with the appropriate HTTP method."
+      ],
+      "starterCodes": {
+        "js": "function buildDeleteOptions() {\n  \n}\n\nfunction buildUpdateOptions(data) {\n  \n}"
+      },
+      "solutionCodes": {
+        "js": "function buildDeleteOptions() {\n  return { method: \"DELETE\" };\n}\n\nfunction buildUpdateOptions(data) {\n  return {\n    method: \"PATCH\",\n    headers: { \"Content-Type\": \"application/json\" },\n    body: JSON.stringify(data)\n  };\n}"
+      },
+      "tests": [
+        {
+          "description": "DELETE method",
+          "expected": {
+            "type": "string",
+            "value": "DELETE"
+          },
+          "properties": {
+            "code": "buildDeleteOptions().method"
+          }
+        },
+        {
+          "description": "PATCH method",
+          "expected": {
+            "type": "string",
+            "value": "PATCH"
+          },
+          "properties": {
+            "code": "buildUpdateOptions({ active: true }).method"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "application/json",
+            "inverse": false
+          },
+          "properties": {
+            "code": "buildUpdateOptions({ role: \"admin\" }).headers[\"Content-Type\"]"
+          },
+          "description": "Evaluates buildUpdateOptions({ role: \"admin\" }) to application/json"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "{\"role\":\"admin\"}",
+            "inverse": false
+          },
+          "properties": {
+            "code": "buildUpdateOptions({ role: \"admin\" }).body"
+          },
+          "description": "Evaluates buildUpdateOptions({ role: \"admin\" }) to {\"role\":\"admin\"}"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "How does PATCH differ from PUT when updating a resource on a REST API?",
+          "options": [
+            "PUT only creates new records, while PATCH deletes them",
+            "PATCH cannot carry a JSON body",
+            "PUT is only valid for FormData uploads",
+            "PUT replaces the full resource representation, while PATCH applies a partial update to specific fields"
+          ],
+          "correctIndex": 3,
+          "explanation": "PUT sends a complete replacement for the target resource, whereas PATCH sends only the fields being changed."
+        }
+      ]
+    },
+    "proj_crud_api_client": {
+      "id": "proj_crud_api_client",
+      "sectionId": "ajax_post",
+      "chapterIndex": 1,
+      "chapterTitle": "Modern Fetch API & Mutations",
+      "title": "Proj: CRUD API Client",
+      "body": "<h2>CRUD API Client</h2>\n<p>Combine URL normalization, <code>URLSearchParams</code>, and request option builders into a reusable API client factory:</p>\n<pre><code class=\"language-js\">function createApiClient(baseUrl) {\n  const cleanBase = baseUrl.replace(/\\/+$/, \"\");\n  return {\n    listUrl(path, params = {}) {\n      const qs = new URLSearchParams(params).toString();\n      const full = `${cleanBase}/${path.replace(/^\\/+/, \"\")}`;\n      return qs ? `${full}?${qs}` : full;\n    }\n  };\n}</code></pre>",
+      "task": "<p>Write <code>createApiClient(baseUrl)</code> that returns an object with <code>listUrl(path, params)</code>, <code>postOptions(data)</code>, <code>patchOptions(data)</code>, and <code>deleteOptions()</code>.</p>\n<p>Normalize trailing slashes on <code>baseUrl</code> and leading slashes on <code>path</code>, and omit <code>?</code> when <code>params</code> is empty.</p>",
+      "hints": [
+        "Trim any trailing slash on baseUrl and reuse JSON headers for POST and PATCH."
+      ],
+      "starterCodes": {
+        "js": "function createApiClient(baseUrl) {\n  // Write code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function createApiClient(baseUrl) {\n  const cleanBase = baseUrl.replace(/\\/+$/, \"\");\n  return {\n    listUrl(path, params = {}) {\n      const qs = new URLSearchParams(params).toString();\n      const full = `${cleanBase}/${path.replace(/^\\/+/, \"\")}`;\n      return qs ? `${full}?${qs}` : full;\n    },\n    postOptions(data) {\n      return { method: \"POST\", headers: { \"Content-Type\": \"application/json\" }, body: JSON.stringify(data) };\n    },\n    patchOptions(data) {\n      return { method: \"PATCH\", headers: { \"Content-Type\": \"application/json\" }, body: JSON.stringify(data) };\n    },\n    deleteOptions() {\n      return { method: \"DELETE\" };\n    }\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Builds full list URL with query string",
+          "expected": {
+            "type": "string",
+            "value": "https://api.dev/users?role=admin"
+          },
+          "properties": {
+            "code": "createApiClient(\"https://api.dev/\").listUrl(\"/users\", { role: \"admin\" })"
+          }
+        },
+        {
+          "description": "Builds POST request options",
+          "expected": {
+            "type": "string",
+            "value": "POST"
+          },
+          "properties": {
+            "code": "createApiClient(\"https://api.dev\").postOptions({ a: 1 }).method"
+          }
+        },
+        {
+          "description": "Builds PATCH request options",
+          "expected": {
+            "type": "string",
+            "value": "{\"done\":true}"
+          },
+          "properties": {
+            "code": "createApiClient(\"https://api.dev\").patchOptions({ done: true }).body"
+          }
+        },
+        {
+          "description": "Builds DELETE request options",
+          "expected": {
+            "type": "string",
+            "value": "DELETE"
+          },
+          "properties": {
+            "code": "createApiClient(\"https://api.dev\").deleteOptions().method"
+          }
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "https://api.dev/users",
+            "inverse": false
+          },
+          "properties": {
+            "code": "createApiClient(\"https://api.dev/\").listUrl(\"/users\")"
+          },
+          "description": "Evaluates createApiClient(\"https://api.dev/\") to https://api.dev/users"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "application/json",
+            "inverse": false
+          },
+          "properties": {
+            "code": "createApiClient(\"https://api.dev\").patchOptions({ x: 1 }).headers[\"Content-Type\"]"
+          },
+          "description": "Evaluates createApiClient(\"https://api.dev\") to application/json"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "In a reusable API client factory createApiClient(baseUrl), why strip trailing slashes from baseUrl and leading slashes from path before joining them with '/'?",
+          "options": [
+            "To guarantee a single clean slash separator whether callers pass 'https://haydermuhib.me/' or '/users'",
+            "Because URLSearchParams throws an error if a URL contains any slashes",
+            "Because fetch() rejects relative paths",
+            "To convert HTTP URLs into HTTPS automatically"
+          ],
+          "correctIndex": 0,
+          "explanation": "Normalizing slashes prevents malformed double-slash paths like https://haydermuhib.me//users or missing separators like https://haydermuhib.meusers."
+        }
+      ]
+    }
+  }
+}

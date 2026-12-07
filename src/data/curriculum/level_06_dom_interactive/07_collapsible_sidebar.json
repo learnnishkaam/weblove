@@ -1,0 +1,1062 @@
+{
+  "id": "sidebar_project",
+  "title": "Project: Collapsible Animated Sidebar",
+  "description": "Build a responsive sidebar for a web app.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 2",
+      "lessonCount": 4,
+      "lessonIds": [
+        "title_and_body",
+        "open_and_close_buttons",
+        "sidebar_content",
+        "font_and__background_setup"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 3",
+      "lessonCount": 6,
+      "lessonIds": [
+        "sidebar__i",
+        "sidebar__ii",
+        "sidebar__iii",
+        "sidebar_content1",
+        "buttons__i",
+        "buttons__ii"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 4",
+      "lessonCount": 2,
+      "lessonIds": [
+        "close_functionality",
+        "open_functionality"
+      ]
+    }
+  ],
+  "lessons": {
+    "title_and_body": {
+      "id": "title_and_body",
+      "sectionId": "sidebar_project",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Title & Body",
+      "body": "<p>Build a collapsible sidebar using HTML, CSS, and JavaScript.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<p>1. Add a <code>&lt;title&gt;</code> tag with <strong>'Mobile Sidebar'</strong> (or any title you want).</p><p>2. In the body, create a button with the text <strong>'Open'</strong> and <code>id=\"openSidebarBtn\"</code>.</p>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;meta&gt;</code>, <code>&lt;title&gt;</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Mobile Sidebar</title>\n</head>\n<body>\n  <button id=\"openSidebarBtn\">Open</button>\n</body>\n</html>",
+        "css": "",
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "title",
+            "by": "tag",
+            "type": "exist"
+          },
+          "description": "Renders <title>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Open",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "button",
+            "by": "tag",
+            "type": "text"
+          },
+          "description": "Displays \"Open\" inside <button>"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "openSidebarBtn",
+            "by": "id",
+            "type": "exist"
+          },
+          "description": "Renders #openSidebarBtn"
+        }
+      ],
+      "questions": []
+    },
+    "open_and_close_buttons": {
+      "id": "open_and_close_buttons",
+      "sectionId": "sidebar_project",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Open & Close Buttons",
+      "body": "<h1>Open &amp; Close Buttons</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<p>1. Below the 'Open' button, create a <code>div</code> with both <code>id=\"sidebar\"</code> and <code>class=\"sidebar\"</code>.</p><p>2. Inside <code>#sidebar</code>, add a button with <code>id=\"closeSidebarBtn\"</code> and the text <code>Close</code>.</p>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;meta&gt;</code>, <code>&lt;title&gt;</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Mobile Sidebar</title>\n</head>\n<body>\n  <button id=\"openSidebarBtn\">Open</button>\n  <div id=\"sidebar\" class=\"sidebar\">\n    <button id=\"closeSidebarBtn\">Close</button>\n  </div>\n</body>\n</html>",
+        "css": "",
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "sidebar",
+            "by": "id",
+            "type": "exist"
+          },
+          "description": "Renders #sidebar"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "sidebar",
+            "by": "class",
+            "type": "exist"
+          },
+          "description": "Renders .sidebar"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "closeSidebarBtn",
+            "by": "id",
+            "type": "exist"
+          },
+          "description": "Renders #closeSidebarBtn"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Close",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "closeSidebarBtn",
+            "by": "id",
+            "type": "text"
+          },
+          "description": "Displays \"Close\" inside #closeSidebarBtn"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why is #closeSidebarBtn nested inside #sidebar while #openSidebarBtn sits outside #sidebar in the page body?",
+          "options": [
+            "JavaScript cannot attach two click listeners to buttons in the same parent.",
+            "Buttons inside #sidebar automatically close their parent without JavaScript.",
+            "Putting #openSidebarBtn outside #sidebar gives it higher CSS specificity.",
+            "When #sidebar slides off screen, #closeSidebarBtn moves away with the panel while #openSidebarBtn stays visible on the page so the user can reopen it."
+          ],
+          "correctIndex": 3,
+          "explanation": "The open trigger must remain reachable when the drawer is hidden off screen, while the close button belongs inside the open drawer panel."
+        }
+      ]
+    },
+    "sidebar_content": {
+      "id": "sidebar_content",
+      "sectionId": "sidebar_project",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Sidebar Content",
+      "body": "<h1>Sidebar Content</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p>1. Inside the sidebar, below the 'Close' button, add four <code>&lt;p&gt;</code> tags with the text <code>Home</code>, <code>About</code>, <code>Services</code>, and <code>Contact</code>.</p><p>2. In the CSS file, set the <code>margin</code> of <code>body</code> to <code>0</code>.</p>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code> and set properties like <code>margin</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Mobile Sidebar</title>\n</head>\n<body>\n  <button id=\"openSidebarBtn\">Open</button>\n  <div id=\"sidebar\" class=\"sidebar\">\n    <button id=\"closeSidebarBtn\">Close</button>\n    <p>Home</p>\n    <p>About</p>\n    <p>Services</p>\n    <p>Contact</p>\n  </div>\n</body>\n</html>",
+        "css": "body {\n  margin: 0;\n}",
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": null,
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "p",
+            "by": "tag",
+            "type": "text"
+          },
+          "description": "Keeps <p> text clear"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "body",
+            "by": "selector",
+            "type": "css_prop",
+            "attr": "margin"
+          },
+          "description": "Sets style to 0px on body"
+        }
+      ],
+      "questions": []
+    },
+    "font_and__background_setup": {
+      "id": "font_and__background_setup",
+      "sectionId": "sidebar_project",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Font and Background Setup",
+      "body": "<h1>Font and Background Setup</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p>1. Set the font family of <code>body</code> to <code>'Arial'</code>.</p><p>2. Set a non-white background color on <code>body</code>.</p>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code> and set properties like <code>margin</code>, <code>font-family</code>, <code>background-color</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Mobile Sidebar</title>\n</head>\n<body>\n  <button id=\"openSidebarBtn\">Open</button>\n  <div id=\"sidebar\" class=\"sidebar\">\n    <button id=\"closeSidebarBtn\">Close</button>\n    <p>Home</p>\n    <p>About</p>\n    <p>Services</p>\n    <p>Contact</p>\n  </div>\n</body>\n</html>",
+        "css": "body {\n  margin: 0;\n  font-family: Arial;\n  background-color: #f0f2f5;\n}",
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Arial",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "body",
+            "by": "selector",
+            "type": "css_prop",
+            "attr": "font-family"
+          },
+          "description": "Sets style to Arial on body"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 255)",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "body",
+            "by": "selector",
+            "type": "css_prop",
+            "attr": "background-color"
+          },
+          "description": "Does not set style to rgb(255, 255, 255) on body"
+        }
+      ],
+      "questions": []
+    },
+    "sidebar__i": {
+      "id": "sidebar__i",
+      "sectionId": "sidebar_project",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Sidebar I",
+      "body": "<h1>Sidebar I</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p>Target <code>.sidebar</code>:</p><p>1. Set <code>width</code> to <code>250px</code> and <code>height</code> to <code>100%</code>.</p><p>2. Set a background color of your choice.</p><p>3. Set <code>position</code> to <code>fixed</code>.</p><p>4. Set <code>box-sizing</code> to <code>border-box</code>.</p>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.sidebar</code> and set properties like <code>margin</code>, <code>font-family</code>, <code>background-color</code>, <code>width</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Mobile Sidebar</title>\n</head>\n<body>\n  <button id=\"openSidebarBtn\">Open</button>\n  <div id=\"sidebar\" class=\"sidebar\">\n    <button id=\"closeSidebarBtn\">Close</button>\n    <p>Home</p>\n    <p>About</p>\n    <p>Services</p>\n    <p>Contact</p>\n  </div>\n</body>\n</html>",
+        "css": "body {\n  margin: 0;\n  font-family: Arial;\n  background-color: #f0f2f5;\n}\n.sidebar {\n  width: 250px;\n  height: 100%;\n  background-color: rgba(255, 255, 255, 0.85);\n  position: fixed;\n  box-sizing: border-box;\n}",
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "250px",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "sidebar",
+            "by": "class",
+            "type": "css_prop",
+            "attr": "width"
+          },
+          "description": "Sets style to 250px on .sidebar"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "sidebar",
+            "by": "class",
+            "type": "css_prop",
+            "attr": "background-color"
+          },
+          "description": "Does not set style to rgba(0, 0, 0, 0) on .sidebar"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "720px",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "sidebar",
+            "by": "class",
+            "type": "css_prop",
+            "attr": "height"
+          },
+          "description": "Sets style to 720px on .sidebar"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "fixed",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "sidebar",
+            "by": "class",
+            "type": "css_prop",
+            "attr": "position"
+          },
+          "description": "Sets style to fixed on .sidebar"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "border-box",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "sidebar",
+            "by": "class",
+            "type": "css_prop",
+            "attr": "box-sizing"
+          },
+          "description": "Sets style to border-box on .sidebar"
+        }
+      ],
+      "questions": []
+    },
+    "sidebar__ii": {
+      "id": "sidebar__ii",
+      "sectionId": "sidebar_project",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Sidebar II",
+      "body": "<h1>Sidebar II</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p>Target <code>.sidebar</code>:</p><p>1. Set <code>top</code> and <code>right</code> to <code>0</code>.</p><p>2. Set the background blur to <code>10px</code>.</p>",
+      "hints": [
+        "<p>Use <code>backdrop-filter: blur(10px);</code>.</p>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Mobile Sidebar</title>\n</head>\n<body>\n  <button id=\"openSidebarBtn\">Open</button>\n  <div id=\"sidebar\" class=\"sidebar\">\n    <button id=\"closeSidebarBtn\">Close</button>\n    <p>Home</p>\n    <p>About</p>\n    <p>Services</p>\n    <p>Contact</p>\n  </div>\n</body>\n</html>",
+        "css": "body {\n  margin: 0;\n  font-family: Arial;\n  background-color: #f0f2f5;\n}\n.sidebar {\n  width: 250px;\n  height: 100%;\n  background-color: rgba(255, 255, 255, 0.85);\n  position: fixed;\n  box-sizing: border-box;\n  top: 0;\n  right: 0;\n  backdrop-filter: blur(10px);\n}",
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "sidebar",
+            "by": "class",
+            "type": "css_prop",
+            "attr": "top"
+          },
+          "description": "Sets style to 0px on .sidebar"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "sidebar",
+            "by": "class",
+            "type": "css_prop",
+            "attr": "right"
+          },
+          "description": "Sets style to 0px on .sidebar"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "blur(10px)",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "sidebar",
+            "by": "class",
+            "type": "css_prop",
+            "attr": "backdrop-filter"
+          },
+          "description": "Sets style to blur(10px) on .sidebar"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Which CSS property creates a 10px frosted-glass blur of the content behind a translucent .sidebar panel?",
+          "options": [
+            "backdrop-filter: blur(10px);",
+            "filter: blur(10px);",
+            "box-shadow: 0 0 10px blur;",
+            "background-blur: 10px;"
+          ],
+          "correctIndex": 0,
+          "explanation": "backdrop-filter: blur(10px) blurs what sits behind the translucent sidebar while keeping the sidebar's own text crisp. Regular filter: blur(10px) would blur the sidebar's links too."
+        }
+      ]
+    },
+    "sidebar__iii": {
+      "id": "sidebar__iii",
+      "sectionId": "sidebar_project",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Sidebar III",
+      "body": "<h1>Sidebar III</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p>Target <code>.sidebar</code>:</p><p>1. Set <code>overflow-x</code> to <code>hidden</code>.</p><p>2. Set <code>transition</code> duration to <code>0.5s</code>.</p><p>3. Add padding of your choice.</p>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.sidebar</code> and set properties like <code>margin</code>, <code>font-family</code>, <code>background-color</code>, <code>width</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Mobile Sidebar</title>\n</head>\n<body>\n  <button id=\"openSidebarBtn\">Open</button>\n  <div id=\"sidebar\" class=\"sidebar\">\n    <button id=\"closeSidebarBtn\">Close</button>\n    <p>Home</p>\n    <p>About</p>\n    <p>Services</p>\n    <p>Contact</p>\n  </div>\n</body>\n</html>",
+        "css": "body {\n  margin: 0;\n  font-family: Arial;\n  background-color: #f0f2f5;\n}\n.sidebar {\n  width: 250px;\n  height: 100%;\n  background-color: rgba(255, 255, 255, 0.85);\n  position: fixed;\n  box-sizing: border-box;\n  top: 0;\n  right: 0;\n  backdrop-filter: blur(10px);\n  overflow-x: hidden;\n  transition-duration: 0.5s;\n  padding: 15px;\n}",
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "hidden",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "sidebar",
+            "by": "class",
+            "type": "css_prop",
+            "attr": "overflow-x"
+          },
+          "description": "Sets style to hidden on .sidebar"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0.5s",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "sidebar",
+            "by": "class",
+            "type": "css_prop",
+            "attr": "transition-duration"
+          },
+          "description": "Sets style to 0.5s on .sidebar"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "sidebar",
+            "by": "class",
+            "type": "css_prop",
+            "attr": "padding"
+          },
+          "description": "Does not set style to 0px on .sidebar"
+        }
+      ],
+      "questions": []
+    },
+    "sidebar_content1": {
+      "id": "sidebar_content1",
+      "sectionId": "sidebar_project",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Sidebar Content",
+      "body": "<h1>Sidebar Content</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p>Target <code>p</code> inside <code>.sidebar</code>:</p><p>1. Set a non-white text color.</p><p>2. Add padding of your choice.</p><p>3. Set <code>cursor</code> to <code>pointer</code>.</p><p>4. On hover, change <code>opacity</code> to a value other than <code>1</code>.</p>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.sidebar</code>, <code>.sidebar p</code> and set properties like <code>margin</code>, <code>font-family</code>, <code>background-color</code>, <code>width</code>.",
+        "Attach the required event listeners to the interactive elements and confirm the DOM state updates immediately after each user action."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Mobile Sidebar</title>\n</head>\n<body>\n  <button id=\"openSidebarBtn\">Open</button>\n  <div id=\"sidebar\" class=\"sidebar\">\n    <button id=\"closeSidebarBtn\">Close</button>\n    <p>Home</p>\n    <p>About</p>\n    <p>Services</p>\n    <p>Contact</p>\n  </div>\n</body>\n</html>",
+        "css": "body {\n  margin: 0;\n  font-family: Arial;\n  background-color: #f0f2f5;\n}\n.sidebar {\n  width: 250px;\n  height: 100%;\n  background-color: rgba(255, 255, 255, 0.85);\n  position: fixed;\n  box-sizing: border-box;\n  top: 0;\n  right: 0;\n  backdrop-filter: blur(10px);\n  overflow-x: hidden;\n  transition-duration: 0.5s;\n  padding: 15px;\n}\n.sidebar p {\n  color: #333333;\n  padding: 12px;\n  cursor: pointer;\n}\n.sidebar p:hover {\n  opacity: 0.7;\n}",
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 255)",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": ".sidebar p",
+            "by": "selector",
+            "type": "css_prop",
+            "attr": "color"
+          },
+          "description": "Does not set style to rgb(255, 255, 255) on .sidebar p"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": ".sidebar p",
+            "by": "selector",
+            "type": "css_prop",
+            "attr": "padding"
+          },
+          "description": "Does not set style to 0px on .sidebar p"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "pointer",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": ".sidebar p",
+            "by": "selector",
+            "type": "css_prop",
+            "attr": "cursor"
+          },
+          "description": "Sets style to pointer on .sidebar p"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": ".sidebar p",
+            "by": "selector",
+            "action": "hover",
+            "type": "css_prop",
+            "attr": "opacity"
+          },
+          "description": "Does not set style to 1 on .sidebar p"
+        }
+      ],
+      "questions": []
+    },
+    "buttons__i": {
+      "id": "buttons__i",
+      "sectionId": "sidebar_project",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Buttons I",
+      "body": "<h1>Buttons I</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p>Target both <code>#openSidebarBtn</code> and <code>#closeSidebarBtn</code>:</p><p>1. Set a background color of your choice.</p><p>2. Remove the default border.</p><p>3. Set a <code>border-radius</code> of your choice.</p><p>4. Set <code>padding</code> of your choice.</p><p>5. Set a <code>font-size</code> of your choice.</p>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.sidebar</code>, <code>.sidebar p</code> and set properties like <code>margin</code>, <code>font-family</code>, <code>background-color</code>, <code>width</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Mobile Sidebar</title>\n</head>\n<body>\n  <button id=\"openSidebarBtn\">Open</button>\n  <div id=\"sidebar\" class=\"sidebar\">\n    <button id=\"closeSidebarBtn\">Close</button>\n    <p>Home</p>\n    <p>About</p>\n    <p>Services</p>\n    <p>Contact</p>\n  </div>\n</body>\n</html>",
+        "css": "body {\n  margin: 0;\n  font-family: Arial;\n  background-color: #f0f2f5;\n}\n.sidebar {\n  width: 250px;\n  height: 100%;\n  background-color: rgba(255, 255, 255, 0.85);\n  position: fixed;\n  box-sizing: border-box;\n  top: 0;\n  right: 0;\n  backdrop-filter: blur(10px);\n  overflow-x: hidden;\n  transition-duration: 0.5s;\n  padding: 15px;\n}\n.sidebar p {\n  color: #333333;\n  padding: 12px;\n  cursor: pointer;\n}\n.sidebar p:hover {\n  opacity: 0.7;\n}\n#openSidebarBtn, #closeSidebarBtn {\n  background-color: #3498db;\n  border-style: none;\n  border-radius: 6px;\n  padding: 12px 18px;\n  font-size: 16px;\n}",
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 0, 0)",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "openSidebarBtn",
+            "by": "id",
+            "type": "css_prop",
+            "attr": "background-color"
+          },
+          "description": "Does not set style to rgb(0, 0, 0) on #openSidebarBtn"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 0, 0)",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "closeSidebarBtn",
+            "by": "id",
+            "type": "css_prop",
+            "attr": "background-color"
+          },
+          "description": "Does not set style to rgb(0, 0, 0) on #closeSidebarBtn"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "openSidebarBtn",
+            "by": "id",
+            "type": "css_prop",
+            "attr": "border-style"
+          },
+          "description": "Sets style to none on #openSidebarBtn"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "closeSidebarBtn",
+            "by": "id",
+            "type": "css_prop",
+            "attr": "border-style"
+          },
+          "description": "Sets style to none on #closeSidebarBtn"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "openSidebarBtn",
+            "by": "id",
+            "type": "css_prop",
+            "attr": "border-radius"
+          },
+          "description": "Does not set style to 0px on #openSidebarBtn"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "closeSidebarBtn",
+            "by": "id",
+            "type": "css_prop",
+            "attr": "border-radius"
+          },
+          "description": "Does not set style to 0px on #closeSidebarBtn"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "closeSidebarBtn",
+            "by": "id",
+            "type": "css_prop",
+            "attr": "padding"
+          },
+          "description": "Does not set style to 0px on #closeSidebarBtn"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "openSidebarBtn",
+            "by": "id",
+            "type": "css_prop",
+            "attr": "padding"
+          },
+          "description": "Does not set style to 0px on #openSidebarBtn"
+        }
+      ],
+      "questions": []
+    },
+    "buttons__ii": {
+      "id": "buttons__ii",
+      "sectionId": "sidebar_project",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Buttons II",
+      "body": "<h1>Buttons II</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p>Target <code>#closeSidebarBtn</code> and <code>#openSidebarBtn</code>:</p><p>1. Set a text color of your choice.</p><p>2. Set <code>cursor</code> to <code>pointer</code>.</p><p>3. Change <code>opacity</code> on hover (anything except <code>1</code>).</p><p>Target <strong>only</strong> <code>#openSidebarBtn</code>:</p><p>1. Set a margin of your choice.</p>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.sidebar</code>, <code>.sidebar p</code> and set properties like <code>margin</code>, <code>font-family</code>, <code>background-color</code>, <code>width</code>.",
+        "Attach the required event listeners to the interactive elements and confirm the DOM state updates immediately after each user action."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Mobile Sidebar</title>\n</head>\n<body>\n  <button id=\"openSidebarBtn\">Open</button>\n  <div id=\"sidebar\" class=\"sidebar\">\n    <button id=\"closeSidebarBtn\">Close</button>\n    <p>Home</p>\n    <p>About</p>\n    <p>Services</p>\n    <p>Contact</p>\n  </div>\n</body>\n</html>",
+        "css": "body {\n  margin: 0;\n  font-family: Arial;\n  background-color: #f0f2f5;\n}\n.sidebar {\n  width: 250px;\n  height: 100%;\n  background-color: rgba(255, 255, 255, 0.85);\n  position: fixed;\n  box-sizing: border-box;\n  top: 0;\n  right: 0;\n  backdrop-filter: blur(10px);\n  overflow-x: hidden;\n  transition-duration: 0.5s;\n  padding: 15px;\n}\n.sidebar p {\n  color: #333333;\n  padding: 12px;\n  cursor: pointer;\n}\n.sidebar p:hover {\n  opacity: 0.7;\n}\n#openSidebarBtn, #closeSidebarBtn {\n  background-color: #3498db;\n  border-style: none;\n  border-radius: 6px;\n  padding: 12px 18px;\n  font-size: 16px;\n  color: #ffffff;\n  cursor: pointer;\n}\n#openSidebarBtn:hover, #closeSidebarBtn:hover {\n  opacity: 0.85;\n}\n#openSidebarBtn {\n  margin: 20px;\n}",
+        "js": ""
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "pointer",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "closeSidebarBtn",
+            "by": "id",
+            "type": "css_prop",
+            "attr": "cursor"
+          },
+          "description": "Sets style to pointer on #closeSidebarBtn"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "pointer",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "openSidebarBtn",
+            "by": "id",
+            "type": "css_prop",
+            "attr": "cursor"
+          },
+          "description": "Sets style to pointer on #openSidebarBtn"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "closeSidebarBtn",
+            "by": "id",
+            "action": "hover",
+            "type": "css_prop",
+            "attr": "opacity"
+          },
+          "description": "Does not set style to 1 on #closeSidebarBtn"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1",
+            "inverse": true
+          },
+          "properties": {
+            "byValue": "openSidebarBtn",
+            "by": "id",
+            "action": "hover",
+            "type": "css_prop",
+            "attr": "opacity"
+          },
+          "description": "Does not set style to 1 on #openSidebarBtn"
+        }
+      ],
+      "questions": []
+    },
+    "close_functionality": {
+      "id": "close_functionality",
+      "sectionId": "sidebar_project",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Close Functionality",
+      "body": "<h2>Closing the Sidebar with JavaScript</h2>\n<p>Select the sidebar and close button with <code>document.getElementById()</code>, then attach a <code>click</code> listener that updates <code>sidebar.style.right = \"-250px\"</code>:</p>\n<pre><code class=\"language-js\">const closeBtn = document.getElementById(\"closeSidebarBtn\");\ncloseBtn.addEventListener(\"click\", () => {\n  sidebar.style.right = \"-250px\";\n});</code></pre>",
+      "task": "<p>In the JS file, target <code>#closeSidebarBtn</code>. When clicked, set the <code>right</code> style of <code>#sidebar</code> to <code>-250px</code>.</p>",
+      "hints": [
+        "<p>Select the button with <code>document.getElementById('closeSidebarBtn')</code> and attach a <code>click</code> listener with <code>addEventListener</code>.</p>",
+        "<p>Full code:</p><pre><code class=\"language-js\">const close = document.getElementById('closeSidebarBtn');\n\nclose.addEventListener('click', function() {\n  document.getElementById('sidebar').style.right = '-250px';\n});</code></pre>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Mobile Sidebar</title>\n</head>\n<body>\n  <button id=\"openSidebarBtn\">Open</button>\n  <div id=\"sidebar\" class=\"sidebar\">\n    <button id=\"closeSidebarBtn\">Close</button>\n    <p>Home</p>\n    <p>About</p>\n    <p>Services</p>\n    <p>Contact</p>\n  </div>\n</body>\n</html>",
+        "css": "body {\n  margin: 0;\n  font-family: Arial;\n  background-color: #f0f2f5;\n}\n.sidebar {\n  width: 250px;\n  height: 100%;\n  background-color: rgba(255, 255, 255, 0.85);\n  position: fixed;\n  box-sizing: border-box;\n  top: 0;\n  right: 0;\n  backdrop-filter: blur(10px);\n  overflow-x: hidden;\n  transition-duration: 0.01s;\n  padding: 15px;\n}\n.sidebar p {\n  color: #333333;\n  padding: 12px;\n  cursor: pointer;\n}\n.sidebar p:hover {\n  opacity: 0.7;\n}\n#openSidebarBtn, #closeSidebarBtn {\n  background-color: #3498db;\n  border-style: none;\n  border-radius: 6px;\n  padding: 12px 18px;\n  font-size: 16px;\n  color: #ffffff;\n  cursor: pointer;\n}\n#openSidebarBtn:hover, #closeSidebarBtn:hover {\n  opacity: 0.85;\n}\n#openSidebarBtn {\n  margin: 20px;\n}",
+        "js": "const closeBtn = document.getElementById(\"closeSidebarBtn\");\nconst sidebar = document.getElementById(\"sidebar\");\n\ncloseBtn.addEventListener(\"click\", () => {\n  sidebar.style.right = \"-250px\";\n});"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "sidebar",
+            "by": "id",
+            "type": "css_prop",
+            "attr": "right"
+          },
+          "description": "Sets style to 0px on #sidebar"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "closeSidebarBtn",
+            "by": "id",
+            "action": "click",
+            "type": "action"
+          },
+          "description": "Clicks #closeSidebarBtn to trigger interaction"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "closeSidebarBtn",
+            "type": "action",
+            "by": "id",
+            "action": "delay",
+            "actionValue": null
+          },
+          "description": "Waits 500ms to inspect updated state"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-250px",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "sidebar",
+            "by": "id",
+            "type": "css_prop",
+            "attr": "right"
+          },
+          "description": "Sets style to -250px on #sidebar"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "When #closeSidebarBtn is clicked, the handler runs sidebar.style.right = \"-250px\";. Why does a negative right value equal to the sidebar width hide the panel?",
+          "options": [
+            "Negative pixel values automatically set display: none.",
+            "For a right-anchored fixed panel that is 250px wide, right: -250px shifts its entire width past the right edge of the viewport.",
+            "Negative right values move the panel to the left edge of the screen.",
+            "right: -250px shrinks the sidebar's width to 0px."
+          ],
+          "correctIndex": 1,
+          "explanation": "Because the fixed drawer is 250px wide and anchored to the right edge, setting right: -250px slides its full 250px body cleanly off the right edge of the viewport."
+        }
+      ]
+    },
+    "open_functionality": {
+      "id": "open_functionality",
+      "sectionId": "sidebar_project",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Open Functionality",
+      "body": "<h1>Open Functionality</h1>\n<p>In this step of <strong>Chapter 4</strong>, you apply HTML structure and CSS styling and JavaScript behavior to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p>In the same way, target <code>#openSidebarBtn</code> to set the <code>right</code> style of <code>#sidebar</code> to <code>0px</code> on click.</p>",
+      "hints": [
+        "Work in the HTML and CSS and JS tab and define or update <code>openBtn</code>, <code>closeBtn</code>, <code>sidebar</code>.",
+        "Attach the required event listeners to the interactive elements and confirm the DOM state updates immediately after each user action."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Mobile Sidebar</title>\n</head>\n<body>\n  <button id=\"openSidebarBtn\">Open</button>\n  <div id=\"sidebar\" class=\"sidebar\">\n    <button id=\"closeSidebarBtn\">Close</button>\n    <p>Home</p>\n    <p>About</p>\n    <p>Services</p>\n    <p>Contact</p>\n  </div>\n</body>\n</html>",
+        "css": "body {\n  margin: 0;\n  font-family: Arial;\n  background-color: #f0f2f5;\n}\n.sidebar {\n  width: 250px;\n  height: 100%;\n  background-color: rgba(255, 255, 255, 0.85);\n  position: fixed;\n  box-sizing: border-box;\n  top: 0;\n  right: 0;\n  backdrop-filter: blur(10px);\n  overflow-x: hidden;\n  transition-duration: 0.01s;\n  padding: 15px;\n}\n.sidebar p {\n  color: #333333;\n  padding: 12px;\n  cursor: pointer;\n}\n.sidebar p:hover {\n  opacity: 0.7;\n}\n#openSidebarBtn, #closeSidebarBtn {\n  background-color: #3498db;\n  border-style: none;\n  border-radius: 6px;\n  padding: 12px 18px;\n  font-size: 16px;\n  color: #ffffff;\n  cursor: pointer;\n}\n#openSidebarBtn:hover, #closeSidebarBtn:hover {\n  opacity: 0.85;\n}\n#openSidebarBtn {\n  margin: 20px;\n}",
+        "js": "const openBtn = document.getElementById(\"openSidebarBtn\");\nconst closeBtn = document.getElementById(\"closeSidebarBtn\");\nconst sidebar = document.getElementById(\"sidebar\");\n\ncloseBtn.addEventListener(\"click\", () => {\n  sidebar.style.right = \"-250px\";\n});\n\nopenBtn.addEventListener(\"click\", () => {\n  sidebar.style.right = \"0px\";\n});"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "sidebar",
+            "by": "id",
+            "type": "css_prop",
+            "attr": "right"
+          },
+          "description": "Sets style to 0px on #sidebar"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "closeSidebarBtn",
+            "by": "id",
+            "action": "click",
+            "type": "action"
+          },
+          "description": "Clicks #closeSidebarBtn to trigger interaction"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "closeSidebarBtn",
+            "type": "action",
+            "by": "id",
+            "action": "delay",
+            "actionValue": null
+          },
+          "description": "Waits 500ms to inspect updated state"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "-250px",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "sidebar",
+            "by": "id",
+            "type": "css_prop",
+            "attr": "right"
+          },
+          "description": "Sets style to -250px on #sidebar"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "openSidebarBtn",
+            "by": "id",
+            "action": "click",
+            "type": "action"
+          },
+          "description": "Clicks #openSidebarBtn to trigger interaction"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "openSidebarBtn",
+            "type": "action",
+            "by": "id",
+            "action": "delay",
+            "actionValue": null
+          },
+          "description": "Waits 500ms to inspect updated state"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "byValue": "sidebar",
+            "by": "id",
+            "action": "click",
+            "type": "css_prop",
+            "attr": "right"
+          },
+          "description": "Sets style to 0px on #sidebar"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why does setting sidebar.style.right = \"0px\" on #openSidebarBtn click animate smoothly instead of snapping instantly?",
+          "options": [
+            "Inline style updates in JavaScript always animate over 0.5 seconds by default.",
+            "addEventListener automatically interpolates numeric style strings.",
+            "The CSS transition rule on .sidebar interpolates changes to the right property between -250px and 0px.",
+            "Setting \"0px\" with units instead of 0 activates browser easing."
+          ],
+          "correctIndex": 2,
+          "explanation": "JavaScript simply changes the target right value; the CSS transition property on .sidebar tells the browser to smoothly animate from -250px to 0px."
+        }
+      ]
+    }
+  }
+}

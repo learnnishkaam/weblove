@@ -1,0 +1,1990 @@
+{
+  "id": "js_30_days_logic",
+  "title": "30 Days of Logic Building in JavaScript",
+  "description": "Practice JavaScript with easy-to-medium logic problems.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Part 1: Easy Logic Challenges",
+      "lessonCount": 10,
+      "lessonIds": [
+        "22_fizz_buzz",
+        "12_maximum_element",
+        "7_count_vowels",
+        "1_reverse_a_string",
+        "27_reverse_an_integer",
+        "2_palindrome_check",
+        "26_count_words",
+        "9_case_a_sentence",
+        "6_remove_duplicates_",
+        "4_factorial"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Part 2: Medium Algorithm Challenges",
+      "lessonCount": 15,
+      "lessonIds": [
+        "19_fibonacci_iteratively",
+        "5_fibonacci_sequence",
+        "16_calculate_power",
+        "21_calculate_gcd",
+        "13_prime_number",
+        "8_missing_number",
+        "10_check_anagrams",
+        "11_reverse_words_in_string",
+        "3_longest_word",
+        "25_occurrences_of_each_char",
+        "24_validate_email",
+        "17_rotate_array",
+        "18_intersection_of_arrays",
+        "14_merge_sorted_array",
+        "23__two_sum"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Part 3: Hard Interview Challenges",
+      "lessonCount": 5,
+      "lessonIds": [
+        "28_subarray_sum_equals_k_",
+        "15_palindromic_substrings",
+        "30_count_and_say",
+        "20_median_of_two_sorted_array",
+        "29_largest_rectangle_in_histo"
+      ]
+    }
+  ],
+  "lessons": {
+    "1_reverse_a_string": {
+      "id": "1_reverse_a_string",
+      "sectionId": "js_30_days_logic",
+      "chapterIndex": 1,
+      "chapterTitle": "Part 1: Easy Logic Challenges",
+      "title": "1. Reverse a String",
+      "body": "<p style=\"margin-left:0px;\"></p><p style=\"margin-left:0px;\">These 30 daily challenges build your JavaScript and problem-solving skills, whether you are starting out or brushing up on the basics.</p><p style=\"margin-left:0px;\"></p>\n<pre><code class=\"language-js\">function processValue(input) {\n  const result = input;\n  return result;\n}</code></pre>",
+      "task": "<p>Write a function that takes a string and returns it reversed.</p><ul><li><strong>Input:</strong> <code><strong>\"Hello\"</strong></code></li><li><strong>Output:</strong> <code><strong>\"olleH\"</strong></code></li></ul>",
+      "hints": [
+        "<p>You can use:</p><ul><li><code><strong>split()</strong></code>: splits a string into an array based on a delimiter.</li><li><code><strong>reverse()</strong></code>: reverses the order of elements in an array.</li><li><code><strong>join()</strong></code>: combines array elements into a string using a separator.</li></ul><p>Code examples:</p><p>1. split:</p><pre><code class=\"language-js\">const sentence = \"This is a sample sentence\";\nconst words = sentence.split(\" \");\nconsole.log(words); // Output: [\"This\", \"is\", \"a\", \"sample\", \"sentence\"]</code></pre><p>2. reverse:</p><pre><code class=\"language-js\">const numbers = [1, 2, 3, 4, 5];\nnumbers.reverse();\nconsole.log(numbers); // Output: [5, 4, 3, 2, 1]</code></pre><p>3. join:</p><pre><code class=\"language-js\">const fruits = [\"apple\", \"orange\", \"banana\"];\nconst fruitString = fruits.join(\", \");\nconsole.log(fruitString); // Output: \"apple, orange, banana\"</code></pre>"
+      ],
+      "starterCodes": {
+        "js": "function reverseString(str) {\n    // write your code below\n   \n}"
+      },
+      "solutionCodes": {
+        "js": "function reverseString(str) {\n    return str.split('').reverse().join('');\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "olleH",
+            "inverse": false
+          },
+          "properties": {
+            "code": "reverseString(\"Hello\")"
+          },
+          "description": "Evaluates reverseString(\"Hello\") to olleH"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "level",
+            "inverse": false
+          },
+          "properties": {
+            "code": "reverseString(\"level\")"
+          },
+          "description": "Evaluates reverseString(\"level\") to level"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Be the change",
+            "inverse": false
+          },
+          "properties": {
+            "code": "reverseString(\"egnahc eht eB\")"
+          },
+          "description": "Evaluates reverseString(\"egnahc eht eB\") to Be the change"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "I am batman",
+            "inverse": false
+          },
+          "properties": {
+            "code": "reverseString(\"namtab ma I\")"
+          },
+          "description": "Evaluates reverseString(\"namtab ma I\") to I am batman"
+        }
+      ],
+      "questions": []
+    },
+    "2_palindrome_check": {
+      "id": "2_palindrome_check",
+      "sectionId": "js_30_days_logic",
+      "chapterIndex": 1,
+      "chapterTitle": "Part 1: Easy Logic Challenges",
+      "title": "2. Palindrome Check",
+      "body": "<h1>2. Palindrome Check</h1>\n<p>In this step of <strong>Part 1: Easy Logic Challenges</strong>, you apply JavaScript behavior to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-js\">function processValue(input) {\n  const result = input;\n  return result;\n}</code></pre>",
+      "task": "<p>Write a function that checks if a given string is a palindrome.</p><ul><li><strong>Input:</strong> <code><strong>\"level\"</strong></code></li><li><strong>Output:</strong> <code><strong>true</strong></code></li></ul>\n<p>Compare characters exactly as given (case-sensitive, without stripping spaces).</p>",
+      "hints": [
+        "<p>1. Reverse the string.</p><p>2. Compare the reversed string with the original.</p>"
+      ],
+      "starterCodes": {
+        "js": "function isPalindrome(str) {\n    // write your code below\n    \n}"
+      },
+      "solutionCodes": {
+        "js": "function isPalindrome(str) {\n    const reversed = str.split('').reverse().join('');\n    return str === reversed;\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "isPalindrome(\"racecar\")"
+          },
+          "description": "Evaluates isPalindrome(\"racecar\") to true"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "isPalindrome(\"level\")"
+          },
+          "description": "Evaluates isPalindrome(\"level\") to true"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "isPalindrome(\"noon\")"
+          },
+          "description": "Evaluates isPalindrome(\"noon\") to true"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "isPalindrome(\"madam\")"
+          },
+          "description": "Evaluates isPalindrome(\"madam\") to true"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "code": "isPalindrome(\"hello\")"
+          },
+          "description": "Evaluates isPalindrome(\"hello\") to false"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "code": "isPalindrome(\"world\")"
+          },
+          "description": "Evaluates isPalindrome(\"world\") to false"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Using the exact case-sensitive check str === str.split(\"\").reverse().join(\"\"), what does isPalindrome(\"Level\") return?",
+          "options": [
+            "true, because reverse() ignores letter casing",
+            "undefined, because strings cannot be split with an empty string",
+            "\"leveL\", because === returns the reversed string",
+            "false, because \"Level\" does not strictly equal \"leveL\""
+          ],
+          "correctIndex": 3,
+          "explanation": "String comparison with === is case-sensitive. Reversing \"Level\" produces \"leveL\", and \"L\" !== \"l\", so the check returns false unless both sides are normalized first."
+        }
+      ]
+    },
+    "3_longest_word": {
+      "id": "3_longest_word",
+      "sectionId": "js_30_days_logic",
+      "chapterIndex": 2,
+      "chapterTitle": "Part 2: Medium Algorithm Challenges",
+      "title": "3. Longest Word",
+      "body": "<h1>3. Longest Word</h1>\n<p>In this step of <strong>Part 2: Medium Algorithm Challenges</strong>, you apply JavaScript behavior to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-js\">const values = [2, 4, 6, 8];\nconst doubled = values.filter((n) =&gt; n &gt; 2).map((n) =&gt; n * 2);</code></pre>",
+      "task": "<p>Write a function that takes a sentence (string) and finds the longest word.</p><ul><li><strong>Input:</strong> <code><strong>\"The quick brown fox jumps over the lazy dog\"</strong></code></li><li><strong>Output:</strong> <code><strong>\"quick\"</strong></code></li></ul>\n<p>Split on spaces (<code>\" \"</code>) and return the first longest word if there is a tie.</p>",
+      "hints": [
+        "<p>You can use:</p><p>1. split:</p><pre><code class=\"language-js\">const sentence = \"This is a sample sentence\";\nconst words = sentence.split(\" \");\nconsole.log(words); // Output: [\"This\", \"is\", \"a\", \"sample\", \"sentence\"]</code></pre><p>2. Track the longest word in a loop or with <code>reduce()</code>."
+      ],
+      "starterCodes": {
+        "js": "function longestWord(sentence) {\n    // write your code below\n    \n}"
+      },
+      "solutionCodes": {
+        "js": "function longestWord(sentence) {\n    const words = sentence.split(' ');\n    const longest = words.reduce((a, b) => (b.length > a.length ? b : a), '');\n    return longest;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "quick",
+            "inverse": false
+          },
+          "properties": {
+            "code": "longestWord(\"The quick brown fox\")"
+          },
+          "description": "Evaluates longestWord(\"The quick brown fox\") to quick"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "sentence",
+            "inverse": false
+          },
+          "properties": {
+            "code": "longestWord(\"This is a sentence\")"
+          },
+          "description": "Evaluates longestWord(\"This is a sentence\") to sentence"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "right!",
+            "inverse": false
+          },
+          "properties": {
+            "code": "longestWord(\"You are right!\")"
+          },
+          "description": "Evaluates longestWord(\"You are right!\") to right!"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "passed!",
+            "inverse": false
+          },
+          "properties": {
+            "code": "longestWord(\"Test passed!\")"
+          },
+          "description": "Evaluates longestWord(\"Test passed!\") to passed!"
+        }
+      ],
+      "questions": []
+    },
+    "4_factorial": {
+      "id": "4_factorial",
+      "sectionId": "js_30_days_logic",
+      "chapterIndex": 1,
+      "chapterTitle": "Part 1: Easy Logic Challenges",
+      "title": "4. Factorial",
+      "body": "<h1>4. Factorial</h1>\n<p>In this step of <strong>Part 1: Easy Logic Challenges</strong>, you apply JavaScript behavior to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-js\">function processValue(input) {\n  const result = input;\n  return result;\n}</code></pre>",
+      "task": "<p>Write a function to calculate the factorial of a given number.</p><ul><li><strong>Input:</strong> <code><strong>5</strong></code></li><li><strong>Output:</strong> <code><strong>120</strong></code></li></ul>\n<p>Assume <code>n &gt;= 0</code>, with <code>0! = 1</code>.</p>",
+      "hints": [
+        "<p>You can use recursion:</p><pre><code class=\"language-js\">function sumArray(arr, index = 0) {\n // Base case: when the index reaches the end of the array\n if (index === arr.length) {\n   return 0;\n }\n // Recursive case: add the current element and call the function with the next index\n return arr[index] + sumArray(arr, index + 1);\n}\nconst numbers = [1, 2, 3, 4, 5];\nconst result = sumArray(numbers);\nconsole.log(result); // Output: 15</code></pre>"
+      ],
+      "starterCodes": {
+        "js": "function factorial(n) {\n    // write your code below   \n    \n}"
+      },
+      "solutionCodes": {
+        "js": "function factorial(n) {\n    if (n === 0 || n === 1) {\n        return 1;\n    }\n    return n * factorial(n - 1);\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "integer",
+            "value": 1,
+            "inverse": false
+          },
+          "properties": {
+            "code": "factorial(0)"
+          },
+          "description": "Evaluates factorial(0) to 1"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 1,
+            "inverse": false
+          },
+          "properties": {
+            "code": "factorial(1)"
+          },
+          "description": "Evaluates factorial(1) to 1"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 120,
+            "inverse": false
+          },
+          "properties": {
+            "code": "factorial(5)"
+          },
+          "description": "Evaluates factorial(5) to 120"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 5040,
+            "inverse": false
+          },
+          "properties": {
+            "code": "factorial(7)"
+          },
+          "description": "Evaluates factorial(7) to 5040"
+        }
+      ],
+      "questions": []
+    },
+    "5_fibonacci_sequence": {
+      "id": "5_fibonacci_sequence",
+      "sectionId": "js_30_days_logic",
+      "chapterIndex": 2,
+      "chapterTitle": "Part 2: Medium Algorithm Challenges",
+      "title": "5. Fibonacci Sequence",
+      "body": "<h1>5. Fibonacci Sequence</h1>\n<p>In this step of <strong>Part 2: Medium Algorithm Challenges</strong>, you apply JavaScript behavior to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-js\">function processValue(input) {\n  const result = input;\n  return result;\n}</code></pre>",
+      "task": "<p>Write a function to generate the nth Fibonacci number.</p><ul><li><strong>Input:</strong> <code><strong>6</strong></code></li><li><strong>Output:</strong> <code><strong>8</strong></code></li></ul>\n<p>Use 0-based indexing where <code>fibonacci(0) === 0</code> and <code>fibonacci(1) === 1</code>.</p>",
+      "hints": [
+        "Base cases: return 0 for n === 0 and 1 for n === 1. Otherwise return fibonacci(n - 1) + fibonacci(n - 2)."
+      ],
+      "starterCodes": {
+        "js": "function fibonacci(n) {\n    // write your code below\n    \n}"
+      },
+      "solutionCodes": {
+        "js": "function fibonacci(n) {\n    if (n <= 1) return n;\n    return fibonacci(n - 1) + fibonacci(n - 2);\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "integer",
+            "value": 0,
+            "inverse": false
+          },
+          "properties": {
+            "code": "fibonacci(0)"
+          },
+          "description": "Evaluates fibonacci(0) to 0"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 1,
+            "inverse": false
+          },
+          "properties": {
+            "code": "fibonacci(1)"
+          },
+          "description": "Evaluates fibonacci(1) to 1"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 8,
+            "inverse": false
+          },
+          "properties": {
+            "code": "fibonacci(6)"
+          },
+          "description": "Evaluates fibonacci(6) to 8"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 55,
+            "inverse": false
+          },
+          "properties": {
+            "code": "fibonacci(10)"
+          },
+          "description": "Evaluates fibonacci(10) to 55"
+        }
+      ],
+      "questions": []
+    },
+    "6_remove_duplicates_": {
+      "id": "6_remove_duplicates_",
+      "sectionId": "js_30_days_logic",
+      "chapterIndex": 1,
+      "chapterTitle": "Part 1: Easy Logic Challenges",
+      "title": "6. Remove Duplicates",
+      "body": "<h1>6. Remove Duplicates</h1>\n<p>In this step of <strong>Part 1: Easy Logic Challenges</strong>, you apply JavaScript behavior to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-js\">function processValue(input) {\n  const result = input;\n  return result;\n}</code></pre>",
+      "task": "<p>Write a function that removes duplicate elements from an array.</p><ul><li><strong>Input:</strong> <code><strong>[1, 2, 2, 3, 4, 4, 5]</strong></code></li><li><strong>Output:</strong> <code><strong>[1, 2, 3, 4, 5]</strong></code></li></ul>",
+      "hints": [
+        "<p>Set is a built-in object that allows you to store unique values of any type.</p><pre><code class=\"language-js\">// Creating a Set \nconst mySet = new Set();</code></pre>"
+      ],
+      "starterCodes": {
+        "js": "function removeDuplicates(arr) {\n    // write your code below\n    \n}"
+      },
+      "solutionCodes": {
+        "js": "function removeDuplicates(arr) {\n    return [...new Set(arr)];\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "object",
+            "value": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "inverse": false
+          },
+          "properties": {
+            "code": "removeDuplicates([1, 2, 2, 3, 4, 4])"
+          },
+          "description": "Evaluates removeDuplicates([1, 2, 2, 3, 4, 4]) to [1,2,3,4]"
+        },
+        {
+          "expected": {
+            "type": "object",
+            "value": [
+              "a",
+              "b"
+            ],
+            "inverse": false
+          },
+          "properties": {
+            "code": "removeDuplicates([\"a\", \"a\", \"b\"])"
+          },
+          "description": "Evaluates removeDuplicates([\"a\", \"a\", \"b\"]) to [\"a\",\"b\"]"
+        },
+        {
+          "expected": {
+            "type": "object",
+            "value": [],
+            "inverse": false
+          },
+          "properties": {
+            "code": "removeDuplicates([])"
+          },
+          "description": "Evaluates removeDuplicates([]) to []"
+        }
+      ],
+      "questions": []
+    },
+    "7_count_vowels": {
+      "id": "7_count_vowels",
+      "sectionId": "js_30_days_logic",
+      "chapterIndex": 1,
+      "chapterTitle": "Part 1: Easy Logic Challenges",
+      "title": "7. Count Vowels",
+      "body": "<h1>7. Count Vowels</h1>\n<p>In this step of <strong>Part 1: Easy Logic Challenges</strong>, you apply JavaScript behavior to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-js\">function processValue(input) {\n  const result = input;\n  return result;\n}</code></pre>",
+      "task": "<p>Write a function to count the number of vowels in a given string.</p><ul><li><strong>Input:</strong> <code><strong>\"Hello\"</strong></code></li><li><strong>Output:</strong> <code><strong>2</strong></code></li></ul>\n<p>Count both uppercase and lowercase vowels (<code>a, e, i, o, u</code>).</p>",
+      "hints": [
+        "Work in the JS tab and define or update <code>vowels</code>, <code>count</code>, <code>i</code>, <code>char</code>.",
+        "Confirm your function returns the expected value type and handles edge cases without mutating input data unexpectedly."
+      ],
+      "starterCodes": {
+        "js": "function countVowels(str) {\n    // write your code below\n    \n}"
+      },
+      "solutionCodes": {
+        "js": "function countVowels(str) {\n    const vowels = ['a', 'e', 'i', 'o', 'u'];\n    let count = 0;\n\n    for (let i = 0; i < str.length; i++) {\n        const char = str[i].toLowerCase();\n\n        if (vowels.includes(char)) {\n            count++;\n        }\n    }\n\n    return count;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "integer",
+            "value": 3,
+            "inverse": false
+          },
+          "properties": {
+            "code": "countVowels(\"Hello World\")"
+          },
+          "description": "Evaluates countVowels(\"Hello World\") to 3"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 5,
+            "inverse": false
+          },
+          "properties": {
+            "code": "countVowels(\"AEIOU\")"
+          },
+          "description": "Evaluates countVowels(\"AEIOU\") to 5"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 0,
+            "inverse": false
+          },
+          "properties": {
+            "code": "countVowels(\"rhythm\")"
+          },
+          "description": "Evaluates countVowels(\"rhythm\") to 0"
+        }
+      ],
+      "questions": []
+    },
+    "8_missing_number": {
+      "id": "8_missing_number",
+      "sectionId": "js_30_days_logic",
+      "chapterIndex": 2,
+      "chapterTitle": "Part 2: Medium Algorithm Challenges",
+      "title": "8. Missing Number",
+      "body": "<h1>8. Missing Number</h1>\n<p>In this step of <strong>Part 2: Medium Algorithm Challenges</strong>, you apply JavaScript behavior to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-js\">const values = [2, 4, 6, 8];\nconst doubled = values.filter((n) =&gt; n &gt; 2).map((n) =&gt; n * 2);</code></pre>",
+      "task": "<p>Write a function to find the missing number in an array of integers from 1 to n.</p><ul><li><strong>Input:</strong> <code><strong>[1, 2, 3, 5]</strong></code></li><li><strong>Output:</strong> <code><strong>4</strong></code></li></ul>",
+      "hints": [
+        "<p>Track the difference between two values.</p>"
+      ],
+      "starterCodes": {
+        "js": "function findMissingNumber(arr) {\n    // write your code below\n    \n}"
+      },
+      "solutionCodes": {
+        "js": "function findMissingNumber(arr) {\n    const n = arr.length + 1;\n    const sum = (n * (n + 1)) / 2;\n    const actualSum = arr.reduce((acc, num) => acc + num, 0);\n    return sum - actualSum;\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "integer",
+            "value": 3,
+            "inverse": false
+          },
+          "properties": {
+            "code": "findMissingNumber([1, 2, 4, 5])"
+          },
+          "description": "Evaluates findMissingNumber([1, 2, 4, 5]) to 3"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 1,
+            "inverse": false
+          },
+          "properties": {
+            "code": "findMissingNumber([2, 3, 4])"
+          },
+          "description": "Evaluates findMissingNumber([2, 3, 4]) to 1"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 6,
+            "inverse": false
+          },
+          "properties": {
+            "code": "findMissingNumber([1, 2, 3, 4, 5])"
+          },
+          "description": "Evaluates findMissingNumber([1, 2, 3, 4, 5]) to 6"
+        }
+      ],
+      "questions": []
+    },
+    "9_case_a_sentence": {
+      "id": "9_case_a_sentence",
+      "sectionId": "js_30_days_logic",
+      "chapterIndex": 1,
+      "chapterTitle": "Part 1: Easy Logic Challenges",
+      "title": "9. Case a Sentence",
+      "body": "<h1>9. Case a Sentence</h1>\n<p>In this step of <strong>Part 1: Easy Logic Challenges</strong>, you apply JavaScript behavior to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-js\">function processValue(input) {\n  const result = input;\n  return result;\n}</code></pre>",
+      "task": "<p>Write a function that converts the first letter of each word in a sentence to uppercase.</p><ul><li><strong>Input:</strong> <code><strong>\"this is a title\"</strong></code></li><li><strong>Output:</strong> <code><strong>\"This Is A Title\"</strong></code></li></ul>\n<p>Make the first letter of each word uppercase and the remaining letters lowercase.</p>",
+      "hints": [
+        "<p>1. <code>toUpperCase()</code> converts a letter to uppercase.</p><p>2. <code>toLowerCase()</code> converts a letter to lowercase.</p>",
+        "<p>Extract each word from the sentence before changing its case.</p>",
+        "<p>You may need <code>join()</code>:</p><pre><code class=\"language-js\">const fruits = [\"apple\", \"orange\", \"banana\"];\nconst fruitString = fruits.join(\", \");\nconsole.log(fruitString); // Output: \"apple, orange, banana\"</code></pre>"
+      ],
+      "starterCodes": {
+        "js": "function titleCase(sentence) {\n    // write your code below   \n}"
+      },
+      "solutionCodes": {
+        "js": "function titleCase(sentence) {\n    const words = sentence.split(' ');\n\n    for (let i = 0; i < words.length; i++) {\n        const word = words[i];\n        const firstLetter = word.charAt(0).toUpperCase();\n        const restOfWord = word.slice(1).toLowerCase();\n\n        words[i] = firstLetter + restOfWord;\n    }\n\n    return words.join(' ');\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Change Your Thoughts, And You Change Your World.",
+            "inverse": false
+          },
+          "properties": {
+            "code": "titleCase(\"change your thoughts, and you change your world.\")"
+          },
+          "description": "Checks titleCase(\"change your thoughts, and yo... equals Change Your Thoughts, And You C..."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Believe You Can And You're Halfway There!",
+            "inverse": false
+          },
+          "properties": {
+            "code": "titleCase(\"believe you can and you're halfway there!\")"
+          },
+          "description": "Checks titleCase(\"believe you can and you're h... equals Believe You Can And You're Half..."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "This Is Title.",
+            "inverse": false
+          },
+          "properties": {
+            "code": "titleCase(\"this is title.\")"
+          },
+          "description": "Evaluates titleCase(\"this is title.\") to This Is Title."
+        }
+      ],
+      "questions": []
+    },
+    "10_check_anagrams": {
+      "id": "10_check_anagrams",
+      "sectionId": "js_30_days_logic",
+      "chapterIndex": 2,
+      "chapterTitle": "Part 2: Medium Algorithm Challenges",
+      "title": "10. Check Anagrams",
+      "body": "<h1>10. Check Anagrams</h1>\n<p>In this step of <strong>Part 2: Medium Algorithm Challenges</strong>, you apply JavaScript behavior to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-js\">function processValue(input) {\n  const result = input;\n  return result;\n}</code></pre>",
+      "task": "<p>Write a function to check if two strings are anagrams of each other.</p><blockquote><p>An anagram is a word or phrase formed by rearranging the letters of a different word or phrase</p></blockquote><ul><li><strong>Input:</strong> <code><strong>\"listen\"</strong></code>, <code><strong>\"silent\"</strong></code></li><li><strong>Output:</strong> <code><strong>true</strong></code></li></ul>",
+      "hints": [
+        "<p>Split each string, sort the characters, and join them back together.</p>",
+        "<p style=\"margin-left:0px;\"><code><strong>split</strong></code>: Splits a string into an array based on a delimiter.</p><pre><code class=\"language-js\">const sentence = \"This is a sample sentence\";\nconst words = sentence.split(' ');\n</code></pre><p style=\"margin-left:0px;\"><code><strong>sort</strong></code>: Sorts the elements of an array.</p><pre><code class=\"language-js\">const numbers = [5, 2, 8, 1, 4];\nnumbers.sort();\n// OR\nnumbers.sort((a, b) =&gt; a - b);</code></pre><p style=\"margin-left:0px;\"><code><strong>join</strong></code>: Joins array elements into a string using a separator.</p><pre><code class=\"language-js\">const words = [\"This\", \"is\", \"a\", \"sample\", \"sentence\"];\nconst sentence = words.join(' ');</code></pre>"
+      ],
+      "starterCodes": {
+        "js": "function areAnagrams(str1, str2) {\n    // write your code below\n    \n}"
+      },
+      "solutionCodes": {
+        "js": "function areAnagrams(str1, str2) {\n    const sortedStr1 = str1.split('').sort().join('');\n    const sortedStr2 = str2.split('').sort().join('');\n    return sortedStr1 === sortedStr2;\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "areAnagrams(\"listen\", \"silent\")"
+          },
+          "description": "Evaluates areAnagrams(\"listen\", \"silent\") to true"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "areAnagrams(\"rail safety\", \"fairy tales\")"
+          },
+          "description": "Evaluates areAnagrams(\"rail safety\", \"fairy tales\") to true"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "areAnagrams(\"evil\", \"vile\")"
+          },
+          "description": "Evaluates areAnagrams(\"evil\", \"vile\") to true"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "areAnagrams(\"the eyes\", \"they see\")"
+          },
+          "description": "Evaluates areAnagrams(\"the eyes\", \"they see\") to true"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "code": "areAnagrams(\"hello\", \"world\")"
+          },
+          "description": "Evaluates areAnagrams(\"hello\", \"world\") to false"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "code": "areAnagrams(\"rat\", \"car\")"
+          },
+          "description": "Evaluates areAnagrams(\"rat\", \"car\") to false"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Before sorting or counting characters in areAnagrams(str1, str2), which O(1) early check immediately eliminates many non-anagrams?",
+          "options": [
+            "Checking if str1[0] === str2[0]",
+            "Checking if str1.length !== str2.length and returning false right away",
+            "Checking if str1.includes(str2)",
+            "Checking if both strings are lowercase"
+          ],
+          "correctIndex": 1,
+          "explanation": "Two strings of different lengths can never be rearrangements of the exact same characters, so returning false immediately when str1.length !== str2.length saves sorting work."
+        }
+      ]
+    },
+    "11_reverse_words_in_string": {
+      "id": "11_reverse_words_in_string",
+      "sectionId": "js_30_days_logic",
+      "chapterIndex": 2,
+      "chapterTitle": "Part 2: Medium Algorithm Challenges",
+      "title": "11. Reverse Words in String",
+      "body": "<h1>11. Reverse Words in String</h1>\n<p>In this step of <strong>Part 2: Medium Algorithm Challenges</strong>, you apply JavaScript behavior to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-js\">function processValue(input) {\n  const result = input;\n  return result;\n}</code></pre>",
+      "task": "<p>Write a function that reverses the order of words in a sentence.</p><ul><li><strong>Input:</strong> <code><strong>\"Hello World\"</strong></code></li><li><strong>Output:</strong> <code><strong>\"World Hello\"</strong></code></li></ul>",
+      "hints": [
+        "<p>Use <code>split()</code>, <code>reverse()</code>, and <code>join()</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function reverseWords(sentence) {\n    // write your code below\n    \n}"
+      },
+      "solutionCodes": {
+        "js": "function reverseWords(sentence) {\n    return sentence.split(' ').reverse().join(' ');\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "World Hello",
+            "inverse": false
+          },
+          "properties": {
+            "code": "reverseWords(\"Hello World\")"
+          },
+          "description": "Evaluates reverseWords(\"Hello World\") to World Hello"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "NASA at Santa A",
+            "inverse": false
+          },
+          "properties": {
+            "code": "reverseWords(\"A Santa at NASA\")"
+          },
+          "description": "Evaluates reverseWords(\"A Santa at NASA\") to NASA at Santa A"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "saw I cat a or car a it Was",
+            "inverse": false
+          },
+          "properties": {
+            "code": "reverseWords(\"Was it a car or a cat I saw\")"
+          },
+          "description": "Evaluates reverseWords(\"Was it a car or a cat I s... to saw I cat a or car a it Was"
+        }
+      ],
+      "questions": []
+    },
+    "12_maximum_element": {
+      "id": "12_maximum_element",
+      "sectionId": "js_30_days_logic",
+      "chapterIndex": 1,
+      "chapterTitle": "Part 1: Easy Logic Challenges",
+      "title": "12. Maximum Element",
+      "body": "<h1>12. Maximum Element</h1>\n<p>In this step of <strong>Part 1: Easy Logic Challenges</strong>, you apply JavaScript behavior to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-js\">function processValue(input) {\n  const result = input;\n  return result;\n}</code></pre>",
+      "task": "<p>Write a function to find the maximum element in an array.</p><ul><li><strong>Input:</strong> <code><strong>[3, 1, 4, 1, 5, 9, 2, 6]</strong></code></li><li><strong>Output:</strong> <code><strong>9</strong></code></li></ul>",
+      "hints": [
+        "<p>Use <code>Math.max()</code> to get the maximum element of an array.</p>",
+        "Use spread syntax with <code>Math.max</code>: <code>Math.max(...arr)</code>."
+      ],
+      "starterCodes": {
+        "js": "function findMax(arr) {\n    // write your code below \n    \n}\n"
+      },
+      "solutionCodes": {
+        "js": "function findMax(arr) {\n    return Math.max(...arr);\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "integer",
+            "value": 9,
+            "inverse": false
+          },
+          "properties": {
+            "code": "findMax([3, 9, 2, 5])"
+          },
+          "description": "Evaluates findMax([3, 9, 2, 5]) to 9"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": -1,
+            "inverse": false
+          },
+          "properties": {
+            "code": "findMax([-5, -1, -10])"
+          },
+          "description": "Evaluates findMax([-5, -1, -10]) to -1"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 42,
+            "inverse": false
+          },
+          "properties": {
+            "code": "findMax([42])"
+          },
+          "description": "Evaluates findMax([42]) to 42"
+        }
+      ],
+      "questions": []
+    },
+    "13_prime_number": {
+      "id": "13_prime_number",
+      "sectionId": "js_30_days_logic",
+      "chapterIndex": 2,
+      "chapterTitle": "Part 2: Medium Algorithm Challenges",
+      "title": "13. Prime Number",
+      "body": "<h1>13. Prime Number</h1>\n<p>In this step of <strong>Part 2: Medium Algorithm Challenges</strong>, you apply JavaScript behavior to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-js\">function processValue(input) {\n  const result = input;\n  return result;\n}</code></pre>",
+      "task": "<p>Write a function to check if a given number is prime.</p><ul><li><strong>Input:</strong> <code><strong>7</strong></code></li><li><strong>Output:</strong> <code><strong>true</strong></code></li></ul>",
+      "hints": [
+        "Work in the JS tab and define or update <code>i</code>.",
+        "Confirm your function returns the expected value type and handles edge cases without mutating input data unexpectedly."
+      ],
+      "starterCodes": {
+        "js": "function isPrime(num) {\n    // write your code below\n    \n}"
+      },
+      "solutionCodes": {
+        "js": "function isPrime(num) {\n    if (num < 2) return false;\n    for (let i = 2; i <= Math.sqrt(num); i++) {\n        if (num % i === 0) return false;\n    }\n    return true;\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "isPrime(2)"
+          },
+          "description": "Evaluates isPrime(2) to true"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "isPrime(7)"
+          },
+          "description": "Evaluates isPrime(7) to true"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "isPrime(13)"
+          },
+          "description": "Evaluates isPrime(13) to true"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "isPrime(29)"
+          },
+          "description": "Evaluates isPrime(29) to true"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "code": "isPrime(1)"
+          },
+          "description": "Evaluates isPrime(1) to false"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "code": "isPrime(4)"
+          },
+          "description": "Evaluates isPrime(4) to false"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "code": "isPrime(9)"
+          },
+          "description": "Evaluates isPrime(9) to false"
+        }
+      ],
+      "questions": []
+    },
+    "14_merge_sorted_array": {
+      "id": "14_merge_sorted_array",
+      "sectionId": "js_30_days_logic",
+      "chapterIndex": 2,
+      "chapterTitle": "Part 2: Medium Algorithm Challenges",
+      "title": "14. Merge Sorted Array",
+      "body": "<h1>14. Merge Sorted Array</h1>\n<p>In this step of <strong>Part 2: Medium Algorithm Challenges</strong>, you apply JavaScript behavior to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-js\">function processValue(input) {\n  const result = input;\n  return result;\n}</code></pre>",
+      "task": "<p>Write a function to merge two sorted arrays into a single sorted array.</p><ul><li><strong>Input:</strong> <code><strong>[1, 3, 5]</strong></code>, <code><strong>[2, 4, 6]</strong></code></li><li><strong>Output:</strong> <code><strong>[1, 2, 3, 4, 5, 6]</strong></code></li></ul>",
+      "hints": [
+        "<p>Combine the two arrays using spread syntax, then sort them.</p>"
+      ],
+      "starterCodes": {
+        "js": "function mergeSortedArrays(arr1, arr2) {\n    // write your code below\n    \n}"
+      },
+      "solutionCodes": {
+        "js": "function mergeSortedArrays(arr1, arr2) {\n    return [...arr1, ...arr2].sort((a, b) => a - b);\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "object",
+            "value": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "inverse": false
+          },
+          "properties": {
+            "code": "mergeSortedArrays([1, 3, 5], [2, 4, 6])"
+          },
+          "description": "Evaluates mergeSortedArrays([1, 3, 5], [2, 4, 6]) to [1,2,3,4,5,6]"
+        },
+        {
+          "expected": {
+            "type": "object",
+            "value": [
+              1,
+              2
+            ],
+            "inverse": false
+          },
+          "properties": {
+            "code": "mergeSortedArrays([], [1, 2])"
+          },
+          "description": "Evaluates mergeSortedArrays([], [1, 2]) to [1,2]"
+        },
+        {
+          "expected": {
+            "type": "object",
+            "value": [
+              1,
+              2,
+              2,
+              3
+            ],
+            "inverse": false
+          },
+          "properties": {
+            "code": "mergeSortedArrays([1, 2], [2, 3])"
+          },
+          "description": "Evaluates mergeSortedArrays([1, 2], [2, 3]) to [1,2,2,3]"
+        }
+      ],
+      "questions": []
+    },
+    "15_palindromic_substrings": {
+      "id": "15_palindromic_substrings",
+      "sectionId": "js_30_days_logic",
+      "chapterIndex": 3,
+      "chapterTitle": "Part 3: Hard Interview Challenges",
+      "title": "15. Palindromic Substrings",
+      "body": "<h1>15. Palindromic Substrings</h1>\n<p>In this step of <strong>Part 3: Hard Interview Challenges</strong>, you apply JavaScript behavior to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-js\">function processValue(input) {\n  const result = input;\n  return result;\n}</code></pre>",
+      "task": "<p>Write a function to count the number of palindromic substrings in a string.</p><ul><li><strong>Input:</strong> <code><strong>\"abba\"</strong></code></li><li><strong>Output:</strong> <code><strong>6</strong></code> (a, b, b, a, bb, abba)</li><li><strong>Input:</strong> <code><strong>\"level\"</strong></code></li><li><strong>Output:</strong> <code><strong>7</strong></code> (l, e, v, e, l, eve, level)</li></ul>",
+      "hints": [
+        "<p>Use a nested loop to build each substring, then check if it is a palindrome by splitting, reversing, and joining.</p>"
+      ],
+      "starterCodes": {
+        "js": "function countPalindromes(str) {\n    // write your code below\n    \n}"
+      },
+      "solutionCodes": {
+        "js": "function countPalindromes(str) {\n    let count = 0;\n    for (let i = 0; i < str.length; i++) {\n        for (let j = i; j < str.length; j++) {\n            const substring = str.substring(i, j + 1);\n            if (substring === substring.split('').reverse().join('')) {\n                count++;\n            }\n        }\n    }\n    return count;\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "integer",
+            "value": 3,
+            "inverse": false
+          },
+          "properties": {
+            "code": "countPalindromes(\"abc\")"
+          },
+          "description": "Evaluates countPalindromes(\"abc\") to 3"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 6,
+            "inverse": false
+          },
+          "properties": {
+            "code": "countPalindromes(\"aaa\")"
+          },
+          "description": "Evaluates countPalindromes(\"aaa\") to 6"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 6,
+            "inverse": false
+          },
+          "properties": {
+            "code": "countPalindromes(\"abba\")"
+          },
+          "description": "Evaluates countPalindromes(\"abba\") to 6"
+        }
+      ],
+      "questions": []
+    },
+    "16_calculate_power": {
+      "id": "16_calculate_power",
+      "sectionId": "js_30_days_logic",
+      "chapterIndex": 2,
+      "chapterTitle": "Part 2: Medium Algorithm Challenges",
+      "title": "16. Calculate Power",
+      "body": "<h1>16. Calculate Power</h1>\n<p>In this step of <strong>Part 2: Medium Algorithm Challenges</strong>, you apply JavaScript behavior to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-js\">function processValue(input) {\n  const result = input;\n  return result;\n}</code></pre>",
+      "task": "<p>Write a function to calculate the power of a number.</p><ul><li><strong>Input:</strong> <code><strong>2</strong></code>, <code><strong>3</strong></code></li><li><strong>Output:</strong> <code><strong>8</strong></code></li></ul>",
+      "hints": [
+        "<p>Use a loop, <code>Math.pow()</code>, or the <code>**</code> operator.</p>"
+      ],
+      "starterCodes": {
+        "js": "function power(base, exponent) {\n    // write your code below \n    \n}"
+      },
+      "solutionCodes": {
+        "js": "function power(base, exponent) {\n    return Math.pow(base, exponent);\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "integer",
+            "value": 8,
+            "inverse": false
+          },
+          "properties": {
+            "code": "power(2, 3)"
+          },
+          "description": "Evaluates power(2, 3) to 8"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 1,
+            "inverse": false
+          },
+          "properties": {
+            "code": "power(5, 0)"
+          },
+          "description": "Evaluates power(5, 0) to 1"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 81,
+            "inverse": false
+          },
+          "properties": {
+            "code": "power(3, 4)"
+          },
+          "description": "Evaluates power(3, 4) to 81"
+        }
+      ],
+      "questions": []
+    },
+    "17_rotate_array": {
+      "id": "17_rotate_array",
+      "sectionId": "js_30_days_logic",
+      "chapterIndex": 2,
+      "chapterTitle": "Part 2: Medium Algorithm Challenges",
+      "title": "17. Rotate Array",
+      "body": "<h1>17. Rotate Array</h1>\n<p>In this step of <strong>Part 2: Medium Algorithm Challenges</strong>, you apply JavaScript behavior to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-js\">function processValue(input) {\n  const result = input;\n  return result;\n}</code></pre>",
+      "task": "<p>Write a function to rotate elements in an array to the right by a given number of steps.</p><ul><li><strong>Input:</strong> <code><strong>[1, 2, 3, 4, 5]</strong></code>, <code><strong>2</strong></code></li><li><strong>Output:</strong> <code><strong>[4, 5, 1, 2, 3]</strong></code></li></ul>",
+      "hints": [
+        "Work in the JS tab and define or update <code>n</code>, <code>index</code>.",
+        "Confirm your function returns the expected value type and handles edge cases without mutating input data unexpectedly."
+      ],
+      "starterCodes": {
+        "js": "function rotateArray(steps, arr) {\n    // write your code below\n    \n}"
+      },
+      "solutionCodes": {
+        "js": "function rotateArray(steps, arr) {\n\n    const n = arr.length;\n    const index = n - (steps % n);\n    return arr.slice(index).concat(arr.slice(0, index));\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "object",
+            "value": [
+              4,
+              5,
+              1,
+              2,
+              3
+            ],
+            "inverse": false
+          },
+          "properties": {
+            "code": "rotateArray(2, [1, 2, 3, 4, 5])"
+          },
+          "description": "Evaluates rotateArray(2, [1, 2, 3, 4, 5]) to [4,5,1,2,3]"
+        },
+        {
+          "expected": {
+            "type": "object",
+            "value": [
+              1,
+              2,
+              3
+            ],
+            "inverse": false
+          },
+          "properties": {
+            "code": "rotateArray(3, [1, 2, 3])"
+          },
+          "description": "Evaluates rotateArray(3, [1, 2, 3]) to [1,2,3]"
+        },
+        {
+          "expected": {
+            "type": "object",
+            "value": [
+              3,
+              1,
+              2
+            ],
+            "inverse": false
+          },
+          "properties": {
+            "code": "rotateArray(4, [1, 2, 3])"
+          },
+          "description": "Evaluates rotateArray(4, [1, 2, 3]) to [3,1,2]"
+        }
+      ],
+      "questions": []
+    },
+    "18_intersection_of_arrays": {
+      "id": "18_intersection_of_arrays",
+      "sectionId": "js_30_days_logic",
+      "chapterIndex": 2,
+      "chapterTitle": "Part 2: Medium Algorithm Challenges",
+      "title": "18. Intersection of Arrays",
+      "body": "<h1>18. Intersection of Arrays</h1>\n<p>In this step of <strong>Part 2: Medium Algorithm Challenges</strong>, you apply JavaScript behavior to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-js\">const values = [2, 4, 6, 8];\nconst doubled = values.filter((n) =&gt; n &gt; 2).map((n) =&gt; n * 2);</code></pre>",
+      "task": "<p>Write a function to find the intersection of two arrays.</p><ul><li><strong>Input:</strong> <code><strong>[1, 2, 3, 4, 5]</strong></code>, <code><strong>[3, 4, 5, 6]</strong></code></li><li><strong>Output:</strong> <code><strong>[3, 4, 5]</strong></code></li></ul>",
+      "hints": [
+        "<p>You can use a loop, or use <code>filter()</code> for a shorter solution.</p>"
+      ],
+      "starterCodes": {
+        "js": "function arrayIntersection(arr1, arr2) {\n    // write your code below\n    \n}"
+      },
+      "solutionCodes": {
+        "js": "function arrayIntersection(arr1, arr2) {\n    return arr1.filter(value => arr2.includes(value));\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "object",
+            "value": [
+              2,
+              3
+            ],
+            "inverse": false
+          },
+          "properties": {
+            "code": "arrayIntersection([1, 2, 3], [2, 3, 4])"
+          },
+          "description": "Evaluates arrayIntersection([1, 2, 3], [2, 3, 4]) to [2,3]"
+        },
+        {
+          "expected": {
+            "type": "object",
+            "value": [],
+            "inverse": false
+          },
+          "properties": {
+            "code": "arrayIntersection([1, 2], [3, 4])"
+          },
+          "description": "Evaluates arrayIntersection([1, 2], [3, 4]) to []"
+        },
+        {
+          "expected": {
+            "type": "object",
+            "value": [
+              20
+            ],
+            "inverse": false
+          },
+          "properties": {
+            "code": "arrayIntersection([10, 20], [20, 30])"
+          },
+          "description": "Evaluates arrayIntersection([10, 20], [20, 30]) to [20]"
+        }
+      ],
+      "questions": []
+    },
+    "19_fibonacci_iteratively": {
+      "id": "19_fibonacci_iteratively",
+      "sectionId": "js_30_days_logic",
+      "chapterIndex": 2,
+      "chapterTitle": "Part 2: Medium Algorithm Challenges",
+      "title": "19. Fibonacci iteratively",
+      "body": "<h1>19. Fibonacci iteratively</h1>\n<p>In this step of <strong>Part 2: Medium Algorithm Challenges</strong>, you apply JavaScript behavior to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-js\">function processValue(input) {\n  const result = input;\n  return result;\n}</code></pre>",
+      "task": "<p>Write a function to generate the nth Fibonacci number iteratively.</p><ul><li><strong>Input:</strong> <code><strong>6</strong></code></li><li><strong>Output:</strong> <code><strong>8</strong></code></li></ul><p><strong>Note: The series starts with 1, not 0.</strong></p>\n<p>Assume <code>n &gt;= 1</code>.</p>",
+      "hints": [
+        "<p>Use a loop to compute each term in order.</p>"
+      ],
+      "starterCodes": {
+        "js": "function fibonacciIterative(n) {\n    // write your code below\n    \n}"
+      },
+      "solutionCodes": {
+        "js": "function fibonacciIterative(n) {\n    let a = 0, b = 1;\n    for (let i = 2; i <= n; i++) {\n        const temp = a + b;\n        a = b;\n        b = temp;\n    }\n    return b;\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "integer",
+            "value": 1,
+            "inverse": false
+          },
+          "properties": {
+            "code": "fibonacciIterative(1)"
+          },
+          "description": "Evaluates fibonacciIterative(1) to 1"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 1,
+            "inverse": false
+          },
+          "properties": {
+            "code": "fibonacciIterative(2)"
+          },
+          "description": "Evaluates fibonacciIterative(2) to 1"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 8,
+            "inverse": false
+          },
+          "properties": {
+            "code": "fibonacciIterative(6)"
+          },
+          "description": "Evaluates fibonacciIterative(6) to 8"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 55,
+            "inverse": false
+          },
+          "properties": {
+            "code": "fibonacciIterative(10)"
+          },
+          "description": "Evaluates fibonacciIterative(10) to 55"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why does an iterative loop using two variables (a and b) outperform naive recursion fib(n - 1) + fib(n - 2) for finding the nth Fibonacci number?",
+          "options": [
+            "The loop computes each term once in O(n) time and O(1) space, whereas naive recursion recomputes the same subproblems exponentially in O(2^n) time.",
+            "JavaScript forbids calling a function from inside itself.",
+            "Iterative loops support larger numbers than BigInt.",
+            "Naive recursion returns the sequence in reverse order."
+          ],
+          "correctIndex": 0,
+          "explanation": "Tracking only the two most recent values advances linearly in O(n) steps with constant memory, avoiding the massive redundant call tree of naive recursion."
+        }
+      ]
+    },
+    "20_median_of_two_sorted_array": {
+      "id": "20_median_of_two_sorted_array",
+      "sectionId": "js_30_days_logic",
+      "chapterIndex": 3,
+      "chapterTitle": "Part 3: Hard Interview Challenges",
+      "title": "20. Median of Two Sorted Arrays",
+      "body": "<h1>20. Median of Two Sorted Arrays</h1>\n<p>In this step of <strong>Part 3: Hard Interview Challenges</strong>, you apply JavaScript behavior to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-js\">function processValue(input) {\n  const result = input;\n  return result;\n}</code></pre>",
+      "task": "<p>Write a function to find the median of two sorted arrays.</p><ul><li><strong>Input:</strong> <code><strong>[1, 3]</strong></code>, <code><strong>[2]</strong></code></li><li><strong>Output:</strong> <code><strong>2.0</strong></code></li></ul>",
+      "hints": [
+        "Work in the JS tab and define or update <code>merged</code>, <code>n</code>.",
+        "Confirm your function returns the expected value type and handles edge cases without mutating input data unexpectedly."
+      ],
+      "starterCodes": {
+        "js": "function findMedianSortedArrays(nums1, nums2) {\n    // write your code below \n    \n}"
+      },
+      "solutionCodes": {
+        "js": "function findMedianSortedArrays(nums1, nums2) {\n    const merged = nums1.concat(nums2).sort((a, b) => a - b);\n    const n = merged.length;\n    if (n % 2 === 0) {\n        return (merged[n / 2 - 1] + merged[n / 2]) / 2;\n    } else {\n        return merged[Math.floor(n / 2)];\n    }\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "float",
+            "value": 2,
+            "inverse": false
+          },
+          "properties": {
+            "code": "findMedianSortedArrays([1, 3], [2])"
+          },
+          "description": "Evaluates findMedianSortedArrays([1, 3], [2]) to 2"
+        },
+        {
+          "expected": {
+            "type": "float",
+            "value": 2.5,
+            "inverse": false
+          },
+          "properties": {
+            "code": "findMedianSortedArrays([1, 2], [3, 4])"
+          },
+          "description": "Evaluates findMedianSortedArrays([1, 2], [3, 4]) to 2.5"
+        },
+        {
+          "expected": {
+            "type": "float",
+            "value": 3,
+            "inverse": false
+          },
+          "properties": {
+            "code": "findMedianSortedArrays([], [3])"
+          },
+          "description": "Evaluates findMedianSortedArrays([], [3]) to 3"
+        }
+      ],
+      "questions": []
+    },
+    "21_calculate_gcd": {
+      "id": "21_calculate_gcd",
+      "sectionId": "js_30_days_logic",
+      "chapterIndex": 2,
+      "chapterTitle": "Part 2: Medium Algorithm Challenges",
+      "title": "21. Calculate GCD",
+      "body": "<p style=\"margin-left:0px;\">The Greatest Common Divisor (GCD) of two numbers is the largest positive integer that divides both numbers without a remainder.</p><p style=\"margin-left:0px;\">For example, find the GCD of 12 and 18:</p><ol><li>Factors of 12: 1, 2, 3, 4, 6, 12.</li><li>Factors of 18: 1, 2, 3, 6, 9, 18.</li><li>Largest common factor: 6.</li></ol><p style=\"margin-left:0px;\">So GCD(12, 18) = 6, because 6 is the largest number that divides both 12 and 18 evenly.</p>\n<pre><code class=\"language-js\">function processValue(input) {\n  const result = input;\n  return result;\n}</code></pre>",
+      "task": "<p>Write a function to calculate the GCD of two numbers.</p><ul><li><strong>Input:</strong> <code><strong>12</strong></code>, <code><strong>18</strong></code></li><li><strong>Output:</strong> <code><strong>6</strong></code></li></ul>",
+      "hints": [
+        "<p>In each iteration of the <code>while</code> loop, compute the remainder of <code>a</code> divided by <code>b</code>, set <code>a</code> to <code>b</code>, and set <code>b</code> to that remainder. Stop when <code>b</code> reaches 0; the final value of <code>a</code> is the GCD. The GCD stays the same when you replace the larger number with its remainder.</p>"
+      ],
+      "starterCodes": {
+        "js": "function gcd(a, b) {\n    // write your code below\n    \n}"
+      },
+      "solutionCodes": {
+        "js": "function gcd(a, b) {\n    while (b !== 0) {\n        const temp = b;\n        b = a % b;\n        a = temp;\n    }\n    return a;\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "integer",
+            "value": 6,
+            "inverse": false
+          },
+          "properties": {
+            "code": "gcd(48, 18)"
+          },
+          "description": "Evaluates gcd(48, 18) to 6"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 1,
+            "inverse": false
+          },
+          "properties": {
+            "code": "gcd(17, 13)"
+          },
+          "description": "Evaluates gcd(17, 13) to 1"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 5,
+            "inverse": false
+          },
+          "properties": {
+            "code": "gcd(0, 5)"
+          },
+          "description": "Evaluates gcd(0, 5) to 5"
+        }
+      ],
+      "questions": []
+    },
+    "22_fizz_buzz": {
+      "id": "22_fizz_buzz",
+      "sectionId": "js_30_days_logic",
+      "chapterIndex": 1,
+      "chapterTitle": "Part 1: Easy Logic Challenges",
+      "title": "22. Fizz Buzz",
+      "body": "<h1>22. Fizz Buzz</h1>\n<p>In this step of <strong>Part 1: Easy Logic Challenges</strong>, you apply JavaScript behavior to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-js\">function processValue(input) {\n  const result = input;\n  return result;\n}</code></pre>",
+      "task": "<p>Write a function that returns a space-separated string from 1 to n. For multiples of 3, use \"Fizz\" instead of the number. For multiples of 5, use \"Buzz\". For multiples of both 3 and 5, use \"FizzBuzz\".</p><ul><li><strong>Input:</strong> <code><strong>15</strong></code></li><li><strong>Expected Output:</strong> <code><strong>\"1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz\"</strong></code></li></ul><p><strong>Notes:</strong></p><p>1. Return the entire result as a single string.</p><p>2. Include spaces between items.</p>",
+      "hints": [
+        "<p>Use <code>+</code> for string concatenation.</p>"
+      ],
+      "starterCodes": {
+        "js": "function fizzBuzz(n) {\n    // write your code below\n    \n}"
+      },
+      "solutionCodes": {
+        "js": "function fizzBuzz(n) {\n  const out = [];\n  for (let i = 1; i <= n; i++) {\n    if (i % 15 === 0) out.push(\"FizzBuzz\");\n    else if (i % 3 === 0) out.push(\"Fizz\");\n    else if (i % 5 === 0) out.push(\"Buzz\");\n    else out.push(String(i));\n  }\n  return out.join(\" \");\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz",
+            "inverse": false
+          },
+          "properties": {
+            "code": "fizzBuzz(15)"
+          },
+          "description": "Evaluates fizzBuzz(15) to 1 2 Fizz 4 Buzz Fizz 7 8 Fizz B..."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz 16 17 Fizz 19 Buzz",
+            "inverse": false
+          },
+          "properties": {
+            "code": "fizzBuzz(20)"
+          },
+          "description": "Evaluates fizzBuzz(20) to 1 2 Fizz 4 Buzz Fizz 7 8 Fizz B..."
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz 16 17 Fizz 19 Buzz Fizz 22 23 Fizz Buzz 26 Fizz 28 29 FizzBuzz",
+            "inverse": false
+          },
+          "properties": {
+            "code": "fizzBuzz(30)"
+          },
+          "description": "Evaluates fizzBuzz(30) to 1 2 Fizz 4 Buzz Fizz 7 8 Fizz B..."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "In FizzBuzz from 1 to n returning a space-separated string, why is collecting tokens in an array and calling out.join(\" \") cleaner than concatenating result += token + \" \"?",
+          "options": [
+            "Strings in JavaScript cannot be concatenated inside a for loop.",
+            "join(\" \") automatically converts numbers divisible by 15 into \"FizzBuzz\".",
+            "join(\" \") places spaces strictly between items with no trailing space at the end.",
+            "Array.push() runs in O(n^2) time while join() runs in O(1)."
+          ],
+          "correctIndex": 2,
+          "explanation": "Appending a space after every token leaves an extra trailing space that fails exact-string equality checks. Pushing into an array and calling out.join(\" \") avoids trailing whitespace cleanly."
+        }
+      ]
+    },
+    "23__two_sum": {
+      "id": "23__two_sum",
+      "sectionId": "js_30_days_logic",
+      "chapterIndex": 2,
+      "chapterTitle": "Part 2: Medium Algorithm Challenges",
+      "title": "23. Two Sum",
+      "body": "<h1>23. Two Sum</h1>\n<p>In this step of <strong>Part 2: Medium Algorithm Challenges</strong>, you apply JavaScript behavior to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-js\">function processValue(input) {\n  const result = input;\n  return result;\n}</code></pre>",
+      "task": "<p>Given an array of numbers and a target sum, find two numbers in the array that add up to the target and return their indexes!</p><ul><li><strong>Input:</strong> <code><strong>arr = [2, 7, 11, 15], target = 9</strong></code></li><li><strong>Expected Output:</strong> <code><strong>[0, 1]</strong></code> (2 + 7 = 9)</li></ul>\n<p>Return <code>null</code> if no pair sums to <code>target</code>.</p>",
+      "hints": [
+        "Work in the JS tab and define or update <code>numMap</code>, <code>i</code>, <code>complement</code>.",
+        "Confirm your function returns the expected value type and handles edge cases without mutating input data unexpectedly."
+      ],
+      "starterCodes": {
+        "js": "function twoSum(arr, target) {\n    // write your code below \n    \n}\n"
+      },
+      "solutionCodes": {
+        "js": "function twoSum(arr, target) {\n    const numMap = {};\n    for (let i = 0; i < arr.length; i++) {\n        const complement = target - arr[i];\n        if (numMap[complement] !== undefined) {\n            return [numMap[complement], i];\n        }\n        numMap[arr[i]] = i;\n    }\n    return null;\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "object",
+            "value": [
+              0,
+              1
+            ],
+            "inverse": false
+          },
+          "properties": {
+            "code": "twoSum([2, 7, 11, 15], 9)"
+          },
+          "description": "Evaluates twoSum([2, 7, 11, 15], 9) to [0,1]"
+        },
+        {
+          "expected": {
+            "type": "object",
+            "value": [
+              1,
+              2
+            ],
+            "inverse": false
+          },
+          "properties": {
+            "code": "twoSum([3, 2, 4], 6)"
+          },
+          "description": "Evaluates twoSum([3, 2, 4], 6) to [1,2]"
+        },
+        {
+          "expected": {
+            "type": "object",
+            "value": null,
+            "inverse": false
+          },
+          "properties": {
+            "code": "twoSum([1, 2, 3], 10)"
+          },
+          "description": "Verifies twoSum([1, 2, 3], 10) behavior"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "In the hash-map Two Sum solution, why should you check if (numMap[complement] !== undefined) BEFORE storing numMap[arr[i]] = i?",
+          "options": [
+            "JavaScript objects cannot read a key after writing to it in the same loop.",
+            "Otherwise the function always returns null on sorted arrays.",
+            "If target is twice arr[i] (such as arr = [3, 4], target = 6), storing arr[i] first would pair the element with itself and return [0, 0].",
+            "Checking first reduces the time complexity from O(n) to O(log n)."
+          ],
+          "correctIndex": 2,
+          "explanation": "Looking up target - arr[i] before inserting arr[i] guarantees the complement came from an earlier index, preventing an element from matching itself."
+        }
+      ]
+    },
+    "24_validate_email": {
+      "id": "24_validate_email",
+      "sectionId": "js_30_days_logic",
+      "chapterIndex": 2,
+      "chapterTitle": "Part 2: Medium Algorithm Challenges",
+      "title": "24. Validate Email",
+      "body": "<h1>24. Validate Email</h1>\n<p>In this step of <strong>Part 2: Medium Algorithm Challenges</strong>, you apply JavaScript behavior to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-js\">function processValue(input) {\n  const result = input;\n  return result;\n}</code></pre>",
+      "task": "<p>Write a function to validate whether a given string is a valid email address.</p><blockquote><p>Valid email is a string in the format: <code>{prefix}@{domain}.{domain suffix}</code></p></blockquote><ul><li><strong>Input:</strong> <code><strong>\"user@example.com\"</strong></code></li><li><strong>Expected Output:</strong> <code><strong>true</strong></code></li></ul>",
+      "hints": [
+        "<p>Check for the standard parts of an email address.</p>",
+        "<p>A regular expression works well here.</p>"
+      ],
+      "starterCodes": {
+        "js": "function isValidEmail(email) {\n    // write your code below \n    \n}"
+      },
+      "solutionCodes": {
+        "js": "function isValidEmail(email) {\n    const emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n    return emailRegex.test(email);\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "isValidEmail(\"user@example.com\")"
+          },
+          "description": "Evaluates isValidEmail(\"user@example.com\") to true"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "code": "isValidEmail(\"invalid-email\")"
+          },
+          "description": "Evaluates isValidEmail(\"invalid-email\") to false"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "code": "isValidEmail(\"test.name@domain.org\")"
+          },
+          "description": "Evaluates isValidEmail(\"test.name@domain.org\") to true"
+        }
+      ],
+      "questions": []
+    },
+    "25_occurrences_of_each_char": {
+      "id": "25_occurrences_of_each_char",
+      "sectionId": "js_30_days_logic",
+      "chapterIndex": 2,
+      "chapterTitle": "Part 2: Medium Algorithm Challenges",
+      "title": "25. Occurrences of Each Char",
+      "body": "<p>JavaScript objects store key-value pairs:</p><p><strong>1. Creating an Object:</strong> Create an object using curly braces <code><strong>{}</strong></code> with key-value pairs inside.</p><pre><code class=\"language-js\">let person = {\n name: 'John',\n age: 25,\n city: 'New York'\n};</code></pre><p><strong>2. Accessing Object Properties:</strong> Access object values using dot notation or square brackets.</p><pre><code class=\"language-js\">console.log(person.name); // Output: John\nconsole.log(person['age']); // Output: 25</code></pre><p><strong>3. Adding and Modifying Properties:</strong> Add new properties or update existing ones.</p><pre><code class=\"language-js\">person.job = 'Developer';\nperson.age = 26;</code></pre><p><strong>4. Object Methods:</strong> Store functions as values in an object; these are called methods.</p><pre><code class=\"language-js\">let person = {\n name: 'John',\n greet: function() {\n   console.log('Hello, my name is ' + this.name);\n }\n};\nperson.greet(); // Output: Hello, my name is John</code></pre><p><strong>5. Deleting Properties:</strong> Delete properties from an object using the <code><strong>delete</strong></code> keyword.</p><pre><code class=\"language-js\">delete person.city;</code></pre><p><strong>6. Object Iteration:</strong> Loop through the keys of an object using a <code><strong>for...in</strong></code> loop.</p><pre><code class=\"language-js\">for (let key in person) {\n console.log(key + ': ' + person[key]);\n}</code></pre>",
+      "task": "<p>Write a function that takes a string and returns an object with the count of occurrences of each character.</p><ul><li><strong>Input:</strong> <code><strong>\"hello\"</strong></code></li><li><strong>Expected Output:</strong> <code><strong>{\"h\": 1, \"e\": 1, \"l\": 2, \"o\": 1}</strong></code></li></ul>",
+      "hints": [
+        "Work in the JS tab and define or update <code>charCount</code>.",
+        "Confirm your function returns the expected value type and handles edge cases without mutating input data unexpectedly."
+      ],
+      "starterCodes": {
+        "js": "function countCharacters(str) {\n    // write your code below\n    \n}"
+      },
+      "solutionCodes": {
+        "js": "function countCharacters(str) {\n    const charCount = {};\n    for (const char of str) {\n        charCount[char] = (charCount[char] || 0) + 1;\n    }\n    return charCount;\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{ h: 1, e: 1, l: 2, o: 1 }",
+            "inverse": false
+          },
+          "properties": {
+            "code": "countCharacters(\"hello\")"
+          },
+          "description": "Evaluates countCharacters(\"hello\") to { h: 1, e: 1, l: 2, o: 1 }"
+        },
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{ p: 1, r: 2, o: 1, g: 2, a: 1, m: 2, i: 1, n: 1 }",
+            "inverse": false
+          },
+          "properties": {
+            "code": "countCharacters(\"programming\")"
+          },
+          "description": "Evaluates countCharacters(\"programming\") to { p: 1, r: 2, o: 1, g: 2, a: 1,..."
+        },
+        {
+          "expected": {
+            "type": "mixed-dict",
+            "value": "{ g: 3, i: 1, l: 1, e: 1 }",
+            "inverse": false
+          },
+          "properties": {
+            "code": "countCharacters(\"giggle\")"
+          },
+          "description": "Evaluates countCharacters(\"giggle\") to { g: 3, i: 1, l: 1, e: 1 }"
+        }
+      ],
+      "questions": []
+    },
+    "26_count_words": {
+      "id": "26_count_words",
+      "sectionId": "js_30_days_logic",
+      "chapterIndex": 1,
+      "chapterTitle": "Part 1: Easy Logic Challenges",
+      "title": "26. Count Words",
+      "body": "<h1>26. Count Words</h1>\n<p>In this step of <strong>Part 1: Easy Logic Challenges</strong>, you apply JavaScript behavior to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-js\">function processValue(input) {\n  const result = input;\n  return result;\n}</code></pre>",
+      "task": "<p>Write a function that counts the number of words in a sentence.</p><ul><li><strong>Input:</strong> <code><strong>\"Hello, how are you today?\"</strong></code></li><li><strong>Expected Output:</strong> <code><strong>5</strong></code></li></ul>",
+      "hints": [
+        "<p>You can use a regular expression for this.</p>"
+      ],
+      "starterCodes": {
+        "js": "function countWords(sentence) {\n    // write your code below \n    \n}"
+      },
+      "solutionCodes": {
+        "js": "function countWords(sentence) {\n    const words = sentence.split(/\\s+/);\n    return words.length;\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "float",
+            "value": 2,
+            "inverse": false
+          },
+          "properties": {
+            "code": "countWords(\"Hello world\")"
+          },
+          "description": "Evaluates countWords(\"Hello world\") to 2"
+        },
+        {
+          "expected": {
+            "type": "float",
+            "value": 4,
+            "inverse": false
+          },
+          "properties": {
+            "code": "countWords(\"One two three four\")"
+          },
+          "description": "Evaluates countWords(\"One two three four\") to 4"
+        },
+        {
+          "expected": {
+            "type": "float",
+            "value": 3,
+            "inverse": false
+          },
+          "properties": {
+            "code": "countWords(\"JavaScript is fun\")"
+          },
+          "description": "Evaluates countWords(\"JavaScript is fun\") to 3"
+        }
+      ],
+      "questions": []
+    },
+    "27_reverse_an_integer": {
+      "id": "27_reverse_an_integer",
+      "sectionId": "js_30_days_logic",
+      "chapterIndex": 1,
+      "chapterTitle": "Part 1: Easy Logic Challenges",
+      "title": "27. Reverse an Integer",
+      "body": "<h1>27. Reverse an Integer</h1>\n<p>In this step of <strong>Part 1: Easy Logic Challenges</strong>, you apply JavaScript behavior to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-js\">function processValue(input) {\n  const result = input;\n  return result;\n}</code></pre>",
+      "task": "<p>Write a function that reverses the digits of an integer.</p><ul><li><strong>Input:</strong> <code><strong>123</strong></code></li><li><strong>Expected Output:</strong> <code><strong>321</strong></code></li></ul>\n<p>Assume non-negative integer inputs.</p>",
+      "hints": [
+        "<p>Convert the integer to a string, then use <code>split()</code>, <code>reverse()</code>, and <code>join()</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function reverseInteger(num) {\n    // write your code below \n    \n}"
+      },
+      "solutionCodes": {
+        "js": "function reverseInteger(num) {\n    const reversed = parseInt(num.toString().split('').reverse().join(''));\n    return reversed;\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "integer",
+            "value": 321,
+            "inverse": false
+          },
+          "properties": {
+            "code": "reverseInteger(123)"
+          },
+          "description": "Evaluates reverseInteger(123) to 321"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 21,
+            "inverse": false
+          },
+          "properties": {
+            "code": "reverseInteger(120)"
+          },
+          "description": "Evaluates reverseInteger(120) to 21"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 0,
+            "inverse": false
+          },
+          "properties": {
+            "code": "reverseInteger(0)"
+          },
+          "description": "Evaluates reverseInteger(0) to 0"
+        }
+      ],
+      "questions": []
+    },
+    "28_subarray_sum_equals_k_": {
+      "id": "28_subarray_sum_equals_k_",
+      "sectionId": "js_30_days_logic",
+      "chapterIndex": 3,
+      "chapterTitle": "Part 3: Hard Interview Challenges",
+      "title": "28. Subarray Sum Equals K",
+      "body": "<h1>28. Subarray Sum Equals K</h1>\n<p>In this step of <strong>Part 3: Hard Interview Challenges</strong>, you apply JavaScript behavior to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-js\">function processValue(input) {\n  const result = input;\n  return result;\n}</code></pre>",
+      "task": "<p>Given an array of integers, find the total number of continuous subarrays whose sum equals a specific target, K.</p><ul><li><strong>Input:</strong> <code><strong>[1, 1, 1]</strong></code>, <code><strong>2</strong></code></li><li><strong>Expected Output:</strong> <code><strong>2</strong></code> (The subarrays are [1, 1], [1, 1])</li></ul>",
+      "hints": [
+        "<p>Check the sum of contiguous subarrays iteratively.</p>"
+      ],
+      "starterCodes": {
+        "js": "function subarraySum(nums, k) {\n    // write your code below\n    \n}"
+      },
+      "solutionCodes": {
+        "js": "function subarraySum(nums, k) {\n    let count = 0, sum = 0;\n    const sumMap = new Map();\n    sumMap.set(0, 1);\n\n    for (const num of nums) {\n        sum += num;\n        if (sumMap.has(sum - k)) {\n            count += sumMap.get(sum - k);\n        }\n        sumMap.set(sum, (sumMap.get(sum) || 0) + 1);\n    }\n\n    return count;\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "integer",
+            "value": 2,
+            "inverse": false
+          },
+          "properties": {
+            "code": "subarraySum([1, 1, 1], 2)"
+          },
+          "description": "Evaluates subarraySum([1, 1, 1], 2) to 2"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 2,
+            "inverse": false
+          },
+          "properties": {
+            "code": "subarraySum([1, 2, 3], 3)"
+          },
+          "description": "Evaluates subarraySum([1, 2, 3], 3) to 2"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 0,
+            "inverse": false
+          },
+          "properties": {
+            "code": "subarraySum([1, 2], 5)"
+          },
+          "description": "Evaluates subarraySum([1, 2], 5) to 0"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "In the prefix-sum Map solution for Subarray Sum Equals K, why do we initialize sumMap.set(0, 1) before the loop?",
+          "options": [
+            "Because every input array is guaranteed to contain the number 0.",
+            "To prevent Map.get() from throwing a ReferenceError on the first iteration.",
+            "To count empty subarrays as valid answers whenever k > 0.",
+            "So a contiguous subarray starting at index 0 whose running sum equals k finds (sum - k) === 0 already recorded once in the map."
+          ],
+          "correctIndex": 3,
+          "explanation": "A prefix sum of 0 exists once before any elements are processed. Recording (0 -> 1) ensures that whenever running sum equals k, sum - k === 0 correctly counts the subarray from index 0 to the current index."
+        }
+      ]
+    },
+    "29_largest_rectangle_in_histo": {
+      "id": "29_largest_rectangle_in_histo",
+      "sectionId": "js_30_days_logic",
+      "chapterIndex": 3,
+      "chapterTitle": "Part 3: Hard Interview Challenges",
+      "title": "29. Largest Rectangle in Histogram",
+      "body": "<h1>29. Largest Rectangle in Histogram</h1>\n<p>In this step of <strong>Part 3: Hard Interview Challenges</strong>, you apply JavaScript behavior to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-js\">function processValue(input) {\n  const result = input;\n  return result;\n}</code></pre>",
+      "task": "<p>Given an array of non-negative integers representing bar heights in a histogram, find the area of the largest rectangle.</p><ul><li><strong>Input:</strong> <code><strong>[2, 1, 5, 6, 2, 3]</strong></code></li><li><strong>Expected Output:</strong> <code><strong>10</strong></code> (formed by heights 5 and 6)</li></ul><p>Note: The area equals the width (number of bars) times the minimum bar height in that range: <code><strong>2 * min(5, 6) = 2 * 5 = 10</strong></code>.</p><div class=\"my-3 flex justify-center\"><svg viewBox=\"0 0 240 140\" class=\"w-60 h-36\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"100\" width=\"30\" height=\"40\" fill=\"#93C5FD\" stroke=\"#2563EB\"/><text x=\"25\" y=\"125\" font-size=\"12\" fill=\"#1E3A8A\" text-anchor=\"middle\">2</text><rect x=\"45\" y=\"120\" width=\"30\" height=\"20\" fill=\"#93C5FD\" stroke=\"#2563EB\"/><text x=\"60\" y=\"135\" font-size=\"12\" fill=\"#1E3A8A\" text-anchor=\"middle\">1</text><rect x=\"80\" y=\"40\" width=\"30\" height=\"100\" fill=\"#FCA5A5\" stroke=\"#DC2626\"/><text x=\"95\" y=\"90\" font-size=\"12\" fill=\"#7F1D1D\" text-anchor=\"middle\">5</text><rect x=\"115\" y=\"20\" width=\"30\" height=\"120\" fill=\"#FCA5A5\" stroke=\"#DC2626\"/><text x=\"130\" y=\"80\" font-size=\"12\" fill=\"#7F1D1D\" text-anchor=\"middle\">6</text><rect x=\"150\" y=\"100\" width=\"30\" height=\"40\" fill=\"#93C5FD\" stroke=\"#2563EB\"/><text x=\"165\" y=\"125\" font-size=\"12\" fill=\"#1E3A8A\" text-anchor=\"middle\">2</text><rect x=\"185\" y=\"80\" width=\"30\" height=\"60\" fill=\"#93C5FD\" stroke=\"#2563EB\"/><text x=\"200\" y=\"115\" font-size=\"12\" fill=\"#1E3A8A\" text-anchor=\"middle\">3</text></svg></div>",
+      "hints": [
+        "Work in the JS tab and define or update <code>stack</code>, <code>maxArea</code>, <code>i</code>, <code>h</code>.",
+        "Confirm your function returns the expected value type and handles edge cases without mutating input data unexpectedly."
+      ],
+      "starterCodes": {
+        "js": "function largestRectangleArea(heights) {\n    // write your code below \n    \n}"
+      },
+      "solutionCodes": {
+        "js": "function largestRectangleArea(heights) {\n    const stack = [];\n    let maxArea = 0;\n    for (let i = 0; i <= heights.length; i++) {\n        while (stack.length !== 0 && (i === heights.length || heights[i] < heights[stack[stack.length - 1]])) {\n            const h = heights[stack.pop()];\n            const w = stack.length === 0 ? i : i - stack[stack.length - 1] - 1;\n            maxArea = Math.max(maxArea, h * w);\n        }\n        stack.push(i);\n    }\n    return maxArea;\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "integer",
+            "value": 10,
+            "inverse": false
+          },
+          "properties": {
+            "code": "largestRectangleArea([2, 1, 5, 6, 2, 3])"
+          },
+          "description": "Evaluates largestRectangleArea([2, 1, 5, 6, 2, 3]) to 10"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 4,
+            "inverse": false
+          },
+          "properties": {
+            "code": "largestRectangleArea([2, 4])"
+          },
+          "description": "Evaluates largestRectangleArea([2, 4]) to 4"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 5,
+            "inverse": false
+          },
+          "properties": {
+            "code": "largestRectangleArea([5])"
+          },
+          "description": "Evaluates largestRectangleArea([5]) to 5"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "In the monotonic stack solution for Largest Rectangle in Histogram, why does the loop run up to i <= heights.length (one step past the last bar)?",
+          "options": [
+            "To trigger a final flush that pops any remaining increasing bars from the stack and evaluates rectangles extending to the right edge.",
+            "Because JavaScript arrays are 1-indexed when used as stacks.",
+            "To double the height of the last bar in the histogram.",
+            "Because heights[heights.length] always equals 0 in JavaScript."
+          ],
+          "correctIndex": 0,
+          "explanation": "Bars left on the stack at the end of the array never saw a shorter bar to their right. Running one extra sentinel iteration at i === heights.length pops and calculates their areas up to the right boundary."
+        }
+      ]
+    },
+    "30_count_and_say": {
+      "id": "30_count_and_say",
+      "sectionId": "js_30_days_logic",
+      "chapterIndex": 3,
+      "chapterTitle": "Part 3: Hard Interview Challenges",
+      "title": "30. Count And Say",
+      "body": "<p style=\"margin-left:0px;\">The \"count and say\" sequence is a series of numbers where each term describes the consecutive digits in the previous term. It starts with \"1\" and continues like this:</p><ol><li><strong>Term 1:</strong> \"1\"</li><li><strong>Term 2:</strong> One \"1\": \"11\"</li><li><strong>Term 3:</strong> Two \"1\"s: \"21\"</li><li><strong>Term 4:</strong> One \"2\" followed by one \"1\": \"1211\"</li><li><strong>Term 5:</strong> One \"1\", one \"2\", and two \"1\"s: \"111221\"</li><li><strong>Fifth Term:</strong> Three \"1\"s, two \"2\"s, and one \"1\": \"312211\"</li><li>... and so on.</li></ol><p style=\"margin-left:0px;\">Each term describes the previous term out loud by counting consecutive occurrences of each digit.</p>\n<pre><code class=\"language-js\">function processValue(input) {\n  const result = input;\n  return result;\n}</code></pre>",
+      "task": "<p>The count-and-say sequence is a series of strings where each string is generated based on the previous string. Write a function to generate the nth string in the count-and-say sequence.</p><ul><li><strong>Input:</strong> <code><strong>4</strong></code></li><li><strong>Expected Output:</strong> <code><strong>\"1211\"</strong></code></li></ul>",
+      "hints": [
+        "Work in the JS tab and define or update <code>result</code>, <code>i</code>, <code>count</code>, <code>temp</code>.",
+        "Confirm your function returns the expected value type and handles edge cases without mutating input data unexpectedly."
+      ],
+      "starterCodes": {
+        "js": "function countAndSay(n) {\n    // write your code below \n    \n}"
+      },
+      "solutionCodes": {
+        "js": "function countAndSay(n) {\n    let result = \"1\";\n    for (let i = 1; i < n; i++) {\n        let count = 1;\n        let temp = \"\";\n        for (let j = 0; j < result.length; j++) {\n            if (result[j] === result[j + 1]) {\n                count++;\n            } else {\n                temp += count + result[j];\n                count = 1;\n            }\n        }\n        result = temp;\n    }\n    return result;\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "1",
+            "inverse": false
+          },
+          "properties": {
+            "code": "countAndSay(1)"
+          },
+          "description": "Evaluates countAndSay(1) to 1"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1211",
+            "inverse": false
+          },
+          "properties": {
+            "code": "countAndSay(4)"
+          },
+          "description": "Evaluates countAndSay(4) to 1211"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "111221",
+            "inverse": false
+          },
+          "properties": {
+            "code": "countAndSay(5)"
+          },
+          "description": "Evaluates countAndSay(5) to 111221"
+        }
+      ],
+      "questions": []
+    }
+  }
+}

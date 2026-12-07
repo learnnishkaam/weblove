@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.weblove.studio</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>WebLove</name>
+  <summary>Offline-first learning platform for web and desktop development</summary>
+  <description>
+    <p>
+      WebLove pairs interactive lessons with an embedded CodeMirror 6 workspace,
+      sandboxed live preview, client-side test runner, and a 13-level curriculum
+      covering HTML, CSS, Tailwind, JavaScript, TypeScript, security, IndexedDB,
+      performance, Svelte 5, and Tauri 2.
+    </p>
+  </description>
+  <launchable type="desktop-id">com.weblove.studio.desktop</launchable>
+  <url type="homepage">https://learnnishkaam.github.io/weblove/</url>
+  <url type="bugtracker">https://github.com/learnnishkaam/weblove/issues</url>
+  <url type="vcs-browser">https://github.com/learnnishkaam/weblove</url>
+  <content_rating type="oars-1.1" />
+</component>

@@ -1,0 +1,356 @@
+{
+  "id": "video_player_project",
+  "title": "Project: Custom Video Player & Embed Shell",
+  "description": "Build an interactive video player page using HTML iframes and URL query parameters.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 3,
+      "lessonIds": [
+        "iframe",
+        "autoplay_and_mute",
+        "loop_and_controls"
+      ]
+    }
+  ],
+  "lessons": {
+    "iframe": {
+      "id": "iframe",
+      "sectionId": "video_player_project",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Iframe",
+      "body": "<p>Create an interactive video player in HTML using an <code>&lt;iframe&gt;</code> and URL query parameters to control mute, autoplay, looping, and player controls.</p>\n<p>Embed a video player on a page with the <code>&lt;iframe&gt;</code> tag:</p><pre><code class=\"language-html\">&lt;iframe width=\"560\" height=\"315\" src=\"/embed/player.html\"&gt;\n&lt;/iframe&gt;</code></pre><ul><li><code>width</code> and <code>height</code> set the player dimensions in pixels.</li><li><code>src</code> sets the video player URL. Web video players use embed URLs with query parameters (for example, <code>https://haydermuhib.me/embed/player.html</code>).</li></ul>",
+      "task": "<p>Add an <code>&lt;iframe&gt;</code> video player with <code>src</code>, <code>width</code>, and <code>height</code> attributes. You can use <code>/embed/player.html</code> or any video embed URL.</p>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;iframe&gt;</code>.",
+        "Verify every required HTML attribute (<code>src</code>, <code>width</code>, <code>height</code>) matches the exact values in the task."
+      ],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <!-- Write code here -->\n    </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <iframe width=\"560\" height=\"315\" src=\"/embed/player.html\">\n        </iframe>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "iframe"
+          },
+          "description": "Renders <iframe>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "src",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "iframe"
+          },
+          "description": "Omits src attribute on <iframe>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "width",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "iframe"
+          },
+          "description": "Omits width attribute on <iframe>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "height",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "iframe"
+          },
+          "description": "Omits height attribute on <iframe>"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What does an <iframe> element do when placed inside an HTML page?",
+          "options": [
+            "It embeds another HTML document, such as an external media player, inside a rectangular region of the page",
+            "It converts a local MP4 file into a static thumbnail image",
+            "It replaces the outer <body> tag with a fullscreen browser window",
+            "It downloads a stylesheet from the URL in its src attribute"
+          ],
+          "correctIndex": 0,
+          "explanation": "An <iframe> (inline frame) renders a separate HTML document inside your page using the URL in its src attribute, sized by its width and height."
+        }
+      ]
+    },
+    "autoplay_and_mute": {
+      "id": "autoplay_and_mute",
+      "sectionId": "video_player_project",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Playback Parameters: Autoplay and Mute",
+      "body": "<p>Embedded video players accept <strong>URL query parameters</strong> after a <code>?</code> (separated by <code>&amp;</code>) to control playback behavior:</p>\n<ul>\n  <li><strong><code>mute=1</code>:</strong> Starts the video muted (modern browsers block autoplay with sound unless muted).</li>\n  <li><strong><code>autoplay=1</code>:</strong> Starts playback automatically as soon as the player loads.</li>\n</ul>\n<pre><code class=\"language-html\">/embed/player.html?mute=1</code></pre>\n<pre><code class=\"language-html\">/embed/player.html?autoplay=1</code></pre>\n<pre><code class=\"language-html\">/embed/player.html?mute=1&amp;autoplay=1</code></pre>",
+      "task": "<p>Update the <code>&lt;iframe&gt;</code> <code>src</code> URL so the video starts muted and autoplays by adding <code>?mute=1&amp;autoplay=1</code>.</p>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;html&gt;</code>, <code>&lt;body&gt;</code>.",
+        "Verify every required HTML attribute (<code>src</code>) matches the exact values in the task."
+      ],
+      "starterCodes": {
+        "html": "<iframe width=\"560\" height=\"315\" src=\"/embed/player.html\"></iframe>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <iframe width=\"560\" height=\"315\" src=\"/embed/player.html?mute=1&autoplay=1\">\n        </iframe>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "iframe"
+          },
+          "description": "Renders <iframe>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "?",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "iframe"
+          },
+          "description": "Sets src=\"?\" on <iframe>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "mute=1",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "iframe"
+          },
+          "description": "Sets src=\"mute=1\" on <iframe>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "&",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "iframe"
+          },
+          "description": "Sets src=\"&\" on <iframe>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "autoplay=1",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "iframe"
+          },
+          "description": "Sets src=\"autoplay=1\" on <iframe>"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why must you typically include mute=1 alongside autoplay=1 in an embedded video player's query string?",
+          "options": [
+            "Query strings in HTML fail to parse unless at least two parameters are present",
+            "Modern browsers block unmuted autoplay by default, so muting allows automatic playback to start",
+            "mute=1 disables the iframe border so autoplay=1 can fit inside the viewport",
+            "autoplay=1 only loops the audio track unless mute=1 enables video frames"
+          ],
+          "correctIndex": 1,
+          "explanation": "Browser autoplay policies generally block videos with sound from starting without user interaction. Passing ?mute=1&autoplay=1 lets the embedded player begin muted automatically."
+        }
+      ]
+    },
+    "loop_and_controls": {
+      "id": "loop_and_controls",
+      "sectionId": "video_player_project",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Playback Parameters: Loop, Controls & Polish",
+      "body": "<p>You can chain additional query parameters with <code>&amp;</code> to loop playback and hide player controls:</p>\n<ul>\n  <li><strong><code>loop=1</code> + <code>playlist=VIDEO_ID</code>:</strong> Many embed players require <code>playlist=VIDEO_ID</code> alongside <code>loop=1</code> for a single video to loop continuously.</li>\n  <li><strong><code>controls=0</code>:</strong> Hides the bottom player control bar.</li>\n</ul>\n<pre><code class=\"language-html\">&lt;iframe src=\"/embed/player.html?mute=1&amp;autoplay=1&amp;loop=1&amp;playlist=demo&amp;controls=0\"&gt;&lt;/iframe&gt;</code></pre>",
+      "task": "<p>Keep <code>mute=1</code> and <code>autoplay=1</code> on the <code>&lt;iframe&gt;</code> <code>src</code> URL, and append <code>&amp;loop=1&amp;playlist=dQw4w9WgXcQ&amp;controls=0</code>.</p>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;html&gt;</code>, <code>&lt;body&gt;</code>.",
+        "Verify every required HTML attribute (<code>src</code>) matches the exact values in the task."
+      ],
+      "starterCodes": {
+        "html": "<iframe width=\"560\" height=\"315\" src=\"/embed/player.html?mute=1&autoplay=1\"></iframe>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n    <body>\n        <iframe width=\"560\" height=\"315\" src=\"/embed/player.html?mute=1&autoplay=1&loop=1&playlist=main&controls=0\">\n        </iframe>\n    </body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "iframe"
+          },
+          "description": "Renders <iframe>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "?",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "iframe"
+          },
+          "description": "Sets src=\"?\" on <iframe>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "mute=1",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "iframe"
+          },
+          "description": "Sets src=\"mute=1\" on <iframe>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "autoplay=1",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "iframe"
+          },
+          "description": "Sets src=\"autoplay=1\" on <iframe>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "loop=1",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "iframe"
+          },
+          "description": "Sets src=\"loop=1\" on <iframe>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "playlist=",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "iframe"
+          },
+          "description": "Sets src=\"playlist=\" on <iframe>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "&",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "iframe"
+          },
+          "description": "Sets src=\"&\" on <iframe>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "controls=0",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "src",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "iframe"
+          },
+          "description": "Sets src=\"controls=0\" on <iframe>"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Spot the bug in this embed URL: /embed/player.html?mute=1?autoplay=1?loop=1&controls=0. How should multiple URL query parameters be joined?",
+          "options": [
+            "Start every parameter with & and omit ? completely",
+            "Separate every parameter with a semicolon (;) instead of ? or &",
+            "Use ? before the first parameter and & between every additional parameter",
+            "Place spaces between parameters inside the src attribute"
+          ],
+          "correctIndex": 2,
+          "explanation": "A URL query string begins with a single ? character, and each subsequent key=value pair is separated by &. Repeating ? breaks parameter parsing."
+        }
+      ]
+    }
+  }
+}

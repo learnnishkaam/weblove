@@ -1,0 +1,883 @@
+{
+  "id": "css_flexbox",
+  "title": "CSS Flexbox",
+  "description": "Build flexible page layouts with CSS Flexbox.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 2",
+      "lessonCount": 8,
+      "lessonIds": [
+        "flexbox",
+        "flexdirection",
+        "flexwrap",
+        "justifycontent",
+        "alignitems",
+        "aligncontent",
+        "gap",
+        "perfect_center"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 3",
+      "lessonCount": 5,
+      "lessonIds": [
+        "order",
+        "flexgrow",
+        "alignself",
+        "css_grid_basics",
+        "proj_flexbox_pricing_row"
+      ]
+    }
+  ],
+  "lessons": {
+    "flexbox": {
+      "id": "flexbox",
+      "sectionId": "css_flexbox",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Flexbox",
+      "body": "<h2>Flexbox</h2>\n<p>Setting <code>display: flex;</code> on a container turns it into a <strong>flex container</strong> and its direct children into <strong>flex items</strong>. By default, flex items arrange side-by-side in a horizontal row along the main axis.</p>\n<pre><code class=\"language-html\">&lt;div class=\"container\"&gt;\n  &lt;div class=\"item\"&gt;1&lt;/div&gt;\n  &lt;div class=\"item\"&gt;2&lt;/div&gt;\n  &lt;div class=\"item\"&gt;3&lt;/div&gt;\n  &lt;div class=\"item\"&gt;4&lt;/div&gt;\n&lt;/div&gt;</code></pre>\n<pre><code class=\"language-css\">.container {\n  display: flex;\n}</code></pre>",
+      "task": "<p>Create a flex container by adding the missing CSS to the given HTML.</p><blockquote><p>Note: Do not change the HTML or the CSS that colors the elements.</p></blockquote>",
+      "hints": [
+        "Focus on the CSS tab: check the selectors requested in the task and set properties like <code>display</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": "<div class=\"container\">\n  <div class=\"item\">1</div>\n  <div class=\"item\">2</div>\n  <div class=\"item\">3</div>\n</div>",
+        "css": ".container {\n  /* Add display: flex here */\n}\n\n.item {\n  padding: 16px;\n  background-color: #dbeafe;\n  border: 1px solid #3b82f6;\n}"
+      },
+      "solutionCodes": {
+        "html": "<div class=\"container\">\n  <div class=\"item\">1</div>\n  <div class=\"item\">2</div>\n  <div class=\"item\">3</div>\n</div>",
+        "css": ".container {\n  display: flex;\n}\n\n.item {\n  padding: 16px;\n  background-color: #dbeafe;\n  border: 1px solid #3b82f6;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "container"
+          },
+          "description": "Sets style to flex on .container"
+        }
+      ],
+      "questions": []
+    },
+    "flexdirection": {
+      "id": "flexdirection",
+      "sectionId": "css_flexbox",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "flex-direction",
+      "body": "<p>The <code>flex-direction</code> property sets the direction of the flex items.</p><p>It accepts four values:</p><ul><li><code>row</code> arranges items from left to right (default).</li><li><code>row-reverse</code> arranges items from right to left.</li><li><code>column</code> arranges items from top to bottom.</li><li><code>column-reverse</code> arranges items from bottom to top.</li></ul><p>Example:</p><pre><code class=\"language-css\">.container {\n  display: flex;\n  flex-direction: row-reverse;\n}</code></pre>\n<p><code>flex-direction</code> defines the <strong>main axis</strong> (<code>row</code> is horizontal, <code>column</code> is vertical). The perpendicular axis is the <strong>cross axis</strong>, which alignment properties like <code>align-items</code> use.</p>",
+      "task": "<p>Set the direction of the given flexbox to <code>column-reverse</code>.</p>",
+      "hints": [
+        "Focus on the CSS tab: check the selectors requested in the task and set properties like <code>display</code>, <code>flex-direction</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": "<div class=\"container\">\n  <div class=\"item\">1</div>\n  <div class=\"item\">2</div>\n  <div class=\"item\">3</div>\n</div>",
+        "css": ".container {\n  /* Add flex styles here */\n}\n\n.item {\n  padding: 16px;\n  background-color: #dbeafe;\n}"
+      },
+      "solutionCodes": {
+        "html": "<div class=\"container\">\n  <div class=\"item\">1</div>\n  <div class=\"item\">2</div>\n  <div class=\"item\">3</div>\n</div>",
+        "css": ".container {\n  display: flex;\n  flex-direction: column-reverse;\n}\n\n.item {\n  padding: 16px;\n  background-color: #dbeafe;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "container"
+          },
+          "description": "Sets style to flex on .container"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "column-reverse",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "flex-direction",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "container"
+          },
+          "description": "Sets style to column-reverse on .container"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Predict the visual order of items 1, 2, 3 inside a flex container with flex-direction: column-reverse;.",
+          "options": [
+            "Horizontal row from right to left: 3, 2, 1",
+            "Vertical stack from top to bottom: 1, 2, 3",
+            "Vertical stack from bottom to top: 3 at top, 2 in middle, 1 at bottom",
+            "Horizontal row from left to right: 1, 2, 3"
+          ],
+          "correctIndex": 2,
+          "explanation": "column-reverse sets the main axis vertically from bottom to top, placing item 1 at the bottom and item 3 at the top."
+        }
+      ]
+    },
+    "flexwrap": {
+      "id": "flexwrap",
+      "sectionId": "css_flexbox",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Flex Wrap and Flex Flow",
+      "body": "<p>The <code>flex-wrap</code> property controls whether flex items wrap onto new lines when they run out of space.</p><p>Possible values are <code>nowrap</code> (default), <code>wrap</code>, and <code>wrap-reverse</code>.</p><p>Example:</p><pre><code class=\"language-css\">.container {\n  display: flex;\n  flex-wrap: wrap;\n}</code></pre>\n<p>The <code>flex-flow</code> property is shorthand for <code>flex-direction</code> and <code>flex-wrap</code>.</p><p>Example:</p><pre><code class=\"language-css\">.container {\n  display: flex;\n  flex-flow: column wrap-reverse;\n}</code></pre>\n<p>By default (<code>nowrap</code>), flex items shrink to stay on a single line. Setting <code>flex-wrap: wrap;</code> or <code>wrap-reverse</code> lets items wrap onto new lines when they exceed the container width.</p>",
+      "task": "<p>Turn <code>.container</code> into a flex container and use <code>flex-flow</code> to set the direction to <code>row</code> and wrapping to <code>wrap-reverse</code>.</p>",
+      "hints": [
+        "Focus on the CSS tab: check the selectors requested in the task and set properties like <code>display</code>, <code>flex-flow</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": "<div class=\"container\">\n  <div class=\"item\">1</div>\n  <div class=\"item\">2</div>\n  <div class=\"item\">3</div>\n  <div class=\"item\">4</div>\n</div>",
+        "css": ".container {\n  /* Add display and flex-flow here */\n}\n\n.item {\n  width: 120px;\n  padding: 16px;\n  background-color: #dbeafe;\n}"
+      },
+      "solutionCodes": {
+        "html": "<div class=\"container\">\n  <div class=\"item\">1</div>\n  <div class=\"item\">2</div>\n  <div class=\"item\">3</div>\n  <div class=\"item\">4</div>\n</div>",
+        "css": ".container {\n  display: flex;\n  flex-flow: row wrap-reverse;\n}\n\n.item {\n  width: 120px;\n  padding: 16px;\n  background-color: #dbeafe;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "container"
+          },
+          "description": "Sets style to flex on .container"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "row wrap-reverse",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "flex-flow",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "container"
+          },
+          "description": "Sets style to row wrap-reverse on .container"
+        }
+      ],
+      "questions": []
+    },
+    "justifycontent": {
+      "id": "justifycontent",
+      "sectionId": "css_flexbox",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "justify-content",
+      "body": "<p>The <code>justify-content</code> property aligns flex items along the <strong>main axis</strong> (horizontal for <code>row</code>, vertical for <code>column</code>).</p><p>It accepts six values:</p><ul><li><code>flex-start</code> packs items at the start of the container (default).</li><li><code>flex-end</code> packs items at the end of the container.</li><li><code>center</code> centers items in the container.</li><li><code>space-between</code> places the first item at the start, the last item at the end, and spaces the rest evenly.</li><li><code>space-around</code> gives every item equal space on both sides.</li><li><code>space-evenly</code> makes the space between any two items and the container edges equal.</li></ul><p>Example:</p><pre><code class=\"language-css\">.container {\n  display: flex;\n  justify-content: flex-end;\n}</code></pre>",
+      "task": "<p>Set the main-axis alignment of the given flexbox to <code>space-between</code>.</p><blockquote><p><i>Try the other values too.</i></p></blockquote>",
+      "hints": [
+        "Focus on the CSS tab: check the selectors requested in the task and set properties like <code>display</code>, <code>justify-content</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": "<div class=\"container\">\n  <div class=\"item\">1</div>\n  <div class=\"item\">2</div>\n  <div class=\"item\">3</div>\n</div>",
+        "css": ".container {\n  /* Add display and justify-content here */\n}\n\n.item {\n  padding: 16px;\n  background-color: #dbeafe;\n}"
+      },
+      "solutionCodes": {
+        "html": "<div class=\"container\">\n  <div class=\"item\">1</div>\n  <div class=\"item\">2</div>\n  <div class=\"item\">3</div>\n</div>",
+        "css": ".container {\n  display: flex;\n  justify-content: space-between;\n}\n\n.item {\n  padding: 16px;\n  background-color: #dbeafe;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "space-between",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "container"
+          },
+          "description": "Sets style to space-between on .container"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "container"
+          },
+          "description": "Sets style to flex on .container"
+        }
+      ],
+      "questions": []
+    },
+    "alignitems": {
+      "id": "alignitems",
+      "sectionId": "css_flexbox",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "align-items",
+      "body": "<p>The <code>align-items</code> property aligns flex items along the <strong>cross axis</strong> (vertical for <code>row</code>, horizontal for <code>column</code>).</p><p>It accepts five values:</p><ul><li><code>stretch</code> stretches items to fill the container along the cross axis (default).</li><li><code>flex-start</code> aligns items to the start of the cross axis.</li><li><code>flex-end</code> aligns items to the end of the cross axis.</li><li><code>center</code> centers items along the cross axis.</li><li><code>baseline</code> aligns items by their text baselines.</li></ul><p>Example:</p><pre><code class=\"language-css\">.container {\n  display: flex;\n  align-items: center;\n}</code></pre>\n<p>For vertical alignment in a row container to be visible, the container needs extra cross-axis space (such as an explicit <code>height</code>).</p>",
+      "task": "<p>Set the cross-axis alignment of the given flexbox to <code>center</code>.</p><blockquote><p><i>Try the other values too.</i></p></blockquote>",
+      "hints": [
+        "Focus on the CSS tab: check the selectors requested in the task and set properties like <code>display</code>, <code>align-items</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": "<div class=\"container\">\n  <div class=\"item\">1</div>\n  <div class=\"item\">2</div>\n  <div class=\"item\">3</div>\n</div>",
+        "css": ".container {\n  height: 200px;\n}\n\n.item {\n  padding: 16px;\n  background-color: #dbeafe;\n}"
+      },
+      "solutionCodes": {
+        "html": "<div class=\"container\">\n  <div class=\"item\">1</div>\n  <div class=\"item\">2</div>\n  <div class=\"item\">3</div>\n</div>",
+        "css": ".container {\n  display: flex;\n  align-items: center;\n  height: 200px;\n}\n\n.item {\n  padding: 16px;\n  background-color: #dbeafe;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "container"
+          },
+          "description": "Sets style to center on .container"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "container"
+          },
+          "description": "Sets style to flex on .container"
+        }
+      ],
+      "questions": []
+    },
+    "aligncontent": {
+      "id": "aligncontent",
+      "sectionId": "css_flexbox",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "align-content",
+      "body": "<h2>align-content</h2>\n<p><code>align-content</code> distributes space between <strong>wrapped rows or columns</strong> along the cross axis. It only takes effect when the container has <code>flex-wrap: wrap;</code> (or <code>wrap-reverse</code>) and extra cross-axis space such as <code>height</code>.</p>\n<pre><code class=\"language-css\">.container {\n  display: flex;\n  flex-wrap: wrap;\n  align-content: space-between;\n  height: 200px;\n}</code></pre>",
+      "task": "<p>Set <code>align-content</code> to <code>space-between</code> on the given flexbox, and add <code>flex-wrap: wrap;</code>.</p><blockquote><p><i>Try the other values too.</i></p></blockquote>",
+      "hints": [
+        "Focus on the CSS tab: check the selectors requested in the task and set properties like <code>display</code>, <code>flex-wrap</code>, <code>align-content</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": "<div class=\"container\">\n  <div class=\"item\">1</div>\n  <div class=\"item\">2</div>\n  <div class=\"item\">3</div>\n  <div class=\"item\">4</div>\n  <div class=\"item\">5</div>\n  <div class=\"item\">6</div>\n</div>",
+        "css": ".container {\n  height: 200px;\n}\n\n.item {\n  width: 150px;\n  padding: 16px;\n  background-color: #dbeafe;\n}"
+      },
+      "solutionCodes": {
+        "html": "<div class=\"container\">\n  <div class=\"item\">1</div>\n  <div class=\"item\">2</div>\n  <div class=\"item\">3</div>\n  <div class=\"item\">4</div>\n  <div class=\"item\">5</div>\n  <div class=\"item\">6</div>\n</div>",
+        "css": ".container {\n  display: flex;\n  flex-wrap: wrap;\n  align-content: space-between;\n  height: 200px;\n}\n\n.item {\n  width: 150px;\n  padding: 16px;\n  background-color: #dbeafe;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "space-between",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-content",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "container"
+          },
+          "description": "Sets style to space-between on .container"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "wrap",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "flex-wrap",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "container"
+          },
+          "description": "Sets style to wrap on .container"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "container"
+          },
+          "description": "Sets style to flex on .container"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "You add align-content: space-between; to a flex container, but nothing moves. What is the most common reason?",
+          "options": [
+            "align-content only works on CSS Grid containers, not Flexbox",
+            "align-content only accepts center and stretch as valid values",
+            "align-content requires justify-content: flex-start to activate",
+            "The container is still single-line (default flex-wrap: nowrap), and align-content only distributes space across multiple wrapped lines"
+          ],
+          "correctIndex": 3,
+          "explanation": "align-content controls spacing between wrapped flex lines along the cross axis. Without flex-wrap: wrap (or wrap-reverse) and multiple lines, it has no effect; use align-items for a single line."
+        }
+      ]
+    },
+    "gap": {
+      "id": "gap",
+      "sectionId": "css_flexbox",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "gap",
+      "body": "<p>The <code>gap</code> property sets the spacing between flex items.</p><p>Example:</p><pre><code class=\"language-css\">.container {\n  display: flex;\n  gap: 16px;\n}</code></pre><blockquote><p>Use <code>row-gap</code> and <code>column-gap</code> to set spacing for each axis separately.</p></blockquote>\n<p>Unlike <code>margin</code>, <code>gap</code> adds space <strong>only between</strong> adjacent flex items, leaving no extra space on the outer edges of the container.</p>",
+      "task": "<p>Add <code>gap</code> spacing to the given flexbox. You can add other flex container properties if you like.</p>",
+      "hints": [
+        "Focus on the CSS tab: check the selectors requested in the task and set properties like <code>display</code>, <code>gap</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": "<div class=\"container\">\n  <div class=\"item\">1</div>\n  <div class=\"item\">2</div>\n  <div class=\"item\">3</div>\n</div>",
+        "css": ".container {\n  /* Add display and gap here */\n}\n\n.item {\n  padding: 16px;\n  background-color: #dbeafe;\n}"
+      },
+      "solutionCodes": {
+        "html": "<div class=\"container\">\n  <div class=\"item\">1</div>\n  <div class=\"item\">2</div>\n  <div class=\"item\">3</div>\n</div>",
+        "css": ".container {\n  display: flex;\n  gap: 16px;\n}\n\n.item {\n  padding: 16px;\n  background-color: #dbeafe;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "normal",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "gap",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "container"
+          },
+          "description": "Does not set style to normal on .container"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "container"
+          },
+          "description": "Sets style to flex on .container"
+        }
+      ],
+      "questions": []
+    },
+    "perfect_center": {
+      "id": "perfect_center",
+      "sectionId": "css_flexbox",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Perfect Center",
+      "body": "<h2>Perfect Center</h2>\n<p>Combine <code>justify-content: center;</code> (main axis) and <code>align-items: center;</code> (cross axis) on a flex container with a defined <code>height</code> to center a child element both horizontally and vertically.</p>\n<pre><code class=\"language-css\">.container {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 200px;\n}</code></pre>",
+      "task": "<p>Center the flex item inside the flex container.</p>",
+      "hints": [
+        "<p>Use <code>align-items</code> and <code>justify-content</code>.</p>"
+      ],
+      "starterCodes": {
+        "html": "<div class=\"container\">\n  <div class=\"item\">Centered</div>\n</div>",
+        "css": ".container {\n  height: 200px;\n}\n\n.item {\n  padding: 16px;\n  background-color: #dbeafe;\n}"
+      },
+      "solutionCodes": {
+        "html": "<div class=\"container\">\n  <div class=\"item\">Centered</div>\n</div>",
+        "css": ".container {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 200px;\n}\n\n.item {\n  padding: 16px;\n  background-color: #dbeafe;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "container"
+          },
+          "description": "Sets style to center on .container"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "container"
+          },
+          "description": "Sets style to center on .container"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "container"
+          },
+          "description": "Sets style to flex on .container"
+        }
+      ],
+      "questions": []
+    },
+    "order": {
+      "id": "order",
+      "sectionId": "css_flexbox",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "order",
+      "body": "<p>When you set <code>display: flex;</code> on a container, its direct children become <strong>flex items</strong>.</p><p>Flex items have their own CSS properties to control their order, growth, and individual alignment.</p>\n<p>The <code>order</code> property changes the display order of a flex item without changing the HTML.</p><p>It takes an integer (default <code>0</code>). Items with higher numbers appear later.</p><p>Example:</p><pre><code class=\"language-css\">.item {\n  order: 5;\n}</code></pre><blockquote><p>Items with the same <code>order</code> stay in source order.</p></blockquote>",
+      "task": "<p>You are given a flexbox with six flex items. Set <code>order</code> on the even items (2, 4, 6) so the items appear in this order:</p><p>1, 3, 5, 2, 4, 6</p><blockquote><p>Use HTML classes or IDs to target those items in CSS.</p></blockquote>",
+      "hints": [
+        "Focus on the CSS tab: target <code>.even</code> and set properties like <code>display</code>, <code>order</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": "<div class=\"container\">\n  <div>1</div>\n  <div class=\"even\">2</div>\n  <div>3</div>\n  <div class=\"even\">4</div>\n  <div>5</div>\n  <div class=\"even\">6</div>\n</div>",
+        "css": ".container {\n  /* Set display: flex here */\n}"
+      },
+      "solutionCodes": {
+        "html": "<div class=\"container\">\n  <div>1</div>\n  <div class=\"even\">2</div>\n  <div>3</div>\n  <div class=\"even\">4</div>\n  <div>5</div>\n  <div class=\"even\">6</div>\n</div>",
+        "css": ".container {\n  display: flex;\n}\n\n.even {\n  order: 1;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "container"
+          },
+          "description": "Sets style to flex on .container"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "order",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "/html/body/div/div[2]"
+          },
+          "description": "Does not set style to 0 on div[2]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "order",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "/html/body/div/div[4]"
+          },
+          "description": "Does not set style to 0 on div[4]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "order",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "/html/body/div/div[6]"
+          },
+          "description": "Does not set style to 0 on div[6]"
+        }
+      ],
+      "questions": []
+    },
+    "flexgrow": {
+      "id": "flexgrow",
+      "sectionId": "css_flexbox",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "flex-grow",
+      "body": "<p>The <code>flex-grow</code> property controls how much a flex item grows to fill extra space, relative to its siblings.</p><p>It takes a unitless number (default <code>0</code>; negative numbers are invalid). If every item has <code>flex-grow: 1</code>, they split the extra space equally. If one item has <code>flex-grow: 2</code> and the others have <code>1</code>, that item takes twice as much extra space.</p><p>Example:</p><pre><code class=\"language-css\">.item {\n  flex-grow: 4;\n}</code></pre>",
+      "task": "<p>You are given a flexbox with three flex items. Make the middle item grow twice as much as the two outer items.</p><blockquote><p>Set <code>flex-grow</code> on all three items.</p></blockquote>",
+      "hints": [
+        "Focus on the CSS tab: target <code>.outer</code>, <code>.middle</code> and set properties like <code>display</code>, <code>flex-grow</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": "<div class=\"container\">\n  <div class=\"outer\">1</div>\n  <div class=\"middle\">2</div>\n  <div class=\"outer\">3</div>\n</div>",
+        "css": ".container {\n  /* Set display: flex here */\n}"
+      },
+      "solutionCodes": {
+        "html": "<div class=\"container\">\n  <div class=\"outer\">1</div>\n  <div class=\"middle\">2</div>\n  <div class=\"outer\">3</div>\n</div>",
+        "css": ".container {\n  display: flex;\n}\n\n.outer {\n  flex-grow: 1;\n}\n\n.middle {\n  flex-grow: 2;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "container"
+          },
+          "description": "Sets style to flex on .container"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "flex-grow",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "/html/body/div/div[1]"
+          },
+          "description": "Does not set style to 0 on div[1]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "flex-grow",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "/html/body/div/div[2]"
+          },
+          "description": "Does not set style to 0 on div[2]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "flex-grow",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "/html/body/div/div[3]"
+          },
+          "description": "Does not set style to 0 on div[3]"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Three items in a flex row have flex-grow values of 1, 2, and 1. How is any extra horizontal space in the container divided?",
+          "options": [
+            "The middle item gets half (2/4) of the extra space, and each outer item gets one quarter (1/4)",
+            "Only the middle item grows because 2 is the largest number",
+            "All three items receive equal thirds because every value is positive",
+            "The middle item becomes 200px wide and the outer items become 100px wide"
+          ],
+          "correctIndex": 0,
+          "explanation": "flex-grow distributes free space proportionally by summing all grow factors (1 + 2 + 1 = 4). The middle item receives 2/4 (50%) and each outer item receives 1/4 (25%)."
+        }
+      ]
+    },
+    "alignself": {
+      "id": "alignself",
+      "sectionId": "css_flexbox",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "align-self",
+      "body": "<p>The <code>align-self</code> property overrides the container's <code>align-items</code> value for a single flex item.</p><p>It accepts the same values as <code>align-items</code>:</p><ul><li><code>flex-start</code></li><li><code>flex-end</code></li><li><code>center</code></li><li><code>stretch</code></li><li><code>baseline</code></li></ul><p>Example:</p><pre><code class=\"language-css\">.item {\n  align-self: center;\n}</code></pre>\n<p>The default value is <code>auto</code>, which inherits the container&#39;s <code>align-items</code> value. The container needs a cross-axis size (such as <code>height: 200px;</code>) for individual item alignment to be visible.</p>",
+      "task": "<p>You are given a flexbox with three items. Add <code>align-self</code> to each item using <code>flex-start</code>, <code>flex-end</code>, and <code>center</code> in any order.</p>",
+      "hints": [
+        "Focus on the CSS tab: target <code>.item1</code>, <code>.item2</code>, <code>.item3</code> and set properties like <code>display</code>, <code>align-self</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": "<div class=\"container\">\n  <div class=\"item1\">1</div>\n  <div class=\"item2\">2</div>\n  <div class=\"item3\">3</div>\n</div>",
+        "css": ".container {\n  height: 200px;\n}"
+      },
+      "solutionCodes": {
+        "html": "<div class=\"container\">\n  <div class=\"item1\">1</div>\n  <div class=\"item2\">2</div>\n  <div class=\"item3\">3</div>\n</div>",
+        "css": ".container {\n  display: flex;\n  height: 200px;\n}\n\n.item1 {\n  align-self: flex-start;\n}\n\n.item2 {\n  align-self: center;\n}\n\n.item3 {\n  align-self: flex-end;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "container"
+          },
+          "description": "Sets style to flex on .container"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "auto",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "align-self",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "/html/body/div/div[1]"
+          },
+          "description": "Does not set style to auto on div[1]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "auto",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "align-self",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "/html/body/div/div[2]"
+          },
+          "description": "Does not set style to auto on div[2]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "auto",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "align-self",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "/html/body/div/div[3]"
+          },
+          "description": "Does not set style to auto on div[3]"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "A flex container has align-items: center;, and one child has align-self: flex-end;. Where does that single child align?",
+          "options": [
+            "In the center, because container rules always override child item rules",
+            "At the cross-axis end, overriding the container's align-items value for that item alone",
+            "At the main-axis end, because align-self controls horizontal order",
+            "It stretches across the entire container height"
+          ],
+          "correctIndex": 1,
+          "explanation": "align-self overrides the container's align-items setting for an individual flex item while leaving its siblings aligned by the container."
+        }
+      ]
+    },
+    "css_grid_basics": {
+      "id": "css_grid_basics",
+      "sectionId": "css_flexbox",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "CSS Grid Basics (2D Layouts)",
+      "body": "<h2>CSS Grid Basics (2D Layouts)</h2>\n<p>While Flexbox arranges items in one dimension (a row or a column), <strong>CSS Grid</strong> creates two-dimensional layouts with both rows and columns at the same time.</p>\n<p>Set <code>display: grid;</code> on a container, define column tracks with <code>grid-template-columns</code>, and add spacing with <code>gap</code>. The <code>fr</code> unit represents a fraction of the available space, and <code>repeat(3, 1fr)</code> creates three equal-width columns.</p>\n<pre><code class=\"language-css\">.grid-board {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 16px;\n}</code></pre>",
+      "task": "<p>Turn <code>.grid-board</code> into a 3-column grid with equal columns (<code>repeat(3, 1fr)</code>) and a <code>16px</code> gap.</p>",
+      "hints": [
+        "Set display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; on .grid-board."
+      ],
+      "starterCodes": {
+        "html": "<div class=\"grid-board\">\n  <div>1</div><div>2</div><div>3</div>\n  <div>4</div><div>5</div><div>6</div>\n</div>",
+        "css": ".grid-board {\n  \n}"
+      },
+      "solutionCodes": {
+        "html": "<div class=\"grid-board\">\n  <div>1</div><div>2</div><div>3</div>\n  <div>4</div><div>5</div><div>6</div>\n</div>",
+        "css": ".grid-board {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 16px;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "grid",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "grid-board"
+          },
+          "description": "display is grid"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "16px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "gap",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "grid-board"
+          },
+          "description": "gap is 16px"
+        }
+      ],
+      "questions": []
+    },
+    "proj_flexbox_pricing_row": {
+      "id": "proj_flexbox_pricing_row",
+      "sectionId": "css_flexbox",
+      "title": "Proj: Flexbox Pricing Row",
+      "body": "<p>Align a multi-tier pricing row with Flexbox spacing and vertical alignment.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>Set <code>display: flex</code>, <code>justify-content: space-between</code>, <code>align-items: center</code>, and <code>gap: 16px</code> on <code>.pricing-row</code>.</p>",
+      "hints": [
+        "Use display: flex; justify-content: space-between; align-items: center; gap: 16px;."
+      ],
+      "starterCodes": {
+        "html": "<div class=\"pricing-row\"><div>Starter</div><div>Pro</div><div>Team</div></div>",
+        "css": ".pricing-row {\n  /* Write CSS here */\n}\n"
+      },
+      "solutionCodes": {
+        "html": "<div class=\"pricing-row\"><div>Starter</div><div>Pro</div><div>Team</div></div>",
+        "css": ".pricing-row {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 16px;\n}\n"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "pricing-row"
+          },
+          "description": "pricing-row uses flex"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "space-between",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "pricing-row"
+          },
+          "description": "pricing-row distributes items with space-between"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "pricing-row"
+          },
+          "description": "pricing-row centers items vertically"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "16px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "gap",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "pricing-row"
+          },
+          "description": "pricing-row has 16px gap"
+        }
+      ],
+      "questions": [],
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3"
+    }
+  }
+}

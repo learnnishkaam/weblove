@@ -1,0 +1,1996 @@
+{
+  "id": "loaders",
+  "title": "UI Drill: Animated Loaders & Progress Bars",
+  "description": "Build a CSS loader animation and animate UI elements.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 7,
+      "lessonIds": [
+        "code_setup",
+        "main_container_loader",
+        "loading_text",
+        "loader_dots",
+        "loading_bar_background",
+        "inner_loading_bar",
+        "white_loading_bars"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 2",
+      "lessonCount": 12,
+      "lessonIds": [
+        "universal_tag",
+        "html_tag",
+        "body_tag",
+        "main_container_loader_class",
+        "loadingtext_class",
+        "dot_class_and_blink_animation",
+        "2nd_and_3rd_dot_child_class",
+        "bar_background_class",
+        "loadingbar_class",
+        "loadingbar_animation",
+        "whitebarscontainer_class",
+        "whitebar_class"
+      ]
+    }
+  ],
+  "lessons": {
+    "code_setup": {
+      "id": "code_setup",
+      "sectionId": "loaders",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Code setup",
+      "body": "<p>Build a loader animation using HTML and CSS.</p>\n<p>Set up the page title and stylesheet link.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<ol><li><p>Create a <code>&lt;title&gt;</code> tag with any text (for example, \"Loader Animation\").</p></li><li><p>Below the <code>&lt;title&gt;</code> tag, add this <code>&lt;link&gt;</code> element:</p><pre><code class=\"language-html\">&lt;link rel=\"stylesheet\" href=\"styles.css\"&gt;</code></pre></li></ol>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;link&gt;</code>.",
+        "Verify every required HTML attribute (<code>rel</code>) matches the exact values in the task."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body></body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "title"
+          },
+          "description": "Renders <title>"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//head/title"
+          },
+          "description": "Renders title"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//head/link"
+          },
+          "description": "Renders link"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "stylesheet",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "rel",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//head/link"
+          },
+          "description": "Sets rel=\"stylesheet\" on link"
+        }
+      ],
+      "questions": []
+    },
+    "main_container_loader": {
+      "id": "main_container_loader",
+      "sectionId": "loaders",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Main container loader",
+      "body": "<p>Create the outer container for the loader.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<ol><li>Inside the <code>body</code> tag, create a <code>div</code> tag.</li><li>Give it the class name <code>loader</code>.</li></ol>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;link&gt;</code>.",
+        "Verify every required HTML attribute (<code>class</code>) matches the exact values in the task."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loader\"></div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//body/div"
+          },
+          "description": "Renders div"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "loader",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div"
+          },
+          "description": "Sets class=\"loader\" on div"
+        }
+      ],
+      "questions": []
+    },
+    "loading_text": {
+      "id": "loading_text",
+      "sectionId": "loaders",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Loading text",
+      "body": "<h1>Loading text</h1>\n<p>In this step of <strong>Chapter 1</strong>, you apply HTML structure to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<p>Inside the <code>loader</code> div:</p><ol><li>Create a <code>div</code> element.</li><li>Add the class name <code>loading-text</code> to it.</li><li>Add the text \"Loading\" inside the div.</li></ol>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;link&gt;</code>.",
+        "Verify every required HTML attribute (<code>class</code>) matches the exact values in the task."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loader\">\n    <div class=\"loading-text\">Loading</div>\n  </div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//body/div[1]/div"
+          },
+          "description": "Renders div"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "loading-text",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div[1]/div"
+          },
+          "description": "Sets class=\"loading-text\" on div"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Loading",
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//body/div[1]/div"
+          },
+          "description": "Displays \"Loading\" inside div"
+        }
+      ],
+      "questions": []
+    },
+    "loader_dots": {
+      "id": "loader_dots",
+      "sectionId": "loaders",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Loader dots",
+      "body": "<h1>Loader dots</h1>\n<p>In this step of <strong>Chapter 1</strong>, you apply HTML structure to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<p>Inside the <code>loading-text</code> div, after the \"Loading\" text:</p><ol><li>Create three <code>span</code> elements.</li><li>Add the class name <code>dot</code> to each <code>span</code>.</li><li>Add a dot (<code>.</code>) inside each <code>span</code>.</li></ol>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;link&gt;</code>.",
+        "Verify every required HTML attribute (<code>class</code>) matches the exact values in the task."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loader\">\n    <div class=\"loading-text\">Loading<span class=\"dot\">.</span><span class=\"dot\">.</span><span class=\"dot\">.</span></div>\n  </div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//div/div/span[1]"
+          },
+          "description": "Renders span[1]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "dot",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//div/div/span[1]"
+          },
+          "description": "Sets class=\"dot\" on span[1]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": ".",
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//div/div/span[1]"
+          },
+          "description": "Displays \".\" inside span[1]"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//div/div/span[2]"
+          },
+          "description": "Renders span[2]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "dot",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//div/div/span[2]"
+          },
+          "description": "Sets class=\"dot\" on span[2]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": ".",
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//div/div/span[2]"
+          },
+          "description": "Displays \".\" inside span[2]"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//div/div/span[3]"
+          },
+          "description": "Renders span[3]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "dot",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//div/div/span[3]"
+          },
+          "description": "Sets class=\"dot\" on span[3]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": ".",
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//div/div/span[3]"
+          },
+          "description": "Displays \".\" inside span[3]"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Inside <div class=\"loading-text\">Loading<span class=\"dot\">.</span>...</div>, why are the three dots wrapped in <span> tags instead of <div> tags?",
+          "options": [
+            "<span> automatically adds a 0.3s animation-delay to each copy",
+            "<div> elements cannot be targeted by CSS animations",
+            "<span> is inline by default, so the three dots sit right next to \"Loading\" on the same line",
+            "HTML forbids placing a <div> inside another <div>"
+          ],
+          "correctIndex": 2,
+          "explanation": "Because <span> is an inline element, the dots stay on the same baseline as \"Loading\" while still letting CSS animate each dot individually. Block-level <div> elements would stack vertically."
+        }
+      ]
+    },
+    "loading_bar_background": {
+      "id": "loading_bar_background",
+      "sectionId": "loaders",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Loading bar background",
+      "body": "<h1>Loading bar background</h1>\n<p>In this step of <strong>Chapter 1</strong>, you apply HTML structure to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<p>Below the <code>loading-text</code> <code>&lt;div&gt;</code>:</p><ol><li>Create a <code>div</code> element.</li><li>Add the class name <code>loading-bar-background</code> to it.</li></ol>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;link&gt;</code>.",
+        "Verify every required HTML attribute (<code>class</code>) matches the exact values in the task."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loader\">\n    <div class=\"loading-text\">Loading<span class=\"dot\">.</span><span class=\"dot\">.</span><span class=\"dot\">.</span></div>\n  </div>\n  <div class=\"loading-bar-background\"></div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//body/div[2]"
+          },
+          "description": "Renders div[2]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "loading-bar-background",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div[2]"
+          },
+          "description": "Sets class=\"loading-bar-background\" on div[2]"
+        }
+      ],
+      "questions": []
+    },
+    "inner_loading_bar": {
+      "id": "inner_loading_bar",
+      "sectionId": "loaders",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Inner loading bar",
+      "body": "<h1>Inner loading bar</h1>\n<p>In this step of <strong>Chapter 1</strong>, you apply HTML structure to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<p>Inside the <code>loading-bar-background</code> <code>&lt;div&gt;</code>:</p><ol><li>Create a <code>&lt;div&gt;</code> element with the class name <code>loading-bar</code>.</li><li>Inside the <code>loading-bar</code> div, create another <code>&lt;div&gt;</code> element.</li><li>Give this second <code>&lt;div&gt;</code> the class name <code>white-bars-container</code>.</li></ol>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;link&gt;</code>.",
+        "Verify every required HTML attribute (<code>class</code>) matches the exact values in the task."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loader\">\n    <div class=\"loading-text\">Loading<span class=\"dot\">.</span><span class=\"dot\">.</span><span class=\"dot\">.</span></div>\n  </div>\n  <div class=\"loading-bar-background\">\n    <div class=\"loading-bar\">\n      <div class=\"white-bars-container\"></div>\n    </div>\n  </div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//body/div[2]/div"
+          },
+          "description": "Renders div"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "loading-bar",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div[2]/div"
+          },
+          "description": "Sets class=\"loading-bar\" on div"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//body/div[2]/div/div"
+          },
+          "description": "Renders div"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "white-bars-container",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div[2]/div/div"
+          },
+          "description": "Sets class=\"white-bars-container\" on div"
+        }
+      ],
+      "questions": []
+    },
+    "white_loading_bars": {
+      "id": "white_loading_bars",
+      "sectionId": "loaders",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "White loading bars",
+      "body": "<h1>White loading bars</h1>\n<p>In this step of <strong>Chapter 1</strong>, you apply HTML structure to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<p>Inside the <code>white-bars-container</code> <code>&lt;div&gt;</code>:</p><ol><li>Create ten (10) <code>&lt;div&gt;</code> elements.</li><li>Give each <code>&lt;div&gt;</code> the class name <code>white-bar</code>.</li></ol>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;link&gt;</code>.",
+        "Verify every required HTML attribute (<code>class</code>) matches the exact values in the task."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loader\">\n    <div class=\"loading-text\">Loading<span class=\"dot\">.</span><span class=\"dot\">.</span><span class=\"dot\">.</span></div>\n  </div>\n  <div class=\"loading-bar-background\">\n    <div class=\"loading-bar\">\n      <div class=\"white-bars-container\">\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//body/div[2]/div/div/div[1]"
+          },
+          "description": "Renders div[1]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "white-bar",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div[2]/div/div/div[1]"
+          },
+          "description": "Sets class=\"white-bar\" on div[1]"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//body/div[2]/div/div/div[2]"
+          },
+          "description": "Renders div[2]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "white-bar",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div[2]/div/div/div[2]"
+          },
+          "description": "Sets class=\"white-bar\" on div[2]"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//body/div[2]/div/div/div[3]"
+          },
+          "description": "Renders div[3]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "white-bar",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div[2]/div/div/div[3]"
+          },
+          "description": "Sets class=\"white-bar\" on div[3]"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//body/div[2]/div/div/div[4]"
+          },
+          "description": "Renders div[4]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "white-bar",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div[2]/div/div/div[4]"
+          },
+          "description": "Sets class=\"white-bar\" on div[4]"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//body/div[2]/div/div/div[5]"
+          },
+          "description": "Renders div[5]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "white-bar",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div[2]/div/div/div[5]"
+          },
+          "description": "Sets class=\"white-bar\" on div[5]"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//body/div[2]/div/div/div[6]"
+          },
+          "description": "Renders div[6]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "white-bar",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div[2]/div/div/div[6]"
+          },
+          "description": "Sets class=\"white-bar\" on div[6]"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//body/div[2]/div/div/div[7]"
+          },
+          "description": "Renders div[7]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "white-bar",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div[2]/div/div/div[7]"
+          },
+          "description": "Sets class=\"white-bar\" on div[7]"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//body/div[2]/div/div/div[8]"
+          },
+          "description": "Renders div[8]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "white-bar",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div[2]/div/div/div[8]"
+          },
+          "description": "Sets class=\"white-bar\" on div[8]"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//body/div[2]/div/div/div[9]"
+          },
+          "description": "Renders div[9]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "white-bar",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div[2]/div/div/div[9]"
+          },
+          "description": "Sets class=\"white-bar\" on div[9]"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "xpath",
+            "type": "exist",
+            "byValue": "//body/div[2]/div/div/div[10]"
+          },
+          "description": "Renders div[10]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "white-bar",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div[2]/div/div/div[10]"
+          },
+          "description": "Sets class=\"white-bar\" on div[10]"
+        }
+      ],
+      "questions": []
+    },
+    "universal_tag": {
+      "id": "universal_tag",
+      "sectionId": "loaders",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Universal tag",
+      "body": "<p>Style the page with CSS.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p>Target the universal selector (<code>*</code>):</p><ol><li>Set margin and padding to <code>0px</code>.</li><li>Set <code>box-sizing</code> to <code>inherit</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: check the selectors requested in the task and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loader\">\n    <div class=\"loading-text\">Loading<span class=\"dot\">.</span><span class=\"dot\">.</span><span class=\"dot\">.</span></div>\n  </div>\n  <div class=\"loading-bar-background\">\n    <div class=\"loading-bar\">\n      <div class=\"white-bars-container\">\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": "*"
+          },
+          "description": "Renders *"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "*"
+          },
+          "description": "Sets style to 0px on *"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "*"
+          },
+          "description": "Sets style to 0px on *"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "inherit",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "box-sizing",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "*"
+          },
+          "description": "Sets style to inherit on *"
+        }
+      ],
+      "questions": []
+    },
+    "html_tag": {
+      "id": "html_tag",
+      "sectionId": "loaders",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "html tag",
+      "body": "<h1>html tag</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p>Target the <code>html</code> tag:</p><ol><li>Set margin and padding to <code>0px</code>.</li><li>Set height to <code>100%</code>.</li><li>Set <code>box-sizing</code> to <code>border-box</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>html</code> and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>, <code>height</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loader\">\n    <div class=\"loading-text\">Loading<span class=\"dot\">.</span><span class=\"dot\">.</span><span class=\"dot\">.</span></div>\n  </div>\n  <div class=\"loading-bar-background\">\n    <div class=\"loading-bar\">\n      <div class=\"white-bars-container\">\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": "html"
+          },
+          "description": "Renders html"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "html"
+          },
+          "description": "Sets style to 0px on html"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "html"
+          },
+          "description": "Sets style to 0px on html"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "100%",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "html"
+          },
+          "description": "Sets style to 100% on html"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "border-box",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "box-sizing",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "html"
+          },
+          "description": "Sets style to border-box on html"
+        }
+      ],
+      "questions": []
+    },
+    "body_tag": {
+      "id": "body_tag",
+      "sectionId": "loaders",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "body tag",
+      "body": "<h1>body tag</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p>Target the <code>body</code> tag:</p><ol><li>Set the background color to <code>#212121</code>.</li><li>Set <code>overflow</code> to <code>hidden</code> to hide content outside the body.</li><li>Set the font family to <code>'Open Sans', sans-serif</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>html</code>, <code>body</code> and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>, <code>height</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loader\">\n    <div class=\"loading-text\">Loading<span class=\"dot\">.</span><span class=\"dot\">.</span><span class=\"dot\">.</span></div>\n  </div>\n  <div class=\"loading-bar-background\">\n    <div class=\"loading-bar\">\n      <div class=\"white-bars-container\">\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background: rgb(33, 33, 33) none repeat scroll 0% 0% / auto padding-box border-box;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": "body"
+          },
+          "description": "Renders body"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(33, 33, 33) none repeat scroll 0% 0% / auto padding-box border-box",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "body"
+          },
+          "description": "Sets style to rgb(33, 33, 33) none repeat scrol... on body"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "hidden",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "overflow",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "body"
+          },
+          "description": "Sets style to hidden on body"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"Open Sans\", sans-serif",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-family",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "body"
+          },
+          "description": "Sets style to \"Open Sans\", sans-serif on body"
+        }
+      ],
+      "questions": []
+    },
+    "main_container_loader_class": {
+      "id": "main_container_loader_class",
+      "sectionId": "loaders",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Main container .loader class",
+      "body": "<h1>Main container .loader class</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>Target the <code>.loader</code> class:</p><ol><li>Set the left margin to <code>110px</code>.</li><li>Set the top margin to <code>200px</code>.</li><li>Use flexbox and set <code>align-items</code> to <code>center</code>.</li><li>Set <code>justify-content</code> to <code>center</code>.</li><li>Set <code>flex-direction</code> to <code>column</code>.</li><li>Add a <code>gap</code> of <code>5px</code> between items.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>html</code>, <code>body</code>, <code>.loader</code> and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>, <code>height</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loader\">\n    <div class=\"loading-text\">Loading<span class=\"dot\">.</span><span class=\"dot\">.</span><span class=\"dot\">.</span></div>\n  </div>\n  <div class=\"loading-bar-background\">\n    <div class=\"loading-bar\">\n      <div class=\"white-bars-container\">\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background-color: #212121;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}\n.loader {\n  margin-left: 110px;\n  margin-top: 200px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-direction: column;\n  gap: 5px;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": ".loader"
+          },
+          "description": "Renders .loader"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "110px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin-left",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loader"
+          },
+          "description": "Sets style to 110px on .loader"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "200px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin-top",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loader"
+          },
+          "description": "Sets style to 200px on .loader"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loader"
+          },
+          "description": "Sets style to center on .loader"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loader"
+          },
+          "description": "Sets style to center on .loader"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "column",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "flex-direction",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loader"
+          },
+          "description": "Sets style to column on .loader"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "5px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "gap",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loader"
+          },
+          "description": "Sets style to 5px on .loader"
+        }
+      ],
+      "questions": []
+    },
+    "loadingtext_class": {
+      "id": "loadingtext_class",
+      "sectionId": "loaders",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": ".loading-text class",
+      "body": "<h1>.loading-text class</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>Target the <code>.loading-text</code> class:</p><ol><li>Set the text color to white (<code>rgb(255, 255, 255)</code>).</li><li>Set the font size to <code>20px</code>.</li><li>Set the font weight to <code>600</code>.</li><li>Add a left margin of <code>10px</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>html</code>, <code>body</code>, <code>.loader</code> and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>, <code>height</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loader\">\n    <div class=\"loading-text\">Loading<span class=\"dot\">.</span><span class=\"dot\">.</span><span class=\"dot\">.</span></div>\n  </div>\n  <div class=\"loading-bar-background\">\n    <div class=\"loading-bar\">\n      <div class=\"white-bars-container\">\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background-color: #212121;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}\n.loader {\n  margin-left: 110px;\n  margin-top: 200px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-direction: column;\n  gap: 5px;\n}\n.loading-text {\n  color: rgb(255, 255, 255);\n  font-size: 20px;\n  font-weight: 600;\n  margin-left: 10px;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": ".loading-text"
+          },
+          "description": "Renders .loading-text"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-text"
+          },
+          "description": "Sets style to rgb(255, 255, 255) on .loading-text"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-text"
+          },
+          "description": "Sets style to 20px on .loading-text"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "600",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-weight",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-text"
+          },
+          "description": "Sets style to 600 on .loading-text"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "10px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin-left",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-text"
+          },
+          "description": "Sets style to 10px on .loading-text"
+        }
+      ],
+      "questions": []
+    },
+    "dot_class_and_blink_animation": {
+      "id": "dot_class_and_blink_animation",
+      "sectionId": "loaders",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": ".dot class and blink animation",
+      "body": "<h1>.dot class and blink animation</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">@keyframes pulse {\n  0% { transform: scale(1); }\n  50% { transform: scale(1.05); }\n  100% { transform: scale(1); }\n}\n\n.badge {\n  animation: pulse 1.2s ease-in-out infinite;\n}</code></pre>",
+      "task": "<p>Target the <code>.dot</code> class:</p><ol><li>Add a left margin of <code>3px</code>.</li><li>Apply <code>blink-animation</code> with a duration of <code>1.5</code> seconds and repeat it <code>infinitely</code>.</li></ol><p>Create a keyframe animation named <code>blink-animation</code>:</p><ol><li>Set opacity to <code>0</code> at <code>100%</code>.</li><li>Set opacity to <code>1</code> at <code>50%</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>html</code>, <code>body</code>, <code>.loader</code> and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>, <code>height</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loader\">\n    <div class=\"loading-text\">Loading<span class=\"dot\">.</span><span class=\"dot\">.</span><span class=\"dot\">.</span></div>\n  </div>\n  <div class=\"loading-bar-background\">\n    <div class=\"loading-bar\">\n      <div class=\"white-bars-container\">\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background-color: #212121;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}\n.loader {\n  margin-left: 110px;\n  margin-top: 200px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-direction: column;\n  gap: 5px;\n}\n.loading-text {\n  color: rgb(255, 255, 255);\n  font-size: 20px;\n  font-weight: 600;\n  margin-left: 10px;\n}\n.dot {\n  margin-left: 3px;\n  animation: 1.5s ease 0s infinite normal none running blink-animation;\n}\n@keyframes blink-animation {\n  50% {\n    opacity: 1;\n  }\n  100% {\n    opacity: 0;\n  }\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": ".dot"
+          },
+          "description": "Renders .dot"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "3px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin-left",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".dot"
+          },
+          "description": "Sets style to 3px on .dot"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1.5s ease 0s infinite normal none running blink-animation",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "animation",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".dot"
+          },
+          "description": "Sets style to 1.5s ease 0s infinite normal none... on .dot"
+        }
+      ],
+      "questions": []
+    },
+    "2nd_and_3rd_dot_child_class": {
+      "id": "2nd_and_3rd_dot_child_class",
+      "sectionId": "loaders",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "2nd and 3rd .dot child classes",
+      "body": "<h1>2nd and 3rd .dot child classes</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">@keyframes pulse {\n  0% { transform: scale(1); }\n  50% { transform: scale(1.05); }\n  100% { transform: scale(1); }\n}\n\n.badge {\n  animation: pulse 1.2s ease-in-out infinite;\n}</code></pre>",
+      "task": "<p>Target the second child of <code>.dot</code>:</p><ol><li>Set the animation delay to <code>0.3</code> seconds.</li></ol><p>Target the third child of <code>.dot</code>:</p><ol><li>Set the animation delay to <code>0.6</code> seconds.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>html</code>, <code>body</code>, <code>.loader</code> and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>, <code>height</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loader\">\n    <div class=\"loading-text\">Loading<span class=\"dot\">.</span><span class=\"dot\">.</span><span class=\"dot\">.</span></div>\n  </div>\n  <div class=\"loading-bar-background\">\n    <div class=\"loading-bar\">\n      <div class=\"white-bars-container\">\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background-color: #212121;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}\n.loader {\n  margin-left: 110px;\n  margin-top: 200px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-direction: column;\n  gap: 5px;\n}\n.loading-text {\n  color: rgb(255, 255, 255);\n  font-size: 20px;\n  font-weight: 600;\n  margin-left: 10px;\n}\n.dot {\n  margin-left: 3px;\n  animation: 1.5s ease 0s infinite normal none running blink-animation;\n}\n@keyframes blink-animation {\n  50% {\n    opacity: 1;\n  }\n  100% {\n    opacity: 0;\n  }\n}\n.dot:nth-child(2) {\n  animation-delay: 0.3s;\n}\n.dot:nth-child(3) {\n  animation-delay: 0.6s;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": ".dot:nth-child(2)"
+          },
+          "description": "Renders .dot:nth-child(2)"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0.3s",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "animation-delay",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".dot:nth-child(2)"
+          },
+          "description": "Sets style to 0.3s on .dot:nth-child(2)"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": ".dot:nth-child(3)"
+          },
+          "description": "Renders .dot:nth-child(3)"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0.6s",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "animation-delay",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".dot:nth-child(3)"
+          },
+          "description": "Sets style to 0.6s on .dot:nth-child(3)"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Given .dot:nth-child(2) { animation-delay: 0.3s; } and .dot:nth-child(3) { animation-delay: 0.6s; }, what happens if all three .dot spans are inside .loading-text with only text \"Loading\" before them?",
+          "options": [
+            "The text node \"Loading\" counts as child 1, so the first dot is child 2",
+            "The second and third dots both wait 0.9s before starting",
+            ":nth-child() ignores <span> elements and only counts <div> elements",
+            "Plain text nodes do not count in :nth-child(), so the three <span> elements match positions 1, 2, and 3"
+          ],
+          "correctIndex": 3,
+          "explanation": "Structural pseudo-classes like :nth-child() count only element nodes, not raw text nodes. Therefore the three <span> dots are children 1, 2, and 3."
+        }
+      ]
+    },
+    "bar_background_class": {
+      "id": "bar_background_class",
+      "sectionId": "loaders",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "Bar background class",
+      "body": "<h1>Bar background class</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">@keyframes pulse {\n  0% { transform: scale(1); }\n  50% { transform: scale(1.05); }\n  100% { transform: scale(1); }\n}\n\n.badge {\n  animation: pulse 1.2s ease-in-out infinite;\n}</code></pre>",
+      "task": "<p>Target the <code>.loading-bar-background</code> class:</p><ol><li>Set height to <code>30px</code> and width to <code>200px</code>.</li><li>Add a left margin of <code>80px</code>.</li><li>Add padding of <code>5px</code>.</li><li>Set border radius to <code>20px</code>.</li><li>Set <code>display</code> to <code>flex</code>.</li><li>Set <code>align-items: center</code>.</li><li>Set <code>box-sizing</code> to <code>border-box</code> so total size includes padding and border.</li><li>Set the background color to <code>#212121</code>.</li><li><p>Add an inset box shadow with <code>#0c0c0c</code>:</p><pre><code class=\"language-css\">box-shadow: #0c0c0c -2px 2px 4px 0px inset;</code></pre></li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>html</code>, <code>body</code>, <code>.loader</code> and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>, <code>height</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loader\">\n    <div class=\"loading-text\">Loading<span class=\"dot\">.</span><span class=\"dot\">.</span><span class=\"dot\">.</span></div>\n  </div>\n  <div class=\"loading-bar-background\">\n    <div class=\"loading-bar\">\n      <div class=\"white-bars-container\">\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background-color: #212121;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}\n.loader {\n  margin-left: 110px;\n  margin-top: 200px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-direction: column;\n  gap: 5px;\n}\n.loading-text {\n  color: rgb(255, 255, 255);\n  font-size: 20px;\n  font-weight: 600;\n  margin-left: 10px;\n}\n.dot {\n  margin-left: 3px;\n  animation: 1.5s ease 0s infinite normal none running blink-animation;\n}\n@keyframes blink-animation {\n  50% {\n    opacity: 1;\n  }\n  100% {\n    opacity: 0;\n  }\n}\n.dot:nth-child(2) {\n  animation-delay: 0.3s;\n}\n.dot:nth-child(3) {\n  animation-delay: 0.6s;\n}\n.loading-bar-background {\n  height: 30px;\n  width: 200px;\n  margin-left: 80px;\n  padding: 5px;\n  border-radius: 20px;\n  display: flex;\n  align-items: center;\n  box-sizing: border-box;\n  background-color: #212121;\n  box-shadow: #0c0c0c -2px 2px 4px 0px inset;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": ".loading-bar-background"
+          },
+          "description": "Renders .loading-bar-background"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "30px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar-background"
+          },
+          "description": "Sets style to 30px on .loading-bar-background"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "200px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar-background"
+          },
+          "description": "Sets style to 200px on .loading-bar-background"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "80px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin-left",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar-background"
+          },
+          "description": "Sets style to 80px on .loading-bar-background"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "5px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar-background"
+          },
+          "description": "Sets style to 5px on .loading-bar-background"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar-background"
+          },
+          "description": "Sets style to 20px on .loading-bar-background"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar-background"
+          },
+          "description": "Sets style to flex on .loading-bar-background"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar-background"
+          },
+          "description": "Sets style to center on .loading-bar-background"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "border-box",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "box-sizing",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar-background"
+          },
+          "description": "Sets style to border-box on .loading-bar-background"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(33, 33, 33)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar-background"
+          },
+          "description": "Sets style to rgb(33, 33, 33) on .loading-bar-background"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(12, 12, 12) -2px 2px 4px 0px inset",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "box-shadow",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar-background"
+          },
+          "description": "Sets style to rgb(12, 12, 12) -2px 2px 4px 0px... on .loading-bar-background"
+        }
+      ],
+      "questions": []
+    },
+    "loadingbar_class": {
+      "id": "loadingbar_class",
+      "sectionId": "loaders",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": ".loading-bar class",
+      "body": "<h1>.loading-bar class</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">@keyframes pulse {\n  0% { transform: scale(1); }\n  50% { transform: scale(1.05); }\n  100% { transform: scale(1); }\n}\n\n.badge {\n  animation: pulse 1.2s ease-in-out infinite;\n}</code></pre>",
+      "task": "<p>Target the <code>.loading-bar</code> class:</p><ol><li>Set <code>position</code> to <code>relative</code>.</li><li>Set <code>display</code> to <code>flex</code> and <code>justify-content: center</code>.</li><li>Set <code>flex-direction</code> to <code>column</code>.</li><li>Set height to <code>20px</code>.</li><li>Set width to <code>0%</code>.</li><li>Set border radius to <code>20px</code>.</li><li>Set <code>overflow</code> to <code>hidden</code>.</li><li>Set the background color to <code>rgb(222, 74, 15)</code>.</li><li><p>Add a <code>linear-gradient</code> background:</p><pre><code class=\"language-css\">background: linear-gradient(\n      0deg,\n      rgba(222, 74, 15, 1) 0%,\n      rgba(249, 199, 79, 1) 100%\n    );</code></pre></li><li>Apply <code>loading-animation</code> for <code>4</code> seconds, using <code>ease-out</code>, repeating <code>infinitely</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>html</code>, <code>body</code>, <code>.loader</code> and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>, <code>height</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loader\">\n    <div class=\"loading-text\">Loading<span class=\"dot\">.</span><span class=\"dot\">.</span><span class=\"dot\">.</span></div>\n  </div>\n  <div class=\"loading-bar-background\">\n    <div class=\"loading-bar\">\n      <div class=\"white-bars-container\">\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background-color: #212121;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}\n.loader {\n  margin-left: 110px;\n  margin-top: 200px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-direction: column;\n  gap: 5px;\n}\n.loading-text {\n  color: rgb(255, 255, 255);\n  font-size: 20px;\n  font-weight: 600;\n  margin-left: 10px;\n}\n.dot {\n  margin-left: 3px;\n  animation: 1.5s ease 0s infinite normal none running blink-animation;\n}\n@keyframes blink-animation {\n  50% {\n    opacity: 1;\n  }\n  100% {\n    opacity: 0;\n  }\n}\n.dot:nth-child(2) {\n  animation-delay: 0.3s;\n}\n.dot:nth-child(3) {\n  animation-delay: 0.6s;\n}\n.loading-bar-background {\n  height: 30px;\n  width: 200px;\n  margin-left: 80px;\n  padding: 5px;\n  border-radius: 20px;\n  display: flex;\n  align-items: center;\n  box-sizing: border-box;\n  background-color: #212121;\n  box-shadow: #0c0c0c -2px 2px 4px 0px inset;\n}\n.loading-bar {\n  position: relative;\n  display: flex;\n  justify-content: center;\n  flex-direction: column;\n  height: 20px;\n  width: 0%;\n  border-radius: 20px;\n  overflow: hidden;\n  background-color: rgb(222, 74, 15);\n  background: linear-gradient(0deg, rgba(222, 74, 15, 1) 0%, rgba(249, 199, 79, 1) 100%);\n  animation: 4s ease-out 0s infinite normal none running loading-animation;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": ".loading-bar"
+          },
+          "description": "Renders .loading-bar"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "relative",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar"
+          },
+          "description": "Sets style to relative on .loading-bar"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar"
+          },
+          "description": "Sets style to flex on .loading-bar"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar"
+          },
+          "description": "Sets style to center on .loading-bar"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "column",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "flex-direction",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar"
+          },
+          "description": "Sets style to column on .loading-bar"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar"
+          },
+          "description": "Sets style to 20px on .loading-bar"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar"
+          },
+          "description": "Sets style to 20px on .loading-bar"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "hidden",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "overflow",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar"
+          },
+          "description": "Sets style to hidden on .loading-bar"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0) linear-gradient(0deg, rgb(222, 74, 15) 0%, rgb(249, 199, 79) 100%) repeat scroll 0% 0% / auto padding-box border-box",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar"
+          },
+          "description": "Sets style to rgba(0, 0, 0, 0) linear-gradient(... on .loading-bar"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "4s ease-out 0s infinite normal none running loading-animation",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "animation",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".loading-bar"
+          },
+          "description": "Sets style to 4s ease-out 0s infinite normal no... on .loading-bar"
+        }
+      ],
+      "questions": []
+    },
+    "loadingbar_animation": {
+      "id": "loadingbar_animation",
+      "sectionId": "loaders",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": "loading-bar animation",
+      "body": "<h1>loading-bar animation</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">@keyframes pulse {\n  0% { transform: scale(1); }\n  50% { transform: scale(1.05); }\n  100% { transform: scale(1); }\n}\n\n.badge {\n  animation: pulse 1.2s ease-in-out infinite;\n}</code></pre>",
+      "task": "<p>Create an animation named <code>loading-animation</code>:</p><ol><li>At <code>0%</code>, set <code>width</code> to <code>0</code>.</li><li>At <code>80%</code>, set <code>width</code> to <code>100%</code>.</li><li>At <code>100%</code>, keep <code>width</code> at <code>100%</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>html</code>, <code>body</code>, <code>.loader</code> and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>, <code>height</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loader\">\n    <div class=\"loading-text\">Loading<span class=\"dot\">.</span><span class=\"dot\">.</span><span class=\"dot\">.</span></div>\n  </div>\n  <div class=\"loading-bar-background\">\n    <div class=\"loading-bar\">\n      <div class=\"white-bars-container\">\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background-color: #212121;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}\n.loader {\n  margin-left: 110px;\n  margin-top: 200px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-direction: column;\n  gap: 5px;\n}\n.loading-text {\n  color: rgb(255, 255, 255);\n  font-size: 20px;\n  font-weight: 600;\n  margin-left: 10px;\n}\n.dot {\n  margin-left: 3px;\n  animation: 1.5s ease 0s infinite normal none running blink-animation;\n}\n@keyframes blink-animation {\n  50% {\n    opacity: 1;\n  }\n  100% {\n    opacity: 0;\n  }\n}\n.dot:nth-child(2) {\n  animation-delay: 0.3s;\n}\n.dot:nth-child(3) {\n  animation-delay: 0.6s;\n}\n.loading-bar-background {\n  height: 30px;\n  width: 200px;\n  margin-left: 80px;\n  padding: 5px;\n  border-radius: 20px;\n  display: flex;\n  align-items: center;\n  box-sizing: border-box;\n  background-color: #212121;\n  box-shadow: #0c0c0c -2px 2px 4px 0px inset;\n}\n.loading-bar {\n  position: relative;\n  display: flex;\n  justify-content: center;\n  flex-direction: column;\n  height: 20px;\n  width: 0%;\n  border-radius: 20px;\n  overflow: hidden;\n  background-color: rgb(222, 74, 15);\n  background: linear-gradient(0deg, rgba(222, 74, 15, 1) 0%, rgba(249, 199, 79, 1) 100%);\n  animation: 4s ease-out 0s infinite normal none running loading-animation;\n}\n@keyframes loading-animation {\n  0% {\n    width: 0;\n  }\n  80% {\n    width: 100%;\n  }\n  100% {\n    width: 100%;\n  }\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": ".loading-bar"
+          },
+          "description": "Renders .loading-bar"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "In @keyframes loading-animation, width goes from 0 at 0% to 100% at 80%, and stays 100% at 100%. Why hold 100% from 80% to 100%?",
+          "options": [
+            "It creates a brief visual pause at a full bar before the animation resets to 0%",
+            "CSS requires at least three percentage stops in every @keyframes block",
+            "It makes the bar shrink smoothly back to 0% during the final 20%",
+            "Without the 100% stop, the bar stops permanently at 80% width"
+          ],
+          "correctIndex": 0,
+          "explanation": "Keeping the same width value between 80% and 100% creates a hold period at full completion, making the progress loop read more naturally before restarting."
+        }
+      ]
+    },
+    "whitebarscontainer_class": {
+      "id": "whitebarscontainer_class",
+      "sectionId": "loaders",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": ".white-bars-container class",
+      "body": "<h1>.white-bars-container class</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">@keyframes pulse {\n  0% { transform: scale(1); }\n  50% { transform: scale(1.05); }\n  100% { transform: scale(1); }\n}\n\n.badge {\n  animation: pulse 1.2s ease-in-out infinite;\n}</code></pre>",
+      "task": "<p>Target the <code>.white-bars-container</code> class:</p><ol><li>Set <code>position</code> to <code>absolute</code>.</li><li>Set <code>display</code> to <code>flex</code>.</li><li>Set <code>align-items: center</code>.</li><li>Set <code>gap</code> to <code>18px</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>html</code>, <code>body</code>, <code>.loader</code> and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>, <code>height</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loader\">\n    <div class=\"loading-text\">Loading<span class=\"dot\">.</span><span class=\"dot\">.</span><span class=\"dot\">.</span></div>\n  </div>\n  <div class=\"loading-bar-background\">\n    <div class=\"loading-bar\">\n      <div class=\"white-bars-container\">\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background-color: #212121;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}\n.loader {\n  margin-left: 110px;\n  margin-top: 200px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-direction: column;\n  gap: 5px;\n}\n.loading-text {\n  color: rgb(255, 255, 255);\n  font-size: 20px;\n  font-weight: 600;\n  margin-left: 10px;\n}\n.dot {\n  margin-left: 3px;\n  animation: 1.5s ease 0s infinite normal none running blink-animation;\n}\n@keyframes blink-animation {\n  50% {\n    opacity: 1;\n  }\n  100% {\n    opacity: 0;\n  }\n}\n.dot:nth-child(2) {\n  animation-delay: 0.3s;\n}\n.dot:nth-child(3) {\n  animation-delay: 0.6s;\n}\n.loading-bar-background {\n  height: 30px;\n  width: 200px;\n  margin-left: 80px;\n  padding: 5px;\n  border-radius: 20px;\n  display: flex;\n  align-items: center;\n  box-sizing: border-box;\n  background-color: #212121;\n  box-shadow: #0c0c0c -2px 2px 4px 0px inset;\n}\n.loading-bar {\n  position: relative;\n  display: flex;\n  justify-content: center;\n  flex-direction: column;\n  height: 20px;\n  width: 0%;\n  border-radius: 20px;\n  overflow: hidden;\n  background-color: rgb(222, 74, 15);\n  background: linear-gradient(0deg, rgba(222, 74, 15, 1) 0%, rgba(249, 199, 79, 1) 100%);\n  animation: 4s ease-out 0s infinite normal none running loading-animation;\n}\n@keyframes loading-animation {\n  0% {\n    width: 0;\n  }\n  80% {\n    width: 100%;\n  }\n  100% {\n    width: 100%;\n  }\n}\n.white-bars-container {\n  position: absolute;\n  display: flex;\n  align-items: center;\n  gap: 18px;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": ".white-bars-container"
+          },
+          "description": "Renders .white-bars-container"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "absolute",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".white-bars-container"
+          },
+          "description": "Sets style to absolute on .white-bars-container"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".white-bars-container"
+          },
+          "description": "Sets style to flex on .white-bars-container"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".white-bars-container"
+          },
+          "description": "Sets style to center on .white-bars-container"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "18px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "gap",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".white-bars-container"
+          },
+          "description": "Sets style to 18px on .white-bars-container"
+        }
+      ],
+      "questions": []
+    },
+    "whitebar_class": {
+      "id": "whitebar_class",
+      "sectionId": "loaders",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 2",
+      "title": ".white-bar class",
+      "body": "<h1>.white-bar class</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">@keyframes pulse {\n  0% { transform: scale(1); }\n  50% { transform: scale(1.05); }\n  100% { transform: scale(1); }\n}\n\n.badge {\n  animation: pulse 1.2s ease-in-out infinite;\n}</code></pre>",
+      "task": "<p>Target the <code>.white-bar</code> class:</p><ol><li>Set width to <code>10px</code> and height to <code>45px</code>.</li><li>Set opacity to <code>0.5</code>.</li><li>Rotate the bar by <code>45deg</code>.</li><li>Set the background color to <code>rgb(255, 255, 255)</code>.</li><li><p>Apply a <code>-45deg</code> linear gradient background:</p><pre><code class=\"language-css\">background: linear-gradient(\r\n      -45deg,\r\n      rgba(255, 255, 255, 1) 0%,\r\n      rgba(255, 255, 255, 0) 70%\r\n    );</code></pre></li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>html</code>, <code>body</code>, <code>.loader</code> and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>, <code>height</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Loader Animation</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"loader\">\n    <div class=\"loading-text\">Loading<span class=\"dot\">.</span><span class=\"dot\">.</span><span class=\"dot\">.</span></div>\n  </div>\n  <div class=\"loading-bar-background\">\n    <div class=\"loading-bar\">\n      <div class=\"white-bars-container\">\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n        <div class=\"white-bar\"></div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: inherit;\n}\nhtml {\n  margin: 0px;\n  padding: 0px;\n  height: 100%;\n  box-sizing: border-box;\n}\nbody {\n  background-color: #212121;\n  overflow: hidden;\n  font-family: \"Open Sans\", sans-serif;\n}\n.loader {\n  margin-left: 110px;\n  margin-top: 200px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-direction: column;\n  gap: 5px;\n}\n.loading-text {\n  color: rgb(255, 255, 255);\n  font-size: 20px;\n  font-weight: 600;\n  margin-left: 10px;\n}\n.dot {\n  margin-left: 3px;\n  animation: 1.5s ease 0s infinite normal none running blink-animation;\n}\n@keyframes blink-animation {\n  50% {\n    opacity: 1;\n  }\n  100% {\n    opacity: 0;\n  }\n}\n.dot:nth-child(2) {\n  animation-delay: 0.3s;\n}\n.dot:nth-child(3) {\n  animation-delay: 0.6s;\n}\n.loading-bar-background {\n  height: 30px;\n  width: 200px;\n  margin-left: 80px;\n  padding: 5px;\n  border-radius: 20px;\n  display: flex;\n  align-items: center;\n  box-sizing: border-box;\n  background-color: #212121;\n  box-shadow: #0c0c0c -2px 2px 4px 0px inset;\n}\n.loading-bar {\n  position: relative;\n  display: flex;\n  justify-content: center;\n  flex-direction: column;\n  height: 20px;\n  width: 0%;\n  border-radius: 20px;\n  overflow: hidden;\n  background-color: rgb(222, 74, 15);\n  background: linear-gradient(0deg, rgba(222, 74, 15, 1) 0%, rgba(249, 199, 79, 1) 100%);\n  animation: 4s ease-out 0s infinite normal none running loading-animation;\n}\n@keyframes loading-animation {\n  0% {\n    width: 0;\n  }\n  80% {\n    width: 100%;\n  }\n  100% {\n    width: 100%;\n  }\n}\n.white-bars-container {\n  position: absolute;\n  display: flex;\n  align-items: center;\n  gap: 18px;\n}\n.white-bar {\n  width: 10px;\n  height: 45px;\n  opacity: 0.5;\n  rotate: 45deg;\n  background-color: rgb(255, 255, 255);\n  background: linear-gradient(-45deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 70%);\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": ".white-bar"
+          },
+          "description": "Renders .white-bar"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0) linear-gradient(-45deg, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0) 70%) repeat scroll 0% 0% / auto padding-box border-box",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".white-bar"
+          },
+          "description": "Sets style to rgba(0, 0, 0, 0) linear-gradient(... on .white-bar"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "10px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".white-bar"
+          },
+          "description": "Sets style to 10px on .white-bar"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "45px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".white-bar"
+          },
+          "description": "Sets style to 45px on .white-bar"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0.5",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "opacity",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".white-bar"
+          },
+          "description": "Sets style to 0.5 on .white-bar"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "45deg",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "rotate",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": ".white-bar"
+          },
+          "description": "Sets style to 45deg on .white-bar"
+        }
+      ],
+      "questions": []
+    }
+  }
+}

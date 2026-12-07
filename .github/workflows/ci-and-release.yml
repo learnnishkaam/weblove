@@ -1,0 +1,197 @@
+name: CI & Desktop Release
+
+on:
+  push:
+    branches: [main]
+    tags:
+      - 'v*'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: 'Release channel (stable or beta)'
+        required: true
+        default: 'stable'
+        type: choice
+        options:
+          - stable
+          - beta
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  verify:
+    name: Type-check, Test & Web Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx svelte-check --threshold warning
+      - run: npm test
+      - run: npm run build
+
+  release-desktop:
+    name: Build Desktop (${{ matrix.os }})
+    needs: verify
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            bundles: appimage
+          - os: windows-latest
+            bundles: nsis
+
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Linux dependencies
+        if: matrix.os == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+
+      - run: npm ci
+
+      - name: Sync version from git tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: node -e "const fs=require('fs');const p='src-tauri/tauri.conf.json';const c=JSON.parse(fs.readFileSync(p,'utf8'));c.version=process.env.GITHUB_REF_NAME.replace(/^v/,'');fs.writeFileSync(p,JSON.stringify(c,null,2)+'\n');"
+
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          tagName: ${{ (inputs.channel == 'beta' || contains(github.ref_name, 'beta')) && 'beta' || github.ref_name }}
+          releaseName: ${{ (inputs.channel == 'beta' || contains(github.ref_name, 'beta')) && 'WebLove Beta Release' || 'WebLove __VERSION__' }}
+          releaseBody: 'Automated desktop release (Linux AppImage & Windows Installer). User progress, app logo, and desktop shortcuts are preserved across updates.'
+          releaseDraft: false
+          prerelease: ${{ inputs.channel == 'beta' || contains(github.ref_name, 'beta') }}
+          args: --bundles ${{ matrix.bundles }}
+
+  release-flatpak:
+    name: Build Desktop (Flatpak)
+    needs: release-desktop
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Linux & Flatpak dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf flatpak flatpak-builder
+          flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+          flatpak install --user -y flathub org.gnome.Platform//50 org.gnome.Sdk//50
+
+      - run: npm ci
+
+      - name: Sync version from git tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: node -e "const fs=require('fs');const p='src-tauri/tauri.conf.json';const c=JSON.parse(fs.readFileSync(p,'utf8'));c.version=process.env.GITHUB_REF_NAME.replace(/^v/,'');fs.writeFileSync(p,JSON.stringify(c,null,2)+'\n');"
+
+      - name: Build Tauri binary
+        run: |
+          npm run build
+          cargo build --release --manifest-path src-tauri/Cargo.toml --features tauri/custom-protocol
+
+      - name: Build Flatpak bundle (GPG-signed)
+        env:
+          FLATPAK_GPG_PRIVATE_KEY: ${{ secrets.FLATPAK_GPG_PRIVATE_KEY }}
+        run: |
+          if [ -n "${FLATPAK_GPG_PRIVATE_KEY:-}" ]; then
+            printf '%s\n' "$FLATPAK_GPG_PRIVATE_KEY" | gpg --batch --import
+            KEY_ID=$(gpg --list-secret-keys --with-colons | awk -F: '/^fpr:/ {print $10; exit}')
+            gpg --export "$KEY_ID" > /tmp/weblove-flatpak.gpg
+            flatpak-builder --user --force-clean --repo=flatpak-repo --gpg-sign="$KEY_ID" flatpak-build flatpak/com.weblove.studio.yml
+            flatpak build-bundle --gpg-keys=/tmp/weblove-flatpak.gpg --gpg-sign="$KEY_ID" flatpak-repo WebLove-x86_64.flatpak com.weblove.studio
+          else
+            flatpak-builder --user --force-clean --repo=flatpak-repo flatpak-build flatpak/com.weblove.studio.yml
+            flatpak build-bundle flatpak-repo WebLove-x86_64.flatpak com.weblove.studio
+          fi
+
+      - name: Upload Flatpak to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          IS_BETA: ${{ inputs.channel == 'beta' || contains(github.ref_name, 'beta') }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          if [ "$IS_BETA" = "true" ]; then
+            RELEASE_TAG="beta"
+          else
+            RELEASE_TAG="$REF_NAME"
+          fi
+          gh release upload "$RELEASE_TAG" WebLove-x86_64.flatpak --clobber
+
+      - name: Prune old beta release assets
+        if: inputs.channel == 'beta' || contains(github.ref_name, 'beta')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          if [[ "$REF_NAME" == v* ]]; then
+            CURRENT_VER="${REF_NAME#v}"
+            for asset in $(gh release view beta --json assets --jq '.assets[].name'); do
+              case "$asset" in
+                latest.json|WebLove-x86_64.flatpak|*"_${CURRENT_VER}_"*) ;;
+                WebLove_*) gh release delete-asset beta "$asset" --yes ;;
+              esac
+            done
+          fi
+
+  build-pages:
+    name: Build GitHub Pages
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          VITE_BASE_PATH: /weblove/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy-pages:
+    name: Deploy to GitHub Pages
+    needs: build-pages
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

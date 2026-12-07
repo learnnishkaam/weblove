@@ -1,0 +1,998 @@
+{
+  "id": "css_grid_modern",
+  "title": "CSS Grid & Modern CSS",
+  "description": "Build responsive two-dimensional layouts with CSS Grid, subgrid, container queries, :has(), @layer, native nesting, clamp(), and logical properties.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "CSS Grid Layouts",
+      "lessonCount": 5,
+      "lessonIds": [
+        "css_grid_fr_tracks",
+        "css_grid_repeat_minmax",
+        "css_grid_auto_fit_responsive",
+        "css_grid_template_areas",
+        "css_grid_subgrid_alignment"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Modern CSS Architecture",
+      "lessonCount": 5,
+      "lessonIds": [
+        "css_container_queries",
+        "css_has_relational_selector",
+        "css_cascade_layers_and_nesting",
+        "css_fluid_clamp_and_logical",
+        "css_modern_dashboard_capstone"
+      ]
+    }
+  ],
+  "lessons": {
+    "css_grid_fr_tracks": {
+      "id": "css_grid_fr_tracks",
+      "sectionId": "css_grid_modern",
+      "chapterIndex": 1,
+      "chapterTitle": "CSS Grid Layouts",
+      "title": "Grid Tracks and fr Units",
+      "body": "<h1>Grid Tracks and fr Units</h1>\n<p>Setting <code>display: grid;</code> on a container turns it into a two-dimensional grid of columns and rows. Direct child elements become grid items placed into those tracks.</p>\n<p>The <code>grid-template-columns</code> property sets column widths. The <code>fr</code> unit represents one fraction of the available free space in the grid container. With <code>1fr 3fr</code>, the container divides free space into 4 equal shares: the first column gets 1 share and the second gets 3 shares.</p>\n<p>The <code>gap</code> property adds uniform spacing between rows and columns without adding space around the outer edges of the grid.</p>\n<pre><code class=\"language-css\">.board {\n  display: grid;\n  grid-template-columns: 1fr 3fr;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>Style <code>.layout-grid</code> with <code>display: grid</code>, <code>grid-template-columns: 1fr 2fr 1fr</code>, and <code>gap: 20px</code>. Keep the existing HTML and <code>.panel</code> styles unchanged.</p>",
+      "hints": [
+        "<p>Add <code>display: grid;</code> inside the <code>.layout-grid</code> rule so its child panels arrange into columns.</p>",
+        "<p>Set <code>grid-template-columns</code> to three fractional tracks (<code>1fr</code>, <code>2fr</code>, and <code>1fr</code>) and add <code>gap: 20px;</code>.</p>"
+      ],
+      "starterCodes": {
+        "html": "<div class=\"layout-grid\">\n  <aside class=\"panel\">Filters</aside>\n  <main class=\"panel\">WebLove Articles</main>\n  <aside class=\"panel\">Notes</aside>\n</div>",
+        "css": ".layout-grid {\n  /* Turn this container into a 3-column grid */\n}\n\n.panel {\n  padding: 16px;\n  background-color: #e0f2fe;\n  border: 1px solid #0284c7;\n  border-radius: 6px;\n}"
+      },
+      "solutionCodes": {
+        "html": "<div class=\"layout-grid\">\n  <aside class=\"panel\">Filters</aside>\n  <main class=\"panel\">WebLove Articles</main>\n  <aside class=\"panel\">Notes</aside>\n</div>",
+        "css": ".layout-grid {\n  display: grid;\n  grid-template-columns: 1fr 2fr 1fr;\n  gap: 20px;\n}\n\n.panel {\n  padding: 16px;\n  background-color: #e0f2fe;\n  border: 1px solid #0284c7;\n  border-radius: 6px;\n}"
+      },
+      "tests": [
+        {
+          "description": ".layout-grid uses display: grid",
+          "properties": {
+            "type": "css_prop",
+            "by": "class",
+            "byValue": "layout-grid",
+            "attr": "display"
+          },
+          "expected": {
+            "type": "string",
+            "value": "grid",
+            "inverse": false
+          }
+        },
+        {
+          "description": ".layout-grid defines 1fr 2fr 1fr column tracks",
+          "properties": {
+            "type": "regex",
+            "by": "css",
+            "regex": "grid-template-columns\\s*:\\s*1fr\\s+2fr\\s+1fr"
+          },
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          }
+        },
+        {
+          "description": ".layout-grid sets gap to 20px",
+          "properties": {
+            "type": "css_prop",
+            "by": "class",
+            "byValue": "layout-grid",
+            "attr": "gap"
+          },
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "In grid-template-columns: 1fr 2fr 1fr;, what share of available free space does the middle column receive?",
+          "options": [
+            "25%",
+            "50%",
+            "66%",
+            "75%"
+          ],
+          "correctIndex": 1,
+          "explanation": "The tracks add up to 4fr (1 + 2 + 1). The middle track takes 2fr out of 4fr, which equals 50% of the available space."
+        },
+        {
+          "prompt": "Which property adds spacing between grid rows and columns without adding outer margins?",
+          "options": [
+            "margin",
+            "padding",
+            "gap",
+            "border-spacing"
+          ],
+          "correctIndex": 2,
+          "explanation": "The gap property sets uniform gutters between grid tracks while keeping the outer edges of the grid flush."
+        }
+      ]
+    },
+    "css_grid_repeat_minmax": {
+      "id": "css_grid_repeat_minmax",
+      "sectionId": "css_grid_modern",
+      "chapterIndex": 1,
+      "chapterTitle": "CSS Grid Layouts",
+      "title": "repeat() and minmax() Sizing",
+      "body": "<h1>repeat() and minmax() Sizing</h1>\n<p>Writing the same column width over and over gets repetitive. The <code>repeat(count, track)</code> function repeats a track definition a set number of times.</p>\n<p>The <code>minmax(min, max)</code> function defines a size range for a track. The track never shrinks below <code>min</code> and grows up to <code>max</code> as space becomes available.</p>\n<p>Combining both functions gives you predictable, flexible columns that stay readable on narrower layouts.</p>\n<pre><code class=\"language-css\">.gallery {\n  display: grid;\n  grid-template-columns: repeat(4, minmax(100px, 1fr));\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>Style <code>.course-grid</code> with <code>display: grid</code>, <code>grid-template-columns: repeat(3, minmax(120px, 1fr))</code>, and <code>gap: 16px</code>.</p>",
+      "hints": [
+        "<p>Turn <code>.course-grid</code> into a grid container with <code>display: grid;</code> and set <code>gap: 16px;</code>.</p>",
+        "<p>Set <code>grid-template-columns</code> using <code>repeat()</code> with <code>3</code> columns and <code>minmax(120px, 1fr)</code> as the track size.</p>"
+      ],
+      "starterCodes": {
+        "html": "<div class=\"course-grid\">\n  <article class=\"tile\">HTML Basics</article>\n  <article class=\"tile\">CSS Selectors</article>\n  <article class=\"tile\">CSS Grid</article>\n</div>",
+        "css": ".course-grid {\n  /* Define 3 columns with repeat() and minmax() */\n}\n\n.tile {\n  padding: 16px;\n  background-color: #f1f5f9;\n  border: 1px solid #94a3b8;\n  border-radius: 6px;\n}"
+      },
+      "solutionCodes": {
+        "html": "<div class=\"course-grid\">\n  <article class=\"tile\">HTML Basics</article>\n  <article class=\"tile\">CSS Selectors</article>\n  <article class=\"tile\">CSS Grid</article>\n</div>",
+        "css": ".course-grid {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(120px, 1fr));\n  gap: 16px;\n}\n\n.tile {\n  padding: 16px;\n  background-color: #f1f5f9;\n  border: 1px solid #94a3b8;\n  border-radius: 6px;\n}"
+      },
+      "tests": [
+        {
+          "description": ".course-grid uses display: grid",
+          "properties": {
+            "type": "css_prop",
+            "by": "class",
+            "byValue": "course-grid",
+            "attr": "display"
+          },
+          "expected": {
+            "type": "string",
+            "value": "grid",
+            "inverse": false
+          }
+        },
+        {
+          "description": ".course-grid uses repeat(3, minmax(120px, 1fr))",
+          "properties": {
+            "type": "regex",
+            "by": "css",
+            "regex": "grid-template-columns\\s*:\\s*repeat\\(\\s*3\\s*,\\s*minmax\\(\\s*120px\\s*,\\s*1fr\\s*\\)\\s*\\)"
+          },
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          }
+        },
+        {
+          "description": ".course-grid sets gap to 16px",
+          "properties": {
+            "type": "css_prop",
+            "by": "class",
+            "byValue": "course-grid",
+            "attr": "gap"
+          },
+          "expected": {
+            "type": "string",
+            "value": "16px",
+            "inverse": false
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What does minmax(120px, 1fr) guarantee for a grid column track?",
+          "options": [
+            "The column stays fixed at 120px at every width",
+            "The column collapses to 0px on small screens",
+            "The column stays at least 120px wide and grows up to 1fr",
+            "The column cannot grow wider than 120px"
+          ],
+          "correctIndex": 2,
+          "explanation": "minmax(120px, 1fr) sets a minimum width of 120px and lets the column expand to share free space up to 1fr."
+        }
+      ]
+    },
+    "css_grid_auto_fit_responsive": {
+      "id": "css_grid_auto_fit_responsive",
+      "sectionId": "css_grid_modern",
+      "chapterIndex": 1,
+      "chapterTitle": "CSS Grid Layouts",
+      "title": "Responsive Grids with auto-fit",
+      "body": "<h1>Responsive Grids with auto-fit</h1>\n<p>Replacing a fixed column count inside <code>repeat()</code> with <code>auto-fit</code> lets the browser decide how many columns fit on each row. Cards wrap onto new rows automatically as the container narrows, with no media queries needed.</p>\n<p>When a row has fewer items than available tracks, <code>auto-fit</code> collapses empty tracks to zero so existing items stretch across the full row. By contrast, <code>auto-fill</code> keeps those empty tracks reserved.</p>\n<pre><code class=\"language-css\">.catalog {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));\n  gap: 20px;\n}</code></pre>",
+      "task": "<p>Turn <code>.card-grid</code> into a responsive card grid using <code>display: grid</code>, <code>grid-template-columns: repeat(auto-fit, minmax(180px, 1fr))</code>, and <code>gap: 16px</code>.</p>",
+      "hints": [
+        "<p>Set <code>display: grid;</code> and <code>gap: 16px;</code> on <code>.card-grid</code>.</p>",
+        "<p>Use <code>repeat(auto-fit, minmax(180px, 1fr))</code> as the value of <code>grid-template-columns</code>.</p>"
+      ],
+      "starterCodes": {
+        "html": "<section class=\"card-grid\">\n  <div class=\"card\">Lesson 1</div>\n  <div class=\"card\">Lesson 2</div>\n  <div class=\"card\">Lesson 3</div>\n  <div class=\"card\">Lesson 4</div>\n</section>",
+        "css": ".card-grid {\n  /* Create a responsive auto-fit card grid */\n}\n\n.card {\n  padding: 20px;\n  background-color: #fef3c7;\n  border: 1px solid #d97706;\n  border-radius: 8px;\n}"
+      },
+      "solutionCodes": {
+        "html": "<section class=\"card-grid\">\n  <div class=\"card\">Lesson 1</div>\n  <div class=\"card\">Lesson 2</div>\n  <div class=\"card\">Lesson 3</div>\n  <div class=\"card\">Lesson 4</div>\n</section>",
+        "css": ".card-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));\n  gap: 16px;\n}\n\n.card {\n  padding: 20px;\n  background-color: #fef3c7;\n  border: 1px solid #d97706;\n  border-radius: 8px;\n}"
+      },
+      "tests": [
+        {
+          "description": ".card-grid uses display: grid",
+          "properties": {
+            "type": "css_prop",
+            "by": "class",
+            "byValue": "card-grid",
+            "attr": "display"
+          },
+          "expected": {
+            "type": "string",
+            "value": "grid",
+            "inverse": false
+          }
+        },
+        {
+          "description": ".card-grid uses repeat(auto-fit, minmax(180px, 1fr))",
+          "properties": {
+            "type": "regex",
+            "by": "css",
+            "regex": "grid-template-columns\\s*:\\s*repeat\\(\\s*auto-fit\\s*,\\s*minmax\\(\\s*180px\\s*,\\s*1fr\\s*\\)\\s*\\)"
+          },
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          }
+        },
+        {
+          "description": ".card-grid sets gap to 16px",
+          "properties": {
+            "type": "css_prop",
+            "by": "class",
+            "byValue": "card-grid",
+            "attr": "gap"
+          },
+          "expected": {
+            "type": "string",
+            "value": "16px",
+            "inverse": false
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "How does auto-fit differ from auto-fill when a row contains fewer items than available tracks?",
+          "options": [
+            "auto-fit collapses empty tracks so items expand to fill the row",
+            "auto-fit disables row wrapping",
+            "auto-fill stacks every item into a single column",
+            "Both keywords produce identical track sizing in all cases"
+          ],
+          "correctIndex": 0,
+          "explanation": "auto-fit collapses unused tracks to 0px so existing items grow across the row, while auto-fill keeps empty tracks open."
+        }
+      ]
+    },
+    "css_grid_template_areas": {
+      "id": "css_grid_template_areas",
+      "sectionId": "css_grid_modern",
+      "chapterIndex": 1,
+      "chapterTitle": "CSS Grid Layouts",
+      "title": "Named Grid Template Areas",
+      "body": "<h1>Named Grid Template Areas</h1>\n<p>The <code>grid-template-areas</code> property maps out page regions using quoted strings. Each quoted string represents one row, and each space-separated word names a grid cell. Every row string must contain the same number of cells.</p>\n<p>Repeating the same name across adjacent cells spans that area across multiple columns or rows. Each child element claims its region with the <code>grid-area</code> property.</p>\n<pre><code class=\"language-css\">.frame {\n  display: grid;\n  grid-template-columns: 180px 1fr;\n  grid-template-areas:\n    \"top top\"\n    \"nav content\";\n  gap: 10px;\n}\n\n.top-bar { grid-area: top; }\n.side-nav { grid-area: nav; }\n.body-copy { grid-area: content; }</code></pre>",
+      "task": "<p>Style <code>.page-shell</code> with <code>display: grid</code>, <code>grid-template-columns: 200px 1fr</code>, <code>gap: 12px</code>, and <code>grid-template-areas</code> containing three rows: <code>\"header header\"</code>, <code>\"sidebar main\"</code>, and <code>\"footer footer\"</code>. Assign <code>.site-header</code> to <code>header</code>, <code>.site-sidebar</code> to <code>sidebar</code>, <code>.site-main</code> to <code>main</code>, and <code>.site-footer</code> to <code>footer</code> using <code>grid-area</code>.</p>",
+      "hints": [
+        "<p>On <code>.page-shell</code>, declare <code>grid-template-areas</code> with three quoted row strings: <code>\"header header\"</code>, <code>\"sidebar main\"</code>, and <code>\"footer footer\"</code>.</p>",
+        "<p>Create rules for <code>.site-header</code>, <code>.site-sidebar</code>, <code>.site-main</code>, and <code>.site-footer</code>, setting each element's <code>grid-area</code> to its matching area name.</p>"
+      ],
+      "starterCodes": {
+        "html": "<div class=\"page-shell\">\n  <header class=\"site-header\">WebLove Docs</header>\n  <aside class=\"site-sidebar\">Navigation</aside>\n  <main class=\"site-main\">Main Content</main>\n  <footer class=\"site-footer\">haydermuhib.me</footer>\n</div>",
+        "css": ".page-shell {\n  /* Add display, grid-template-columns, grid-template-areas, and gap */\n}\n\n.site-header,\n.site-sidebar,\n.site-main,\n.site-footer {\n  padding: 12px;\n  border-radius: 6px;\n  background-color: #e2e8f0;\n}\n\n/* Assign each element to its named grid-area below */"
+      },
+      "solutionCodes": {
+        "html": "<div class=\"page-shell\">\n  <header class=\"site-header\">WebLove Docs</header>\n  <aside class=\"site-sidebar\">Navigation</aside>\n  <main class=\"site-main\">Main Content</main>\n  <footer class=\"site-footer\">haydermuhib.me</footer>\n</div>",
+        "css": ".page-shell {\n  display: grid;\n  grid-template-columns: 200px 1fr;\n  grid-template-areas:\n    \"header header\"\n    \"sidebar main\"\n    \"footer footer\";\n  gap: 12px;\n}\n\n.site-header,\n.site-sidebar,\n.site-main,\n.site-footer {\n  padding: 12px;\n  border-radius: 6px;\n  background-color: #e2e8f0;\n}\n\n.site-header {\n  grid-area: header;\n}\n\n.site-sidebar {\n  grid-area: sidebar;\n}\n\n.site-main {\n  grid-area: main;\n}\n\n.site-footer {\n  grid-area: footer;\n}"
+      },
+      "tests": [
+        {
+          "description": ".page-shell uses display: grid",
+          "properties": {
+            "type": "css_prop",
+            "by": "class",
+            "byValue": "page-shell",
+            "attr": "display"
+          },
+          "expected": {
+            "type": "string",
+            "value": "grid",
+            "inverse": false
+          }
+        },
+        {
+          "description": ".page-shell defines header, sidebar, main, and footer grid-template-areas",
+          "properties": {
+            "type": "regex",
+            "by": "css",
+            "regex": "grid-template-areas\\s*:\\s*[\"']header\\s+header[\"']\\s+[\"']sidebar\\s+main[\"']\\s+[\"']footer\\s+footer[\"']"
+          },
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          }
+        },
+        {
+          "description": ".site-header is assigned to grid-area header",
+          "properties": {
+            "type": "css_prop",
+            "by": "class",
+            "byValue": "site-header",
+            "attr": "grid-area"
+          },
+          "expected": {
+            "type": "string",
+            "value": "header",
+            "inverse": false
+          }
+        },
+        {
+          "description": ".site-sidebar is assigned to grid-area sidebar",
+          "properties": {
+            "type": "css_prop",
+            "by": "class",
+            "byValue": "site-sidebar",
+            "attr": "grid-area"
+          },
+          "expected": {
+            "type": "string",
+            "value": "sidebar",
+            "inverse": false
+          }
+        },
+        {
+          "description": ".site-main is assigned to grid-area main",
+          "properties": {
+            "type": "css_prop",
+            "by": "class",
+            "byValue": "site-main",
+            "attr": "grid-area"
+          },
+          "expected": {
+            "type": "string",
+            "value": "main",
+            "inverse": false
+          }
+        },
+        {
+          "description": ".site-footer is assigned to grid-area footer",
+          "properties": {
+            "type": "css_prop",
+            "by": "class",
+            "byValue": "site-footer",
+            "attr": "grid-area"
+          },
+          "expected": {
+            "type": "string",
+            "value": "footer",
+            "inverse": false
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Which rule must every row string inside grid-template-areas follow?",
+          "options": [
+            "Every row must contain the same number of column cell tokens",
+            "Area names must be wrapped in square brackets",
+            "An area name can appear only once in the entire layout",
+            "Footer areas must be placed in the first row"
+          ],
+          "correctIndex": 0,
+          "explanation": "Each quoted row string in grid-template-areas must declare the exact same number of columns, and every named area must form a rectangle."
+        }
+      ]
+    },
+    "css_grid_subgrid_alignment": {
+      "id": "css_grid_subgrid_alignment",
+      "sectionId": "css_grid_modern",
+      "chapterIndex": 1,
+      "chapterTitle": "CSS Grid Layouts",
+      "title": "Subgrid Track Alignment",
+      "body": "<h1>Subgrid Track Alignment</h1>\n<p>When sibling cards sit in a grid, a long title in one card pushes its description down while shorter sibling cards stay misaligned. Each card normally creates its own independent internal layout.</p>\n<p>Setting <code>grid-template-rows: subgrid;</code> on a nested grid item lets it adopt the row tracks of its parent grid. Pair this with <code>grid-row: span 2;</code> (or the number of child rows inside each card) so the parent grid reserves shared row tracks for every card's heading and body.</p>\n<pre><code class=\"language-css\">.feature-list {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 20px;\n}\n\n.feature-item {\n  display: grid;\n  grid-row: span 3;\n  grid-template-rows: subgrid;\n}</code></pre>",
+      "task": "<p>Style <code>.card-list</code> with <code>display: grid</code>, <code>grid-template-columns: repeat(2, 1fr)</code>, and <code>gap: 16px</code>. On <code>.feature-card</code>, add <code>display: grid</code>, <code>grid-row: span 2</code>, and <code>grid-template-rows: subgrid</code> so card headings and paragraphs align across columns.</p>",
+      "hints": [
+        "<p>Set <code>display: grid;</code>, <code>grid-template-columns: repeat(2, 1fr);</code>, and <code>gap: 16px;</code> on <code>.card-list</code>.</p>",
+        "<p>Inside <code>.feature-card</code>, declare <code>display: grid;</code>, <code>grid-row: span 2;</code>, and <code>grid-template-rows: subgrid;</code>.</p>"
+      ],
+      "starterCodes": {
+        "html": "<div class=\"card-list\">\n  <article class=\"feature-card\">\n    <h3>Short Title</h3>\n    <p>Aligned description text.</p>\n  </article>\n  <article class=\"feature-card\">\n    <h3>A Longer Heading That Wraps Onto Two Lines</h3>\n    <p>Aligned description text.</p>\n  </article>\n</div>",
+        "css": ".card-list {\n  /* Configure the parent 2-column grid */\n}\n\n.feature-card {\n  /* Configure subgrid rows spanning 2 parent tracks */\n  padding: 16px;\n  background-color: #f8fafc;\n  border: 1px solid #cbd5e1;\n  border-radius: 8px;\n}"
+      },
+      "solutionCodes": {
+        "html": "<div class=\"card-list\">\n  <article class=\"feature-card\">\n    <h3>Short Title</h3>\n    <p>Aligned description text.</p>\n  </article>\n  <article class=\"feature-card\">\n    <h3>A Longer Heading That Wraps Onto Two Lines</h3>\n    <p>Aligned description text.</p>\n  </article>\n</div>",
+        "css": ".card-list {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n  gap: 16px;\n}\n\n.feature-card {\n  display: grid;\n  grid-row: span 2;\n  grid-template-rows: subgrid;\n  padding: 16px;\n  background-color: #f8fafc;\n  border: 1px solid #cbd5e1;\n  border-radius: 8px;\n}"
+      },
+      "tests": [
+        {
+          "description": ".card-list uses display: grid",
+          "properties": {
+            "type": "css_prop",
+            "by": "class",
+            "byValue": "card-list",
+            "attr": "display"
+          },
+          "expected": {
+            "type": "string",
+            "value": "grid",
+            "inverse": false
+          }
+        },
+        {
+          "description": ".feature-card uses display: grid",
+          "properties": {
+            "type": "css_prop",
+            "by": "class",
+            "byValue": "feature-card",
+            "attr": "display"
+          },
+          "expected": {
+            "type": "string",
+            "value": "grid",
+            "inverse": false
+          }
+        },
+        {
+          "description": ".feature-card spans 2 parent grid rows",
+          "properties": {
+            "type": "regex",
+            "by": "css",
+            "regex": "grid-row\\s*:\\s*span\\s+2"
+          },
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          }
+        },
+        {
+          "description": ".feature-card uses grid-template-rows: subgrid",
+          "properties": {
+            "type": "regex",
+            "by": "css",
+            "regex": "grid-template-rows\\s*:\\s*subgrid"
+          },
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why do you pair grid-row: span 2; with grid-template-rows: subgrid; on a card containing a heading and a paragraph?",
+          "options": [
+            "So the card occupies two parent row tracks and places each child into its own shared track",
+            "So the browser doubles the card's font size",
+            "So the parent grid hides overflowing paragraph text",
+            "Because subgrid only accepts even track counts"
+          ],
+          "correctIndex": 0,
+          "explanation": "A subgrid adopts only the parent tracks it spans. Spanning 2 rows gives the heading and paragraph aligned row tracks across sibling cards."
+        }
+      ]
+    },
+    "css_container_queries": {
+      "id": "css_container_queries",
+      "sectionId": "css_grid_modern",
+      "chapterIndex": 2,
+      "chapterTitle": "Modern CSS Architecture",
+      "title": "Container Queries with @container",
+      "body": "<h1>Container Queries with @container</h1>\n<p>Media queries respond to the full browser viewport, while container queries respond to the width of a parent container. This lets one reusable component switch layouts whether it lives inside a narrow sidebar or a wide main column.</p>\n<p>First, set <code>container-type: inline-size;</code> on the wrapper element so the browser tracks its inline width. Next, write an <code>@container (min-width: ...)</code> rule to style descendant elements whenever that container meets the width condition.</p>\n<pre><code class=\"language-css\">.widget-wrap {\n  container-type: inline-size;\n}\n\n@container (min-width: 360px) {\n  .widget {\n    display: flex;\n    gap: 16px;\n  }\n}</code></pre>",
+      "task": "<p>Set <code>container-type: inline-size</code> on <code>.card-wrapper</code>. Add an <code>@container (min-width: 400px)</code> block that sets <code>display: grid</code> and <code>grid-template-columns: 120px 1fr</code> on <code>.profile-card</code>.</p>",
+      "hints": [
+        "<p>Add <code>container-type: inline-size;</code> to <code>.card-wrapper</code> so child rules can query its width.</p>",
+        "<p>Write <code>@container (min-width: 400px)</code> and place a <code>.profile-card</code> rule inside it with <code>display: grid;</code> and <code>grid-template-columns: 120px 1fr;</code>.</p>"
+      ],
+      "starterCodes": {
+        "html": "<div class=\"card-wrapper\">\n  <article class=\"profile-card\">\n    <div class=\"avatar\">WL</div>\n    <div class=\"details\">\n      <h3>WebLove Learner</h3>\n      <p>Building adaptive UI components.</p>\n    </div>\n  </article>\n</div>",
+        "css": ".card-wrapper {\n  /* Define this element as an inline-size container */\n}\n\n.profile-card {\n  display: block;\n  padding: 16px;\n  border: 1px solid #cbd5e1;\n  border-radius: 8px;\n}\n\n/* Add the @container (min-width: 400px) rule below */"
+      },
+      "solutionCodes": {
+        "html": "<div class=\"card-wrapper\">\n  <article class=\"profile-card\">\n    <div class=\"avatar\">WL</div>\n    <div class=\"details\">\n      <h3>WebLove Learner</h3>\n      <p>Building adaptive UI components.</p>\n    </div>\n  </article>\n</div>",
+        "css": ".card-wrapper {\n  container-type: inline-size;\n}\n\n.profile-card {\n  display: block;\n  padding: 16px;\n  border: 1px solid #cbd5e1;\n  border-radius: 8px;\n}\n\n@container (min-width: 400px) {\n  .profile-card {\n    display: grid;\n    grid-template-columns: 120px 1fr;\n  }\n}"
+      },
+      "tests": [
+        {
+          "description": ".card-wrapper sets container-type to inline-size",
+          "properties": {
+            "type": "css_prop",
+            "by": "class",
+            "byValue": "card-wrapper",
+            "attr": "container-type"
+          },
+          "expected": {
+            "type": "string",
+            "value": "inline-size",
+            "inverse": false
+          }
+        },
+        {
+          "description": "CSS defines an @container (min-width: 400px) query",
+          "properties": {
+            "type": "regex",
+            "by": "css",
+            "regex": "@container\\s*\\(\\s*min-width\\s*:\\s*400px\\s*\\)"
+          },
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          }
+        },
+        {
+          "description": ".profile-card switches to display: grid inside @container",
+          "properties": {
+            "type": "regex",
+            "by": "css",
+            "regex": "@container\\s*\\(\\s*min-width\\s*:\\s*400px\\s*\\)\\s*\\{[\\s\\S]*\\.profile-card\\s*\\{[^}]*display\\s*:\\s*grid"
+          },
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          }
+        },
+        {
+          "description": ".profile-card sets grid-template-columns: 120px 1fr inside @container",
+          "properties": {
+            "type": "regex",
+            "by": "css",
+            "regex": "@container\\s*\\(\\s*min-width\\s*:\\s*400px\\s*\\)\\s*\\{[\\s\\S]*\\.profile-card\\s*\\{[^}]*grid-template-columns\\s*:\\s*120px\\s+1fr"
+          },
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "When should you choose @container instead of @media?",
+          "options": [
+            "When a component layout depends on its parent wrapper width rather than the full viewport",
+            "When setting the root page font family",
+            "When importing external stylesheets",
+            "When applying print-only page breaks"
+          ],
+          "correctIndex": 0,
+          "explanation": "Container queries let a component adapt to the size of its own container, making it reusable across different page regions."
+        }
+      ]
+    },
+    "css_has_relational_selector": {
+      "id": "css_has_relational_selector",
+      "sectionId": "css_grid_modern",
+      "chapterIndex": 2,
+      "chapterTitle": "Modern CSS Architecture",
+      "title": "Parent Styling with :has()",
+      "body": "<h1>Parent Styling with :has()</h1>\n<p>The <code>:has()</code> relational pseudo-class matches a parent element when a selector inside the parentheses matches one of its descendants or following siblings. This lets you style a container based on child form state without writing JavaScript.</p>\n<p>Attach <code>:has(...)</code> directly to the parent selector with no space between them.</p>\n<pre><code class=\"language-css\">.field:has(input:focus) {\n  border-color: #0f766e;\n  background-color: #f0fdfa;\n}</code></pre>",
+      "task": "<p>Add a <code>.card:has(input:checked)</code> rule that sets <code>border-color: #2563eb</code> and <code>background-color: #eff6ff</code> whenever the checkbox inside <code>.card</code> is checked.</p>",
+      "hints": [
+        "<p>Write the selector as <code>.card:has(input:checked)</code> without any space between <code>.card</code> and <code>:has</code>.</p>",
+        "<p>Inside that rule block, declare <code>border-color: #2563eb;</code> and <code>background-color: #eff6ff;</code>.</p>"
+      ],
+      "starterCodes": {
+        "html": "<label class=\"card\">\n  <input type=\"checkbox\" checked>\n  <span>Enable daily WebLove practice reminders</span>\n</label>",
+        "css": ".card {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 16px;\n  border: 2px solid #cbd5e1;\n  border-radius: 8px;\n  background-color: #ffffff;\n}\n\n/* Style .card when its checkbox is checked using :has() */"
+      },
+      "solutionCodes": {
+        "html": "<label class=\"card\">\n  <input type=\"checkbox\" checked>\n  <span>Enable daily WebLove practice reminders</span>\n</label>",
+        "css": ".card {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 16px;\n  border: 2px solid #cbd5e1;\n  border-radius: 8px;\n  background-color: #ffffff;\n}\n\n.card:has(input:checked) {\n  border-color: #2563eb;\n  background-color: #eff6ff;\n}"
+      },
+      "tests": [
+        {
+          "description": ".card uses display: flex",
+          "properties": {
+            "type": "css_prop",
+            "by": "class",
+            "byValue": "card",
+            "attr": "display"
+          },
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          }
+        },
+        {
+          "description": "CSS defines the .card:has(input:checked) selector",
+          "properties": {
+            "type": "regex",
+            "by": "css",
+            "regex": "\\.card:has\\(\\s*input:checked\\s*\\)"
+          },
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          }
+        },
+        {
+          "description": ".card:has(input:checked) sets border-color to #2563eb",
+          "properties": {
+            "type": "regex",
+            "by": "css",
+            "regex": "\\.card:has\\(\\s*input:checked\\s*\\)\\s*\\{[^}]*border-color\\s*:\\s*#2563eb"
+          },
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          }
+        },
+        {
+          "description": ".card:has(input:checked) sets background-color to #eff6ff",
+          "properties": {
+            "type": "regex",
+            "by": "css",
+            "regex": "\\.card:has\\(\\s*input:checked\\s*\\)\\s*\\{[^}]*background-color\\s*:\\s*#eff6ff"
+          },
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Which element receives the styles declared inside .card:has(input:checked)?",
+          "options": [
+            "The checked input element",
+            "The .card element that contains a checked input",
+            "Every sibling element after .card",
+            "Only the span element inside .card"
+          ],
+          "correctIndex": 1,
+          "explanation": "The :has() pseudo-class applies styles to the outer subject element (.card) when its condition matches."
+        }
+      ]
+    },
+    "css_cascade_layers_and_nesting": {
+      "id": "css_cascade_layers_and_nesting",
+      "sectionId": "css_grid_modern",
+      "chapterIndex": 2,
+      "chapterTitle": "Modern CSS Architecture",
+      "title": "Cascade Layers and Native Nesting",
+      "body": "<h1>Cascade Layers and Native Nesting</h1>\n<p>The <code>@layer</code> at-rule gives you explicit control over cascade order. Declaring <code>@layer reset, theme;</code> at the top of a stylesheet tells the browser that rules inside <code>theme</code> always override rules inside <code>reset</code>, regardless of selector specificity inside the earlier layer.</p>\n<p>Native CSS nesting lets you place child or state rules inside a parent rule block. Use the <code>&amp;</code> nesting selector to reference the enclosing parent selector.</p>\n<pre><code class=\"language-css\">@layer reset, theme;\n\n@layer reset {\n  .panel { padding: 8px; }\n}\n\n@layer theme {\n  .panel {\n    padding: 20px;\n\n    &amp; .heading {\n      font-weight: 700;\n    }\n  }\n}</code></pre>",
+      "task": "<p>Declare <code>@layer base, components;</code> at the top of the CSS. Inside <code>@layer base</code>, give <code>.notice</code> <code>padding: 12px</code>. Inside <code>@layer components</code>, give <code>.notice</code> <code>padding: 20px</code> and nest an <code>&amp; .notice-title</code> rule with <code>font-weight: 700</code>.</p>",
+      "hints": [
+        "<p>Start the stylesheet with <code>@layer base, components;</code> so <code>components</code> wins over <code>base</code> in the cascade.</p>",
+        "<p>Inside <code>@layer components</code>, open <code>.notice { ... }</code>, set <code>padding: 20px;</code>, and add a nested <code>&amp; .notice-title { font-weight: 700; }</code> block.</p>"
+      ],
+      "starterCodes": {
+        "html": "<div class=\"notice\">\n  <h3 class=\"notice-title\">Release Update</h3>\n  <p>WebLove CSS Grid lessons are ready.</p>\n</div>",
+        "css": "/* Declare @layer base, components; and add both layers below */"
+      },
+      "solutionCodes": {
+        "html": "<div class=\"notice\">\n  <h3 class=\"notice-title\">Release Update</h3>\n  <p>WebLove CSS Grid lessons are ready.</p>\n</div>",
+        "css": "@layer base, components;\n\n@layer base {\n  .notice {\n    padding: 12px;\n    border-radius: 6px;\n    background-color: #f1f5f9;\n  }\n}\n\n@layer components {\n  .notice {\n    padding: 20px;\n\n    & .notice-title {\n      font-weight: 700;\n    }\n  }\n}"
+      },
+      "tests": [
+        {
+          "description": "Declares @layer base, components; layer order",
+          "properties": {
+            "type": "regex",
+            "by": "css",
+            "regex": "@layer\\s+base\\s*,\\s*components\\s*;"
+          },
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          }
+        },
+        {
+          "description": "@layer base sets .notice padding to 12px",
+          "properties": {
+            "type": "regex",
+            "by": "css",
+            "regex": "@layer\\s+base\\s*\\{[\\s\\S]*\\.notice\\s*\\{[^}]*padding\\s*:\\s*12px"
+          },
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          }
+        },
+        {
+          "description": "@layer components overrides .notice padding to 20px",
+          "properties": {
+            "type": "regex",
+            "by": "css",
+            "regex": "@layer\\s+components\\s*\\{[\\s\\S]*\\.notice\\s*\\{[\\s\\S]*padding\\s*:\\s*20px"
+          },
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          }
+        },
+        {
+          "description": "Nests & .notice-title with bold font-weight inside .notice",
+          "properties": {
+            "type": "regex",
+            "by": "css",
+            "regex": "&\\s+\\.notice-title\\s*\\{[^}]*font-weight\\s*:\\s*(?:700|bold)"
+          },
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Given @layer base, components;, which layer wins when both style the same property on .notice?",
+          "options": [
+            "@layer base",
+            "@layer components",
+            "Whichever layer appears first in the file",
+            "Neither layer applies"
+          ],
+          "correctIndex": 1,
+          "explanation": "Layers listed later in the @layer statement take precedence over earlier layers."
+        },
+        {
+          "prompt": "What does the & symbol represent inside a nested CSS rule?",
+          "options": [
+            "A CSS custom property prefix",
+            "The selector of the enclosing parent rule",
+            "A logical AND operator for media queries",
+            "An element ID selector"
+          ],
+          "correctIndex": 1,
+          "explanation": "In native CSS nesting, & stands in for the parent selector so you can write child or state rules concisely."
+        }
+      ]
+    },
+    "css_fluid_clamp_and_logical": {
+      "id": "css_fluid_clamp_and_logical",
+      "sectionId": "css_grid_modern",
+      "chapterIndex": 2,
+      "chapterTitle": "Modern CSS Architecture",
+      "title": "Fluid clamp() and Logical Properties",
+      "body": "<h1>Fluid clamp() and Logical Properties</h1>\n<p>The <code>clamp(min, preferred, max)</code> function calculates a fluid value that scales with the viewport while staying bounded between <code>min</code> and <code>max</code>. It lets typography resize smoothly without writing separate breakpoint rules.</p>\n<p>CSS logical properties replace physical sides with flow-relative axes:</p>\n<ul>\n  <li><code>padding-inline</code> sets start and end padding along the text axis (left and right in horizontal writing modes).</li>\n  <li><code>margin-block</code> sets start and end margin along the block stacking axis (top and bottom in horizontal writing modes).</li>\n</ul>\n<pre><code class=\"language-css\">.banner {\n  padding-inline: 32px;\n  margin-block: 24px;\n}\n\n.banner-title {\n  font-size: clamp(1.5rem, 3vw, 3rem);\n}</code></pre>",
+      "task": "<p>Style <code>.hero-title</code> with <code>font-size: clamp(1.25rem, 2.5vw, 2.5rem)</code>. Style <code>.hero-box</code> with <code>padding-inline: 24px</code> and <code>margin-block: 16px</code>.</p>",
+      "hints": [
+        "<p>Set <code>font-size: clamp(1.25rem, 2.5vw, 2.5rem);</code> inside the <code>.hero-title</code> rule.</p>",
+        "<p>Add <code>padding-inline: 24px;</code> and <code>margin-block: 16px;</code> inside <code>.hero-box</code>.</p>"
+      ],
+      "starterCodes": {
+        "html": "<section class=\"hero-box\">\n  <h2 class=\"hero-title\">Fluid Typography on WebLove</h2>\n  <p>Logical spacing adapts to every writing mode.</p>\n</section>",
+        "css": ".hero-box {\n  /* Add padding-inline and margin-block */\n  background-color: #ecfeff;\n  border: 1px solid #06b6d4;\n  border-radius: 8px;\n}\n\n.hero-title {\n  /* Add fluid font-size with clamp() */\n}"
+      },
+      "solutionCodes": {
+        "html": "<section class=\"hero-box\">\n  <h2 class=\"hero-title\">Fluid Typography on WebLove</h2>\n  <p>Logical spacing adapts to every writing mode.</p>\n</section>",
+        "css": ".hero-box {\n  padding-inline: 24px;\n  margin-block: 16px;\n  background-color: #ecfeff;\n  border: 1px solid #06b6d4;\n  border-radius: 8px;\n}\n\n.hero-title {\n  font-size: clamp(1.25rem, 2.5vw, 2.5rem);\n}"
+      },
+      "tests": [
+        {
+          "description": ".hero-title sets font-size with clamp(1.25rem, 2.5vw, 2.5rem)",
+          "properties": {
+            "type": "regex",
+            "by": "css",
+            "regex": "font-size\\s*:\\s*clamp\\(\\s*1\\.25rem\\s*,\\s*2\\.5vw\\s*,\\s*2\\.5rem\\s*\\)"
+          },
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          }
+        },
+        {
+          "description": ".hero-box sets padding-inline to 24px",
+          "properties": {
+            "type": "css_prop",
+            "by": "class",
+            "byValue": "hero-box",
+            "attr": "padding-inline"
+          },
+          "expected": {
+            "type": "string",
+            "value": "24px",
+            "inverse": false
+          }
+        },
+        {
+          "description": ".hero-box sets margin-block to 16px",
+          "properties": {
+            "type": "css_prop",
+            "by": "class",
+            "byValue": "hero-box",
+            "attr": "margin-block"
+          },
+          "expected": {
+            "type": "string",
+            "value": "16px",
+            "inverse": false
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "In a standard left-to-right horizontal layout, which physical sides does padding-inline: 24px; control?",
+          "options": [
+            "Top and bottom",
+            "Left and right",
+            "Top and left only",
+            "All four sides"
+          ],
+          "correctIndex": 1,
+          "explanation": "The inline axis follows the direction of text flow (left and right in horizontal writing modes), while the block axis covers top and bottom."
+        }
+      ]
+    },
+    "css_modern_dashboard_capstone": {
+      "id": "css_modern_dashboard_capstone",
+      "sectionId": "css_grid_modern",
+      "chapterIndex": 2,
+      "chapterTitle": "Modern CSS Architecture",
+      "title": "Capstone: Modern WebLove Dashboard",
+      "body": "<h1>Capstone: Modern WebLove Dashboard</h1>\n<p>Bring together CSS Grid template areas, <code>gap</code>, fluid <code>clamp()</code> typography, and logical properties to build a clean application shell.</p>\n<p>Grid template areas structure the macro regions, <code>gap</code> keeps consistent spacing between panels, <code>clamp()</code> scales the heading across screen sizes, and <code>padding-inline</code> plus <code>margin-block</code> apply direction-aware outer and inner spacing.</p>\n<pre><code class=\"language-css\">.workspace {\n  display: grid;\n  grid-template-columns: 200px 1fr;\n  grid-template-areas:\n    \"topbar topbar\"\n    \"menu content\";\n  gap: 16px;\n  padding-inline: 20px;\n  margin-block: 12px;\n}\n\n.workspace-title {\n  font-size: clamp(1.25rem, 2vw, 2rem);\n}</code></pre>",
+      "task": "<p>Style <code>.dashboard</code> with <code>display: grid</code>, <code>grid-template-columns: 220px 1fr</code>, <code>grid-template-areas</code> (<code>\"header header\"</code> on row 1 and <code>\"sidebar main\"</code> on row 2), <code>gap: 20px</code>, <code>padding-inline: 24px</code>, and <code>margin-block: 16px</code>. Assign <code>.dash-header</code> to <code>header</code>, <code>.dash-sidebar</code> to <code>sidebar</code>, and <code>.dash-main</code> to <code>main</code> with <code>grid-area</code>. Set <code>font-size: clamp(1.25rem, 2.5vw, 2.25rem)</code> on <code>.dash-title</code>.</p>",
+      "hints": [
+        "<p>Configure <code>.dashboard</code> with <code>display: grid;</code>, <code>grid-template-columns: 220px 1fr;</code>, <code>grid-template-areas</code>, <code>gap: 20px;</code>, <code>padding-inline: 24px;</code>, and <code>margin-block: 16px;</code>.</p>",
+        "<p>Add separate rules for <code>.dash-header</code>, <code>.dash-sidebar</code>, and <code>.dash-main</code> with matching <code>grid-area</code> names, then style <code>.dash-title</code> with <code>font-size: clamp(1.25rem, 2.5vw, 2.25rem);</code>.</p>"
+      ],
+      "starterCodes": {
+        "html": "<div class=\"dashboard\">\n  <header class=\"dash-header\">\n    <h1 class=\"dash-title\">WebLove Studio</h1>\n  </header>\n  <aside class=\"dash-sidebar\">Tracks</aside>\n  <main class=\"dash-main\">Active Lessons</main>\n</div>",
+        "css": ".dashboard {\n  /* Add grid layout, template areas, gap, and logical spacing */\n}\n\n.dash-header,\n.dash-sidebar,\n.dash-main {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n  border: 1px solid #cbd5e1;\n}\n\n/* Add grid-area rules and fluid .dash-title font-size below */"
+      },
+      "solutionCodes": {
+        "html": "<div class=\"dashboard\">\n  <header class=\"dash-header\">\n    <h1 class=\"dash-title\">WebLove Studio</h1>\n  </header>\n  <aside class=\"dash-sidebar\">Tracks</aside>\n  <main class=\"dash-main\">Active Lessons</main>\n</div>",
+        "css": ".dashboard {\n  display: grid;\n  grid-template-columns: 220px 1fr;\n  grid-template-areas:\n    \"header header\"\n    \"sidebar main\";\n  gap: 20px;\n  padding-inline: 24px;\n  margin-block: 16px;\n}\n\n.dash-header,\n.dash-sidebar,\n.dash-main {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n  border: 1px solid #cbd5e1;\n}\n\n.dash-header {\n  grid-area: header;\n}\n\n.dash-sidebar {\n  grid-area: sidebar;\n}\n\n.dash-main {\n  grid-area: main;\n}\n\n.dash-title {\n  font-size: clamp(1.25rem, 2.5vw, 2.25rem);\n}"
+      },
+      "tests": [
+        {
+          "description": ".dashboard uses display: grid",
+          "properties": {
+            "type": "css_prop",
+            "by": "class",
+            "byValue": "dashboard",
+            "attr": "display"
+          },
+          "expected": {
+            "type": "string",
+            "value": "grid",
+            "inverse": false
+          }
+        },
+        {
+          "description": ".dashboard sets gap to 20px",
+          "properties": {
+            "type": "css_prop",
+            "by": "class",
+            "byValue": "dashboard",
+            "attr": "gap"
+          },
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          }
+        },
+        {
+          "description": ".dashboard sets padding-inline to 24px",
+          "properties": {
+            "type": "css_prop",
+            "by": "class",
+            "byValue": "dashboard",
+            "attr": "padding-inline"
+          },
+          "expected": {
+            "type": "string",
+            "value": "24px",
+            "inverse": false
+          }
+        },
+        {
+          "description": ".dashboard sets margin-block to 16px",
+          "properties": {
+            "type": "css_prop",
+            "by": "class",
+            "byValue": "dashboard",
+            "attr": "margin-block"
+          },
+          "expected": {
+            "type": "string",
+            "value": "16px",
+            "inverse": false
+          }
+        },
+        {
+          "description": ".dashboard defines header, sidebar, and main grid-template-areas",
+          "properties": {
+            "type": "regex",
+            "by": "css",
+            "regex": "grid-template-areas\\s*:\\s*[\"']header\\s+header[\"']\\s+[\"']sidebar\\s+main[\"']"
+          },
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          }
+        },
+        {
+          "description": ".dash-header is assigned to grid-area header",
+          "properties": {
+            "type": "css_prop",
+            "by": "class",
+            "byValue": "dash-header",
+            "attr": "grid-area"
+          },
+          "expected": {
+            "type": "string",
+            "value": "header",
+            "inverse": false
+          }
+        },
+        {
+          "description": ".dash-sidebar is assigned to grid-area sidebar",
+          "properties": {
+            "type": "css_prop",
+            "by": "class",
+            "byValue": "dash-sidebar",
+            "attr": "grid-area"
+          },
+          "expected": {
+            "type": "string",
+            "value": "sidebar",
+            "inverse": false
+          }
+        },
+        {
+          "description": ".dash-main is assigned to grid-area main",
+          "properties": {
+            "type": "css_prop",
+            "by": "class",
+            "byValue": "dash-main",
+            "attr": "grid-area"
+          },
+          "expected": {
+            "type": "string",
+            "value": "main",
+            "inverse": false
+          }
+        },
+        {
+          "description": ".dash-title sets font-size with clamp(1.25rem, 2.5vw, 2.25rem)",
+          "properties": {
+            "type": "regex",
+            "by": "css",
+            "regex": "font-size\\s*:\\s*clamp\\(\\s*1\\.25rem\\s*,\\s*2\\.5vw\\s*,\\s*2\\.25rem\\s*\\)"
+          },
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why do modern layouts combine Grid template areas, clamp(), and logical properties?",
+          "options": [
+            "To build clear page regions, fluid typography, and direction-aware spacing with minimal media queries",
+            "To disable all browser default stylesheets",
+            "To lock every container to fixed pixel dimensions",
+            "To replace semantic HTML tags with div elements"
+          ],
+          "correctIndex": 0,
+          "explanation": "Grid areas map page regions cleanly, clamp() scales type smoothly across screen widths, and logical properties adapt spacing to writing direction."
+        }
+      ]
+    }
+  }
+}

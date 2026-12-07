@@ -1,0 +1,33 @@
+name: Bug Report
+description: Report a bug in WebLove (web, AppImage, Flatpak, Windows, or lesson validator)
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform / Environment
+      options:
+        - Web (Browser)
+        - Linux (Flatpak)
+        - Linux (AppImage)
+        - Windows (NSIS Installer)
+    validations:
+      required: true
+  - type: input
+    id: lesson
+    attributes:
+      label: Level / Lesson (if applicable)
+      placeholder: "e.g. Level 1 Lesson 18"
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Code or Steps to Reproduce
+      render: html

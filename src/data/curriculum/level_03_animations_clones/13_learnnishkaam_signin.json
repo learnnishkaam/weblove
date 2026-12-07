@@ -1,0 +1,1782 @@
+{
+  "id": "learnnishkaam_signin",
+  "title": "Major Milestone: LearnNishkaam Sign-In Page",
+  "description": "Build a modern LearnNishkaam sign-in card with HTML and CSS.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 2",
+      "lessonCount": 6,
+      "lessonIds": [
+        "title_and_wrapper_setup",
+        "form_input_i",
+        "form_input_ii",
+        "buttons",
+        "texts",
+        "finish_html"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 3",
+      "lessonCount": 8,
+      "lessonIds": [
+        "universal_tag",
+        "nav",
+        "form_wrapper_class",
+        "wrapper_h2_and_form",
+        "form_control_class",
+        "input_",
+        "label",
+        "shift_effect_on_focus"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 4",
+      "lessonCount": 4,
+      "lessonIds": [
+        "buttons_",
+        "button_change",
+        "more_coloring",
+        "bottom_part"
+      ]
+    }
+  ],
+  "lessons": {
+    "title_and_wrapper_setup": {
+      "id": "title_and_wrapper_setup",
+      "sectionId": "learnnishkaam_signin",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Title and wrapper setup",
+      "body": "<p>Build a modern sign-in page for LearnNishkaam.</p>\n<p>This project builds a modern LearnNishkaam sign-in layout. Follow the structure and styles below.</p><p>Logo URL:</p><pre><code class=\"language-html\">/icons/logo.svg</code></pre>",
+      "task": "<ol><li>Add a <code>title</code> tag with your chosen text inside <code>head</code>.</li><li>Inside <code>body</code>, add a <code>nav</code> tag, and below it add a <code>div</code> with the class <code>form-wrapper</code>.</li><li>Inside <code>nav</code>, add an <code>img</code> tag with <code>src</code> set to the LearnNishkaam logo URL above and an <code>alt</code> attribute of your choice.</li></ol>\n<p>Link <code>styles.css</code> inside <code>&lt;head&gt;</code> with <code>&lt;link rel=\"stylesheet\" href=\"styles.css\" /&gt;</code>.</p>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;link&gt;</code>.",
+        "Verify every required HTML attribute (<code>src</code>, <code>alt</code>, <code>class</code>) matches the exact values in the task."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>LearnNishkaam Sign In</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <nav>\n    <img src=\"/icons/logo.svg\" alt=\"LearnNishkaam Logo\" />\n  </nav>\n  <div class=\"form-wrapper\"></div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "type": "exist",
+            "byValue": "title",
+            "by": "tag"
+          },
+          "description": "Renders <title>"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "type": "exist",
+            "byValue": "nav",
+            "by": "tag"
+          },
+          "description": "Renders <nav>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "src",
+            "type": "attr",
+            "byValue": "//nav/img",
+            "by": "xpath"
+          },
+          "description": "Omits src attribute on img"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "alt",
+            "type": "attr",
+            "byValue": "//nav/img",
+            "by": "xpath"
+          },
+          "description": "Omits alt attribute on img"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "form-wrapper",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "type": "attr",
+            "byValue": "//body/div",
+            "by": "xpath"
+          },
+          "description": "Sets class=\"form-wrapper\" on div"
+        }
+      ],
+      "questions": []
+    },
+    "form_input_i": {
+      "id": "form_input_i",
+      "sectionId": "learnnishkaam_signin",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Form input I",
+      "body": "<h1>Form input I</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<ol><li>Inside <code>form-wrapper</code>, add an <code>h2</code> tag with the text <code>Sign In</code>.</li><li>Below the <code>h2</code> tag, add a <code>form</code> tag.</li><li>Inside <code>form</code>, add a <code>div</code> with the class <code>form-control</code>.</li><li><p>Inside <code>form-control</code>, add a required text <code>input</code>:</p><pre><code class=\"language-html\">&lt;input type=\"text\" required&gt;</code></pre></li><li>Below the text input, add a <code>label</code> tag with the text <code>Email or phone number</code>.</li></ol>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;link&gt;</code>.",
+        "Verify every required HTML attribute (<code>type</code>, <code>required</code>) matches the exact values in the task."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>LearnNishkaam Sign In</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <nav>\n    <img src=\"/icons/logo.svg\" alt=\"LearnNishkaam Logo\" />\n  </nav>\n  <div class=\"form-wrapper\">\n    <h2>Sign In</h2>\n    <form>\n      <div class=\"form-control\">\n        <input type=\"text\" required />\n        <label>Email or phone number</label>\n      </div>\n    </form>\n  </div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Sign In",
+            "inverse": false
+          },
+          "properties": {
+            "type": "text",
+            "byValue": ".form-wrapper h2",
+            "by": "selector"
+          },
+          "description": "Displays \"Sign In\" inside .form-wrapper h2"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "type": "exist",
+            "byValue": ".form-wrapper form",
+            "by": "selector"
+          },
+          "description": "Renders .form-wrapper form"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "type": "exist",
+            "byValue": ".form-wrapper form .form-control",
+            "by": "selector"
+          },
+          "description": "Renders .form-wrapper form .form-control"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "text",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "type",
+            "type": "attr",
+            "byValue": ".form-control input",
+            "by": "selector"
+          },
+          "description": "Sets type=\"text\" on .form-control input"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "true",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "required",
+            "type": "attr",
+            "byValue": ".form-control input",
+            "by": "selector"
+          },
+          "description": "Includes required attribute on .form-control input"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Email or phone number",
+            "inverse": false
+          },
+          "properties": {
+            "type": "text",
+            "byValue": ".form-control label",
+            "by": "selector"
+          },
+          "description": "Displays \"Email or phone number\" inside .form-control label"
+        }
+      ],
+      "questions": []
+    },
+    "form_input_ii": {
+      "id": "form_input_ii",
+      "sectionId": "learnnishkaam_signin",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Form input II",
+      "body": "<h1>Form input II</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<ol><li>Below the first <code>form-control</code>, add another <code>div</code> with the class <code>form-control</code>.</li><li>Inside this second <code>form-control</code>, add an <code>input</code> with <code>type=\"password\"</code> and the <code>required</code> attribute.</li><li>Below this input, add a <code>label</code> tag with the text <code>Password</code>.</li></ol>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;link&gt;</code>.",
+        "Verify every required HTML attribute (<code>type</code>, <code>required</code>) matches the exact values in the task."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>LearnNishkaam Sign In</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <nav>\n    <img src=\"/icons/logo.svg\" alt=\"LearnNishkaam Logo\" />\n  </nav>\n  <div class=\"form-wrapper\">\n    <h2>Sign In</h2>\n    <form>\n      <div class=\"form-control\">\n        <input type=\"text\" required />\n        <label>Email or phone number</label>\n      </div>\n      <div class=\"form-control\">\n        <input type=\"password\" required />\n        <label>Password</label>\n      </div>\n    </form>\n  </div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "type": "exist",
+            "byValue": "//form/div[1]",
+            "by": "xpath"
+          },
+          "description": "Renders div[1]"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "type": "exist",
+            "byValue": "//form/div[2]",
+            "by": "xpath"
+          },
+          "description": "Renders div[2]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "password",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "type",
+            "type": "attr",
+            "byValue": "//form/div[2]/input",
+            "by": "xpath"
+          },
+          "description": "Sets type=\"password\" on input"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "true",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "required",
+            "type": "attr",
+            "byValue": "//form/div[2]/input",
+            "by": "xpath"
+          },
+          "description": "Includes required attribute on input"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Password",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "type",
+            "type": "text",
+            "byValue": "//form/div[2]/label",
+            "by": "xpath"
+          },
+          "description": "Displays \"Password\" inside label"
+        }
+      ],
+      "questions": []
+    },
+    "buttons": {
+      "id": "buttons",
+      "sectionId": "learnnishkaam_signin",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Buttons",
+      "body": "<h1>Buttons</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<ol><li>Below the second <code>form-control</code>, add a <code>button</code> with the text <code>Sign In</code>.</li><li>Below that button, add a <code>p</code> tag with the id <code>or</code> and the text <code>OR</code>.</li><li>Below the <code>p</code> tag, add another <code>button</code> with the id <code>code</code> and the text <code>Use a sign-in code</code>.</li></ol>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;link&gt;</code>.",
+        "Verify every required HTML attribute (<code>id</code>) matches the exact values in the task."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>LearnNishkaam Sign In</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <nav>\n    <img src=\"/icons/logo.svg\" alt=\"LearnNishkaam Logo\" />\n  </nav>\n  <div class=\"form-wrapper\">\n    <h2>Sign In</h2>\n    <form>\n      <div class=\"form-control\">\n        <input type=\"text\" required />\n        <label>Email or phone number</label>\n      </div>\n      <div class=\"form-control\">\n        <input type=\"password\" required />\n        <label>Password</label>\n      </div>\n      <button type=\"submit\">Sign In</button>\n      <p id=\"or\">OR</p>\n      <button type=\"button\" id=\"code\">Use a sign-in code</button>\n    </form>\n  </div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "type": "exist",
+            "byValue": "//form/button[1]",
+            "by": "xpath"
+          },
+          "description": "Renders button[1]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Sign In",
+            "inverse": false
+          },
+          "properties": {
+            "type": "text",
+            "byValue": "//form/button[1]",
+            "by": "xpath"
+          },
+          "description": "Displays \"Sign In\" inside button[1]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "OR",
+            "inverse": false
+          },
+          "properties": {
+            "type": "text",
+            "byValue": "//form/p",
+            "by": "xpath"
+          },
+          "description": "Displays \"OR\" inside p"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "or",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "id",
+            "type": "attr",
+            "byValue": "//form/p",
+            "by": "xpath"
+          },
+          "description": "Sets id=\"or\" on p"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "code",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "id",
+            "type": "attr",
+            "byValue": "//form/button[2]",
+            "by": "xpath"
+          },
+          "description": "Sets id=\"code\" on button[2]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Use a sign-in code",
+            "inverse": false
+          },
+          "properties": {
+            "type": "text",
+            "byValue": "code",
+            "by": "id"
+          },
+          "description": "Displays \"Use a sign-in code\" inside #code"
+        }
+      ],
+      "questions": []
+    },
+    "texts": {
+      "id": "texts",
+      "sectionId": "learnnishkaam_signin",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Form help and links",
+      "body": "<h1>Form help and links</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<ol><li>Below the second button, add a <code>div</code> with the class <code>form-help</code>.</li><li>Inside <code>form-help</code>, add a <code>div</code> with the class <code>remember-me</code>. Inside <code>remember-me</code>, add a checkbox <code>input</code> and a <code>label</code> with the text <code>Remember me</code>.</li><li>Below <code>remember-me</code>, add an <code>a</code> tag with the text <code>Need help?</code> and <code>href=\"#\"</code>.</li></ol>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;link&gt;</code>.",
+        "Verify every required HTML attribute (<code>class</code>, <code>type</code>) matches the exact values in the task."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>LearnNishkaam Sign In</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <nav>\n    <img src=\"/icons/logo.svg\" alt=\"LearnNishkaam Logo\" />\n  </nav>\n  <div class=\"form-wrapper\">\n    <h2>Sign In</h2>\n    <form>\n      <div class=\"form-control\">\n        <input type=\"text\" required />\n        <label>Email or phone number</label>\n      </div>\n      <div class=\"form-control\">\n        <input type=\"password\" required />\n        <label>Password</label>\n      </div>\n      <button type=\"submit\">Sign In</button>\n      <p id=\"or\">OR</p>\n      <button type=\"button\" id=\"code\">Use a sign-in code</button>\n      <div class=\"form-help\">\n        <div class=\"remember-me\">\n          <input type=\"checkbox\" id=\"remember-me\" />\n          <label for=\"remember-me\">Remember me</label>\n        </div>\n        <a href=\"#\">Need help?</a>\n      </div>\n    </form>\n  </div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "form-help",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "type": "attr",
+            "byValue": "//form/div[3]",
+            "by": "xpath"
+          },
+          "description": "Sets class=\"form-help\" on div[3]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "remember-me",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "type": "attr",
+            "byValue": "//form/div[3]/div",
+            "by": "xpath"
+          },
+          "description": "Sets class=\"remember-me\" on div"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Remember me",
+            "inverse": false
+          },
+          "properties": {
+            "type": "text",
+            "byValue": "//form/div[3]/div/label",
+            "by": "xpath"
+          },
+          "description": "Displays \"Remember me\" inside label"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "checkbox",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "type",
+            "type": "attr",
+            "byValue": "//form/div[3]/div/input",
+            "by": "xpath"
+          },
+          "description": "Sets type=\"checkbox\" on input"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Need help?",
+            "inverse": false
+          },
+          "properties": {
+            "type": "text",
+            "byValue": "//form/div[3]/a",
+            "by": "xpath"
+          },
+          "description": "Displays \"Need help?\" inside a"
+        }
+      ],
+      "questions": []
+    },
+    "finish_html": {
+      "id": "finish_html",
+      "sectionId": "learnnishkaam_signin",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Finish HTML",
+      "body": "<h1>Finish HTML</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<ol><li><p>Below the <code>form</code> tag, add a <code>p</code> tag with the text <code>New to LearnNishkaam?</code> followed by an <code>a</code> tag inside the same <code>p</code> with the text <code>Sign up now</code>:</p><pre><code class=\"language-html\">&lt;p&gt;New to LearnNishkaam? &lt;a href=\"#\"&gt;Sign up now&lt;/a&gt;&lt;/p&gt;</code></pre></li><li><p>Below the <code>p</code> tag, add a <code>small</code> tag with this text:</p><pre><code class=\"language-html\">This page is protected to ensure account security.</code></pre></li><li>Inside the <code>small</code> tag, after that text, add an <code>a</code> tag with the text <code>Learn more</code>.</li></ol>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;link&gt;</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>LearnNishkaam Sign In</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <nav>\n    <img src=\"/icons/logo.svg\" alt=\"LearnNishkaam Logo\" />\n  </nav>\n  <div class=\"form-wrapper\">\n    <h2>Sign In</h2>\n    <form>\n      <div class=\"form-control\">\n        <input type=\"text\" required />\n        <label>Email or phone number</label>\n      </div>\n      <div class=\"form-control\">\n        <input type=\"password\" required />\n        <label>Password</label>\n      </div>\n      <button type=\"submit\">Sign In</button>\n      <p id=\"or\">OR</p>\n      <button type=\"button\" id=\"code\">Use a sign-in code</button>\n      <div class=\"form-help\">\n        <div class=\"remember-me\">\n          <input type=\"checkbox\" id=\"remember-me\" />\n          <label for=\"remember-me\">Remember me</label>\n        </div>\n        <a href=\"#\">Need help?</a>\n      </div>\n    </form>\n    <p>New to LearnNishkaam? <a href=\"#\">Sign up now</a></p>\n    <small>This page is protected to ensure account security. <a href=\"#\">Learn more</a></small>\n  </div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "Sign up now",
+            "inverse": false
+          },
+          "properties": {
+            "type": "text",
+            "byValue": "//div/p/a",
+            "by": "xpath"
+          },
+          "description": "Displays \"Sign up now\" inside a"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Learn more",
+            "inverse": false
+          },
+          "properties": {
+            "type": "text",
+            "byValue": "//div/small/a",
+            "by": "xpath"
+          },
+          "description": "Displays \"Learn more\" inside a"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "type": "exist",
+            "byValue": "small",
+            "by": "tag"
+          },
+          "description": "Renders <small>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "New to LearnNishkaam? Sign up now",
+            "inverse": false
+          },
+          "properties": {
+            "type": "text",
+            "byValue": "//div/p",
+            "by": "xpath"
+          },
+          "description": "Displays \"New to LearnNishkaam? Sign up now\" inside p"
+        }
+      ],
+      "questions": []
+    },
+    "universal_tag": {
+      "id": "universal_tag",
+      "sectionId": "learnnishkaam_signin",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Universal selector",
+      "body": "<h1>Universal selector</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p>Target the universal selector (<code>*</code>):</p><ol><li>Set <code>margin</code> and <code>padding</code> to <code>0</code>.</li><li>Set <code>box-sizing</code> to <code>border-box</code>.</li><li>Set <code>font-family</code> to <code>'Roboto', sans-serif</code>.</li></ol><p>Add this import at the top of the CSS file:</p><pre><code class=\"language-css\">@import url(\"/fonts/fonts.css\");</code></pre><p>Target <code>body</code> and set its background color to <code>black</code>.</p>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code> and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>, <code>font-family</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": "",
+        "css": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>LearnNishkaam Sign In</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <nav>\n    <img src=\"/icons/logo.svg\" alt=\"LearnNishkaam Logo\" />\n  </nav>\n  <div class=\"form-wrapper\">\n    <h2>Sign In</h2>\n    <form>\n      <div class=\"form-control\">\n        <input type=\"text\" required />\n        <label>Email or phone number</label>\n      </div>\n      <div class=\"form-control\">\n        <input type=\"password\" required />\n        <label>Password</label>\n      </div>\n      <button type=\"submit\">Sign In</button>\n      <p id=\"or\">OR</p>\n      <button type=\"button\" id=\"code\">Use a sign-in code</button>\n      <div class=\"form-help\">\n        <div class=\"remember-me\">\n          <input type=\"checkbox\" id=\"remember-me\" />\n          <label for=\"remember-me\">Remember me</label>\n        </div>\n        <a href=\"#\">Need help?</a>\n      </div>\n    </form>\n    <p>New to LearnNishkaam? <a href=\"#\">Sign up now</a></p>\n    <small>This page is protected to ensure account security. <a href=\"#\">Learn more</a></small>\n  </div>\n</body>\n</html>",
+        "css": "@import url(\"/fonts/fonts.css\");\n\n* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: border-box;\n  font-family: Roboto, sans-serif;\n}\nbody {\n  background-color: black;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin",
+            "type": "css_prop",
+            "byValue": "*",
+            "by": "selector"
+          },
+          "description": "Sets style to 0px on *"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "type": "css_prop",
+            "byValue": "*",
+            "by": "selector"
+          },
+          "description": "Sets style to 0px on *"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "border-box",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "box-sizing",
+            "type": "css_prop",
+            "byValue": "*",
+            "by": "selector"
+          },
+          "description": "Sets style to border-box on *"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "Roboto, sans-serif",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-family",
+            "type": "css_prop",
+            "byValue": "*",
+            "by": "selector"
+          },
+          "description": "Sets style to Roboto, sans-serif on *"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "type": "css_prop",
+            "byValue": "body",
+            "by": "tag"
+          },
+          "description": "Sets style to rgb(0, 0, 0) on <body>"
+        }
+      ],
+      "questions": []
+    },
+    "nav": {
+      "id": "nav",
+      "sectionId": "learnnishkaam_signin",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Nav",
+      "body": "<h1>Nav</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p>Target <code>nav</code>:</p><ol><li>Set <code>position</code> to <code>fixed</code>.</li><li>Set <code>padding</code> to <code>25px</code> top and bottom, and <code>30px</code> left and right.</li></ol><p>Target the image inside <code>nav</code>, set its <code>width</code> to <code>75px</code>, and add <code>display: block;</code>.</p>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>nav</code>, <code>nav img</code> and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>, <code>font-family</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": "",
+        "css": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>LearnNishkaam Sign In</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <nav>\n    <img src=\"/icons/logo.svg\" alt=\"LearnNishkaam Logo\" />\n  </nav>\n  <div class=\"form-wrapper\">\n    <h2>Sign In</h2>\n    <form>\n      <div class=\"form-control\">\n        <input type=\"text\" required />\n        <label>Email or phone number</label>\n      </div>\n      <div class=\"form-control\">\n        <input type=\"password\" required />\n        <label>Password</label>\n      </div>\n      <button type=\"submit\">Sign In</button>\n      <p id=\"or\">OR</p>\n      <button type=\"button\" id=\"code\">Use a sign-in code</button>\n      <div class=\"form-help\">\n        <div class=\"remember-me\">\n          <input type=\"checkbox\" id=\"remember-me\" />\n          <label for=\"remember-me\">Remember me</label>\n        </div>\n        <a href=\"#\">Need help?</a>\n      </div>\n    </form>\n    <p>New to LearnNishkaam? <a href=\"#\">Sign up now</a></p>\n    <small>This page is protected to ensure account security. <a href=\"#\">Learn more</a></small>\n  </div>\n</body>\n</html>",
+        "css": "@import url(\"/fonts/fonts.css\");\n\n* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: border-box;\n  font-family: \"Space Grotesk\", sans-serif;\n}\nbody {\n  background-color: black;\n}\nnav {\n  position: fixed;\n  padding: 25px 30px;\n}\nnav img {\n  width: 75px;\n  display: block;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "fixed",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "type": "css_prop",
+            "byValue": "nav",
+            "by": "tag"
+          },
+          "description": "Sets style to fixed on <nav>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "25px 30px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "type": "css_prop",
+            "byValue": "nav",
+            "by": "tag"
+          },
+          "description": "Sets style to 25px 30px on <nav>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "75px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "type": "css_prop",
+            "byValue": "//nav/img",
+            "by": "xpath"
+          },
+          "description": "Sets style to 75px on img"
+        }
+      ],
+      "questions": []
+    },
+    "form_wrapper_class": {
+      "id": "form_wrapper_class",
+      "sectionId": "learnnishkaam_signin",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Form wrapper class",
+      "body": "<h1>Form wrapper class</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p>Target the <code>form-wrapper</code> class:</p><ol><li>Set <code>position</code> to <code>absolute</code>, <code>top</code> to <code>55%</code>, and <code>left</code> to <code>50%</code>.</li><li><p>Center it with <code>transform</code>:</p><p><code>transform: translate(-50%, -50%);</code></p></li><li>Set <code>width</code> to <code>450px</code>.</li><li>Set <code>padding</code> to <code>90px</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>nav</code>, <code>nav img</code> and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>, <code>font-family</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": "",
+        "css": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>LearnNishkaam Sign In</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <nav>\n    <img src=\"/icons/logo.svg\" alt=\"LearnNishkaam Logo\" />\n  </nav>\n  <div class=\"form-wrapper\">\n    <h2>Sign In</h2>\n    <form>\n      <div class=\"form-control\">\n        <input type=\"text\" required />\n        <label>Email or phone number</label>\n      </div>\n      <div class=\"form-control\">\n        <input type=\"password\" required />\n        <label>Password</label>\n      </div>\n      <button type=\"submit\">Sign In</button>\n      <p id=\"or\">OR</p>\n      <button type=\"button\" id=\"code\">Use a sign-in code</button>\n      <div class=\"form-help\">\n        <div class=\"remember-me\">\n          <input type=\"checkbox\" id=\"remember-me\" />\n          <label for=\"remember-me\">Remember me</label>\n        </div>\n        <a href=\"#\">Need help?</a>\n      </div>\n    </form>\n    <p>New to LearnNishkaam? <a href=\"#\">Sign up now</a></p>\n    <small>This page is protected to ensure account security. <a href=\"#\">Learn more</a></small>\n  </div>\n</body>\n</html>",
+        "css": "@import url(\"/fonts/fonts.css\");\n\n* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: border-box;\n  font-family: \"Space Grotesk\", sans-serif;\n}\nbody {\n  background-color: black;\n}\nnav {\n  position: fixed;\n  padding: 25px 30px;\n}\nnav img {\n  width: 75px;\n  display: block;\n}\n.form-wrapper {\n  position: absolute;\n  top: 255px;\n  left: 645px;\n  transform: translate(-50%, -50%);\n  width: 450px;\n  padding: 90px;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "absolute",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "type": "css_prop",
+            "byValue": "form-wrapper",
+            "by": "class"
+          },
+          "description": "Sets style to absolute on .form-wrapper"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "top",
+            "type": "css_prop",
+            "byValue": "form-wrapper",
+            "by": "class"
+          },
+          "description": "Does not set style to 0px on .form-wrapper"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "left",
+            "type": "css_prop",
+            "byValue": "form-wrapper",
+            "by": "class"
+          },
+          "description": "Does not set style to 0px on .form-wrapper"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "450px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "type": "css_prop",
+            "byValue": "form-wrapper",
+            "by": "class"
+          },
+          "description": "Sets style to 450px on .form-wrapper"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "90px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "type": "css_prop",
+            "byValue": "form-wrapper",
+            "by": "class"
+          },
+          "description": "Sets style to 90px on .form-wrapper"
+        }
+      ],
+      "questions": []
+    },
+    "wrapper_h2_and_form": {
+      "id": "wrapper_h2_and_form",
+      "sectionId": "learnnishkaam_signin",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Wrapper h2 and form",
+      "body": "<h1>Wrapper h2 and form</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p>Target <code>h2</code> inside <code>form-wrapper</code>:</p><ol><li>Set <code>color</code> to <code>white</code>.</li><li>Set <code>font-size</code> to <code>30px</code>.</li></ol><p>Target <code>form</code> and set <code>margin</code> to <code>20px</code> top and bottom, and <code>0</code> left and right.</p>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>nav</code>, <code>nav img</code> and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>, <code>font-family</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": "",
+        "css": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>LearnNishkaam Sign In</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <nav>\n    <img src=\"/icons/logo.svg\" alt=\"LearnNishkaam Logo\" />\n  </nav>\n  <div class=\"form-wrapper\">\n    <h2>Sign In</h2>\n    <form>\n      <div class=\"form-control\">\n        <input type=\"text\" required />\n        <label>Email or phone number</label>\n      </div>\n      <div class=\"form-control\">\n        <input type=\"password\" required />\n        <label>Password</label>\n      </div>\n      <button type=\"submit\">Sign In</button>\n      <p id=\"or\">OR</p>\n      <button type=\"button\" id=\"code\">Use a sign-in code</button>\n      <div class=\"form-help\">\n        <div class=\"remember-me\">\n          <input type=\"checkbox\" id=\"remember-me\" />\n          <label for=\"remember-me\">Remember me</label>\n        </div>\n        <a href=\"#\">Need help?</a>\n      </div>\n    </form>\n    <p>New to LearnNishkaam? <a href=\"#\">Sign up now</a></p>\n    <small>This page is protected to ensure account security. <a href=\"#\">Learn more</a></small>\n  </div>\n</body>\n</html>",
+        "css": "@import url(\"/fonts/fonts.css\");\n\n* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: border-box;\n  font-family: \"Space Grotesk\", sans-serif;\n}\nbody {\n  background-color: black;\n}\nnav {\n  position: fixed;\n  padding: 25px 30px;\n}\nnav img {\n  width: 75px;\n  display: block;\n}\n.form-wrapper {\n  position: absolute;\n  top: 55%;\n  left: 50%;\n  transform: translate(-50%, -50%);\n  width: 450px;\n  padding: 90px;\n}\n.form-wrapper h2 {\n  color: white;\n  font-size: 30px;\n}\n.form-wrapper form {\n  margin: 20px 0px;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "type": "css_prop",
+            "byValue": "h2",
+            "by": "tag"
+          },
+          "description": "Sets style to rgb(255, 255, 255) on <h2>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "30px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "type": "css_prop",
+            "byValue": "h2",
+            "by": "tag"
+          },
+          "description": "Sets style to 30px on <h2>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px 0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin",
+            "type": "css_prop",
+            "byValue": "form",
+            "by": "tag"
+          },
+          "description": "Sets style to 20px 0px on <form>"
+        }
+      ],
+      "questions": []
+    },
+    "form_control_class": {
+      "id": "form_control_class",
+      "sectionId": "learnnishkaam_signin",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Form control class",
+      "body": "<h1>Form control class</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p>Target the <code>form-control</code> class:</p><ol><li>Set <code>height</code> to <code>40px</code>.</li><li>Set <code>position</code> to <code>relative</code>.</li><li>Set <code>margin-bottom</code> to <code>16px</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>nav</code>, <code>nav img</code> and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>, <code>font-family</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": "",
+        "css": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>LearnNishkaam Sign In</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <nav>\n    <img src=\"/icons/logo.svg\" alt=\"LearnNishkaam Logo\" />\n  </nav>\n  <div class=\"form-wrapper\">\n    <h2>Sign In</h2>\n    <form>\n      <div class=\"form-control\">\n        <input type=\"text\" required />\n        <label>Email or phone number</label>\n      </div>\n      <div class=\"form-control\">\n        <input type=\"password\" required />\n        <label>Password</label>\n      </div>\n      <button type=\"submit\">Sign In</button>\n      <p id=\"or\">OR</p>\n      <button type=\"button\" id=\"code\">Use a sign-in code</button>\n      <div class=\"form-help\">\n        <div class=\"remember-me\">\n          <input type=\"checkbox\" id=\"remember-me\" />\n          <label for=\"remember-me\">Remember me</label>\n        </div>\n        <a href=\"#\">Need help?</a>\n      </div>\n    </form>\n    <p>New to LearnNishkaam? <a href=\"#\">Sign up now</a></p>\n    <small>This page is protected to ensure account security. <a href=\"#\">Learn more</a></small>\n  </div>\n</body>\n</html>",
+        "css": "@import url(\"/fonts/fonts.css\");\n\n* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: border-box;\n  font-family: \"Space Grotesk\", sans-serif;\n}\nbody {\n  background-color: black;\n}\nnav {\n  position: fixed;\n  padding: 25px 30px;\n}\nnav img {\n  width: 75px;\n  display: block;\n}\n.form-wrapper {\n  position: absolute;\n  top: 55%;\n  left: 50%;\n  transform: translate(-50%, -50%);\n  width: 450px;\n  padding: 90px;\n}\n.form-wrapper h2 {\n  color: white;\n  font-size: 30px;\n}\n.form-wrapper form {\n  margin: 20px 0px;\n}\n.form-control {\n  height: 40px;\n  position: relative;\n  margin-bottom: 16px;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "40px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "type": "css_prop",
+            "byValue": "form-control",
+            "by": "class"
+          },
+          "description": "Sets style to 40px on .form-control"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "relative",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "type": "css_prop",
+            "byValue": "form-control",
+            "by": "class"
+          },
+          "description": "Sets style to relative on .form-control"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "16px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin-bottom",
+            "type": "css_prop",
+            "byValue": "form-control",
+            "by": "class"
+          },
+          "description": "Sets style to 16px on .form-control"
+        }
+      ],
+      "questions": []
+    },
+    "input_": {
+      "id": "input_",
+      "sectionId": "learnnishkaam_signin",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Input",
+      "body": "<h1>Input</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p>Target <code>input</code> inside <code>form-control</code>:</p><ol><li>Set <code>width</code> and <code>height</code> to <code>100%</code>.</li><li>Set background color to <code>#333333</code>.</li><li>Remove the border and set <code>border-radius</code> to <code>4px</code>.</li><li>Set <code>color</code> to <code>white</code> and <code>font-size</code> to <code>16px</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>nav</code>, <code>nav img</code> and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>, <code>font-family</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": "",
+        "css": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>LearnNishkaam Sign In</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <nav>\n    <img src=\"/icons/logo.svg\" alt=\"LearnNishkaam Logo\" />\n  </nav>\n  <div class=\"form-wrapper\">\n    <h2>Sign In</h2>\n    <form>\n      <div class=\"form-control\">\n        <input type=\"text\" required />\n        <label>Email or phone number</label>\n      </div>\n      <div class=\"form-control\">\n        <input type=\"password\" required />\n        <label>Password</label>\n      </div>\n      <button type=\"submit\">Sign In</button>\n      <p id=\"or\">OR</p>\n      <button type=\"button\" id=\"code\">Use a sign-in code</button>\n      <div class=\"form-help\">\n        <div class=\"remember-me\">\n          <input type=\"checkbox\" id=\"remember-me\" />\n          <label for=\"remember-me\">Remember me</label>\n        </div>\n        <a href=\"#\">Need help?</a>\n      </div>\n    </form>\n    <p>New to LearnNishkaam? <a href=\"#\">Sign up now</a></p>\n    <small>This page is protected to ensure account security. <a href=\"#\">Learn more</a></small>\n  </div>\n</body>\n</html>",
+        "css": "@import url(\"/fonts/fonts.css\");\n\n* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: border-box;\n  font-family: \"Space Grotesk\", sans-serif;\n}\nbody {\n  background-color: black;\n}\nnav {\n  position: fixed;\n  padding: 25px 30px;\n}\nnav img {\n  width: 75px;\n  display: block;\n}\n.form-wrapper {\n  position: absolute;\n  top: 55%;\n  left: 50%;\n  transform: translate(-50%, -50%);\n  width: 450px;\n  padding: 90px;\n}\n.form-wrapper h2 {\n  color: white;\n  font-size: 30px;\n}\n.form-wrapper form {\n  margin: 20px 0px;\n}\n.form-control {\n  height: 40px;\n  position: relative;\n  margin-bottom: 16px;\n}\n.form-control input {\n  width: 100%;\n  height: 100%;\n  background-color: #333333;\n  border: none;\n  border-radius: 4px;\n  color: white;\n  font-size: 16px;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(51, 51, 51)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "type": "css_prop",
+            "byValue": "input",
+            "by": "tag"
+          },
+          "description": "Sets style to rgb(51, 51, 51) on <input>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-style",
+            "type": "css_prop",
+            "byValue": "input",
+            "by": "tag"
+          },
+          "description": "Sets style to none on <input>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "4px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-radius",
+            "type": "css_prop",
+            "byValue": "input",
+            "by": "tag"
+          },
+          "description": "Sets style to 4px on <input>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "type": "css_prop",
+            "byValue": "input",
+            "by": "tag"
+          },
+          "description": "Sets style to rgb(255, 255, 255) on <input>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "16px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "type": "css_prop",
+            "byValue": "input",
+            "by": "tag"
+          },
+          "description": "Sets style to 16px on <input>"
+        }
+      ],
+      "questions": []
+    },
+    "label": {
+      "id": "label",
+      "sectionId": "learnnishkaam_signin",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Label",
+      "body": "<h1>Label</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p>Target <code>label</code> inside <code>form-control</code>:</p><ol><li>Set <code>position</code> to <code>absolute</code>, <code>left</code> to <code>20px</code>, and <code>top</code> to <code>50%</code>.</li><li>Set <code>transform</code> to <code>translateY(-50%)</code>.</li><li>Set <code>font-size</code> to <code>16px</code>.</li><li>Set <code>pointer-events</code> to <code>none</code>.</li><li>Set <code>color</code> to <code>#8c8c8c</code>.</li><li>Add <code>transition: all 0.1s ease;</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>nav</code>, <code>nav img</code> and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>, <code>font-family</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": "",
+        "css": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>LearnNishkaam Sign In</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <nav>\n    <img src=\"/icons/logo.svg\" alt=\"LearnNishkaam Logo\" />\n  </nav>\n  <div class=\"form-wrapper\">\n    <h2>Sign In</h2>\n    <form>\n      <div class=\"form-control\">\n        <input type=\"text\" required />\n        <label>Email or phone number</label>\n      </div>\n      <div class=\"form-control\">\n        <input type=\"password\" required />\n        <label>Password</label>\n      </div>\n      <button type=\"submit\">Sign In</button>\n      <p id=\"or\">OR</p>\n      <button type=\"button\" id=\"code\">Use a sign-in code</button>\n      <div class=\"form-help\">\n        <div class=\"remember-me\">\n          <input type=\"checkbox\" id=\"remember-me\" />\n          <label for=\"remember-me\">Remember me</label>\n        </div>\n        <a href=\"#\">Need help?</a>\n      </div>\n    </form>\n    <p>New to LearnNishkaam? <a href=\"#\">Sign up now</a></p>\n    <small>This page is protected to ensure account security. <a href=\"#\">Learn more</a></small>\n  </div>\n</body>\n</html>",
+        "css": "@import url(\"/fonts/fonts.css\");\n\n* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: border-box;\n  font-family: \"Space Grotesk\", sans-serif;\n}\nbody {\n  background-color: black;\n}\nnav {\n  position: fixed;\n  padding: 25px 30px;\n}\nnav img {\n  width: 75px;\n  display: block;\n}\n.form-wrapper {\n  position: absolute;\n  top: 55%;\n  left: 50%;\n  transform: translate(-50%, -50%);\n  width: 450px;\n  padding: 90px;\n}\n.form-wrapper h2 {\n  color: white;\n  font-size: 30px;\n}\n.form-wrapper form {\n  margin: 20px 0px;\n}\n.form-control {\n  height: 40px;\n  position: relative;\n  margin-bottom: 16px;\n}\n.form-control input {\n  width: 100%;\n  height: 100%;\n  background-color: #333333;\n  border: none;\n  border-radius: 4px;\n  color: white;\n  font-size: 16px;\n}\n.form-control label {\n  position: absolute;\n  left: 20px;\n  top: 45%;\n  transform: translateY(-50%);\n  font-size: 16px;\n  pointer-events: none;\n  color: #8c8c8c;\n  transition: all 0.1s ease;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "absolute",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "type": "css_prop",
+            "byValue": "label",
+            "by": "tag"
+          },
+          "description": "Sets style to absolute on <label>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "left",
+            "type": "css_prop",
+            "byValue": "label",
+            "by": "tag"
+          },
+          "description": "Sets style to 20px on <label>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "top",
+            "type": "css_prop",
+            "byValue": "label",
+            "by": "tag"
+          },
+          "description": "Does not set style to 0px on <label>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "transform",
+            "type": "css_prop",
+            "byValue": "label",
+            "by": "tag"
+          },
+          "description": "Does not set style to none on <label>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "16px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "type": "css_prop",
+            "byValue": "label",
+            "by": "tag"
+          },
+          "description": "Sets style to 16px on <label>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "pointer-events",
+            "type": "css_prop",
+            "byValue": "label",
+            "by": "tag"
+          },
+          "description": "Sets style to none on <label>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(140, 140, 140)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "type": "css_prop",
+            "byValue": "label",
+            "by": "tag"
+          },
+          "description": "Sets style to rgb(140, 140, 140) on <label>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0.1s",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transition",
+            "type": "css_prop",
+            "byValue": "label",
+            "by": "tag"
+          },
+          "description": "Sets style to 0.1s on <label>"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why does the floating <label> positioned over the sign-in <input> need pointer-events: none;?",
+          "options": [
+            "To stop the label text from being readable by screen readers",
+            "So mouse clicks and taps on the overlapping label pass straight through to focus the underlying <input>",
+            "To disable CSS transitions on the label while typing",
+            "To prevent the label from wrapping onto a second line"
+          ],
+          "correctIndex": 1,
+          "explanation": "An absolutely positioned label sits directly on top of the input box. Setting pointer-events: none ensures clicks anywhere over the label land directly on the input beneath it."
+        }
+      ]
+    },
+    "shift_effect_on_focus": {
+      "id": "shift_effect_on_focus",
+      "sectionId": "learnnishkaam_signin",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Shift effect on focus",
+      "body": "<p>Clicking an input shifts its label text upward:</p><p>This CSS styles form controls based on state using the <code>:is()</code> pseudo-class:</p><ol><li><code>.form-control input:is(:focus,:valid)</code> targets <code>&lt;input&gt;</code> elements inside <code>.form-control</code> that are focused (<code>:focus</code>) or valid (<code>:valid</code>). It sets the background to <code>#444</code> and padding to <code>16px 20px 0</code>.</li><li><code>.form-control input:is(:focus,:valid)~label</code> targets sibling <code>&lt;label&gt;</code> elements under the same conditions. It shrinks the label font size to <code>0.75rem</code> and moves it up by <code>-130%</code> to float above the input.</li></ol>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p>Style the focused and valid input states:</p><ol><li>Target <code>.form-control input:is(:focus, :valid)</code> and set <code>background: #444;</code> and <code>padding: 16px 20px 0;</code>.</li><li>Target <code>.form-control input:is(:focus, :valid) ~ label</code> and set <code>font-size: 0.75rem;</code> and <code>transform: translateY(-130%);</code>.</li></ol>",
+      "hints": [
+        "<p>Solution:</p><pre><code class=\"language-css\">.form-control input:is(:focus, :valid) {\n    background: #444;\n    padding: 16px 20px 0;\n}\n\n\n.form-control input:is(:focus, :valid)~label {\n    font-size: 0.75rem;\n    transform: translateY(-130%);\n}</code></pre>"
+      ],
+      "starterCodes": {
+        "html": "",
+        "css": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>LearnNishkaam Sign In</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <nav>\n    <img src=\"/icons/logo.svg\" alt=\"LearnNishkaam Logo\" />\n  </nav>\n  <div class=\"form-wrapper\">\n    <h2>Sign In</h2>\n    <form>\n      <div class=\"form-control\">\n        <input type=\"text\" required />\n        <label>Email or phone number</label>\n      </div>\n      <div class=\"form-control\">\n        <input type=\"password\" required />\n        <label>Password</label>\n      </div>\n      <button type=\"submit\">Sign In</button>\n      <p id=\"or\">OR</p>\n      <button type=\"button\" id=\"code\">Use a sign-in code</button>\n      <div class=\"form-help\">\n        <div class=\"remember-me\">\n          <input type=\"checkbox\" id=\"remember-me\" />\n          <label for=\"remember-me\">Remember me</label>\n        </div>\n        <a href=\"#\">Need help?</a>\n      </div>\n    </form>\n    <p>New to LearnNishkaam? <a href=\"#\">Sign up now</a></p>\n    <small>This page is protected to ensure account security. <a href=\"#\">Learn more</a></small>\n  </div>\n</body>\n</html>",
+        "css": "@import url(\"/fonts/fonts.css\");\n\n* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: border-box;\n  font-family: \"Space Grotesk\", sans-serif;\n}\nbody {\n  background-color: black;\n}\nnav {\n  position: fixed;\n  padding: 25px 30px;\n}\nnav img {\n  width: 75px;\n  display: block;\n}\n.form-wrapper {\n  position: absolute;\n  top: 55%;\n  left: 50%;\n  transform: translate(-50%, -50%);\n  width: 450px;\n  padding: 90px;\n}\n.form-wrapper h2 {\n  color: white;\n  font-size: 30px;\n}\n.form-wrapper form {\n  margin: 20px 0px;\n}\n.form-control {\n  height: 40px;\n  position: relative;\n  margin-bottom: 16px;\n}\n.form-control input {\n  width: 100%;\n  height: 100%;\n  background-color: #333333;\n  border: none;\n  border-radius: 4px;\n  color: white;\n  font-size: 16px;\n}\n.form-control label {\n  position: absolute;\n  left: 20px;\n  top: 50%;\n  transform: translateY(-50%);\n  font-size: 16px;\n  pointer-events: none;\n  color: #8c8c8c;\n  transition: all 0.1s ease;\n}\n.form-control input:is(:focus, :valid) {\n  background: #444;\n  padding: 16px 20px 0;\n}\n.form-control input:is(:focus, :valid) ~ label {\n  font-size: 0.75rem;\n  transform: translateY(-130%);\n}"
+      },
+      "tests": [
+        {
+          "description": "Focus the .form-control input",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": ".form-control input",
+            "type": "action",
+            "action": "focus"
+          }
+        },
+        {
+          "description": ".form-control label element exists",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": ".form-control label",
+            "type": "exist"
+          }
+        },
+        {
+          "description": "Focused input sets background to #444",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "css",
+            "type": "regex",
+            "regex": "input(?::focus|:is\\([^)]*:focus[^)]*\\))\\s*\\{[^}]*background(?:-color)?\\s*:\\s*#444(?:444)?"
+          }
+        },
+        {
+          "description": "Focused input sets padding to 16px 20px 0",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "css",
+            "type": "regex",
+            "regex": "input(?::focus|:is\\([^)]*:focus[^)]*\\))\\s*\\{[^}]*padding\\s*:\\s*16px\\s+20px\\s+0"
+          }
+        },
+        {
+          "description": "Label shrinks to 0.75rem (12px) on input focus",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "css",
+            "type": "regex",
+            "regex": "input(?::focus|:is\\([^)]*:focus[^)]*\\))\\s*~\\s*label\\s*\\{[^}]*font-size\\s*:\\s*(?:0?\\.75rem|12px)"
+          }
+        },
+        {
+          "description": "Label shifts upward with translateY(-130%) on input focus",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "css",
+            "type": "regex",
+            "regex": "input(?::focus|:is\\([^)]*:focus[^)]*\\))\\s*~\\s*label\\s*\\{[^}]*transform\\s*:\\s*translateY\\(\\s*-130%\\s*\\)"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "In .form-control input:is(:focus, :valid) ~ label { transform: translateY(-130%); }, why is :valid included alongside :focus?",
+          "options": [
+            "So the label changes color to green whenever the page loads",
+            "Because :focus alone does not work inside the :is() pseudo-class",
+            "So the floating label stays lifted above the text even after the user clicks away, as long as the required input has content",
+            "Because ~ only matches sibling labels when two pseudo-classes are listed"
+          ],
+          "correctIndex": 2,
+          "explanation": "Without :valid, blurring a filled field would drop the label back down on top of the typed text. With a required input, :valid remains true whenever text is present, keeping the label raised."
+        }
+      ]
+    },
+    "buttons_": {
+      "id": "buttons_",
+      "sectionId": "learnnishkaam_signin",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Buttons",
+      "body": "<h1>Buttons</h1>\n<p>In this step of <strong>Chapter 4</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p>Target all <code>button</code> elements:</p><ol><li>Set <code>width</code> to <code>100%</code>.</li><li>Set <code>padding</code> to <code>12px</code> top and bottom, and <code>0</code> left and right.</li><li>Set <code>margin</code> to <code>10px</code> top and bottom, and <code>0</code> left and right.</li><li>Set <code>font-size</code> to <code>16px</code>.</li><li>Set background color to <code>#e50914</code> and <code>color</code> to <code>white</code>.</li><li>Set <code>border</code> to <code>none</code> and <code>border-radius</code> to <code>4px</code>.</li><li>Set <code>cursor</code> to <code>pointer</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>nav</code>, <code>nav img</code> and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>, <code>font-family</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": "",
+        "css": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>LearnNishkaam Sign In</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <nav>\n    <img src=\"/icons/logo.svg\" alt=\"LearnNishkaam Logo\" />\n  </nav>\n  <div class=\"form-wrapper\">\n    <h2>Sign In</h2>\n    <form>\n      <div class=\"form-control\">\n        <input type=\"text\" required />\n        <label>Email or phone number</label>\n      </div>\n      <div class=\"form-control\">\n        <input type=\"password\" required />\n        <label>Password</label>\n      </div>\n      <button type=\"submit\">Sign In</button>\n      <p id=\"or\">OR</p>\n      <button type=\"button\" id=\"code\">Use a sign-in code</button>\n      <div class=\"form-help\">\n        <div class=\"remember-me\">\n          <input type=\"checkbox\" id=\"remember-me\" />\n          <label for=\"remember-me\">Remember me</label>\n        </div>\n        <a href=\"#\">Need help?</a>\n      </div>\n    </form>\n    <p>New to LearnNishkaam? <a href=\"#\">Sign up now</a></p>\n    <small>This page is protected to ensure account security. <a href=\"#\">Learn more</a></small>\n  </div>\n</body>\n</html>",
+        "css": "@import url(\"/fonts/fonts.css\");\n\n* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: border-box;\n  font-family: \"Space Grotesk\", sans-serif;\n}\nbody {\n  background-color: black;\n}\nnav {\n  position: fixed;\n  padding: 25px 30px;\n}\nnav img {\n  width: 75px;\n  display: block;\n}\n.form-wrapper {\n  position: absolute;\n  top: 55%;\n  left: 50%;\n  transform: translate(-50%, -50%);\n  width: 450px;\n  padding: 90px;\n}\n.form-wrapper h2 {\n  color: white;\n  font-size: 30px;\n}\n.form-wrapper form {\n  margin: 20px 0px;\n}\n.form-control {\n  height: 40px;\n  position: relative;\n  margin-bottom: 16px;\n}\n.form-control input {\n  width: 100%;\n  height: 100%;\n  background-color: #333333;\n  border: none;\n  border-radius: 4px;\n  color: white;\n  font-size: 16px;\n}\n.form-control label {\n  position: absolute;\n  left: 20px;\n  top: 50%;\n  transform: translateY(-50%);\n  font-size: 16px;\n  pointer-events: none;\n  color: #8c8c8c;\n  transition: all 0.1s ease;\n}\n.form-control input:is(:focus, :valid) ~ label {\n  font-size: 12px;\n  transform: translateY(-130%);\n}\nbutton {\n  width: 100%;\n  padding: 12px 0px;\n  margin: 10px 0px;\n  font-size: 16px;\n  background-color: #e50914;\n  color: white;\n  border: none;\n  border-radius: 4px;\n  cursor: pointer;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "43px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "width",
+            "type": "css_prop",
+            "byValue": "button",
+            "by": "tag"
+          },
+          "description": "Does not set style to 43px on <button>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "12px 0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "type": "css_prop",
+            "byValue": "button",
+            "by": "tag"
+          },
+          "description": "Sets style to 12px 0px on <button>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "10px 0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin",
+            "type": "css_prop",
+            "byValue": "button",
+            "by": "tag"
+          },
+          "description": "Sets style to 10px 0px on <button>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "16px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "type": "css_prop",
+            "byValue": "button",
+            "by": "tag"
+          },
+          "description": "Sets style to 16px on <button>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(239, 239, 239, 1)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background-color",
+            "type": "css_prop",
+            "byValue": "button",
+            "by": "tag"
+          },
+          "description": "Does not set style to rgba(239, 239, 239, 1) on <button>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 1)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "color",
+            "type": "css_prop",
+            "byValue": "button",
+            "by": "tag"
+          },
+          "description": "Does not set style to rgba(0, 0, 0, 1) on <button>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "4px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-radius",
+            "type": "css_prop",
+            "byValue": "button",
+            "by": "tag"
+          },
+          "description": "Sets style to 4px on <button>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "2px outset rgb(118, 118, 118)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border",
+            "type": "css_prop",
+            "byValue": "button",
+            "by": "tag"
+          },
+          "description": "Does not set style to 2px outset rgb(118, 118, 118) on <button>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "pointer",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "cursor",
+            "type": "css_prop",
+            "byValue": "button",
+            "by": "tag"
+          },
+          "description": "Sets style to pointer on <button>"
+        }
+      ],
+      "questions": []
+    },
+    "button_change": {
+      "id": "button_change",
+      "sectionId": "learnnishkaam_signin",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Button change",
+      "body": "<p>The second button has a different background color.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<ol><li>Target id <code>code</code> and set its background color to <code>#464646</code>.</li><li>Target <code>label</code>, <code>p</code>, <code>small</code>, and <code>a</code> tags and set their color to <code>#737373</code>.</li><li>Target id <code>or</code> and center its text.</li><li>Target <code>a</code> tags inside <code>form-wrapper</code> and set <code>text-decoration</code> to <code>none</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>nav</code>, <code>nav img</code> and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>, <code>font-family</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": "",
+        "css": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>LearnNishkaam Sign In</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <nav>\n    <img src=\"/icons/logo.svg\" alt=\"LearnNishkaam Logo\" />\n  </nav>\n  <div class=\"form-wrapper\">\n    <h2>Sign In</h2>\n    <form>\n      <div class=\"form-control\">\n        <input type=\"text\" required />\n        <label>Email or phone number</label>\n      </div>\n      <div class=\"form-control\">\n        <input type=\"password\" required />\n        <label>Password</label>\n      </div>\n      <button type=\"submit\">Sign In</button>\n      <p id=\"or\">OR</p>\n      <button type=\"button\" id=\"code\">Use a sign-in code</button>\n      <div class=\"form-help\">\n        <div class=\"remember-me\">\n          <input type=\"checkbox\" id=\"remember-me\" />\n          <label for=\"remember-me\">Remember me</label>\n        </div>\n        <a href=\"#\">Need help?</a>\n      </div>\n    </form>\n    <p>New to LearnNishkaam? <a href=\"#\">Sign up now</a></p>\n    <small>This page is protected to ensure account security. <a href=\"#\">Learn more</a></small>\n  </div>\n</body>\n</html>",
+        "css": "@import url(\"/fonts/fonts.css\");\n\n* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: border-box;\n  font-family: \"Space Grotesk\", sans-serif;\n}\nbody {\n  background-color: black;\n}\nnav {\n  position: fixed;\n  padding: 25px 30px;\n}\nnav img {\n  width: 75px;\n  display: block;\n}\n.form-wrapper {\n  position: absolute;\n  top: 55%;\n  left: 50%;\n  transform: translate(-50%, -50%);\n  width: 450px;\n  padding: 90px;\n}\n.form-wrapper h2 {\n  color: white;\n  font-size: 30px;\n}\n.form-wrapper form {\n  margin: 20px 0px;\n}\n.form-control {\n  height: 40px;\n  position: relative;\n  margin-bottom: 16px;\n}\n.form-control input {\n  width: 100%;\n  height: 100%;\n  background-color: #333333;\n  border: none;\n  border-radius: 4px;\n  color: white;\n  font-size: 16px;\n}\n.form-control label {\n  position: absolute;\n  left: 20px;\n  top: 50%;\n  transform: translateY(-50%);\n  font-size: 16px;\n  pointer-events: none;\n  color: #8c8c8c;\n  transition: all 0.1s ease;\n}\n.form-control input:is(:focus, :valid) ~ label {\n  font-size: 12px;\n  transform: translateY(-130%);\n}\nbutton {\n  width: 100%;\n  padding: 12px 0px;\n  margin: 10px 0px;\n  font-size: 16px;\n  background-color: #e50914;\n  color: white;\n  border: none;\n  border-radius: 4px;\n  cursor: pointer;\n}\n#code {\n  background-color: #464646;\n}\nlabel, p, small, a {\n  color: #737373;\n}\n#or {\n  text-align: center;\n}\n.form-wrapper a {\n  text-decoration: none;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(229, 9, 20, 1)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background-color",
+            "type": "css_prop",
+            "byValue": "code",
+            "by": "id"
+          },
+          "description": "Does not set style to rgba(229, 9, 20, 1) on #code"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "color",
+            "type": "css_prop",
+            "byValue": "label",
+            "by": "tag"
+          },
+          "description": "Avoids invalid style on <label>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 1)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "color",
+            "type": "css_prop",
+            "byValue": "p",
+            "by": "tag"
+          },
+          "description": "Does not set style to rgba(0, 0, 0, 1) on <p>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 238, 1)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "color",
+            "type": "css_prop",
+            "byValue": "a",
+            "by": "tag"
+          },
+          "description": "Does not set style to rgba(0, 0, 238, 1) on <a>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 1)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "color",
+            "type": "css_prop",
+            "byValue": "small",
+            "by": "tag"
+          },
+          "description": "Does not set style to rgba(0, 0, 0, 1) on <small>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "text-align",
+            "type": "css_prop",
+            "byValue": "or",
+            "by": "id"
+          },
+          "description": "Sets style to center on #or"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none solid rgb(0, 0, 0)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "text-decoration",
+            "type": "css_prop",
+            "byValue": "or",
+            "by": "id"
+          },
+          "description": "Does not set style to none solid rgb(0, 0, 0) on #or"
+        }
+      ],
+      "questions": []
+    },
+    "more_coloring": {
+      "id": "more_coloring",
+      "sectionId": "learnnishkaam_signin",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "More coloring",
+      "body": "<h1>More coloring</h1>\n<p>In this step of <strong>Chapter 4</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<ol><li>Target <code>a</code> inside a <code>p</code> inside <code>form-wrapper</code> and set <code>color</code> to <code>white</code>.</li><li>Target <code>small</code>:<ol><li>Set <code>display</code> to <code>block</code>.</li><li>Set <code>margin-top</code> to <code>15px</code>.</li></ol></li><li>Target <code>a</code> inside <code>small</code> inside <code>form-wrapper</code> and set <code>color</code> to <code>#0071eb</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>nav</code>, <code>nav img</code> and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>, <code>font-family</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": "",
+        "css": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>LearnNishkaam Sign In</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <nav>\n    <img src=\"/icons/logo.svg\" alt=\"LearnNishkaam Logo\" />\n  </nav>\n  <div class=\"form-wrapper\">\n    <h2>Sign In</h2>\n    <form>\n      <div class=\"form-control\">\n        <input type=\"text\" required />\n        <label>Email or phone number</label>\n      </div>\n      <div class=\"form-control\">\n        <input type=\"password\" required />\n        <label>Password</label>\n      </div>\n      <button type=\"submit\">Sign In</button>\n      <p id=\"or\">OR</p>\n      <button type=\"button\" id=\"code\">Use a sign-in code</button>\n      <div class=\"form-help\">\n        <div class=\"remember-me\">\n          <input type=\"checkbox\" id=\"remember-me\" />\n          <label for=\"remember-me\">Remember me</label>\n        </div>\n        <a href=\"#\">Need help?</a>\n      </div>\n    </form>\n    <p>New to LearnNishkaam? <a href=\"#\">Sign up now</a></p>\n    <small>This page is protected to ensure account security. <a href=\"#\">Learn more</a></small>\n  </div>\n</body>\n</html>",
+        "css": "@import url(\"/fonts/fonts.css\");\n\n* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: border-box;\n  font-family: \"Space Grotesk\", sans-serif;\n}\nbody {\n  background-color: black;\n}\nnav {\n  position: fixed;\n  padding: 25px 30px;\n}\nnav img {\n  width: 75px;\n  display: block;\n}\n.form-wrapper {\n  position: absolute;\n  top: 55%;\n  left: 50%;\n  transform: translate(-50%, -50%);\n  width: 450px;\n  padding: 90px;\n}\n.form-wrapper h2 {\n  color: white;\n  font-size: 30px;\n}\n.form-wrapper form {\n  margin: 20px 0px;\n}\n.form-control {\n  height: 40px;\n  position: relative;\n  margin-bottom: 16px;\n}\n.form-control input {\n  width: 100%;\n  height: 100%;\n  background-color: #333333;\n  border: none;\n  border-radius: 4px;\n  color: white;\n  font-size: 16px;\n}\n.form-control label {\n  position: absolute;\n  left: 20px;\n  top: 50%;\n  transform: translateY(-50%);\n  font-size: 16px;\n  pointer-events: none;\n  color: #8c8c8c;\n  transition: all 0.1s ease;\n}\n.form-control input:is(:focus, :valid) ~ label {\n  font-size: 12px;\n  transform: translateY(-130%);\n}\nbutton {\n  width: 100%;\n  padding: 12px 0px;\n  margin: 10px 0px;\n  font-size: 16px;\n  background-color: #e50914;\n  color: white;\n  border: none;\n  border-radius: 4px;\n  cursor: pointer;\n}\n#code {\n  background-color: #464646;\n}\nlabel, p, small, a {\n  color: #737373;\n}\n#or {\n  text-align: center;\n}\n.form-wrapper a {\n  text-decoration: none;\n}\n.form-wrapper p a {\n  color: white;\n}\nsmall {\n  display: block;\n  margin-top: 15px;\n}\n.form-wrapper small a {\n  color: #0071eb;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(115, 115, 115)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "color",
+            "type": "css_prop",
+            "byValue": "//div/p/a",
+            "by": "xpath"
+          },
+          "description": "Does not set style to rgb(115, 115, 115) on a"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "block",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "type": "css_prop",
+            "byValue": "small",
+            "by": "tag"
+          },
+          "description": "Sets style to block on <small>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "15px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin-top",
+            "type": "css_prop",
+            "byValue": "small",
+            "by": "tag"
+          },
+          "description": "Sets style to 15px on <small>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 113, 235)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "type": "css_prop",
+            "byValue": "//small/a",
+            "by": "xpath"
+          },
+          "description": "Sets style to rgb(0, 113, 235) on a"
+        }
+      ],
+      "questions": []
+    },
+    "bottom_part": {
+      "id": "bottom_part",
+      "sectionId": "learnnishkaam_signin",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Bottom part",
+      "body": "<h1>Bottom part</h1>\n<p>In this step of <strong>Chapter 4</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>Target class <code>form-help</code>:</p><ol><li>Set <code>display</code> to <code>flex</code>.</li><li>Set <code>justify-content</code> to <code>space-between</code>.</li></ol><p>Target class <code>remember-me</code>:</p><ol><li>Set <code>display</code> to <code>flex</code>.</li></ol><p>Target <code>input</code> inside <code>remember-me</code> and set <code>margin-right</code> to <code>5px</code>.</p><hr><p>Add these hover and font-size rules at the end:</p><pre><code class=\"language-css\">.form-wrapper a:hover {\n    text-decoration: underline;\n}\n\nform .form-help :where(label, a) {\n    font-size: 14px;\n}\n\nform button:hover, #code:hover {\n    opacity: 0.8;\n}</code></pre>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>nav</code>, <code>nav img</code> and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>, <code>font-family</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": "",
+        "css": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>LearnNishkaam Sign In</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <nav>\n    <img src=\"/icons/logo.svg\" alt=\"LearnNishkaam Logo\" />\n  </nav>\n  <div class=\"form-wrapper\">\n    <h2>Sign In</h2>\n    <form>\n      <div class=\"form-control\">\n        <input type=\"text\" required />\n        <label>Email or phone number</label>\n      </div>\n      <div class=\"form-control\">\n        <input type=\"password\" required />\n        <label>Password</label>\n      </div>\n      <button type=\"submit\">Sign In</button>\n      <p id=\"or\">OR</p>\n      <button type=\"button\" id=\"code\">Use a sign-in code</button>\n      <div class=\"form-help\">\n        <div class=\"remember-me\">\n          <input type=\"checkbox\" id=\"remember-me\" />\n          <label for=\"remember-me\">Remember me</label>\n        </div>\n        <a href=\"#\">Need help?</a>\n      </div>\n    </form>\n    <p>New to LearnNishkaam? <a href=\"#\">Sign up now</a></p>\n    <small>This page is protected to ensure account security. <a href=\"#\">Learn more</a></small>\n  </div>\n</body>\n</html>",
+        "css": "@import url(\"/fonts/fonts.css\");\n\n* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: border-box;\n  font-family: \"Space Grotesk\", sans-serif;\n}\nbody {\n  background-color: black;\n}\nnav {\n  position: fixed;\n  padding: 25px 30px;\n}\nnav img {\n  width: 75px;\n  display: block;\n}\n.form-wrapper {\n  position: absolute;\n  top: 55%;\n  left: 50%;\n  transform: translate(-50%, -50%);\n  width: 450px;\n  padding: 90px;\n}\n.form-wrapper h2 {\n  color: white;\n  font-size: 30px;\n}\n.form-wrapper form {\n  margin: 20px 0px;\n}\n.form-control {\n  height: 40px;\n  position: relative;\n  margin-bottom: 16px;\n}\n.form-control input {\n  width: 100%;\n  height: 100%;\n  background-color: #333333;\n  border: none;\n  border-radius: 4px;\n  color: white;\n  font-size: 16px;\n}\n.form-control label {\n  position: absolute;\n  left: 20px;\n  top: 50%;\n  transform: translateY(-50%);\n  font-size: 16px;\n  pointer-events: none;\n  color: #8c8c8c;\n  transition: all 0.1s ease;\n}\n.form-control input:is(:focus, :valid) ~ label {\n  font-size: 12px;\n  transform: translateY(-130%);\n}\nbutton {\n  width: 100%;\n  padding: 12px 0px;\n  margin: 10px 0px;\n  font-size: 16px;\n  background-color: #e50914;\n  color: white;\n  border: none;\n  border-radius: 4px;\n  cursor: pointer;\n}\n#code {\n  background-color: #464646;\n}\nlabel, p, small, a {\n  color: #737373;\n}\n#or {\n  text-align: center;\n}\n.form-wrapper a {\n  text-decoration: none;\n}\n.form-wrapper p a {\n  color: white;\n}\nsmall {\n  display: block;\n  margin-top: 15px;\n}\n.form-wrapper small a {\n  color: #0071eb;\n}\n.form-help {\n  display: flex;\n  justify-content: space-between;\n}\n.remember-me {\n  display: flex;\n}\n.remember-me input {\n  margin-right: 5px;\n}\n.form-wrapper a:hover {\n  text-decoration: underline;\n}\nform .form-help :where(label, a) {\n  font-size: 14px;\n}\nform button:hover, #code:hover {\n  opacity: 0.8;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "type": "css_prop",
+            "byValue": "form-help",
+            "by": "class"
+          },
+          "description": "Sets style to flex on .form-help"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "type": "css_prop",
+            "byValue": "remember-me",
+            "by": "class"
+          },
+          "description": "Sets style to flex on .remember-me"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "space-between",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "type": "css_prop",
+            "byValue": "form-help",
+            "by": "class"
+          },
+          "description": "Sets style to space-between on .form-help"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "5px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin-right",
+            "type": "css_prop",
+            "byValue": "//form/div[3]/div/input",
+            "by": "xpath"
+          },
+          "description": "Sets style to 5px on input"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "The .form-help row contains two direct children: .remember-me and a \"Need help?\" link. What layout does display: flex; justify-content: space-between; produce?",
+          "options": [
+            "Both children stack vertically in the center of the form",
+            "The checkbox expands to take 100% of the form width",
+            "Both children sit tightly together in the middle of the row",
+            ".remember-me aligns to the far left edge and the help link aligns to the far right edge on the same row"
+          ],
+          "correctIndex": 3,
+          "explanation": "With two flex items, justify-content: space-between pushes the first item to the start (left) edge and the second item to the end (right) edge with all remaining space between them."
+        }
+      ]
+    }
+  }
+}

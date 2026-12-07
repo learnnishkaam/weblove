@@ -1,0 +1,970 @@
+{
+  "id": "css_challenges_pack2",
+  "title": "CSS Drills & Challenges Pack II",
+  "description": "Practice HTML and CSS with a second set of challenges.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 1",
+      "lessonCount": 5,
+      "lessonIds": [
+        "hovered_button",
+        "complex_layout",
+        "image",
+        "card",
+        "cloud"
+      ]
+    }
+  ],
+  "lessons": {
+    "hovered_button": {
+      "id": "hovered_button",
+      "sectionId": "css_challenges_pack2",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Hovered Button",
+      "body": "<h1>Hovered Button</h1>\n<p>In this step of <strong>Chapter 1</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p><strong>Guidelines:</strong></p><ul><li>One <code>&lt;button&gt;</code> element with text <code>CLICK ME</code>.</li><li>Default state: white background, cyan text, solid cyan border (<code>border: 2px solid cyan</code>).</li><li>Hover state (<code>:hover</code>): invert to cyan background with white text.</li></ul><svg viewBox=\"0 0 140 44\" class=\"w-36 h-11 my-3\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"2\" y=\"2\" width=\"136\" height=\"38\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"cyan\" stroke-width=\"2\"/><text x=\"70\" y=\"25\" fill=\"cyan\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\">CLICK ME</text></svg>\n<p>Include rounded corners (<code>border-radius</code>) and custom <code>padding</code> on the button.</p>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>button</code>, <code>button:hover</code> and set properties like <code>background-color</code>, <code>color</code>, <code>border</code>, <code>border-radius</code>.",
+        "Attach the required event listeners to the interactive elements and confirm the DOM state updates immediately after each user action."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<button>CLICK ME</button>",
+        "css": "button {\n  background-color: white;\n  color: cyan;\n  border: 2px solid cyan;\n  border-radius: 8px;\n  padding: 12px 24px;\n  cursor: pointer;\n}\n\nbutton:hover {\n  background-color: cyan;\n  color: white;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "button"
+          },
+          "description": "Renders <button>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "CLICK ME",
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "text",
+            "byValue": "button"
+          },
+          "description": "Displays \"CLICK ME\" inside <button>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "button"
+          },
+          "description": "Sets style to rgb(255, 255, 255) on <button>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 255, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "button"
+          },
+          "description": "Sets style to rgb(0, 255, 255) on <button>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "solid",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-style",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "button"
+          },
+          "description": "Sets style to solid on <button>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 255, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "button"
+          },
+          "description": "Sets style to rgb(0, 255, 255) on <button>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border-width",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "button"
+          },
+          "description": "Does not set style to 0px on <button>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "button"
+          },
+          "description": "Does not set style to 0px on <button>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1px 6px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "button"
+          },
+          "description": "Does not set style to 1px 6px on <button>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "hover",
+            "by": "tag",
+            "type": "action",
+            "byValue": "button",
+            "attr": "padding"
+          },
+          "description": "Hovers over <button>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": false
+          },
+          "properties": {
+            "action": "delay",
+            "by": "tag",
+            "actionValue": null,
+            "type": "action",
+            "byValue": "button",
+            "attr": "padding"
+          },
+          "description": "Waits 500ms to inspect updated state"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "button"
+          },
+          "description": "Sets style to rgb(255, 255, 255) on <button>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 255, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "button"
+          },
+          "description": "Sets style to rgb(0, 255, 255) on <button>"
+        }
+      ],
+      "questions": []
+    },
+    "complex_layout": {
+      "id": "complex_layout",
+      "sectionId": "css_challenges_pack2",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Complex Layout",
+      "body": "<h1>Complex Layout</h1>\n<p>In this step of <strong>Chapter 1</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p><strong>Guidelines:</strong></p><ul><li>Seven <code>&lt;div&gt;</code> elements (an outer row container, a middle column container, and five green boxes).</li><li>Arrange using Flexbox rows and nested column container with <code>gap</code> spacing.</li></ul><svg viewBox=\"0 0 200 120\" class=\"w-48 h-28 my-3\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"40\" height=\"110\" fill=\"green\" rx=\"3\"/><rect x=\"55\" y=\"5\" width=\"80\" height=\"32\" fill=\"green\" rx=\"3\"/><rect x=\"55\" y=\"44\" width=\"80\" height=\"32\" fill=\"green\" rx=\"3\"/><rect x=\"55\" y=\"83\" width=\"80\" height=\"32\" fill=\"green\" rx=\"3\"/><rect x=\"145\" y=\"5\" width=\"50\" height=\"110\" fill=\"green\" rx=\"3\"/></svg>",
+      "hints": [
+        "<p>Set both <code>width</code> and <code>height</code> on the container <code>div</code>.</p>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<div class=\"container\">\n  <div class=\"left\"></div>\n  <div class=\"middle\">\n    <div class=\"item\"></div>\n    <div class=\"item\"></div>\n    <div class=\"item\"></div>\n  </div>\n  <div class=\"right\"></div>\n</div>",
+        "css": ".container {\n  display: flex;\n  gap: 12px;\n  width: 405px;\n  height: 305px;\n}\n\n.left, .right {\n  flex: 1;\n  background-color: green;\n}\n\n.middle {\n  flex: 2;\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n\n.item {\n  flex: 1;\n  background-color: green;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "height",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div"
+          },
+          "description": "Does not set style to 0px on div"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "width",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div"
+          },
+          "description": "Does not set style to 0px on div"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div"
+          },
+          "description": "Sets style to flex on div"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "gap",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div"
+          },
+          "description": "Does not set style to 0px on div"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 128, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div[1]"
+          },
+          "description": "Sets style to rgb(0, 128, 0) on div[1]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0 1 auto",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "flex",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div[1]"
+          },
+          "description": "Does not set style to 0 1 auto on div[1]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0 1 auto",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "flex",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div[2]"
+          },
+          "description": "Does not set style to 0 1 auto on div[2]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div[2]"
+          },
+          "description": "Sets style to flex on div[2]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "column",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "flex-direction",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div[2]"
+          },
+          "description": "Sets style to column on div[2]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "gap",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div[2]"
+          },
+          "description": "Does not set style to 0px on div[2]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 128, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div[2]/div[1]"
+          },
+          "description": "Sets style to rgb(0, 128, 0) on div[1]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0 1 auto",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "flex",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div[2]/div[1]"
+          },
+          "description": "Does not set style to 0 1 auto on div[1]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 128, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div[2]/div[2]"
+          },
+          "description": "Sets style to rgb(0, 128, 0) on div[2]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0 1 auto",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "flex",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div[2]/div[2]"
+          },
+          "description": "Does not set style to 0 1 auto on div[2]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 128, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div[2]/div[3]"
+          },
+          "description": "Sets style to rgb(0, 128, 0) on div[3]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0 1 auto",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "flex",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div[2]/div[3]"
+          },
+          "description": "Does not set style to 0 1 auto on div[3]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 128, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div[3]"
+          },
+          "description": "Sets style to rgb(0, 128, 0) on div[3]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0 1 auto",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "flex",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div/div[3]"
+          },
+          "description": "Does not set style to 0 1 auto on div[3]"
+        }
+      ],
+      "questions": []
+    },
+    "image": {
+      "id": "image",
+      "sectionId": "css_challenges_pack2",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Image",
+      "body": "<h1>Image</h1>\n<p>In this step of <strong>Chapter 1</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p><strong>Guidelines:</strong></p><ul><li>One <code>&lt;img&gt;</code> element with an image source of your choice.</li><li>Style with <code>object-fit: cover</code>, rounded corners (<code>border-radius</code>), and a deep box shadow.</li></ul><svg viewBox=\"0 0 140 100\" class=\"w-36 h-24 my-3\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"130\" height=\"90\" rx=\"8\" fill=\"#E5E7EB\" filter=\"drop-shadow(0 6px 10px rgba(0,0,0,0.4))\"/></svg>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>img</code> and set properties like <code>width</code>, <code>height</code>, <code>object-fit</code>, <code>border-radius</code>.",
+        "Verify every required HTML attribute (<code>src</code>) matches the exact values in the task."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<img src=\"/media/nature/forest.svg\" alt=\"Sample\">",
+        "css": "img {\n  width: 300px;\n  height: 200px;\n  object-fit: cover;\n  border-radius: 12px;\n  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "img"
+          },
+          "description": "Renders <img>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "src",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "img"
+          },
+          "description": "Omits src attribute on <img>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "cover",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "object-fit",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "img"
+          },
+          "description": "Sets style to cover on <img>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "img"
+          },
+          "description": "Does not set style to 0px on <img>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "box-shadow",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "img"
+          },
+          "description": "Does not set style to none on <img>"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "You give a rectangular photo width: 200px; height: 200px; in CSS and it looks stretched. What does adding object-fit: cover; do?",
+          "options": [
+            "It scales the image to fill the 200px square without distortion, cropping any overflow cleanly",
+            "It shrinks the container to match the photo's original aspect ratio",
+            "It tiles the image repeatedly like a CSS background pattern",
+            "It adds empty letterbox bars around the edges so nothing is cropped"
+          ],
+          "correctIndex": 0,
+          "explanation": "object-fit: cover preserves the image's natural aspect ratio while filling the entire box, trimming the overflowing edges instead of squishing the image."
+        }
+      ]
+    },
+    "card": {
+      "id": "card",
+      "sectionId": "css_challenges_pack2",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Card",
+      "body": "<h1>Card</h1>\n<p>In this step of <strong>Chapter 1</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p><strong>Guidelines:</strong></p><ul><li>One relative <code>&lt;div&gt;</code> card container with padding and border radius.</li><li>One <code>&lt;h1&gt;</code> heading and one <code>&lt;p&gt;</code> paragraph in gray.</li><li>One absolute <code>&lt;span&gt;</code> badge in the corner with red background and white text.</li></ul><svg viewBox=\"0 0 200 110\" class=\"w-48 h-28 my-3\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"190\" height=\"100\" fill=\"#FFFFFF\" stroke=\"#E5E7EB\" rx=\"6\"/><text x=\"18\" y=\"38\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" fill=\"#000\">Card Title</text><text x=\"18\" y=\"65\" font-family=\"sans-serif\" font-size=\"12\" fill=\"gray\">Card description text</text><rect x=\"140\" y=\"12\" width=\"45\" height=\"20\" rx=\"3\" fill=\"red\"/><text x=\"162\" y=\"26\" font-family=\"sans-serif\" font-size=\"10\" fill=\"#FFF\" font-weight=\"bold\" text-anchor=\"middle\">NEW</text></svg>\n<p>Give the card a visible <code>border</code>, reset <code>margin: 0</code> on <code>&lt;h1&gt;</code> and <code>&lt;p&gt;</code>, and add <code>padding</code> and <code>border-radius</code> to the <code>&lt;span&gt;</code> badge.</p>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>.card</code>, <code>h1</code>, <code>p</code> and set properties like <code>position</code>, <code>padding</code>, <code>border-radius</code>, <code>border</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<div class=\"card\">\n  <span class=\"badge\">NEW</span>\n  <h1>Card Title</h1>\n  <p>Card description text</p>\n</div>",
+        "css": ".card {\n  position: relative;\n  padding: 24px;\n  border-radius: 12px;\n  border: 1px solid #d1d5db;\n  width: 280px;\n}\n\nh1 {\n  margin: 0;\n  color: black;\n}\n\np {\n  margin: 0;\n  color: gray;\n}\n\n.badge {\n  position: absolute;\n  top: 12px;\n  right: 12px;\n  background-color: red;\n  color: white;\n  padding: 4px 8px;\n  border-radius: 6px;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "div"
+          },
+          "description": "Does not set style to 0px on <div>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "div"
+          },
+          "description": "Does not set style to 0px on <div>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "relative",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "div"
+          },
+          "description": "Sets style to relative on <div>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border-style",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "div"
+          },
+          "description": "Does not set style to none on <div>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "h1"
+          },
+          "description": "Sets style to 0px on <h1>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(0, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "h1"
+          },
+          "description": "Sets style to rgb(0, 0, 0) on <h1>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "p"
+          },
+          "description": "Sets style to 0px on <p>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(128, 128, 128)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "p"
+          },
+          "description": "Sets style to rgb(128, 128, 128) on <p>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "absolute",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "span"
+          },
+          "description": "Sets style to absolute on <span>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 0, 0)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "span"
+          },
+          "description": "Sets style to rgb(255, 0, 0) on <span>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(255, 255, 255)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "span"
+          },
+          "description": "Sets style to rgb(255, 255, 255) on <span>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "span"
+          },
+          "description": "Does not set style to 0px on <span>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "span"
+          },
+          "description": "Does not set style to 0px on <span>"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "A notification badge inside .card uses position: absolute; top: 12px; right: 12px;. Why must .card have position: relative;?",
+          "options": [
+            "To shift .card 12px away from the top of the page",
+            "To make .card the containing block so the badge anchors to .card's top-right corner rather than the page viewport",
+            "Because absolute elements cannot render inside any element without a border",
+            "To allow the badge to inherit the card's font-family"
+          ],
+          "correctIndex": 1,
+          "explanation": "Setting position: relative on .card without top/left offsets keeps .card in normal flow while establishing the reference box for its absolutely positioned badge."
+        }
+      ]
+    },
+    "cloud": {
+      "id": "cloud",
+      "sectionId": "css_challenges_pack2",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 1",
+      "title": "Cloud",
+      "body": "<h1>Cloud</h1>\n<p>In this step of <strong>Chapter 1</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p><strong>Guidelines:</strong></p><ul><li>Body background set to <code>skyblue</code>.</li><li>Four <code>whitesmoke</code> <code>&lt;div&gt;</code> elements positioned relatively and absolutely to form a cloud.</li></ul><svg viewBox=\"0 0 200 100\" class=\"w-48 h-24 my-3\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"100\" fill=\"skyblue\" rx=\"6\"/><circle cx=\"70\" cy=\"55\" r=\"25\" fill=\"whitesmoke\"/><circle cx=\"105\" cy=\"45\" r=\"30\" fill=\"whitesmoke\"/><circle cx=\"135\" cy=\"55\" r=\"22\" fill=\"whitesmoke\"/><rect x=\"65\" y=\"55\" width=\"75\" height=\"25\" fill=\"whitesmoke\" rx=\"5\"/></svg>",
+      "hints": [
+        "<p>Use four <code>div</code> elements: one parent and three children.</p>"
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<div class=\"cloud\">\n  <div class=\"puff1\"></div>\n  <div class=\"puff2\"></div>\n  <div class=\"puff3\"></div>\n</div>",
+        "css": "body {\n  background-color: skyblue;\n}\n\n.cloud {\n  position: relative;\n  width: 200px;\n  height: 80px;\n  background-color: whitesmoke;\n  border-radius: 40px;\n  margin: 80px auto;\n}\n\n.puff1, .puff2, .puff3 {\n  position: absolute;\n  background-color: whitesmoke;\n  border-radius: 50%;\n}\n\n.puff1 {\n  width: 80px;\n  height: 80px;\n  top: -40px;\n  left: 30px;\n}\n\n.puff2 {\n  width: 100px;\n  height: 100px;\n  top: -50px;\n  left: 70px;\n}\n\n.puff3 {\n  width: 60px;\n  height: 60px;\n  top: -25px;\n  right: 20px;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(135, 206, 235)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body"
+          },
+          "description": "Sets style to rgb(135, 206, 235) on <body>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(245, 245, 245)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div"
+          },
+          "description": "Sets style to rgb(245, 245, 245) on div"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "relative",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div"
+          },
+          "description": "Sets style to relative on div"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(245, 245, 245)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div[1]/div[1]"
+          },
+          "description": "Sets style to rgb(245, 245, 245) on div[1]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "absolute",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div[1]/div[1]"
+          },
+          "description": "Sets style to absolute on div[1]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(245, 245, 245)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div[1]/div[2]"
+          },
+          "description": "Sets style to rgb(245, 245, 245) on div[2]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "absolute",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div[1]/div[2]"
+          },
+          "description": "Sets style to absolute on div[2]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgb(245, 245, 245)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-color",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div[1]/div[3]"
+          },
+          "description": "Sets style to rgb(245, 245, 245) on div[3]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "absolute",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "by": "xpath",
+            "type": "css_prop",
+            "byValue": "//body/div[1]/div[3]"
+          },
+          "description": "Sets style to absolute on div[3]"
+        }
+      ],
+      "questions": []
+    }
+  }
+}

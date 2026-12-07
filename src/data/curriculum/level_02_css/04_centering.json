@@ -1,0 +1,718 @@
+{
+  "id": "css_centering",
+  "title": "Centering Anything with CSS",
+  "description": "Center HTML elements and text with CSS.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 2",
+      "lessonCount": 5,
+      "lessonIds": [
+        "margin_auto",
+        "position_absolute__translate",
+        "position_absolute__margin",
+        "flex_box",
+        "recap_challenge"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 3",
+      "lessonCount": 3,
+      "lessonIds": [
+        "text_align",
+        "flex_box1",
+        "final_challenge"
+      ]
+    }
+  ],
+  "lessons": {
+    "margin_auto": {
+      "id": "margin_auto",
+      "sectionId": "css_centering",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Margin Auto",
+      "body": "<p>This course covers how to center a <code>&lt;div&gt;</code> or text in CSS.</p><p>You need basic HTML and CSS knowledge before starting.</p>\n<p>Set <code>margin: auto;</code> to center a <code>&lt;div&gt;</code> horizontally. The <code>auto</code> value splits the remaining horizontal space evenly between both sides.</p><pre><code class=\"language-css\">margin: auto;</code></pre><p>You can also use <code>margin-left: auto;</code> and <code>margin-right: auto;</code>.</p><p><strong>Note:</strong> This centers the element horizontally only, not vertically.</p>",
+      "task": "<p>Center the blue box horizontally inside the red box.</p><blockquote><p>Notice that the computed <code>margin-left</code> value is <code>75px</code> instead of <code>auto</code>. Why?</p></blockquote>",
+      "hints": [
+        "Focus on the CSS tab: check the selectors requested in the task and set properties like <code>margin</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": "<div id=\"red-box\">\n  <div id=\"blue-box\"></div>\n</div>",
+        "css": "#red-box {\n  width: 250px;\n  height: 150px;\n  background-color: red;\n}\n\n#blue-box {\n  width: 100px;\n  height: 100px;\n  background-color: blue;\n}"
+      },
+      "solutionCodes": {
+        "html": "<div id=\"red-box\">\n  <div id=\"blue-box\"></div>\n</div>",
+        "css": "#red-box {\n  width: 250px;\n  height: 150px;\n  background-color: red;\n}\n\n#blue-box {\n  width: 100px;\n  height: 100px;\n  background-color: blue;\n  margin: 0 auto;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "75px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin-right",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "blue-box"
+          },
+          "description": "Sets style to 75px on #blue-box"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "75px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin-left",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "blue-box"
+          },
+          "description": "Sets style to 75px on #blue-box"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "A 100px-wide #blue-box sits inside a 250px-wide #red-box with margin: 0 auto;. Why does the browser compute margin-left as 75px?",
+          "options": [
+            "auto always defaults to 30% of the parent width",
+            "margin: 0 auto adds 75px to every side as a browser constant",
+            "The browser takes the 150px of remaining horizontal space (250px - 100px) and splits it evenly into 75px left and 75px right",
+            "The blue box shrinks to 75px wide to leave room for the border"
+          ],
+          "correctIndex": 2,
+          "explanation": "Horizontal auto margins on a block element with a defined width absorb all leftover width inside its parent equally, yielding (250 - 100) / 2 = 75px on each side."
+        }
+      ]
+    },
+    "position_absolute__translate": {
+      "id": "position_absolute__translate",
+      "sectionId": "css_centering",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Position Absolute and Translate",
+      "body": "<p>You can center a <code>&lt;div&gt;</code> both vertically and horizontally by combining <code>position</code> and <code>transform: translate()</code>.</p><p>Set <code>position: absolute;</code> on the child and <code>position: relative;</code> on the parent so the child positions relative to the parent.</p><pre><code class=\"language-css\">.parent {\n\tposition: relative;\n}\n\n.child {\n\tposition: absolute;\n\ttop: 50%;\n\tleft: 50%;\n}</code></pre><p>This moves the child's top-left corner to 50% of the parent's height and 50% of its width, which places it slightly past the center.</p><p>To center the child, shift it back by half of its own size with <code>transform: translate(-50%, -50%);</code>. That moves it up by 50% of its own height and left by 50% of its own width.</p><blockquote><p>Try different values like <code>50%</code>, <code>-50%</code>, or <code>30%</code> to see how each direction behaves.</p></blockquote>",
+      "task": "<p>Center the child inside the parent using <code>position: absolute</code> and <code>translate</code>.</p><p>Do not change the size of the <code>&lt;div&gt;</code>.</p>",
+      "hints": [
+        "<p>Add <code>position: relative;</code> to the parent.</p>"
+      ],
+      "starterCodes": {
+        "html": "<div class=\"parent\">\n  <div class=\"child\"></div>\n</div>",
+        "css": ".parent {\n  width: 200px;\n  height: 150px;\n}\n\n.child {\n  width: 52px;\n  height: 52px;\n}"
+      },
+      "solutionCodes": {
+        "html": "<div class=\"parent\">\n  <div class=\"child\"></div>\n</div>",
+        "css": ".parent {\n  position: relative;\n  width: 200px;\n  height: 150px;\n}\n\n.child {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  width: 52px;\n  height: 52px;\n  transform: translate(-26px, -26px);\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "matrix(1, 0, 0, 1, -26, -26)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transform",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "child"
+          },
+          "description": "Sets style to matrix(1, 0, 0, 1, -26, -26) on .child"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "absolute",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "child"
+          },
+          "description": "Sets style to absolute on .child"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "relative",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "parent"
+          },
+          "description": "Sets style to relative on .parent"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "75px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "top",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "child"
+          },
+          "description": "Sets style to 75px on .child"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "100px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "left",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "child"
+          },
+          "description": "Sets style to 100px on .child"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "When centering an absolutely positioned box inside a relative parent, why are top: 50%; left: 50%; not enough on their own?",
+          "options": [
+            "top and left percentages are ignored unless transform is present",
+            "Absolute positioning only moves elements horizontally without transform",
+            "50% aligns the box to the bottom-right edge instead of the center",
+            "top: 50%; left: 50%; places the element's top-left corner at the parent's center, so transform: translate(-50%, -50%) is needed to shift it back by half its own size"
+          ],
+          "correctIndex": 3,
+          "explanation": "top: 50% and left: 50% refer to the parent's dimensions and position the child's top-left corner at the midpoint. translate(-50%, -50%) uses the child's own width and height to pull its center onto that midpoint."
+        }
+      ]
+    },
+    "position_absolute__margin": {
+      "id": "position_absolute__margin",
+      "sectionId": "css_centering",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Position Absolute and Margin",
+      "body": "<p>You can also center a <code>&lt;div&gt;</code> horizontally and vertically with <code>position: absolute</code> and negative margins.</p><p>Instead of <code>translate(-50%, -50%)</code>, set negative <code>margin-top</code> and <code>margin-left</code> to half the child's height and width. For a child that is 120px wide and 60px tall, use <code>margin-top: -30px;</code> and <code>margin-left: -60px;</code>.</p><p><strong>Note:</strong> Percentage margins like <code>-50%</code> calculate relative to the parent's size, not the child's. Use pixel values based on the child's dimensions.</p>\n<pre><code class=\"language-css\">.parent {\n  position: relative;\n  width: 200px;\n  height: 150px;\n}\n\n.child {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  width: 50px;\n  height: 30px;\n  margin: -15px 0 0 -25px;\n}</code></pre>",
+      "task": "<p>Center the child <code>&lt;div&gt;</code> using <code>position: absolute</code>, <code>margin-top</code>, and <code>margin-left</code>.</p><p>Do not change the given sizes.</p>",
+      "hints": [
+        "<p><code>margin-top: -15px;</code> and <code>margin-left: -25px;</code></p>"
+      ],
+      "starterCodes": {
+        "html": "<div class=\"parent\">\n  <div class=\"child\"></div>\n</div>",
+        "css": ".parent {\n  width: 200px;\n  height: 150px;\n}\n\n.child {\n  width: 50px;\n  height: 30px;\n}"
+      },
+      "solutionCodes": {
+        "html": "<div class=\"parent\">\n  <div class=\"child\"></div>\n</div>",
+        "css": ".parent {\n  position: relative;\n  width: 200px;\n  height: 150px;\n}\n\n.child {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  width: 50px;\n  height: 30px;\n  margin: -15px 0 0 -25px;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "-15px 0px 0px -25px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "child"
+          },
+          "description": "Sets style to -15px 0px 0px -25px on .child"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "absolute",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "child"
+          },
+          "description": "Sets style to absolute on .child"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "relative",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "parent"
+          },
+          "description": "Sets style to relative on .parent"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "75px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "top",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "child"
+          },
+          "description": "Sets style to 75px on .child"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "100px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "left",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "child"
+          },
+          "description": "Sets style to 100px on .child"
+        }
+      ],
+      "questions": []
+    },
+    "flex_box": {
+      "id": "flex_box",
+      "sectionId": "css_centering",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Flexbox",
+      "body": "<p>Flexbox centers elements without manual margin or position calculations.</p><p>Add <code>display: flex;</code> to the parent <code>&lt;div&gt;</code>, then add <code>align-items: center;</code> and <code>justify-content: center;</code> to center its children.</p><pre><code class=\"language-css\">#parent {\n\tdisplay: flex;\n\talign-items: center;\n\tjustify-content: center;\n}</code></pre><p><strong>Note:</strong> You do not need to add any styles to the child <code>&lt;div&gt;</code>.</p>",
+      "task": "<p>Center the child <code>&lt;div&gt;</code> using Flexbox.</p>",
+      "hints": [
+        "<p>Add the CSS properties from the example to the parent <code>&lt;div&gt;</code>.</p>"
+      ],
+      "starterCodes": {
+        "html": "<div id=\"parent\">\n  <div id=\"child\"></div>\n</div>",
+        "css": "#parent {\n  width: 200px;\n  height: 150px;\n}\n\n#child {\n  width: 50px;\n  height: 50px;\n}"
+      },
+      "solutionCodes": {
+        "html": "<div id=\"parent\">\n  <div id=\"child\"></div>\n</div>",
+        "css": "#parent {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  width: 200px;\n  height: 150px;\n}\n\n#child {\n  width: 50px;\n  height: 50px;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "parent"
+          },
+          "description": "Sets style to flex on #parent"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "parent"
+          },
+          "description": "Sets style to center on #parent"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "parent"
+          },
+          "description": "Sets style to center on #parent"
+        }
+      ],
+      "questions": []
+    },
+    "recap_challenge": {
+      "id": "recap_challenge",
+      "sectionId": "css_centering",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Practice Challenge",
+      "body": "<p>Apply what you learned about centering.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>You are given three <code>&lt;div&gt;</code> boxes. Center the smallest <code>&lt;div&gt;</code> using <strong>Flexbox</strong>, and center the middle-sized <code>&lt;div&gt;</code> using <strong>position and translate</strong>.</p><p>Do not change the sizes.</p>",
+      "hints": [
+        "Focus on the CSS tab: check the selectors requested in the task and set properties like <code>position</code>, <code>top</code>, <code>left</code>, <code>transform</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": "<div id=\"div1\">\n  <div id=\"div2\">\n    <div id=\"div3\"></div>\n  </div>\n</div>",
+        "css": "#div1 {\n  width: 200px;\n  height: 150px;\n}\n\n#div2 {\n  width: 100px;\n  height: 100px;\n}\n\n#div3 {\n  width: 50px;\n  height: 50px;\n}"
+      },
+      "solutionCodes": {
+        "html": "<div id=\"div1\">\n  <div id=\"div2\">\n    <div id=\"div3\"></div>\n  </div>\n</div>",
+        "css": "#div1 {\n  position: relative;\n  width: 200px;\n  height: 150px;\n}\n\n#div2 {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  width: 100px;\n  height: 100px;\n  transform: translate(-50%, -50%);\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n\n#div3 {\n  width: 50px;\n  height: 50px;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "div2"
+          },
+          "description": "Sets style to flex on #div2"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "relative",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "div1"
+          },
+          "description": "Sets style to relative on #div1"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "absolute",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "position",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "div2"
+          },
+          "description": "Sets style to absolute on #div2"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "75px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "top",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "div2"
+          },
+          "description": "Sets style to 75px on #div2"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "100px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "left",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "div2"
+          },
+          "description": "Sets style to 100px on #div2"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "matrix(1, 0, 0, 1, -50, -50)",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "transform",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "div2"
+          },
+          "description": "Sets style to matrix(1, 0, 0, 1, -50, -50) on #div2"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "div2"
+          },
+          "description": "Sets style to center on #div2"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "div2"
+          },
+          "description": "Sets style to center on #div2"
+        }
+      ],
+      "questions": []
+    },
+    "text_align": {
+      "id": "text_align",
+      "sectionId": "css_centering",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Text Align",
+      "body": "<p>To center text horizontally inside an element, use <code>text-align: center;</code>.</p><pre><code class=\"language-css\">.parent {\n\ttext-align: center;\n}</code></pre><p>This centers any text inside <code>.parent</code> horizontally.</p>",
+      "task": "<p>Center the text inside the parent <code>&lt;div&gt;</code> using <code>text-align</code>.</p>",
+      "hints": [
+        "Focus on the CSS tab: check the selectors requested in the task and set properties like <code>text-align</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": "<div class=\"parent\">Centered Text</div>",
+        "css": ".parent {\n  /* Center text horizontally */\n}"
+      },
+      "solutionCodes": {
+        "html": "<div class=\"parent\">Centered Text</div>",
+        "css": ".parent {\n  text-align: center;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "text-align",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "parent"
+          },
+          "description": "Sets style to center on .parent"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What does setting text-align: center; on a parent <div> align?",
+          "options": [
+            "It centers inline content (such as text and inline elements) horizontally inside the <div>",
+            "It centers the parent <div> itself horizontally on the page",
+            "It centers text both horizontally and vertically inside a 300px tall box",
+            "It converts all child block elements into flex items"
+          ],
+          "correctIndex": 0,
+          "explanation": "text-align: center horizontally aligns inline content inside the element. It does not center the element itself or provide vertical centering."
+        }
+      ]
+    },
+    "flex_box1": {
+      "id": "flex_box1",
+      "sectionId": "css_centering",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Flexbox",
+      "body": "<p>Flexbox can center text both horizontally and vertically, just like it centers a <code>&lt;div&gt;</code>.</p><pre><code class=\"language-css\">.parent {\n\tdisplay: flex;\n\talign-items: center;\n\tjustify-content: center;\n}</code></pre>",
+      "task": "<p>Center the text using Flexbox.</p>",
+      "hints": [
+        "Focus on the CSS tab: check the selectors requested in the task and set properties like <code>display</code>, <code>justify-content</code>, <code>align-items</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": "<div class=\"parent\">Centered Text</div>",
+        "css": ".parent {\n  height: 150px;\n}"
+      },
+      "solutionCodes": {
+        "html": "<div class=\"parent\">Centered Text</div>",
+        "css": ".parent {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 150px;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "parent"
+          },
+          "description": "Sets style to flex on .parent"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "parent"
+          },
+          "description": "Sets style to center on .parent"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "parent"
+          },
+          "description": "Sets style to center on .parent"
+        }
+      ],
+      "questions": []
+    },
+    "final_challenge": {
+      "id": "final_challenge",
+      "sectionId": "css_centering",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Final Challenge",
+      "body": "<p>Combine Flexbox centering for nested elements.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>Using <strong>Flexbox</strong>, center the <code>.text</code> elements inside the <code>.box2</code> elements, and center the <code>.box2</code> elements inside <code>.box1</code>.</p>",
+      "hints": [
+        "Focus on the CSS tab: check the selectors requested in the task and set properties like <code>display</code>, <code>justify-content</code>, <code>align-items</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": "<div class=\"box1\">\n  <div class=\"box2\">\n    <span class=\"text\">Hello</span>\n  </div>\n</div>",
+        "css": ".box1 {\n  width: 300px;\n  height: 200px;\n}\n\n.box2 {\n  width: 150px;\n  height: 100px;\n}"
+      },
+      "solutionCodes": {
+        "html": "<div class=\"box1\">\n  <div class=\"box2\">\n    <span class=\"text\">Hello</span>\n  </div>\n</div>",
+        "css": ".box1 {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  width: 300px;\n  height: 200px;\n}\n\n.box2 {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  width: 150px;\n  height: 100px;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "box1"
+          },
+          "description": "Sets style to flex on .box1"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "box2"
+          },
+          "description": "Sets style to flex on .box2"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "box1"
+          },
+          "description": "Sets style to center on .box1"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "box2"
+          },
+          "description": "Sets style to center on .box2"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "box1"
+          },
+          "description": "Sets style to center on .box1"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "box2"
+          },
+          "description": "Sets style to center on .box2"
+        }
+      ],
+      "questions": []
+    }
+  }
+}

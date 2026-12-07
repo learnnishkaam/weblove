@@ -1,0 +1,430 @@
+{
+  "id": "js_practice_problems",
+  "title": "JavaScript Practice Drills",
+  "description": "Test your JavaScript skills with practice problems.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 2",
+      "lessonCount": 4,
+      "lessonIds": [
+        "the_boring_student",
+        "the_number_9",
+        "kathys_pool",
+        "magic_digits"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 3",
+      "lessonCount": 2,
+      "lessonIds": [
+        "dance_choreography",
+        "proj_expense_tracker_cli"
+      ]
+    }
+  ],
+  "lessons": {
+    "the_boring_student": {
+      "id": "the_boring_student",
+      "sectionId": "js_practice_problems",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "The boring student",
+      "body": "<p>Jamal wants extra points on his exam, so he talks to his teacher after class to ask for them.</p><p>To convince the teacher, Jamal spends 1 minute talking for the 1st point, 2 minutes for the 2nd point, 3 minutes for the 3rd point, and in general <code>i</code> minutes for the <code>i</code>-th point.</p><p>To earn <code>N</code> points in total, Jamal talks for <code>K = 1 + 2 + 3 + ... + N</code> minutes. Given the total number of minutes <code>K</code>, find the number of points <code>N</code> that Jamal wanted.</p>\n<pre><code class=\"language-js\">function processValue(input) {\n  const result = input;\n  return result;\n}</code></pre>",
+      "task": "<h4>INPUT</h4><p>A single number K where K &gt;= 1 and K &lt; 100000000. This is the number of minutes Jamal talked.</p><h4>OUTPUT</h4><p>return the number of points Jamal wanted <strong>(N)</strong>. return nothing else.</p><h4>EXAMPLES</h4><p>Input: 6</p><p>Output: 3</p><p>Explanation: Jamal talked to the teacher for 6 minutes (1 + 2 + 3), so he wanted 3 points.</p><hr><p>Input: 36</p><p>Output: 8</p><p>Explanation: 36 = 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8.</p>",
+      "hints": [
+        "Accumulate 1 + 2 + ... + n in a loop until the sum reaches k, or solve n(n + 1)/2 = k."
+      ],
+      "starterCodes": {
+        "js": "function pointsCalculator(k) {\n    // Write code in this function\n    \n}"
+      },
+      "solutionCodes": {
+        "js": "function pointsCalculator(k) {\n  let sum = 0;\n  let n = 0;\n  while (sum < k) {\n    n++;\n    sum += n;\n  }\n  return n;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "integer",
+            "value": 1,
+            "inverse": false
+          },
+          "properties": {
+            "code": "pointsCalculator(1)"
+          },
+          "description": "Evaluates pointsCalculator(1) to 1"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 3,
+            "inverse": false
+          },
+          "properties": {
+            "code": "pointsCalculator(6)"
+          },
+          "description": "Evaluates pointsCalculator(6) to 3"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 8,
+            "inverse": false
+          },
+          "properties": {
+            "code": "pointsCalculator(36)"
+          },
+          "description": "Evaluates pointsCalculator(36) to 8"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "In pointsCalculator(k), Jamal spends 1 + 2 + ... + N minutes for N points. If k = 10, what does the loop return?",
+          "options": [
+            "3, because 1 + 2 + 3 = 6",
+            "4, because 1 + 2 + 3 + 4 = 10",
+            "5, because 10 / 2 = 5",
+            "10, because each point takes 1 minute"
+          ],
+          "correctIndex": 1,
+          "explanation": "Accumulating n = 1, 2, 3, 4 produces running sums 1, 3, 6, 10. Once sum reaches 10, the while (sum < k) loop terminates and returns 4."
+        }
+      ]
+    },
+    "the_number_9": {
+      "id": "the_number_9",
+      "sectionId": "js_practice_problems",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "The number 9",
+      "body": "<p>A university professor in \"Laboratory 9\" is obsessed with the number 9. One day, he gave his students an assignment: take any number (N), add the sum of its digits to N, and repeat until the result is divisible by 9.</p><p>For example, take N = 255. The sum of its digits is Z = 2 + 5 + 5 = 12. Since 255 is not divisible by 9, we take one step: N = 255 + 12 = 267. Still not divisible by 9, so we add Z again: N = 267 + 12 = 279, and continue adding 12 (Z) until N is divisible by 9.</p><p>To stump the class, the professor gave them <strong>3141592653589793238462643383279502884197169399375</strong>. After a short pause, one student said, \"It only takes 2 steps.\" The professor asked the student not to reveal the algorithm.</p><p>Figure out the algorithm to help the rest of the class!</p>\n<p>For integers larger than <code>Number.MAX_SAFE_INTEGER</code>, use <code>BigInt</code> (e.g. <code>BigInt(N)</code> and literals like <code>0n</code> or <code>9n</code>):</p>\n<pre><code class=\"language-js\">const big = BigInt(\"12345678901234567890\");\nconsole.log(big % 9n);</code></pre>",
+      "task": "<p><strong>INPUT:</strong></p><p>A single whole number N (1 &lt; N &lt; 10<sup>80</sup>), passed to your function as a string because it can exceed the safe JavaScript number range (use <code>BigInt</code> to work with it).</p><p><strong>OUTPUT:</strong></p><p>Return the number of steps to make N divisible by 9. In each step, add Z (the sum of the digits of the original N) to N. Return a single whole number.</p><hr><p><strong>EXAMPLES:</strong></p><p>Input: \"9\"</p><p>Output: 0</p><p><i>9 is already divisible by 9, so it takes 0 steps.</i></p><hr><p>Input: \"12\"</p><p>Output: 2</p><p><i>For 12, Z = 1 + 2 = 3. Step 1: N = 12 + 3 = 15. Step 2: N = 15 + 3 = 18. That takes 2 steps.</i></p><hr><p>Input: \"3141592653589793238462643383279502884197169399375\"</p><p>Output: 2</p>",
+      "hints": [
+        "Work in the JS tab and define or update <code>n</code>, <code>z</code>, <code>steps</code>.",
+        "Confirm your function returns the expected value type and handles edge cases without mutating input data unexpectedly."
+      ],
+      "starterCodes": {
+        "js": "function goldenAlgorithm(N) {\n    // N is given as a string because it can be very large\n    // Write code here\n\n}"
+      },
+      "solutionCodes": {
+        "js": "function goldenAlgorithm(N) {\n    // N is a string because it can be too large for a regular number, so use BigInt\n    let n = BigInt(N);\n    // Z is the sum of the digits of the original number\n    let z = 0n;\n    for (const digit of N) {\n        z += BigInt(digit);\n    }\n    let steps = 0;\n    while (n % 9n !== 0n) {\n        n += z;\n        steps++;\n    }\n    return steps;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "integer",
+            "value": 0,
+            "inverse": false
+          },
+          "properties": {
+            "code": "Number(goldenAlgorithm(\"9\"))"
+          },
+          "description": "Evaluates goldenAlgorithm(\"9\") to 0"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 2,
+            "inverse": false
+          },
+          "properties": {
+            "code": "Number(goldenAlgorithm(\"12\"))"
+          },
+          "description": "Evaluates goldenAlgorithm(\"12\") to 2"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 2,
+            "inverse": false
+          },
+          "properties": {
+            "code": "Number(goldenAlgorithm(\"3141592653589793238462643383279502884197169399375\"))"
+          },
+          "description": "Checks Number(goldenAlgorithm(\"314159265358979... equals 2"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why does goldenAlgorithm(N) receive N as a string and convert it with BigInt(N) instead of Number(N)?",
+          "options": [
+            "Number() cannot parse strings that contain the digit 9.",
+            "The modulo operator % only works on BigInt values.",
+            "Numbers up to 10^80 exceed Number.MAX_SAFE_INTEGER (around 9 * 10^15), so regular floating-point Numbers lose digit precision.",
+            "BigInt runs faster than Number on all inputs."
+          ],
+          "correctIndex": 2,
+          "explanation": "Standard JavaScript numbers use 64-bit floating-point representation and lose integer precision past 2^53 - 1. BigInt preserves exact integer arithmetic for huge inputs passed as strings."
+        }
+      ]
+    },
+    "kathys_pool": {
+      "id": "kathys_pool",
+      "sectionId": "js_practice_problems",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Kathy's pool",
+      "body": "<p>Kathy wants to add a pool to her yard and needs to find the best spot for it. Her yard is a grid of blocks of size W x L, where each block has a height. A 4 x 4 yard looks like this:</p><table class=\"border border-collapse my-3 text-center text-sm font-mono\"><tr class=\"bg-gray-100\"><td class=\"border px-3 py-1\">3</td><td class=\"border px-3 py-1\">3</td><td class=\"border px-3 py-1\">1</td><td class=\"border px-3 py-1\">1</td></tr><tr><td class=\"border px-3 py-1\">7</td><td class=\"border px-3 py-1\">4</td><td class=\"border px-3 py-1\">0</td><td class=\"border px-3 py-1\">2</td></tr><tr><td class=\"border px-3 py-1\">8</td><td class=\"border px-3 py-1\">3</td><td class=\"border px-3 py-1\">3</td><td class=\"border px-3 py-1\">9</td></tr><tr><td class=\"border px-3 py-1\">6</td><td class=\"border px-3 py-1\">8</td><td class=\"border px-3 py-1\">8</td><td class=\"border px-3 py-1\">9</td></tr></table><p>Each block has up to 4 orthogonal neighbors: top, bottom, left, and right. A hole is any block strictly shorter than all of its existing neighbors. A hole stores water equal to the difference between its height and the height of its shortest neighbor.</p><p>In the grid above, the block with height 0 (row 1, column 2) is a hole because its neighbors (1, 3, 4, 2) are all taller. Its shortest neighbor has height 1, so it stores 1 unit of water (1 - 0 = 1). The corner block with height 6 (row 3, column 0) is also a hole because its neighbors (8 and 8) are taller, so it stores 2 units (8 - 6 = 2).</p><p>Given the width (W), length (L), and block heights of Kathy's yard, calculate how much water each hole can store.</p>\n<pre><code class=\"language-js\">function processValue(input) {\n  const result = input;\n  return result;\n}</code></pre>",
+      "task": "<h4>INPUT</h4><p>Your function <code>kathysPool</code> receives two numbers, W and L (1 &le; W &le; 100, 1 &le; L &le; 100, and W + L &ge; 3), and an array <code>yard</code> with W rows, where each row holds L block height values.</p><h4>OUTPUT</h4><p>Return an array containing the amount of water each hole can store, sorted in descending order. If there are no holes, return <code>[-1]</code>.</p><hr><h4>EXAMPLES</h4><p>Input: W = 4, L = 4, yard =</p><pre><code>[[3, 3, 1, 1],\n [7, 4, 0, 2],\n [8, 3, 3, 9],\n [6, 8, 8, 9]]</code></pre><p>Output: [2, 1]</p><p>Explanation: This is the example from above. It has two holes: one stores 2 units of water (8 - 6) and the other stores 1 unit (1 - 0).</p>\n<p>Edge and corner cells only compare against their existing neighbors.</p>",
+      "hints": [
+        "Work in the JS tab and define or update <code>holes</code>, <code>directions</code>, <code>r</code>, <code>c</code>.",
+        "Confirm your function returns the expected value type and handles edge cases without mutating input data unexpectedly."
+      ],
+      "starterCodes": {
+        "js": "function kathysPool(W, L, yard) {\n    // Write code here\n\n}"
+      },
+      "solutionCodes": {
+        "js": "function kathysPool(W, L, yard) {\n    const holes = [];\n    const directions = [[-1, 0], [1, 0], [0, -1], [0, 1]];\n    for (let r = 0; r < W; r++) {\n        for (let c = 0; c < L; c++) {\n            const neighbors = [];\n            for (const [dr, dc] of directions) {\n                const nr = r + dr;\n                const nc = c + dc;\n                if (nr >= 0 && nr < W && nc >= 0 && nc < L) {\n                    neighbors.push(yard[nr][nc]);\n                }\n            }\n            // A hole is lower than every one of its neighbors\n            if (neighbors.length > 0 && neighbors.every(h => yard[r][c] < h)) {\n                holes.push(Math.min(...neighbors) - yard[r][c]);\n            }\n        }\n    }\n    if (holes.length === 0) return [-1];\n    return holes.sort((a, b) => b - a);\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "object",
+            "value": [
+              2,
+              1
+            ],
+            "inverse": false
+          },
+          "properties": {
+            "code": "kathysPool(4, 4, [[3,3,1,1],[7,4,0,2],[8,3,3,9],[6,8,8,9]])"
+          },
+          "description": "Checks kathysPool(4, 4, [[3,3,1,1],[7,4,0,2],[... equals [2,1]"
+        },
+        {
+          "expected": {
+            "type": "object",
+            "value": [
+              -1
+            ],
+            "inverse": false
+          },
+          "properties": {
+            "code": "kathysPool(2, 2, [[5,5],[5,5]])"
+          },
+          "description": "Evaluates kathysPool(2, 2, [[5,5],[5,5]]) to [-1]"
+        }
+      ],
+      "questions": []
+    },
+    "magic_digits": {
+      "id": "magic_digits",
+      "sectionId": "js_practice_problems",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Magic digits",
+      "body": "<p>Dr. Jaxson finally solved a hard math problem, but while cleaning, the janitor added extra digits and scrambled the answer.</p><p>To recover the answer, Dr. Jaxson first forms the largest possible number from those scrambled digits, then reads the Nth digit of that number.</p><p>Given the scrambled digits (with extra digits mixed in) and the target positions, find the digits of Dr. Jaxson's solution.</p>\n<pre><code class=\"language-js\">const values = [2, 4, 6, 8];\nconst doubled = values.filter((n) =&gt; n &gt; 2).map((n) =&gt; n * 2);</code></pre>",
+      "task": "<h4>INPUT</h4><p>Your function <code>findDigits</code> receives a string <code>digits</code> containing the scrambled digits and an array of numbers <code>indices</code>. Each number N in <code>indices</code> asks for the Nth digit (1-indexed) of the largest number you can form from <code>digits</code>.</p><h4>OUTPUT</h4><p>Return a string containing the requested digits in the same order as <code>indices</code>.</p><hr><h4>EXAMPLES</h4><p>Input: digits = \"454\", indices = [1, 3]</p><p>Output: \"54\"</p><p>Explanation: From \"454\", you can form 454, 445, and 544. The largest is 544. Its 1st digit is 5 and its 3rd digit is 4, so return \"54\".</p>",
+      "hints": [
+        "Work in the JS tab and define or update <code>biggest</code>.",
+        "Confirm your function returns the expected value type and handles edge cases without mutating input data unexpectedly."
+      ],
+      "starterCodes": {
+        "js": "function findDigits(digits, indices) {\n    // Write code here\n\n}"
+      },
+      "solutionCodes": {
+        "js": "function findDigits(digits, indices) {\n    // The biggest number uses the digits from largest to smallest\n    const biggest = digits.split(\"\").sort((a, b) => b.localeCompare(a)).join(\"\");\n    // indices are 1-based: index 1 is the first digit\n    return indices.map(i => biggest[i - 1]).join(\"\");\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "54",
+            "inverse": false
+          },
+          "properties": {
+            "code": "findDigits(\"35412\", [1, 2])"
+          },
+          "description": "Evaluates findDigits(\"35412\", [1, 2]) to 54"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "950",
+            "inverse": false
+          },
+          "properties": {
+            "code": "findDigits(\"9501\", [1, 2, 4])"
+          },
+          "description": "Evaluates findDigits(\"9501\", [1, 2, 4]) to 950"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "20",
+            "inverse": false
+          },
+          "properties": {
+            "code": "findDigits(\"201\", [1, 3])"
+          },
+          "description": "Evaluates findDigits(\"201\", [1, 3]) to 20"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "7",
+            "inverse": false
+          },
+          "properties": {
+            "code": "findDigits(\"712\", [1])"
+          },
+          "description": "Evaluates findDigits(\"712\", [1]) to 7"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0123569",
+            "inverse": false
+          },
+          "properties": {
+            "code": "findDigits(\"0123569\", [7, 6, 5, 4, 3, 2, 1])"
+          },
+          "description": "Evaluates findDigits(\"0123569\", [7, 6, 5, 4, 3, 2... to 0123569"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "In findDigits(digits, indices), why does the solution look up biggest[i - 1] instead of biggest[i]?",
+          "options": [
+            "Because Array.prototype.sort() shifts every element one slot to the left.",
+            "Because JavaScript strings are 1-indexed while arrays are 0-indexed.",
+            "Because the first character of biggest is always a minus sign.",
+            "Because the problem's indices are 1-based (position 1 is the first digit), whereas JavaScript string indexing is 0-based."
+          ],
+          "correctIndex": 3,
+          "explanation": "Translating a 1-based position i to a 0-based JavaScript index requires subtracting 1 (i - 1) so position 1 reads biggest[0]."
+        }
+      ]
+    },
+    "dance_choreography": {
+      "id": "dance_choreography",
+      "sectionId": "js_practice_problems",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Dance choreography",
+      "body": "<p>Your dance team is preparing for a competition. All dancers stand <strong>in a line</strong> and can <strong>only move left and right</strong>.</p><p>You created a sequence of moves to match the music. Choose the direction (left or right) for each move to meet two goals:</p><ol><li>The dancers must stay on the stage (position must stay between 0 and the stage width, inclusive).</li><li>The dancers must finish as far to the right of the stage as possible (position 0 is the leftmost edge, so maximize the final position).</li></ol><p>Given the stage width, the starting position, and the sequence of moves (which must run in order), return the rightmost position the dancers can finish at. If no valid sequence exists, return -1.</p>\n<pre><code class=\"language-js\">function processValue(input) {\n  const result = input;\n  return result;\n}</code></pre>",
+      "task": "<h4>INPUT</h4><p>Your function <code>danceChoreography</code> receives the starting position (<code>startingPosition</code>), the stage width (<code>stageWidth</code>), and an array of move distances (<code>moves</code>).</p><h4>OUTPUT</h4><p>Return the rightmost position the dancers can reach by choosing the optimal direction for each move. If they cannot finish without falling off the stage, return -1.</p><hr><h4>EXAMPLES</h4><p>Input: startingPosition = 5, stageWidth = 10, moves = [5, 3, 7]</p><p>Output: 10</p><p>Explanation: Start at 5 on a stage of width 10. Move 5 left (5 - 5 = 0), then 3 right (0 + 3 = 3), then 7 right (3 + 7 = 10). The rightmost final position is 10.</p><hr><p>Input: startingPosition = 8, stageWidth = 15, moves = [15, 2, 9, 10]</p><p>Output: -1</p><p>Explanation: Starting at 8 with stage width 15, the first move of 15 goes off stage in either direction (8 - 15 &lt; 0 and 8 + 15 &gt; 15). Return -1.</p>\n<p>Assume <code>0 &lt;= startingPosition &lt;= stageWidth</code> and non-negative integer move distances.</p>",
+      "hints": [
+        "Work in the JS tab and define or update <code>positions</code>, <code>next</code>.",
+        "Confirm your function returns the expected value type and handles edge cases without mutating input data unexpectedly."
+      ],
+      "starterCodes": {
+        "js": "function danceChoreography(startingPosition, stageWidth, moves) {\n    // Write code here\n\n}"
+      },
+      "solutionCodes": {
+        "js": "function danceChoreography(startingPosition, stageWidth, moves) {\n    // Keep every position the dancers can be at after each move\n    let positions = new Set([startingPosition]);\n    for (const move of moves) {\n        const next = new Set();\n        for (const p of positions) {\n            if (p - move >= 0) next.add(p - move);\n            if (p + move <= stageWidth) next.add(p + move);\n        }\n        if (next.size === 0) return -1;\n        positions = next;\n    }\n    return Math.max(...positions);\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "integer",
+            "value": 1,
+            "inverse": false
+          },
+          "properties": {
+            "code": "danceChoreography(2, 5, [3, 4])"
+          },
+          "description": "Evaluates danceChoreography(2, 5, [3, 4]) to 1"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": -1,
+            "inverse": false
+          },
+          "properties": {
+            "code": "danceChoreography(0, 3, [5])"
+          },
+          "description": "Evaluates danceChoreography(0, 3, [5]) to -1"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 4,
+            "inverse": false
+          },
+          "properties": {
+            "code": "danceChoreography(1, 4, [2, 1])"
+          },
+          "description": "Evaluates danceChoreography(1, 4, [2, 1]) to 4"
+        }
+      ],
+      "questions": []
+    },
+    "proj_expense_tracker_cli": {
+      "id": "proj_expense_tracker_cli",
+      "sectionId": "js_practice_problems",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Proj: Expense Summary Tracker",
+      "body": "<h2>Expense Summary Tracker</h2>\n<p>Iterate over an array of expense objects <code>{ category, amount }</code>, accumulate <code>total</code>, and group subtotals under <code>byCategory</code>:</p>\n<pre><code class=\"language-js\">function summarizeExpenses(expenses) {\n  const byCategory = {};\n  let total = 0;\n  for (const item of expenses) {\n    total += item.amount;\n    byCategory[item.category] = (byCategory[item.category] || 0) + item.amount;\n  }\n  return { total, byCategory };\n}</code></pre>",
+      "task": "<p>Write <code>summarizeExpenses(expenses)</code> where each item is <code>{ category, amount }</code>. Return <code>{ total, byCategory }</code> summing all amounts and grouping totals by category.</p>\n<p>For an empty array <code>[]</code>, return <code>{ total: 0, byCategory: {} }</code>.</p>",
+      "hints": [
+        "Loop over expenses, add to total, and accumulate byCategory[item.category]."
+      ],
+      "starterCodes": {
+        "js": "function summarizeExpenses(expenses) {\n  // Write code here\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function summarizeExpenses(expenses) {\n  let total = 0;\n  const byCategory = {};\n  for (const item of expenses) {\n    total += item.amount;\n    byCategory[item.category] = (byCategory[item.category] || 0) + item.amount;\n  }\n  return { total, byCategory };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Computes total spend",
+          "expected": {
+            "type": "number",
+            "value": 45
+          },
+          "properties": {
+            "code": "summarizeExpenses([{ category: \"food\", amount: 20 }, { category: \"books\", amount: 15 }, { category: \"food\", amount: 10 }]).total"
+          }
+        },
+        {
+          "description": "Groups totals by category",
+          "expected": {
+            "type": "number",
+            "value": 30
+          },
+          "properties": {
+            "code": "summarizeExpenses([{ category: \"food\", amount: 20 }, { category: \"books\", amount: 15 }, { category: \"food\", amount: 10 }]).byCategory.food"
+          }
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 15,
+            "inverse": false
+          },
+          "properties": {
+            "code": "summarizeExpenses([{ category: \"food\", amount: 20 }, { category: \"books\", amount: 15 }, { category: \"food\", amount: 10 }]).byCategory.books"
+          },
+          "description": "Checks summarizeExpenses([{ category: \"food\",... equals 15"
+        },
+        {
+          "expected": {
+            "type": "integer",
+            "value": 0,
+            "inverse": false
+          },
+          "properties": {
+            "code": "summarizeExpenses([]).total"
+          },
+          "description": "Evaluates summarizeExpenses([]) to 0"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Inside summarizeExpenses(expenses), what is the purpose of (byCategory[item.category] || 0) + item.amount?",
+          "options": [
+            "When a category is seen for the first time, byCategory[item.category] is undefined, so || 0 defaults it to 0 instead of producing NaN.",
+            "It prevents negative expense amounts from being added.",
+            "It sorts the category keys alphabetically as items are added.",
+            "It resets the category subtotal to 0 after every item."
+          ],
+          "correctIndex": 0,
+          "explanation": "Adding a number to undefined produces NaN. Falling back to 0 when the key is not yet initialized lets the first expense in each category start cleanly from 0."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1378 @@
+{
+  "id": "image_accordion",
+  "title": "Project: Smooth Image Accordion",
+  "description": "Build an interactive image accordion with HTML and CSS.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Chapter 2",
+      "lessonCount": 6,
+      "lessonIds": [
+        "title",
+        "class_container_and_input",
+        "label_and_class_row",
+        "classes_of_row",
+        "heading_and_subheading",
+        "finish_html"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Chapter 3",
+      "lessonCount": 5,
+      "lessonIds": [
+        "universal_tag",
+        "body_and_class_wrapper",
+        "class_container",
+        "class_card",
+        "class_row"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Chapter 4",
+      "lessonCount": 5,
+      "lessonIds": [
+        "class_icon",
+        "class_description",
+        "heading_and_subheading_1",
+        "input",
+        "background_images"
+      ]
+    }
+  ],
+  "lessons": {
+    "title": {
+      "id": "title",
+      "sectionId": "image_accordion",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Title",
+      "body": "<p>Build an interactive image accordion using HTML radio inputs and CSS.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<ol><li>Create a <code>title</code> tag in the <code>head</code> with the text <code>image accordion</code>.</li><li>In the <code>body</code> tag, create a <code>div</code> with the class <code>wrapper</code>.</li></ol>\n<p>Also link <code>styles.css</code> in <code>&lt;head&gt;</code> using <code>&lt;link rel=\"stylesheet\" href=\"styles.css\" /&gt;</code>.</p>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;link&gt;</code>.",
+        "Verify every required HTML attribute (<code>class</code>) matches the exact values in the task."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>image accordion</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"wrapper\"></div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "type": "exist",
+            "byValue": "title"
+          },
+          "description": "Renders <title>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "wrapper",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "div"
+          },
+          "description": "Sets class=\"wrapper\" on <div>"
+        }
+      ],
+      "questions": []
+    },
+    "class_container_and_input": {
+      "id": "class_container_and_input",
+      "sectionId": "image_accordion",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Class container and input",
+      "body": "<h1>Class container and input</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<ol><li>Inside <code>wrapper</code>, create a <code>div</code> with the class <code>container</code>.</li><li>Inside <code>container</code>, create an <code>input</code> with:<ol><li><code>type</code> set to <code>radio</code></li><li><code>name</code> set to <code>slide</code></li><li><code>id</code> set to <code>c1</code></li></ol></li></ol><p>Mark this first input as checked:</p><pre><code class=\"language-html\">&lt;input checked&gt;</code></pre>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;link&gt;</code>.",
+        "Verify every required HTML attribute (<code>type</code>, <code>id</code>, <code>name</code>) matches the exact values in the task."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>image accordion</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"wrapper\">\n    <div class=\"container\">\n      <input type=\"radio\" name=\"slide\" id=\"c1\" checked />\n    </div>\n  </div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "class",
+            "type": "exist",
+            "byValue": "container"
+          },
+          "description": "Renders .container"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "radio",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "type",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "input"
+          },
+          "description": "Sets type=\"radio\" on <input>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "c1",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "id",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "input"
+          },
+          "description": "Sets id=\"c1\" on <input>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "slide",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "name",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "input"
+          },
+          "description": "Sets name=\"slide\" on <input>"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "In the pure-CSS image accordion, why do all four <input type=\"radio\"> controls share name=\"slide\" with the first marked checked?",
+          "options": [
+            "Sharing name=\"slide\" lets users open all four panels simultaneously",
+            "Sharing name=\"slide\" ensures only one panel can be expanded at a time, and checked makes panel 1 start open on load",
+            "checked hides the radio circle so CSS does not need display: none",
+            "HTML requires every radio input to be named \"slide\" inside a Flexbox container"
+          ],
+          "correctIndex": 1,
+          "explanation": "Radio inputs with the same name form an exclusive group so clicking another panel collapses the active one, while the checked attribute sets the initial open panel."
+        }
+      ]
+    },
+    "label_and_class_row": {
+      "id": "label_and_class_row",
+      "sectionId": "image_accordion",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Label and class row",
+      "body": "<h1>Label and class row</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<ol><li>Below the input, create a <code>label</code> tag with:<ol><li><code>for</code> set to <code>c1</code></li><li><code>class</code> set to <code>card</code></li><li><code>id</code> set to <code>one</code></li></ol></li><li>Inside the label, create a <code>div</code> with the class <code>row</code>.</li></ol>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;link&gt;</code>.",
+        "Verify every required HTML attribute (<code>for</code>, <code>id</code>, <code>class</code>) matches the exact values in the task."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>image accordion</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"wrapper\">\n    <div class=\"container\">\n      <input type=\"radio\" name=\"slide\" id=\"c1\" checked />\n      <label for=\"c1\" class=\"card\" id=\"one\">\n        <div class=\"row\"></div>\n      </label>\n    </div>\n  </div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "c1",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "for",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "label"
+          },
+          "description": "Sets for=\"c1\" on <label>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "one",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "id",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "label"
+          },
+          "description": "Sets id=\"one\" on <label>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "card",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "tag",
+            "type": "attr",
+            "byValue": "label"
+          },
+          "description": "Sets class=\"card\" on <label>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "row",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//label/div"
+          },
+          "description": "Sets class=\"row\" on div"
+        }
+      ],
+      "questions": []
+    },
+    "classes_of_row": {
+      "id": "classes_of_row",
+      "sectionId": "image_accordion",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Classes of row",
+      "body": "<h1>Classes of row</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<p>Inside <code>row</code>:</p><ol><li>Create a <code>div</code> with the class <code>icon</code> and write <code>1</code> inside it.</li><li>Below <code>icon</code>, create another <code>div</code> with the class <code>description</code>.</li></ol>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;link&gt;</code>.",
+        "Verify every required HTML attribute (<code>class</code>) matches the exact values in the task."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>image accordion</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"wrapper\">\n    <div class=\"container\">\n      <input type=\"radio\" name=\"slide\" id=\"c1\" checked />\n      <label for=\"c1\" class=\"card\" id=\"one\">\n        <div class=\"row\">\n          <div class=\"icon\">1</div>\n          <div class=\"description\"></div>\n        </div>\n      </label>\n    </div>\n  </div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "icon",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//label/div/div[1]"
+          },
+          "description": "Sets class=\"icon\" on div[1]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "1",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "text",
+            "byValue": "//label/div/div[1]"
+          },
+          "description": "Displays \"1\" inside div[1]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "description",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "class",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//label/div/div[2]"
+          },
+          "description": "Sets class=\"description\" on div[2]"
+        }
+      ],
+      "questions": []
+    },
+    "heading_and_subheading": {
+      "id": "heading_and_subheading",
+      "sectionId": "image_accordion",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Heading & Subheading",
+      "body": "<h1>Heading &amp; Subheading</h1>\n<p>In this step of <strong>Chapter 2</strong>, you apply HTML structure to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<p>Inside <code>description</code>:</p><ol><li>Create an <code>h4</code> tag with text of your choice (e.g., \"Morning\").</li><li>Create a <code>p</code> tag with text of your choice (e.g., \"When the sun rises\").</li></ol>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;link&gt;</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>image accordion</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"wrapper\">\n    <div class=\"container\">\n      <input type=\"radio\" name=\"slide\" id=\"c1\" checked />\n      <label for=\"c1\" class=\"card\" id=\"one\">\n        <div class=\"row\">\n          <div class=\"icon\">1</div>\n          <div class=\"description\">\n            <h4>Morning</h4>\n            <p>When sun rises</p>\n          </div>\n        </div>\n      </label>\n    </div>\n  </div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": ".description h4"
+          },
+          "description": "Renders .description h4"
+        },
+        {
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "type": "exist",
+            "byValue": ".description p"
+          },
+          "description": "Renders .description p"
+        }
+      ],
+      "questions": []
+    },
+    "finish_html": {
+      "id": "finish_html",
+      "sectionId": "image_accordion",
+      "chapterIndex": 1,
+      "chapterTitle": "Chapter 2",
+      "title": "Finish HTML",
+      "body": "<p>This input and label pair forms one accordion panel.</p>\n<pre><code class=\"language-html\">&lt;section class=\"card\"&gt;\n  &lt;h2&gt;Section Heading&lt;/h2&gt;\n  &lt;p&gt;Structured semantic content.&lt;/p&gt;\n&lt;/section&gt;</code></pre>",
+      "task": "<p>1. Copy the input and label block and paste it three times below the first label:</p><pre><code class=\"language-html\">&lt;input type=\"radio\" name=\"slide\" id=\"c1\" checked&gt;\n&lt;label for=\"c1\" class=\"card\" id=\"one\"&gt;\n    &lt;div class=\"row\"&gt;\n        &lt;div class=\"icon\"&gt;1&lt;/div&gt;\n        &lt;div class=\"description\"&gt;\n            &lt;h4&gt;Morning&lt;/h4&gt;\n            &lt;p&gt;When sun rises&lt;/p&gt;\n        &lt;/div&gt;\n    &lt;/div&gt;\n&lt;/label&gt;</code></pre><p>2. Update the next input IDs to <code>c2</code>, <code>c3</code>, and <code>c4</code> (and remove <code>checked</code> from them).</p><p>3. Update the matching label <code>for</code> attributes to <code>c2</code>, <code>c3</code>, <code>c4</code> and their IDs to <code>two</code>, <code>three</code>, and <code>four</code>.</p>",
+      "hints": [
+        "Work in the HTML tab and add or update elements such as <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;link&gt;</code>.",
+        "Verify every required HTML attribute (<code>id</code>) matches the exact values in the task."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>image accordion</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"wrapper\">\n    <div class=\"container\">\n      <input type=\"radio\" name=\"slide\" id=\"c1\" checked />\n      <label for=\"c1\" class=\"card\" id=\"one\">\n        <div class=\"row\">\n          <div class=\"icon\">1</div>\n          <div class=\"description\">\n            <h4>Morning</h4>\n            <p>When sun rises</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c2\" />\n      <label for=\"c2\" class=\"card\" id=\"two\">\n        <div class=\"row\">\n          <div class=\"icon\">2</div>\n          <div class=\"description\">\n            <h4>Afternoon</h4>\n            <p>Bright daylight</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c3\" />\n      <label for=\"c3\" class=\"card\" id=\"three\">\n        <div class=\"row\">\n          <div class=\"icon\">3</div>\n          <div class=\"description\">\n            <h4>Evening</h4>\n            <p>Golden sunset</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c4\" />\n      <label for=\"c4\" class=\"card\" id=\"four\">\n        <div class=\"row\">\n          <div class=\"icon\">4</div>\n          <div class=\"description\">\n            <h4>Night</h4>\n            <p>Starry sky</p>\n          </div>\n        </div>\n      </label>\n    </div>\n  </div>\n</body>\n</html>"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "c1",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "id",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div/div/input[1]"
+          },
+          "description": "Sets id=\"c1\" on input[1]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "c2",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "id",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div/div/input[2]"
+          },
+          "description": "Sets id=\"c2\" on input[2]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "c3",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "id",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div/div/input[3]"
+          },
+          "description": "Sets id=\"c3\" on input[3]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "c4",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "id",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div/div/input[4]"
+          },
+          "description": "Sets id=\"c4\" on input[4]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "one",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "id",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div/div/label[1]"
+          },
+          "description": "Sets id=\"one\" on label[1]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "two",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "id",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div/div/label[2]"
+          },
+          "description": "Sets id=\"two\" on label[2]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "three",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "id",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div/div/label[3]"
+          },
+          "description": "Sets id=\"three\" on label[3]"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "four",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "id",
+            "by": "xpath",
+            "type": "attr",
+            "byValue": "//body/div/div/label[4]"
+          },
+          "description": "Sets id=\"four\" on label[4]"
+        }
+      ],
+      "questions": []
+    },
+    "universal_tag": {
+      "id": "universal_tag",
+      "sectionId": "image_accordion",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Universal tag",
+      "body": "<h1>Universal tag</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.panel {\n  padding: 16px;\n  border-radius: 8px;\n  background-color: #f8fafc;\n}</code></pre>",
+      "task": "<p>Target the universal selector (<code>*</code>):</p><ol><li>Set <code>margin</code> and <code>padding</code> to <code>0</code>.</li><li>Set <code>box-sizing</code> to <code>border-box</code>.</li><li>Set a <code>font-family</code> of your choice.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: check the selectors requested in the task and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>, <code>font-family</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>image accordion</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"wrapper\">\n    <div class=\"container\">\n      <input type=\"radio\" name=\"slide\" id=\"c1\" checked />\n      <label for=\"c1\" class=\"card\" id=\"one\">\n        <div class=\"row\">\n          <div class=\"icon\">1</div>\n          <div class=\"description\">\n            <h4>Morning</h4>\n            <p>When sun rises</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c2\" />\n      <label for=\"c2\" class=\"card\" id=\"two\">\n        <div class=\"row\">\n          <div class=\"icon\">2</div>\n          <div class=\"description\">\n            <h4>Afternoon</h4>\n            <p>Bright daylight</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c3\" />\n      <label for=\"c3\" class=\"card\" id=\"three\">\n        <div class=\"row\">\n          <div class=\"icon\">3</div>\n          <div class=\"description\">\n            <h4>Evening</h4>\n            <p>Golden sunset</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c4\" />\n      <label for=\"c4\" class=\"card\" id=\"four\">\n        <div class=\"row\">\n          <div class=\"icon\">4</div>\n          <div class=\"description\">\n            <h4>Night</h4>\n            <p>Starry sky</p>\n          </div>\n        </div>\n      </label>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: border-box;\n  font-family: Arial, sans-serif;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "*"
+          },
+          "description": "Sets style to 0px on *"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "*"
+          },
+          "description": "Sets style to 0px on *"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "box-sizing",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "*"
+          },
+          "description": "Avoids invalid style on *"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "\"Times New Roman\"",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "font-family",
+            "by": "selector",
+            "type": "css_prop",
+            "byValue": "*"
+          },
+          "description": "Does not set style to \"Times New Roman\" on *"
+        }
+      ],
+      "questions": []
+    },
+    "body_and_class_wrapper": {
+      "id": "body_and_class_wrapper",
+      "sectionId": "image_accordion",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Body and Class wrapper",
+      "body": "<h1>Body and Class wrapper</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>Target the <code>body</code> tag:</p><ol><li><p>Set a background color of your choice, or use:</p><pre><code class=\"language-css\">background: linear-gradient(135deg, rgb(255, 183, 183), rgb(255, 0, 76));</code></pre></li></ol><p>Target the <code>wrapper</code> class:</p><ol><li>Set <code>width</code> to <code>100%</code> and <code>height</code> to <code>100vh</code>.</li><li>Set <code>display</code> to <code>flex</code>.</li><li>Set <code>align-items</code> and <code>justify-content</code> to <code>center</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.wrapper</code> and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>, <code>font-family</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>image accordion</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"wrapper\">\n    <div class=\"container\">\n      <input type=\"radio\" name=\"slide\" id=\"c1\" checked />\n      <label for=\"c1\" class=\"card\" id=\"one\">\n        <div class=\"row\">\n          <div class=\"icon\">1</div>\n          <div class=\"description\">\n            <h4>Morning</h4>\n            <p>When sun rises</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c2\" />\n      <label for=\"c2\" class=\"card\" id=\"two\">\n        <div class=\"row\">\n          <div class=\"icon\">2</div>\n          <div class=\"description\">\n            <h4>Afternoon</h4>\n            <p>Bright daylight</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c3\" />\n      <label for=\"c3\" class=\"card\" id=\"three\">\n        <div class=\"row\">\n          <div class=\"icon\">3</div>\n          <div class=\"description\">\n            <h4>Evening</h4>\n            <p>Golden sunset</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c4\" />\n      <label for=\"c4\" class=\"card\" id=\"four\">\n        <div class=\"row\">\n          <div class=\"icon\">4</div>\n          <div class=\"description\">\n            <h4>Night</h4>\n            <p>Starry sky</p>\n          </div>\n        </div>\n      </label>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: border-box;\n  font-family: Arial, sans-serif;\n}\nbody {\n  background: linear-gradient(135deg, rgb(255, 183, 183), rgb(255, 0, 76));\n}\n.wrapper {\n  width: 100%;\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "rgba(0, 0, 0, 0)",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "body"
+          },
+          "description": "Does not set style to rgba(0, 0, 0, 0) on <body>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "width",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "wrapper"
+          },
+          "description": "Avoids invalid style on .wrapper"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "height",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "wrapper"
+          },
+          "description": "Avoids invalid style on .wrapper"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "wrapper"
+          },
+          "description": "Sets style to flex on .wrapper"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "wrapper"
+          },
+          "description": "Sets style to center on .wrapper"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "wrapper"
+          },
+          "description": "Sets style to center on .wrapper"
+        }
+      ],
+      "questions": []
+    },
+    "class_container": {
+      "id": "class_container",
+      "sectionId": "image_accordion",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Class container",
+      "body": "<h1>Class container</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>Target the <code>container</code> class:</p><ol><li>Set <code>width</code> to <code>500px</code> and <code>height</code> to <code>300px</code>.</li><li>Set <code>display</code> to <code>flex</code>.</li><li>Set <code>justify-content</code> to <code>start</code>.</li><li>Set <code>flex-wrap</code> to <code>nowrap</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.wrapper</code>, <code>.container</code> and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>, <code>font-family</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>image accordion</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"wrapper\">\n    <div class=\"container\">\n      <input type=\"radio\" name=\"slide\" id=\"c1\" checked />\n      <label for=\"c1\" class=\"card\" id=\"one\">\n        <div class=\"row\">\n          <div class=\"icon\">1</div>\n          <div class=\"description\">\n            <h4>Morning</h4>\n            <p>When sun rises</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c2\" />\n      <label for=\"c2\" class=\"card\" id=\"two\">\n        <div class=\"row\">\n          <div class=\"icon\">2</div>\n          <div class=\"description\">\n            <h4>Afternoon</h4>\n            <p>Bright daylight</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c3\" />\n      <label for=\"c3\" class=\"card\" id=\"three\">\n        <div class=\"row\">\n          <div class=\"icon\">3</div>\n          <div class=\"description\">\n            <h4>Evening</h4>\n            <p>Golden sunset</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c4\" />\n      <label for=\"c4\" class=\"card\" id=\"four\">\n        <div class=\"row\">\n          <div class=\"icon\">4</div>\n          <div class=\"description\">\n            <h4>Night</h4>\n            <p>Starry sky</p>\n          </div>\n        </div>\n      </label>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: border-box;\n  font-family: Arial, sans-serif;\n}\nbody {\n  background: linear-gradient(135deg, rgb(255, 183, 183), rgb(255, 0, 76));\n}\n.wrapper {\n  width: 100%;\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n.container {\n  width: 500px;\n  height: 300px;\n  display: flex;\n  justify-content: start;\n  flex-wrap: nowrap;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "300px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "container"
+          },
+          "description": "Sets style to 300px on .container"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "500px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "container"
+          },
+          "description": "Sets style to 500px on .container"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "container"
+          },
+          "description": "Sets style to flex on .container"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "nowrap",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "flex-wrap",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "container"
+          },
+          "description": "Sets style to nowrap on .container"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "start",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "container"
+          },
+          "description": "Sets style to start on .container"
+        }
+      ],
+      "questions": []
+    },
+    "class_card": {
+      "id": "class_card",
+      "sectionId": "image_accordion",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Class card",
+      "body": "<h1>Class card</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>Target the <code>card</code> class:</p><ol><li>Set <code>width</code> to <code>130px</code>.</li><li>Set <code>background-size</code> to <code>cover</code>.</li><li>Set <code>cursor</code> to <code>pointer</code>.</li><li>Set <code>overflow</code> to <code>hidden</code>.</li><li>Set <code>border-radius</code> to <code>25px</code>.</li><li>Set <code>margin</code> to <code>0</code> top and bottom, and <code>10px</code> left and right.</li><li><p>Add this transition and box-shadow:</p><pre><code class=\"language-css\">transition: .6s cubic-bezier(.28,-0.03,0,.99); box-shadow: 0px 10px 30px -5px rgba(82, 9, 9, 0.8);</code></pre></li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.wrapper</code>, <code>.container</code> and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>, <code>font-family</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>image accordion</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"wrapper\">\n    <div class=\"container\">\n      <input type=\"radio\" name=\"slide\" id=\"c1\" checked />\n      <label for=\"c1\" class=\"card\" id=\"one\">\n        <div class=\"row\">\n          <div class=\"icon\">1</div>\n          <div class=\"description\">\n            <h4>Morning</h4>\n            <p>When sun rises</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c2\" />\n      <label for=\"c2\" class=\"card\" id=\"two\">\n        <div class=\"row\">\n          <div class=\"icon\">2</div>\n          <div class=\"description\">\n            <h4>Afternoon</h4>\n            <p>Bright daylight</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c3\" />\n      <label for=\"c3\" class=\"card\" id=\"three\">\n        <div class=\"row\">\n          <div class=\"icon\">3</div>\n          <div class=\"description\">\n            <h4>Evening</h4>\n            <p>Golden sunset</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c4\" />\n      <label for=\"c4\" class=\"card\" id=\"four\">\n        <div class=\"row\">\n          <div class=\"icon\">4</div>\n          <div class=\"description\">\n            <h4>Night</h4>\n            <p>Starry sky</p>\n          </div>\n        </div>\n      </label>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: border-box;\n  font-family: Arial, sans-serif;\n}\nbody {\n  background: linear-gradient(135deg, rgb(255, 183, 183), rgb(255, 0, 76));\n}\n.wrapper {\n  width: 100%;\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n.container {\n  width: 500px;\n  height: 300px;\n  display: flex;\n  justify-content: start;\n  flex-wrap: nowrap;\n}\n.card {\n  width: 130px;\n  background-size: cover;\n  cursor: pointer;\n  overflow: hidden;\n  border-radius: 25px;\n  margin: 0px 10px;\n  transition: .6s cubic-bezier(.28, -0.03, 0, .99);\n  box-shadow: 0px 10px 30px -5px rgba(82, 9, 9, 0.8);\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "92px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "width",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "card"
+          },
+          "description": "Sets style to 92px on .card"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "cover",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "background-size",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "card"
+          },
+          "description": "Sets style to cover on .card"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "pointer",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "cursor",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "card"
+          },
+          "description": "Sets style to pointer on .card"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "hidden",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "overflow",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "card"
+          },
+          "description": "Sets style to hidden on .card"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "25px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "border-radius",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "card"
+          },
+          "description": "Sets style to 25px on .card"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0px 10px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "card"
+          },
+          "description": "Sets style to 0px 10px on .card"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What is the role of background-size: cover; on each accordion .card label as its width transitions between 130px and 600px?",
+          "options": [
+            "It stretches the photo unevenly so the entire image always fits horizontally",
+            "It repeats the background image side-by-side when the card widens to 600px",
+            "It scales the background image proportionally to completely cover the card at every width without empty gaps",
+            "It hides the background image until the panel is checked"
+          ],
+          "correctIndex": 2,
+          "explanation": "background-size: cover preserves aspect ratio while filling both collapsed and expanded card dimensions cleanly, avoiding letterbox gaps or distortion."
+        }
+      ]
+    },
+    "class_row": {
+      "id": "class_row",
+      "sectionId": "image_accordion",
+      "chapterIndex": 2,
+      "chapterTitle": "Chapter 3",
+      "title": "Class row",
+      "body": "<h1>Class row</h1>\n<p>In this step of <strong>Chapter 3</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>Target the <code>row</code> class:</p><ol><li>Set <code>color</code> to <code>white</code>.</li><li>Set <code>display</code> to <code>flex</code>.</li><li>Set <code>flex-wrap</code> to <code>nowrap</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.wrapper</code>, <code>.container</code> and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>, <code>font-family</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>image accordion</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"wrapper\">\n    <div class=\"container\">\n      <input type=\"radio\" name=\"slide\" id=\"c1\" checked />\n      <label for=\"c1\" class=\"card\" id=\"one\">\n        <div class=\"row\">\n          <div class=\"icon\">1</div>\n          <div class=\"description\">\n            <h4>Morning</h4>\n            <p>When sun rises</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c2\" />\n      <label for=\"c2\" class=\"card\" id=\"two\">\n        <div class=\"row\">\n          <div class=\"icon\">2</div>\n          <div class=\"description\">\n            <h4>Afternoon</h4>\n            <p>Bright daylight</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c3\" />\n      <label for=\"c3\" class=\"card\" id=\"three\">\n        <div class=\"row\">\n          <div class=\"icon\">3</div>\n          <div class=\"description\">\n            <h4>Evening</h4>\n            <p>Golden sunset</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c4\" />\n      <label for=\"c4\" class=\"card\" id=\"four\">\n        <div class=\"row\">\n          <div class=\"icon\">4</div>\n          <div class=\"description\">\n            <h4>Night</h4>\n            <p>Starry sky</p>\n          </div>\n        </div>\n      </label>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: border-box;\n  font-family: Arial, sans-serif;\n}\nbody {\n  background: linear-gradient(135deg, rgb(255, 183, 183), rgb(255, 0, 76));\n}\n.wrapper {\n  width: 100%;\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n.container {\n  width: 500px;\n  height: 300px;\n  display: flex;\n  justify-content: start;\n  flex-wrap: nowrap;\n}\n.card {\n  width: 130px;\n  background-size: cover;\n  cursor: pointer;\n  overflow: hidden;\n  border-radius: 25px;\n  margin: 0px 10px;\n  transition: .6s cubic-bezier(.28, -0.03, 0, .99);\n  box-shadow: 0px 10px 30px -5px rgba(82, 9, 9, 0.8);\n}\n.row {\n  color: white;\n  display: flex;\n  flex-wrap: nowrap;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "color",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "row"
+          },
+          "description": "Avoids invalid style on .row"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "row"
+          },
+          "description": "Sets style to flex on .row"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "nowrap",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "flex-wrap",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "row"
+          },
+          "description": "Sets style to nowrap on .row"
+        }
+      ],
+      "questions": []
+    },
+    "class_icon": {
+      "id": "class_icon",
+      "sectionId": "image_accordion",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Class icon",
+      "body": "<h1>Class icon</h1>\n<p>In this step of <strong>Chapter 4</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>Target the <code>icon</code> class:</p><ol><li>Set <code>height</code> to <code>30px</code>.</li><li>Set <code>display</code> to <code>flex</code>.</li><li>Set <code>justify-content</code> to <code>center</code>.</li><li>Set <code>align-items</code> to <code>center</code>.</li><li>Set <code>margin</code> to <code>15px</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.wrapper</code>, <code>.container</code> and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>, <code>font-family</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>image accordion</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"wrapper\">\n    <div class=\"container\">\n      <input type=\"radio\" name=\"slide\" id=\"c1\" checked />\n      <label for=\"c1\" class=\"card\" id=\"one\">\n        <div class=\"row\">\n          <div class=\"icon\">1</div>\n          <div class=\"description\">\n            <h4>Morning</h4>\n            <p>When sun rises</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c2\" />\n      <label for=\"c2\" class=\"card\" id=\"two\">\n        <div class=\"row\">\n          <div class=\"icon\">2</div>\n          <div class=\"description\">\n            <h4>Afternoon</h4>\n            <p>Bright daylight</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c3\" />\n      <label for=\"c3\" class=\"card\" id=\"three\">\n        <div class=\"row\">\n          <div class=\"icon\">3</div>\n          <div class=\"description\">\n            <h4>Evening</h4>\n            <p>Golden sunset</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c4\" />\n      <label for=\"c4\" class=\"card\" id=\"four\">\n        <div class=\"row\">\n          <div class=\"icon\">4</div>\n          <div class=\"description\">\n            <h4>Night</h4>\n            <p>Starry sky</p>\n          </div>\n        </div>\n      </label>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: border-box;\n  font-family: Arial, sans-serif;\n}\nbody {\n  background: linear-gradient(135deg, rgb(255, 183, 183), rgb(255, 0, 76));\n}\n.wrapper {\n  width: 100%;\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n.container {\n  width: 500px;\n  height: 300px;\n  display: flex;\n  justify-content: start;\n  flex-wrap: nowrap;\n}\n.card {\n  width: 130px;\n  background-size: cover;\n  cursor: pointer;\n  overflow: hidden;\n  border-radius: 25px;\n  margin: 0px 10px;\n  transition: .6s cubic-bezier(.28, -0.03, 0, .99);\n  box-shadow: 0px 10px 30px -5px rgba(82, 9, 9, 0.8);\n}\n.row {\n  color: white;\n  display: flex;\n  flex-wrap: nowrap;\n}\n.icon {\n  height: 30px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  margin: 15px;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "30px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "icon"
+          },
+          "description": "Sets style to 30px on .icon"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "icon"
+          },
+          "description": "Sets style to flex on .icon"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "icon"
+          },
+          "description": "Sets style to center on .icon"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "align-items",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "icon"
+          },
+          "description": "Sets style to center on .icon"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "15px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "margin",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "icon"
+          },
+          "description": "Sets style to 15px on .icon"
+        }
+      ],
+      "questions": []
+    },
+    "class_description": {
+      "id": "class_description",
+      "sectionId": "image_accordion",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Class description",
+      "body": "<h1>Class description</h1>\n<p>In this step of <strong>Chapter 4</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>Target the <code>description</code> class:</p><ol><li>Set <code>display</code> to <code>flex</code>.</li><li>Set <code>justify-content</code> to <code>center</code>.</li><li>Set <code>flex-direction</code> to <code>column</code>.</li><li>Set <code>overflow</code> to <code>hidden</code>.</li><li>Set <code>height</code> to <code>80px</code>.</li><li>Set <code>font-size</code> to <code>13px</code>.</li><li>Set <code>opacity</code> to <code>0</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.wrapper</code>, <code>.container</code> and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>, <code>font-family</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>image accordion</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"wrapper\">\n    <div class=\"container\">\n      <input type=\"radio\" name=\"slide\" id=\"c1\" checked />\n      <label for=\"c1\" class=\"card\" id=\"one\">\n        <div class=\"row\">\n          <div class=\"icon\">1</div>\n          <div class=\"description\">\n            <h4>Morning</h4>\n            <p>When sun rises</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c2\" />\n      <label for=\"c2\" class=\"card\" id=\"two\">\n        <div class=\"row\">\n          <div class=\"icon\">2</div>\n          <div class=\"description\">\n            <h4>Afternoon</h4>\n            <p>Bright daylight</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c3\" />\n      <label for=\"c3\" class=\"card\" id=\"three\">\n        <div class=\"row\">\n          <div class=\"icon\">3</div>\n          <div class=\"description\">\n            <h4>Evening</h4>\n            <p>Golden sunset</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c4\" />\n      <label for=\"c4\" class=\"card\" id=\"four\">\n        <div class=\"row\">\n          <div class=\"icon\">4</div>\n          <div class=\"description\">\n            <h4>Night</h4>\n            <p>Starry sky</p>\n          </div>\n        </div>\n      </label>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: border-box;\n  font-family: Arial, sans-serif;\n}\nbody {\n  background: linear-gradient(135deg, rgb(255, 183, 183), rgb(255, 0, 76));\n}\n.wrapper {\n  width: 100%;\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n.container {\n  width: 500px;\n  height: 300px;\n  display: flex;\n  justify-content: start;\n  flex-wrap: nowrap;\n}\n.card {\n  width: 130px;\n  background-size: cover;\n  cursor: pointer;\n  overflow: hidden;\n  border-radius: 25px;\n  margin: 0px 10px;\n  transition: .6s cubic-bezier(.28, -0.03, 0, .99);\n  box-shadow: 0px 10px 30px -5px rgba(82, 9, 9, 0.8);\n}\n.row {\n  color: white;\n  display: flex;\n  flex-wrap: nowrap;\n}\n.icon {\n  height: 30px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  margin: 15px;\n}\n.description {\n  display: flex;\n  justify-content: center;\n  flex-direction: column;\n  overflow: hidden;\n  height: 80px;\n  font-size: 13px;\n  opacity: 0;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "flex",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "description"
+          },
+          "description": "Sets style to flex on .description"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "center",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "justify-content",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "description"
+          },
+          "description": "Sets style to center on .description"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "column",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "flex-direction",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "description"
+          },
+          "description": "Sets style to column on .description"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "hidden",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "overflow",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "description"
+          },
+          "description": "Sets style to hidden on .description"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "80px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "height",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "description"
+          },
+          "description": "Sets style to 80px on .description"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "13px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "font-size",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "description"
+          },
+          "description": "Sets style to 13px on .description"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "0",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "opacity",
+            "by": "class",
+            "type": "css_prop",
+            "byValue": "description"
+          },
+          "description": "Sets style to 0 on .description"
+        }
+      ],
+      "questions": []
+    },
+    "heading_and_subheading_1": {
+      "id": "heading_and_subheading_1",
+      "sectionId": "image_accordion",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Heading and Subheading",
+      "body": "<h1>Heading and Subheading</h1>\n<p>In this step of <strong>Chapter 4</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>Target the <code>p</code> tag:</p><ol><li>Set any light color other than white.</li><li>Set <code>padding-top</code> to <code>5px</code>.</li></ol><p>Target the <code>h4</code> tag:</p><ol><li>Set <code>text-transform</code> to <code>uppercase</code>.</li></ol>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.wrapper</code>, <code>.container</code> and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>, <code>font-family</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>image accordion</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"wrapper\">\n    <div class=\"container\">\n      <input type=\"radio\" name=\"slide\" id=\"c1\" checked />\n      <label for=\"c1\" class=\"card\" id=\"one\">\n        <div class=\"row\">\n          <div class=\"icon\">1</div>\n          <div class=\"description\">\n            <h4>Morning</h4>\n            <p>When sun rises</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c2\" />\n      <label for=\"c2\" class=\"card\" id=\"two\">\n        <div class=\"row\">\n          <div class=\"icon\">2</div>\n          <div class=\"description\">\n            <h4>Afternoon</h4>\n            <p>Bright daylight</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c3\" />\n      <label for=\"c3\" class=\"card\" id=\"three\">\n        <div class=\"row\">\n          <div class=\"icon\">3</div>\n          <div class=\"description\">\n            <h4>Evening</h4>\n            <p>Golden sunset</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c4\" />\n      <label for=\"c4\" class=\"card\" id=\"four\">\n        <div class=\"row\">\n          <div class=\"icon\">4</div>\n          <div class=\"description\">\n            <h4>Night</h4>\n            <p>Starry sky</p>\n          </div>\n        </div>\n      </label>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: border-box;\n  font-family: Arial, sans-serif;\n}\nbody {\n  background: linear-gradient(135deg, rgb(255, 183, 183), rgb(255, 0, 76));\n}\n.wrapper {\n  width: 100%;\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n.container {\n  width: 500px;\n  height: 300px;\n  display: flex;\n  justify-content: start;\n  flex-wrap: nowrap;\n}\n.card {\n  width: 130px;\n  background-size: cover;\n  cursor: pointer;\n  overflow: hidden;\n  border-radius: 25px;\n  margin: 0px 10px;\n  transition: .6s cubic-bezier(.28, -0.03, 0, .99);\n  box-shadow: 0px 10px 30px -5px rgba(82, 9, 9, 0.8);\n}\n.row {\n  color: white;\n  display: flex;\n  flex-wrap: nowrap;\n}\n.icon {\n  height: 30px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  margin: 15px;\n}\n.description {\n  display: flex;\n  justify-content: center;\n  flex-direction: column;\n  overflow: hidden;\n  height: 80px;\n  font-size: 13px;\n  opacity: 0;\n}\np {\n  color: #e0e0e0;\n  padding-top: 5px;\n}\nh4 {\n  text-transform: uppercase;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "color",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "p"
+          },
+          "description": "Avoids invalid style on <p>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "5px",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "padding-top",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "p"
+          },
+          "description": "Sets style to 5px on <p>"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "uppercase",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "text-transform",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "h4"
+          },
+          "description": "Sets style to uppercase on <h4>"
+        }
+      ],
+      "questions": []
+    },
+    "input": {
+      "id": "input",
+      "sectionId": "image_accordion",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Input",
+      "body": "<h1>Input</h1>\n<p>In this step of <strong>Chapter 4</strong>, you apply HTML structure and CSS styling to move the build forward. Keep each rule focused and verify the output against the live preview and test assertions.</p>\n<pre><code class=\"language-css\">.row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n}</code></pre>",
+      "task": "<p>Target the <code>input</code> tag:</p><ol><li>Set <code>display</code> to <code>none</code>.</li></ol><p>Add these rules so clicking a panel expands its width and fades in its description:</p><pre><code class=\"language-css\">input:checked + label {\n    width: 600px;\n}\n\ninput:checked + label .description {\n    opacity: 1 !important;\n    transform: translateY(0) !important;\n}</code></pre>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.wrapper</code>, <code>.container</code> and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>, <code>font-family</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>image accordion</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"wrapper\">\n    <div class=\"container\">\n      <input type=\"radio\" name=\"slide\" id=\"c1\" checked />\n      <label for=\"c1\" class=\"card\" id=\"one\">\n        <div class=\"row\">\n          <div class=\"icon\">1</div>\n          <div class=\"description\">\n            <h4>Morning</h4>\n            <p>When sun rises</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c2\" />\n      <label for=\"c2\" class=\"card\" id=\"two\">\n        <div class=\"row\">\n          <div class=\"icon\">2</div>\n          <div class=\"description\">\n            <h4>Afternoon</h4>\n            <p>Bright daylight</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c3\" />\n      <label for=\"c3\" class=\"card\" id=\"three\">\n        <div class=\"row\">\n          <div class=\"icon\">3</div>\n          <div class=\"description\">\n            <h4>Evening</h4>\n            <p>Golden sunset</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c4\" />\n      <label for=\"c4\" class=\"card\" id=\"four\">\n        <div class=\"row\">\n          <div class=\"icon\">4</div>\n          <div class=\"description\">\n            <h4>Night</h4>\n            <p>Starry sky</p>\n          </div>\n        </div>\n      </label>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: border-box;\n  font-family: Arial, sans-serif;\n}\nbody {\n  background: linear-gradient(135deg, rgb(255, 183, 183), rgb(255, 0, 76));\n}\n.wrapper {\n  width: 100%;\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n.container {\n  width: 500px;\n  height: 300px;\n  display: flex;\n  justify-content: start;\n  flex-wrap: nowrap;\n}\n.card {\n  width: 130px;\n  background-size: cover;\n  cursor: pointer;\n  overflow: hidden;\n  border-radius: 25px;\n  margin: 0px 10px;\n  transition: .6s cubic-bezier(.28, -0.03, 0, .99);\n  box-shadow: 0px 10px 30px -5px rgba(82, 9, 9, 0.8);\n}\n.row {\n  color: white;\n  display: flex;\n  flex-wrap: nowrap;\n}\n.icon {\n  height: 30px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  margin: 15px;\n}\n.description {\n  display: flex;\n  justify-content: center;\n  flex-direction: column;\n  overflow: hidden;\n  height: 80px;\n  font-size: 13px;\n  opacity: 0;\n}\np {\n  color: #e0e0e0;\n  padding-top: 5px;\n}\nh4 {\n  text-transform: uppercase;\n}\ninput {\n  display: none;\n}\ninput:checked + label {\n  width: 600px;\n}\ninput:checked + label .description {\n  opacity: 1 !important;\n  transform: translateY(0) !important;\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": false
+          },
+          "properties": {
+            "attr": "display",
+            "by": "tag",
+            "type": "css_prop",
+            "byValue": "input"
+          },
+          "description": "Sets style to none on <input>"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "In the accordion rule input:checked + label { width: 600px; }, why would placing an extra <div> between an <input> and its <label> break expansion?",
+          "options": [
+            "Because display: none on <input> removes the <label> when a <div> is present",
+            "Because :checked stops working whenever a <div> exists inside the same container",
+            "Because labels cannot receive a width property in CSS",
+            "Because + is the adjacent sibling combinator, which only matches a <label> that immediately follows the checked <input>"
+          ],
+          "correctIndex": 3,
+          "explanation": "The adjacent sibling combinator (+) requires the two elements to be immediate neighbors under the same parent. Inserting another element between them breaks the match."
+        }
+      ]
+    },
+    "background_images": {
+      "id": "background_images",
+      "sectionId": "image_accordion",
+      "chapterIndex": 3,
+      "chapterTitle": "Chapter 4",
+      "title": "Background Images",
+      "body": "<p>Assign a background image to each card label using <code>background-image: url(...)</code>:</p>\n<pre><code>/media/nature/beach.svg</code></pre>\n<pre><code>/media/nature/forest.svg</code></pre>\n<pre><code>/media/nature/mountain.svg</code></pre>\n<pre><code>/media/nature/skyline.svg</code></pre>",
+      "task": "<p>Target IDs <code>one</code>, <code>two</code>, <code>three</code>, and <code>four</code>, and set each element's <code>background-image</code> to one of the URLs above.</p>",
+      "hints": [
+        "Focus on the HTML and CSS tab: target <code>body</code>, <code>.wrapper</code>, <code>.container</code> and set properties like <code>margin</code>, <code>padding</code>, <code>box-sizing</code>, <code>font-family</code>.",
+        "Run the tests after each small change and read the failing assertion messages to pinpoint any mismatched attribute, value, or structure."
+      ],
+      "starterCodes": {
+        "html": ""
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <title>image accordion</title>\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n</head>\n<body>\n  <div class=\"wrapper\">\n    <div class=\"container\">\n      <input type=\"radio\" name=\"slide\" id=\"c1\" checked />\n      <label for=\"c1\" class=\"card\" id=\"one\">\n        <div class=\"row\">\n          <div class=\"icon\">1</div>\n          <div class=\"description\">\n            <h4>Morning</h4>\n            <p>When sun rises</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c2\" />\n      <label for=\"c2\" class=\"card\" id=\"two\">\n        <div class=\"row\">\n          <div class=\"icon\">2</div>\n          <div class=\"description\">\n            <h4>Afternoon</h4>\n            <p>Bright daylight</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c3\" />\n      <label for=\"c3\" class=\"card\" id=\"three\">\n        <div class=\"row\">\n          <div class=\"icon\">3</div>\n          <div class=\"description\">\n            <h4>Evening</h4>\n            <p>Golden sunset</p>\n          </div>\n        </div>\n      </label>\n      <input type=\"radio\" name=\"slide\" id=\"c4\" />\n      <label for=\"c4\" class=\"card\" id=\"four\">\n        <div class=\"row\">\n          <div class=\"icon\">4</div>\n          <div class=\"description\">\n            <h4>Night</h4>\n            <p>Starry sky</p>\n          </div>\n        </div>\n      </label>\n    </div>\n  </div>\n</body>\n</html>",
+        "css": "* {\n  margin: 0px;\n  padding: 0px;\n  box-sizing: border-box;\n  font-family: Arial, sans-serif;\n}\nbody {\n  background: linear-gradient(135deg, rgb(255, 183, 183), rgb(255, 0, 76));\n}\n.wrapper {\n  width: 100%;\n  height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n.container {\n  width: 500px;\n  height: 300px;\n  display: flex;\n  justify-content: start;\n  flex-wrap: nowrap;\n}\n.card {\n  width: 130px;\n  background-size: cover;\n  cursor: pointer;\n  overflow: hidden;\n  border-radius: 25px;\n  margin: 0px 10px;\n  transition: .6s cubic-bezier(.28, -0.03, 0, .99);\n  box-shadow: 0px 10px 30px -5px rgba(82, 9, 9, 0.8);\n}\n.row {\n  color: white;\n  display: flex;\n  flex-wrap: nowrap;\n}\n.icon {\n  height: 30px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  margin: 15px;\n}\n.description {\n  display: flex;\n  justify-content: center;\n  flex-direction: column;\n  overflow: hidden;\n  height: 80px;\n  font-size: 13px;\n  opacity: 0;\n}\np {\n  color: #e0e0e0;\n  padding-top: 5px;\n}\nh4 {\n  text-transform: uppercase;\n}\ninput {\n  display: none;\n}\ninput:checked + label {\n  width: 600px;\n}\ninput:checked + label .description {\n  opacity: 1 !important;\n  transform: translateY(0) !important;\n}\n#one {\n  background-image: url(\"/media/nature/beach.svg\");\n}\n#two {\n  background-image: url(\"/media/nature/forest.svg\");\n}\n#three {\n  background-image: url(\"/media/nature/mountain.svg\");\n}\n#four {\n  background-image: url(\"/media/nature/skyline.svg\");\n}"
+      },
+      "tests": [
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background-image",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "one"
+          },
+          "description": "Does not set style to none on #one"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background-image",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "two"
+          },
+          "description": "Does not set style to none on #two"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background-image",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "three"
+          },
+          "description": "Does not set style to none on #three"
+        },
+        {
+          "expected": {
+            "type": "string",
+            "value": "none",
+            "inverse": true
+          },
+          "properties": {
+            "attr": "background-image",
+            "by": "id",
+            "type": "css_prop",
+            "byValue": "four"
+          },
+          "description": "Does not set style to none on #four"
+        }
+      ],
+      "questions": []
+    }
+  }
+}
