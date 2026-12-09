@@ -372,6 +372,56 @@ fn open_external_url(url: String) -> Result<(), String> {
   }
 }
 
+#[tauri::command]
+fn open_preview_in_browser(html: String) -> Result<(), String> {
+  use std::io::{Read, Write};
+  use std::net::TcpListener;
+  use std::sync::{Arc, Mutex, OnceLock};
+
+  static PREVIEW_SERVER: OnceLock<(u16, Arc<Mutex<String>>)> = OnceLock::new();
+
+  let (port, shared_html) = if let Some(existing) = PREVIEW_SERVER.get() {
+    existing
+  } else {
+    let listener = TcpListener::bind("127.0.0.1:0")
+      .map_err(|e| format!("Failed to start preview server: {e}"))?;
+    let port = listener
+      .local_addr()
+      .map_err(|e| format!("Failed to read preview server port: {e}"))?
+      .port();
+    let store = Arc::new(Mutex::new(String::new()));
+    let store_bg = Arc::clone(&store);
+
+    std::thread::spawn(move || {
+      for stream in listener.incoming().flatten() {
+        let mut stream = stream;
+        let mut buf = [0u8; 2048];
+        let _ = stream.read(&mut buf);
+
+        let body = store_bg
+          .lock()
+          .map(|guard| guard.clone())
+          .unwrap_or_default();
+        let header = format!(
+          "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: {}\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n",
+          body.len()
+        );
+        let _ = stream.write_all(header.as_bytes());
+        let _ = stream.write_all(body.as_bytes());
+        let _ = stream.flush();
+      }
+    });
+
+    PREVIEW_SERVER.get_or_init(|| (port, store))
+  };
+
+  if let Ok(mut guard) = shared_html.lock() {
+    *guard = html;
+  }
+
+  open_external_url(format!("http://127.0.0.1:{port}/"))
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
   tauri::Builder::default()
@@ -382,7 +432,8 @@ pub fn run() {
       check_channel_update,
       install_channel_update,
       play_ui_sound,
-      open_external_url
+      open_external_url,
+      open_preview_in_browser
     ])
     .setup(|app| {
       #[cfg(target_os = "linux")]

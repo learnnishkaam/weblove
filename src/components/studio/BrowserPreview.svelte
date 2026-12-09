@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onDestroy, onMount } from 'svelte';
+  import { openPreviewInBrowser } from '../../lib/updater';
   import { protectLoops } from '../../lib/loopProtector';
   import { transpileTypeScript } from '../../lib/validator/tsCompiler';
   import { compileTailwindCss } from '../../lib/validator/tailwindRuntime';
@@ -9,6 +10,7 @@
     RotateCcw,
     Lock,
     ExternalLink,
+    Check,
     Monitor,
     Tablet,
     Smartphone,
@@ -61,6 +63,7 @@
   let isReloading = $state(false);
   let srcdocContent = $state('');
   let currentBlobUrl = $state<string | null>(null);
+  let currentPreviewHtml = $state<string>('');
   let stageEl = $state<HTMLDivElement | null>(null);
   let stageWidth = $state(0);
 
@@ -199,6 +202,7 @@
     lastCompiledSignature = signature;
     consoleEntries = [];
     const doc = buildFullDocument(activeHtml, activeCss, activeJs);
+    currentPreviewHtml = doc;
     srcdocContent = `${doc}\n<!-- run:${refreshKey}:${activeMode} -->`;
 
     // Update Blob URL for high-capacity / cross-context playgrounds
@@ -298,14 +302,32 @@
     }, 400);
   }
 
-  function openInNewTab() {
+  let openedExternally = $state(false);
+  let openedTimer: ReturnType<typeof setTimeout>;
+
+  function markOpenedExternally() {
+    openedExternally = true;
+    clearTimeout(openedTimer);
+    openedTimer = setTimeout(() => {
+      openedExternally = false;
+    }, 1800);
+  }
+
+  async function openInNewTab() {
+    if (currentPreviewHtml && (await openPreviewInBrowser(currentPreviewHtml))) {
+      markOpenedExternally();
+      return;
+    }
+
     if (currentBlobUrl) {
       window.open(currentBlobUrl, '_blank', 'noopener,noreferrer');
+      markOpenedExternally();
     }
   }
 
   onDestroy(() => {
     clearTimeout(debounceTimer);
+    clearTimeout(openedTimer);
 
     if (currentBlobUrl) {
       URL.revokeObjectURL(currentBlobUrl);
@@ -409,10 +431,20 @@
       <button
         type="button"
         onclick={openInNewTab}
-        class="w-6 h-6 rounded flex items-center justify-center text-slate-400 dark:text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer"
-        title="Open in new window"
+        class={`h-6 rounded flex items-center justify-center transition-colors cursor-pointer ${
+          openedExternally
+            ? 'px-1.5 gap-1 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold'
+            : 'w-6 text-slate-400 dark:text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-700'
+        }`}
+        title={openedExternally ? 'Opened in browser' : 'Open in browser'}
+        aria-label={openedExternally ? 'Opened in browser' : 'Open in browser'}
       >
-        <ExternalLink size={12} />
+        {#if openedExternally}
+          <Check size={11} strokeWidth={2.5} />
+          <span>Opened</span>
+        {:else}
+          <ExternalLink size={12} />
+        {/if}
       </button>
 
       <!-- Reload Button -->

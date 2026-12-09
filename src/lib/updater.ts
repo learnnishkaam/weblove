@@ -60,14 +60,27 @@ export async function openExternalUrl(url: string): Promise<boolean> {
   }
 }
 
+export async function openPreviewInBrowser(html: string): Promise<boolean> {
+  const internals = getTauriInternals();
+  if (!internals) return false;
+
+  try {
+    await internals.invoke('open_preview_in_browser', { html });
+
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export async function getAppVersion(): Promise<string> {
   const internals = getTauriInternals();
-  if (!internals) return '1.0.0';
+  if (!internals) return '0.1.1';
 
   try {
     return await internals.invoke<string>('get_app_version');
   } catch {
-    return '1.0.0';
+    return '0.1.1';
   }
 }
 

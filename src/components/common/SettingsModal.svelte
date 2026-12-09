@@ -69,7 +69,7 @@
   let updateState = $state<'idle' | 'checking' | 'available' | 'up-to-date' | 'installing' | 'error'>('idle');
   let updateInfo = $state<AppUpdateInfo | null>(null);
   let updateError = $state('');
-  let appVersion = $state('1.0.0');
+  let appVersion = $state('0.1.1');
 
   onMount(() => {
     if (isTauriDesktop()) {

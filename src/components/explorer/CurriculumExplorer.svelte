@@ -252,7 +252,7 @@
 
       <div class="level-node-wrapper flex flex-col items-center group relative">
         {#if isCurrent}
-          <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full bg-slate-900 text-white text-[9px] font-black uppercase tracking-wider mb-1.5 shadow-sm">
+          <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full bg-slate-900 text-white text-[9px] font-black uppercase tracking-wider mb-3 shadow-sm">
             {progress.completed > 0 ? `${progress.percent}%` : 'Start'}
           </span>
         {/if}
@@ -260,31 +260,31 @@
         <div class="relative">
           {#if isCurrent}
             <div
-              class="absolute -inset-1.5 rounded-full opacity-35 animate-pulse pointer-events-none"
+              class="absolute -inset-2.5 rounded-full opacity-35 animate-pulse pointer-events-none"
               style={`border: 3px solid ${lvl.color};`}
             ></div>
           {/if}
 
           {#if progress.percent > 0 && !completed}
             <svg
-              class="absolute -inset-2 w-[calc(100%+16px)] h-[calc(100%+16px)] -rotate-90 pointer-events-none"
+              class="absolute -inset-2.5 w-[calc(100%+20px)] h-[calc(100%+20px)] -rotate-90 pointer-events-none"
               viewBox="0 0 100 100"
             >
               <circle
                 cx="50"
                 cy="50"
-                r="46"
+                r="47"
                 fill="none"
                 stroke="rgba(148, 163, 184, 0.25)"
-                stroke-width="5"
+                stroke-width="4.5"
               />
               <circle
                 cx="50"
                 cy="50"
-                r="46"
+                r="47"
                 fill="none"
                 stroke={lvl.color}
-                stroke-width="5"
+                stroke-width="4.5"
                 stroke-linecap="round"
                 pathLength="100"
                 stroke-dasharray="100"
@@ -298,8 +298,8 @@
             type="button"
             data-level-num={lvl.levelNumber}
             onclick={() => handleOpenLevel(lvl)}
-            class="level-circle-btn w-14 h-14 sm:w-[76px] sm:h-[76px] md:w-[84px] md:h-[84px] rounded-full flex items-center justify-center ring-4 ring-white/95 transition-all duration-150 hover:-translate-y-1 hover:brightness-105 active:translate-y-1 cursor-pointer relative overflow-visible will-change-transform"
-            style={`background-color: ${lvl.color}; color: ${lvl.textColor}; border: 2.5px solid ${lvl.borderColor}; box-shadow: 0 5px 0 ${lvl.borderColor}, 0 12px 22px -6px rgba(15, 23, 42, 0.3);`}
+            class="level-circle-btn w-14 h-14 sm:w-[76px] sm:h-[76px] md:w-[84px] md:h-[84px] rounded-full flex items-center justify-center transition-all duration-150 hover:-translate-y-1 hover:brightness-105 active:translate-y-1 cursor-pointer relative overflow-visible will-change-transform"
+            style={`background-color: ${lvl.color}; color: ${lvl.textColor}; border: 2px solid ${lvl.borderColor}; box-shadow: 0 4px 0 ${lvl.borderColor}, 0 12px 22px -6px rgba(15, 23, 42, 0.3);`}
             title={`${lvl.title} (${progress.completed}/${progress.total} completed)`}
           >
             <!-- Soft Curved Specular Lighting & Inner Rim -->
