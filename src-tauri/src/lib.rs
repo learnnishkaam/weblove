@@ -79,113 +79,191 @@ fn get_app_version(app: tauri::AppHandle) -> String {
   app.package_info().version.to_string()
 }
 
-#[tauri::command]
-async fn install_channel_update(app: tauri::AppHandle, channel: String) -> Result<(), String> {
-  let updater = build_channel_updater(&app, &channel)?;
+fn emit_update_progress(app: &tauri::AppHandle, stage: &str, percent: Option<u8>) {
+  let _ = app.emit(
+    "update-progress",
+    UpdateProgress {
+      stage: stage.into(),
+      percent,
+      downloaded: 0,
+      total: None,
+    },
+  );
+}
 
-  if let Some(update) = updater.check().await.map_err(|e| e.to_string())? {
-    if cfg!(target_os = "linux") && std::path::Path::new("/.flatpak-info").exists() {
-      let _ = app.emit(
-        "update-progress",
-        UpdateProgress {
-          stage: "downloading".into(),
-          percent: None,
-          downloaded: 0,
-          total: None,
-        },
-      );
-      let tag = if channel == "beta" {
+#[cfg(target_os = "linux")]
+async fn install_flatpak_from_url(app: &tauri::AppHandle, url: String) -> Result<(), String> {
+  emit_update_progress(app, "downloading", None);
+
+  let cache_dir = app.path().app_cache_dir().map_err(|e| e.to_string())?;
+  std::fs::create_dir_all(&cache_dir).map_err(|e| e.to_string())?;
+  let bundle_path = cache_dir.join("WebLove-x86_64.flatpak");
+  let bundle_path_dl = bundle_path.clone();
+
+  let dl_result = tauri::async_runtime::spawn_blocking(move || {
+    std::process::Command::new("curl")
+      .args(["-fsSL", "-o"])
+      .arg(&bundle_path_dl)
+      .arg(&url)
+      .output()
+  })
+  .await
+  .map_err(|e| format!("Failed to join Flatpak download task: {e}"))?
+  .map_err(|e| format!("Failed to download Flatpak update: {e}"))?;
+
+  if !dl_result.status.success() {
+    let stderr = String::from_utf8_lossy(&dl_result.stderr).trim().to_string();
+    return Err(if stderr.is_empty() {
+      "Failed to download WebLove-x86_64.flatpak from release".into()
+    } else {
+      format!("Failed to download Flatpak update: {stderr}")
+    });
+  }
+
+  emit_update_progress(app, "installing", Some(100));
+
+  let bundle_path_install = bundle_path.clone();
+  let install_output = tauri::async_runtime::spawn_blocking(move || {
+    let output = std::process::Command::new("flatpak-spawn")
+      .args([
+        "--host",
+        "sh",
+        "-c",
+        "if flatpak info --user com.weblove.studio >/dev/null 2>&1; then \
+           flatpak install --user -y --noninteractive --bundle --reinstall \"$1\"; \
+         elif command -v pkexec >/dev/null 2>&1; then \
+           pkexec flatpak install --system -y --noninteractive --bundle --reinstall \"$1\"; \
+         else \
+           flatpak install --system -y --bundle --reinstall \"$1\"; \
+         fi",
+        "_",
+      ])
+      .arg(&bundle_path_install)
+      .output();
+    let _ = std::fs::remove_file(&bundle_path_install);
+    output
+  })
+  .await
+  .map_err(|e| format!("Failed to join Flatpak installer task: {e}"))?
+  .map_err(|e| format!("Failed to launch host Flatpak installer: {e}"))?;
+
+  if !install_output.status.success() {
+    if install_output.status.code() == Some(126) {
+      return Err("Flatpak update was cancelled".into());
+    }
+    let stderr = String::from_utf8_lossy(&install_output.stderr).trim().to_string();
+    let stdout = String::from_utf8_lossy(&install_output.stdout).trim().to_string();
+    let detail = if !stderr.is_empty() { stderr } else { stdout };
+    return Err(if detail.is_empty() {
+      "Flatpak update installation failed or was cancelled".into()
+    } else {
+      format!("Flatpak update failed: {detail}")
+    });
+  }
+
+  let _ = std::process::Command::new("flatpak-spawn")
+    .args([
+      "--host",
+      "sh",
+      "-c",
+      "nohup flatpak run com.weblove.studio >/dev/null 2>&1 &",
+    ])
+    .status();
+  app.exit(0);
+  Ok(())
+}
+
+#[cfg(target_os = "linux")]
+async fn install_appimage_from_url(
+  app: &tauri::AppHandle,
+  appimage_path: std::path::PathBuf,
+  url: String,
+) -> Result<(), String> {
+  use std::os::unix::fs::PermissionsExt;
+
+  emit_update_progress(app, "downloading", None);
+
+  let cache_dir = app.path().app_cache_dir().map_err(|e| e.to_string())?;
+  std::fs::create_dir_all(&cache_dir).map_err(|e| e.to_string())?;
+  let staged_path = cache_dir.join("WebLove-update.AppImage");
+  let staged_dl = staged_path.clone();
+
+  let dl_result = tauri::async_runtime::spawn_blocking(move || {
+    std::process::Command::new("curl")
+      .args(["-fsSL", "-o"])
+      .arg(&staged_dl)
+      .arg(&url)
+      .output()
+  })
+  .await
+  .map_err(|e| format!("Failed to join AppImage download task: {e}"))?
+  .map_err(|e| format!("Failed to download AppImage update: {e}"))?;
+
+  if !dl_result.status.success() {
+    let stderr = String::from_utf8_lossy(&dl_result.stderr).trim().to_string();
+    return Err(if stderr.is_empty() {
+      "Failed to download AppImage from release".into()
+    } else {
+      format!("Failed to download AppImage update: {stderr}")
+    });
+  }
+
+  emit_update_progress(app, "installing", Some(100));
+
+  let parent_dir = appimage_path
+    .parent()
+    .ok_or_else(|| "Unable to determine AppImage directory".to_string())?;
+  let temp_target = parent_dir.join(".weblove-update.AppImage.tmp");
+
+  if std::fs::rename(&staged_path, &temp_target).is_err() {
+    std::fs::copy(&staged_path, &temp_target)
+      .map_err(|e| format!("Failed to stage AppImage update: {e}"))?;
+    let _ = std::fs::remove_file(&staged_path);
+  }
+
+  std::fs::set_permissions(&temp_target, std::fs::Permissions::from_mode(0o755))
+    .map_err(|e| format!("Failed to mark AppImage executable: {e}"))?;
+
+  std::fs::rename(&temp_target, &appimage_path)
+    .map_err(|e| format!("Failed to replace AppImage: {e}"))?;
+
+  let _ = std::process::Command::new(&appimage_path)
+    .stdin(std::process::Stdio::null())
+    .stdout(std::process::Stdio::null())
+    .stderr(std::process::Stdio::null())
+    .spawn();
+
+  app.exit(0);
+  Ok(())
+}
+
+#[tauri::command]
+async fn install_channel_update(
+  app: tauri::AppHandle,
+  channel: String,
+  tag: Option<String>,
+  version: Option<String>,
+  app_image_url: Option<String>,
+  windows_setup_url: Option<String>,
+  flatpak_url: Option<String>,
+) -> Result<(), String> {
+  let manifest_update = match build_channel_updater(&app, &channel) {
+    Ok(updater) => updater.check().await.ok().flatten(),
+    Err(_) => None,
+  };
+
+  if let Some(update) = manifest_update {
+    #[cfg(target_os = "linux")]
+    if std::path::Path::new("/.flatpak-info").exists() {
+      let resolved_tag = if channel == "beta" {
         "beta".to_string()
       } else {
         format!("v{}", update.version)
       };
-      let url = format!(
-        "https://github.com/learnnishkaam/weblove/releases/download/{tag}/WebLove-x86_64.flatpak"
-      );
-      let cache_dir = app.path().app_cache_dir().map_err(|e| e.to_string())?;
-      std::fs::create_dir_all(&cache_dir).map_err(|e| e.to_string())?;
-      let bundle_path = cache_dir.join("WebLove-x86_64.flatpak");
-      let bundle_path_dl = bundle_path.clone();
-
-      let dl_result = tauri::async_runtime::spawn_blocking(move || {
-        std::process::Command::new("curl")
-          .args(["-fsSL", "-o"])
-          .arg(&bundle_path_dl)
-          .arg(&url)
-          .output()
-      })
-      .await
-      .map_err(|e| format!("Failed to join Flatpak download task: {e}"))?
-      .map_err(|e| format!("Failed to download Flatpak update: {e}"))?;
-
-      if !dl_result.status.success() {
-        let stderr = String::from_utf8_lossy(&dl_result.stderr).trim().to_string();
-        return Err(if stderr.is_empty() {
-          "Failed to download WebLove-x86_64.flatpak from release".into()
-        } else {
-          format!("Failed to download Flatpak update: {stderr}")
-        });
-      }
-
-      let _ = app.emit(
-        "update-progress",
-        UpdateProgress {
-          stage: "installing".into(),
-          percent: Some(100),
-          downloaded: 0,
-          total: None,
-        },
-      );
-
-      let bundle_path_install = bundle_path.clone();
-      let install_output = tauri::async_runtime::spawn_blocking(move || {
-        let output = std::process::Command::new("flatpak-spawn")
-          .args([
-            "--host",
-            "sh",
-            "-c",
-            "if flatpak info --user com.weblove.studio >/dev/null 2>&1; then \
-               flatpak install --user -y --noninteractive --bundle --reinstall \"$1\"; \
-             elif command -v pkexec >/dev/null 2>&1; then \
-               pkexec flatpak install --system -y --noninteractive --bundle --reinstall \"$1\"; \
-             else \
-               flatpak install --system -y --bundle --reinstall \"$1\"; \
-             fi",
-            "_",
-          ])
-          .arg(&bundle_path_install)
-          .output();
-        let _ = std::fs::remove_file(&bundle_path_install);
-        output
-      })
-      .await
-      .map_err(|e| format!("Failed to join Flatpak installer task: {e}"))?
-      .map_err(|e| format!("Failed to launch host Flatpak installer: {e}"))?;
-
-      if !install_output.status.success() {
-        if install_output.status.code() == Some(126) {
-          return Err("Flatpak update was cancelled".into());
-        }
-        let stderr = String::from_utf8_lossy(&install_output.stderr).trim().to_string();
-        let stdout = String::from_utf8_lossy(&install_output.stdout).trim().to_string();
-        let detail = if !stderr.is_empty() { stderr } else { stdout };
-        return Err(if detail.is_empty() {
-          "Flatpak update installation failed or was cancelled".into()
-        } else {
-          format!("Flatpak update failed: {detail}")
-        });
-      }
-
-      let _ = std::process::Command::new("flatpak-spawn")
-        .args([
-          "--host",
-          "sh",
-          "-c",
-          "nohup flatpak run com.weblove.studio >/dev/null 2>&1 &",
-        ])
-        .status();
-      app.exit(0);
-      return Ok(());
+      let url = flatpak_url.unwrap_or_else(|| {
+        format!("https://github.com/learnnishkaam/weblove/releases/download/{resolved_tag}/WebLove-x86_64.flatpak")
+      });
+      return install_flatpak_from_url(&app, url).await;
     }
 
     let mut downloaded: u64 = 0;
@@ -214,15 +292,7 @@ async fn install_channel_update(app: tauri::AppHandle, channel: String) -> Resul
           );
         },
         move || {
-          let _ = app_done.emit(
-            "update-progress",
-            UpdateProgress {
-              stage: "installing".into(),
-              percent: Some(100),
-              downloaded: 0,
-              total: None,
-            },
-          );
+          emit_update_progress(&app_done, "installing", Some(100));
         },
       )
       .await
@@ -230,7 +300,81 @@ async fn install_channel_update(app: tauri::AppHandle, channel: String) -> Resul
     app.restart();
   }
 
-  Ok(())
+  let resolved_tag = tag
+    .or_else(|| version.as_ref().map(|v| format!("v{v}")))
+    .unwrap_or_else(|| if channel == "beta" { "beta".into() } else { "latest".into() });
+
+  #[cfg(target_os = "linux")]
+  {
+    if std::path::Path::new("/.flatpak-info").exists() {
+      let url = flatpak_url.unwrap_or_else(|| {
+        format!("https://github.com/learnnishkaam/weblove/releases/download/{resolved_tag}/WebLove-x86_64.flatpak")
+      });
+      return install_flatpak_from_url(&app, url).await;
+    }
+
+    if let Some(appimage_os) = std::env::var_os("APPIMAGE") {
+      let appimage_path = std::path::PathBuf::from(appimage_os);
+      let url = app_image_url
+        .or_else(|| {
+          version.as_ref().map(|v| {
+            format!("https://github.com/learnnishkaam/weblove/releases/download/{resolved_tag}/WebLove_{v}_amd64.AppImage")
+          })
+        })
+        .ok_or_else(|| "No AppImage download URL available for this release".to_string())?;
+      return install_appimage_from_url(&app, appimage_path, url).await;
+    }
+  }
+
+  #[cfg(target_os = "windows")]
+  {
+    let _ = (&app_image_url, &flatpak_url);
+    let url = windows_setup_url
+      .or_else(|| {
+        version.as_ref().map(|v| {
+          format!("https://github.com/learnnishkaam/weblove/releases/download/{resolved_tag}/WebLove_{v}_x64-setup.exe")
+        })
+      })
+      .ok_or_else(|| "No Windows installer URL available for this release".to_string())?;
+
+    emit_update_progress(&app, "downloading", None);
+    let cache_dir = app.path().app_cache_dir().map_err(|e| e.to_string())?;
+    std::fs::create_dir_all(&cache_dir).map_err(|e| e.to_string())?;
+    let installer_path = cache_dir.join("WebLove-setup.exe");
+    let installer_dl = installer_path.clone();
+
+    let dl_result = tauri::async_runtime::spawn_blocking(move || {
+      std::process::Command::new("curl.exe")
+        .args(["-fsSL", "-o"])
+        .arg(&installer_dl)
+        .arg(&url)
+        .output()
+    })
+    .await
+    .map_err(|e| format!("Failed to join Windows download task: {e}"))?
+    .map_err(|e| format!("Failed to download Windows installer: {e}"))?;
+
+    if !dl_result.status.success() {
+      let stderr = String::from_utf8_lossy(&dl_result.stderr).trim().to_string();
+      return Err(if stderr.is_empty() {
+        "Failed to download Windows installer from release".into()
+      } else {
+        format!("Failed to download Windows installer: {stderr}")
+      });
+    }
+
+    emit_update_progress(&app, "installing", Some(100));
+    let _ = std::process::Command::new(&installer_path)
+      .arg("/S")
+      .spawn();
+    app.exit(0);
+    return Ok(());
+  }
+
+  #[cfg(not(target_os = "windows"))]
+  let _ = windows_setup_url;
+
+  Err("Auto-update is only supported in AppImage, Flatpak, or Windows installer builds.".into())
 }
 
 #[tauri::command]

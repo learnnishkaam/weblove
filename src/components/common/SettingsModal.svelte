@@ -38,6 +38,9 @@
     onClose?: () => void;
     onOpenInspector?: () => void;
     availableUpdate?: AppUpdateInfo | null;
+    betaDotDismissed?: boolean;
+    onBetaUpdateSeen?: () => void;
+    onUpdateChecked?: (res: AppUpdateInfo) => void;
     onProgressImported?: () => void;
     homeViewMode?: HomeViewMode;
     onHomeViewChange?: (mode: HomeViewMode) => void;
@@ -48,6 +51,9 @@
     onClose = () => {},
     onOpenInspector = () => {},
     availableUpdate = null,
+    betaDotDismissed = false,
+    onBetaUpdateSeen = () => {},
+    onUpdateChecked = () => {},
     onProgressImported = () => {},
     homeViewMode = 'explorer',
     onHomeViewChange = () => {}
@@ -168,16 +174,32 @@
     }
   });
 
+  function markBetaUpdateSeenIfPresent(info: AppUpdateInfo | null) {
+    const betaVer = info?.betaUpdate?.version;
+    if (betaVer) {
+      dismissBetaVersion(betaVer);
+      onBetaUpdateSeen();
+    }
+  }
+
+  $effect(() => {
+    if (isOpen && activeTab === 'updates') {
+      markBetaUpdateSeenIfPresent(updateInfo ?? availableUpdate);
+    }
+  });
+
   async function handleCheckUpdate() {
     updateState = 'checking';
     updateError = '';
 
     try {
-      const res = await checkForAppUpdate();
+      const res = await checkForAppUpdate(true);
       updateInfo = res;
+      onUpdateChecked(res);
 
       if (res.available) {
         updateState = 'available';
+        markBetaUpdateSeenIfPresent(res);
       } else {
         updateState = 'up-to-date';
       }
@@ -192,10 +214,12 @@
 
     if (!targetChannel) return;
 
+    const releaseSummary =
+      targetChannel === 'beta' ? updateInfo?.betaUpdate : updateInfo?.stableUpdate;
     updateState = 'installing';
 
     try {
-      await installAppUpdate(targetChannel);
+      await installAppUpdate(targetChannel, releaseSummary);
     } catch (e) {
       updateState = 'error';
       updateError = e instanceof Error ? e.message : 'Update installation failed';
@@ -316,8 +340,8 @@
                 <RefreshCw size={14} />
                 <span>Updates</span>
               </span>
-              {#if updateState === 'available' || availableUpdate?.available}
-                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              {#if updateInfo?.stableUpdate || availableUpdate?.stableUpdate || ((updateInfo?.betaUpdate || availableUpdate?.betaUpdate) && !betaDotDismissed)}
+                <span class="w-2 h-2 rounded-full {updateInfo?.stableUpdate || availableUpdate?.stableUpdate ? 'bg-emerald-500' : 'bg-amber-500'}"></span>
               {/if}
             </button>
           {/if}
@@ -520,9 +544,9 @@
                     </div>
                   {:else if updateState === 'up-to-date'}
                     <div class="text-[11px] text-ink-muted">
-                      {updateInfo?.hasStableRelease
-                        ? 'You are on the latest stable release'
-                        : 'You are on the latest beta release'}
+                      {appVersion.toLowerCase().includes('-beta')
+                        ? 'You are on the latest beta release'
+                        : 'You are on the latest stable release'}
                     </div>
                   {:else if updateState === 'error'}
                     <div class="text-[11px] text-red-600" title={updateError}>{updateError}</div>

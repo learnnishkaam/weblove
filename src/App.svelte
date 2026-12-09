@@ -35,11 +35,17 @@
   let isDevInspectorOpen: boolean = $state(false);
   let isSettingsOpen: boolean = $state(false);
   let isSearchOpen: boolean = $state(false);
-  let pendingUpdate: AppUpdateInfo | null = $state(null);
+  let pendingUpdate = $state<AppUpdateInfo | null>(null);
+  let betaDotDismissed = $state(false);
   let showUpdatePrompt = $state(false);
   let isInstallingPromptUpdate = $state(false);
   let updateProgress = $state<UpdateProgress | null>(null);
   let updateInstallError = $state('');
+
+  const hasSettingsUpdateDot = $derived(
+    Boolean(pendingUpdate?.stableUpdate) ||
+      Boolean(pendingUpdate?.betaUpdate && !betaDotDismissed)
+  );
 
   let completedCount = $state(0);
   let progressVersion = $state(0);
@@ -119,8 +125,12 @@
         .then((res) => {
           if (res.available) {
             pendingUpdate = res;
+            betaDotDismissed = Boolean(
+              res.betaUpdate?.version && isBetaVersionDismissed(res.betaUpdate.version)
+            );
 
-            if (res.channel === 'stable' || (res.version && !isBetaVersionDismissed(res.version))) {
+            // Bottom-right notification appears only when a stable release is available.
+            if (res.stableUpdate) {
               showUpdatePrompt = true;
             }
           }
@@ -222,8 +232,11 @@
         >
           <Settings size={14} />
           <span class="hidden sm:inline">Settings</span>
-          {#if pendingUpdate?.available}
-            <span class="w-2 h-2 rounded-full bg-emerald-500" title="Update available"></span>
+          {#if hasSettingsUpdateDot}
+            <span
+              class="w-2 h-2 rounded-full {pendingUpdate?.stableUpdate ? 'bg-emerald-500' : 'bg-amber-500'}"
+              title={pendingUpdate?.stableUpdate ? 'Stable update available' : 'Beta update available'}
+            ></span>
           {/if}
         </button>
 
@@ -344,6 +357,16 @@
       isDevInspectorOpen = true;
     }}
     availableUpdate={pendingUpdate}
+    betaDotDismissed={betaDotDismissed}
+    onBetaUpdateSeen={() => {
+      betaDotDismissed = true;
+    }}
+    onUpdateChecked={(res) => {
+      pendingUpdate = res.available ? res : null;
+      betaDotDismissed = Boolean(
+        res.betaUpdate?.version && isBetaVersionDismissed(res.betaUpdate.version)
+      );
+    }}
     onProgressImported={refreshCompleted}
     homeViewMode={homeViewMode}
     onHomeViewChange={(mode) => {
@@ -439,7 +462,7 @@
                 updateProgress = p;
               });
               try {
-                await installAppUpdate(pendingUpdate.channel);
+                await installAppUpdate('stable', pendingUpdate.stableUpdate ?? undefined);
               } catch (err) {
                 updateInstallError = err instanceof Error ? err.message : String(err);
               } finally {
