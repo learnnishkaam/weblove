@@ -25,12 +25,13 @@
   } from '../../lib/sound';
   import { exportProgress, importProgress, resetAllProgress, type HomeViewMode } from '../../lib/storage';
   import {
+    CURRENT_WEB_VERSION,
     isTauriDesktop,
     getAppVersion,
     checkForAppUpdate,
-    installAppUpdate,
-    dismissBetaVersion,
-    type AppUpdateInfo
+    formatBytes,
+    type AppUpdateInfo,
+    type UpdateProgress
   } from '../../lib/updater';
 
   interface SettingsModalProps {
@@ -38,8 +39,10 @@
     onClose?: () => void;
     onOpenInspector?: () => void;
     availableUpdate?: AppUpdateInfo | null;
-    betaDotDismissed?: boolean;
-    onBetaUpdateSeen?: () => void;
+    isInstallingUpdate?: boolean;
+    updateProgress?: UpdateProgress | null;
+    updateInstallError?: string;
+    onInstallUpdate?: (update?: AppUpdateInfo | null) => Promise<void> | void;
     onUpdateChecked?: (res: AppUpdateInfo) => void;
     onProgressImported?: () => void;
     homeViewMode?: HomeViewMode;
@@ -51,8 +54,10 @@
     onClose = () => {},
     onOpenInspector = () => {},
     availableUpdate = null,
-    betaDotDismissed = false,
-    onBetaUpdateSeen = () => {},
+    isInstallingUpdate = false,
+    updateProgress = null,
+    updateInstallError = '',
+    onInstallUpdate = () => {},
     onUpdateChecked = () => {},
     onProgressImported = () => {},
     homeViewMode = 'explorer',
@@ -72,10 +77,14 @@
     playSound('tick');
   }
 
-  let updateState = $state<'idle' | 'checking' | 'available' | 'up-to-date' | 'installing' | 'error'>('idle');
+  let updateState = $state<'idle' | 'checking' | 'available' | 'up-to-date' | 'error'>('idle');
   let updateInfo = $state<AppUpdateInfo | null>(null);
-  let updateError = $state('');
-  let appVersion = $state('0.1.1');
+  let updateCheckError = $state('');
+  let appVersion = $state(CURRENT_WEB_VERSION);
+
+  const activeUpdate = $derived(updateInfo ?? availableUpdate);
+  const displayedUpdateError = $derived(updateInstallError || updateCheckError);
+  const hasUpdatesTabDot = $derived(Boolean(activeUpdate?.available && !isInstallingUpdate));
 
   onMount(() => {
     if (isTauriDesktop()) {
@@ -171,68 +180,37 @@
     if (availableUpdate?.available) {
       updateInfo = availableUpdate;
       updateState = 'available';
-    }
-  });
-
-  function markBetaUpdateSeenIfPresent(info: AppUpdateInfo | null) {
-    const betaVer = info?.betaUpdate?.version;
-    if (betaVer) {
-      dismissBetaVersion(betaVer);
-      onBetaUpdateSeen();
-    }
-  }
-
-  $effect(() => {
-    if (isOpen && activeTab === 'updates') {
-      markBetaUpdateSeenIfPresent(updateInfo ?? availableUpdate);
+    } else if (!availableUpdate && updateState === 'available') {
+      updateInfo = null;
+      updateState = 'up-to-date';
     }
   });
 
   async function handleCheckUpdate() {
     updateState = 'checking';
-    updateError = '';
+    updateCheckError = '';
 
     try {
-      const res = await checkForAppUpdate(true);
+      const res = await checkForAppUpdate();
       updateInfo = res;
       onUpdateChecked(res);
 
       if (res.available) {
         updateState = 'available';
-        markBetaUpdateSeenIfPresent(res);
       } else {
         updateState = 'up-to-date';
       }
     } catch (e) {
       updateState = 'error';
-      updateError = e instanceof Error ? e.message : 'Unable to check for updates';
+      updateCheckError = e instanceof Error ? e.message : 'Unable to check for updates';
     }
   }
 
-  async function handleInstallUpdate(channel?: 'stable' | 'beta') {
-    const targetChannel = channel ?? updateInfo?.channel;
+  function handleInstallUpdate() {
+    if (!activeUpdate?.available || isInstallingUpdate) return;
 
-    if (!targetChannel) return;
-
-    const releaseSummary =
-      targetChannel === 'beta' ? updateInfo?.betaUpdate : updateInfo?.stableUpdate;
-    updateState = 'installing';
-
-    try {
-      await installAppUpdate(targetChannel, releaseSummary);
-    } catch (e) {
-      updateState = 'error';
-      updateError = e instanceof Error ? e.message : 'Update installation failed';
-    }
-  }
-
-  function handleWaitForStable() {
-    if (updateInfo?.version) {
-      dismissBetaVersion(updateInfo.version);
-    }
-
-    updateState = 'up-to-date';
-    updateInfo = null;
+    updateCheckError = '';
+    void onInstallUpdate(activeUpdate);
   }
 
   const STUDIO_SHORTCUTS = [
@@ -340,8 +318,8 @@
                 <RefreshCw size={14} />
                 <span>Updates</span>
               </span>
-              {#if updateInfo?.stableUpdate || availableUpdate?.stableUpdate || ((updateInfo?.betaUpdate || availableUpdate?.betaUpdate) && !betaDotDismissed)}
-                <span class="w-2 h-2 rounded-full {updateInfo?.stableUpdate || availableUpdate?.stableUpdate ? 'bg-emerald-500' : 'bg-amber-500'}"></span>
+              {#if hasUpdatesTabDot}
+                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
               {/if}
             </button>
           {/if}
@@ -527,83 +505,109 @@
             </div>
           {:else if activeTab === 'updates' && isTauriDesktop()}
             <div class="space-y-3">
-              <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 border-2 border-slate-200">
-                <div class="text-xs min-w-0">
-                  <div class="font-bold text-slate-800">Desktop Updates (v{appVersion})</div>
-                  {#if updateState === 'available' && updateInfo}
-                    <div class="text-[11px] {updateInfo.channel === 'beta' ? 'text-amber-700' : 'text-emerald-700'} font-semibold">
-                      {#if updateInfo.stableUpdate && updateInfo.betaUpdate}
-                        Stable {updateInfo.stableUpdate.version} &amp; Beta {updateInfo.betaUpdate.version} available
-                      {:else if updateInfo.channel === 'beta'}
-                        {updateInfo.hasStableRelease
-                          ? `Beta ${updateInfo.version} available — install beta or wait for stable?`
-                          : `Beta ${updateInfo.version} is available — progress stays saved`}
+              <div class="p-3.5 rounded-2xl bg-slate-50 border-2 border-slate-200 space-y-3">
+                <div class="flex items-center justify-between gap-3">
+                  <div class="text-xs min-w-0">
+                    <div class="font-bold text-slate-800">Desktop Updates (v{appVersion})</div>
+                    {#if isInstallingUpdate}
+                      <div class="text-[11px] text-emerald-700 font-semibold">
+                        Updating to stable v{activeUpdate?.version ?? 'latest'} — your progress stays saved
+                      </div>
+                    {:else if activeUpdate?.available}
+                      <div class="text-[11px] text-emerald-700 font-semibold">
+                        Stable v{activeUpdate.version} is ready — progress stays saved
+                      </div>
+                    {:else if updateState === 'up-to-date'}
+                      <div class="text-[11px] text-ink-muted">
+                        You are on the latest stable release
+                      </div>
+                    {:else if displayedUpdateError}
+                      <div class="text-[11px] text-red-600 font-semibold" title={displayedUpdateError}>
+                        {displayedUpdateError}
+                      </div>
+                    {:else}
+                      <div class="text-[11px] text-ink-muted">Checks for stable Linux Flatpak releases</div>
+                    {/if}
+                  </div>
+
+                  {#if activeUpdate?.available}
+                    <button
+                      type="button"
+                      disabled={isInstallingUpdate}
+                      onclick={handleInstallUpdate}
+                      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white text-xs font-bold cursor-pointer transition-colors shrink-0"
+                    >
+                      {#if isInstallingUpdate}
+                        <RefreshCw size={13} class="animate-spin" />
+                        <span>Updating...</span>
                       {:else}
-                        Stable {updateInfo.version} is ready — progress stays saved
+                        <Download size={13} />
+                        <span>Update &amp; Restart</span>
                       {/if}
-                    </div>
-                  {:else if updateState === 'up-to-date'}
-                    <div class="text-[11px] text-ink-muted">
-                      {appVersion.toLowerCase().includes('-beta')
-                        ? 'You are on the latest beta release'
-                        : 'You are on the latest stable release'}
-                    </div>
-                  {:else if updateState === 'error'}
-                    <div class="text-[11px] text-red-600" title={updateError}>{updateError}</div>
+                    </button>
                   {:else}
-                    <div class="text-[11px] text-ink-muted">Updates keep your progress, logo &amp; shortcuts</div>
+                    <button
+                      type="button"
+                      disabled={updateState === 'checking' || isInstallingUpdate}
+                      onclick={handleCheckUpdate}
+                      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border-2 border-b-4 border-slate-300 bg-white hover:bg-slate-100 disabled:opacity-60 text-slate-700 text-xs font-bold cursor-pointer transition-colors shrink-0"
+                    >
+                      <RefreshCw size={13} class={updateState === 'checking' ? 'animate-spin' : ''} />
+                      <span>{updateState === 'checking' ? 'Checking...' : 'Check Updates'}</span>
+                    </button>
                   {/if}
                 </div>
 
-                {#if updateState === 'available' && updateInfo}
-                  <div class="flex items-center gap-1.5 shrink-0">
-                    {#if updateInfo.stableUpdate && updateInfo.betaUpdate}
-                      <button
-                        type="button"
-                        onclick={() => handleInstallUpdate('stable')}
-                        class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer transition-colors"
-                      >
-                        <Download size={12} />
-                        Stable
-                      </button>
-                      <button
-                        type="button"
-                        onclick={() => handleInstallUpdate('beta')}
-                        class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer transition-colors"
-                      >
-                        <Download size={12} />
-                        Beta
-                      </button>
-                    {:else}
-                      {#if updateInfo.channel === 'beta' && updateInfo.hasStableRelease}
-                        <button
-                          type="button"
-                          onclick={handleWaitForStable}
-                          class="px-2.5 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold cursor-pointer transition-colors"
-                        >
-                          Wait for Stable
-                        </button>
+                {#if isInstallingUpdate}
+                  <div class="pt-2 border-t border-slate-200 space-y-1.5">
+                    <div class="flex items-center justify-between text-xs font-bold text-slate-800">
+                      <span>
+                        {#if updateProgress?.stage === 'restarting'}
+                          Restarting WebLove…
+                        {:else if updateProgress?.stage === 'installing'}
+                          Installing Flatpak update…
+                        {:else}
+                          Downloading update…
+                        {/if}
+                      </span>
+                      {#if updateProgress?.percent !== null && updateProgress?.percent !== undefined}
+                        <span class="font-mono tabular-nums">{updateProgress.percent}%</span>
                       {/if}
-                      <button
-                        type="button"
-                        onclick={() => handleInstallUpdate()}
-                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl {updateInfo.channel === 'beta' ? 'bg-amber-600 hover:bg-amber-700' : 'bg-emerald-600 hover:bg-emerald-700'} text-white text-xs font-bold cursor-pointer transition-colors"
-                      >
-                        <Download size={13} />
-                        {updateInfo.channel === 'beta' ? 'Install Beta' : 'Update & Restart'}
-                      </button>
-                    {/if}
+                    </div>
+                    <div
+                      role="progressbar"
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-valuenow={updateProgress?.percent ?? undefined}
+                      aria-label="Flatpak update progress"
+                      class="h-3 w-full rounded-full border-2 border-slate-300 bg-white overflow-hidden"
+                    >
+                      {#if updateProgress?.percent !== null && updateProgress?.percent !== undefined}
+                        <div
+                          class="h-full bg-emerald-500 transition-all duration-150"
+                          style="width: {updateProgress.percent}%"
+                        ></div>
+                      {:else}
+                        <div class="h-full w-2/5 animate-pulse bg-emerald-500"></div>
+                      {/if}
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] font-mono text-slate-500">
+                      <span>
+                        {#if updateProgress?.stage === 'downloading' && updateProgress.downloaded > 0}
+                          {formatBytes(updateProgress.downloaded)}{updateProgress.total ? ` / ${formatBytes(updateProgress.total)}` : ''}
+                        {:else if updateProgress?.stage === 'installing'}
+                          Applying Flatpak bundle…
+                        {:else}
+                          Preparing download…
+                        {/if}
+                      </span>
+                      <span>Progress stays saved</span>
+                    </div>
                   </div>
-                {:else}
-                  <button
-                    type="button"
-                    disabled={updateState === 'checking' || updateState === 'installing'}
-                    onclick={handleCheckUpdate}
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border-2 border-b-4 border-slate-300 bg-white hover:bg-slate-100 disabled:opacity-60 text-slate-700 text-xs font-bold cursor-pointer transition-colors shrink-0"
-                  >
-                    <RefreshCw size={13} class={updateState === 'checking' || updateState === 'installing' ? 'animate-spin' : ''} />
-                    {updateState === 'installing' ? 'Installing...' : updateState === 'checking' ? 'Checking...' : 'Check Updates'}
-                  </button>
+                {:else if displayedUpdateError && activeUpdate?.available}
+                  <p class="text-[11px] font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl px-2.5 py-1.5">
+                    {displayedUpdateError}
+                  </p>
                 {/if}
               </div>
             </div>

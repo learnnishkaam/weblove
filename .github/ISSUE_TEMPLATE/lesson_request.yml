@@ -1,0 +1,72 @@
+name: Lesson / Curriculum Request
+description: Request a new lesson, track, or project, or suggest an update to an existing lesson
+title: "lesson: "
+labels: ["curriculum"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Want to propose a new lesson or update an existing one in the WebLove curriculum? Share the details below.
+
+  - type: dropdown
+    id: request_type
+    attributes:
+      label: Request Type
+      options:
+        - New Lesson / Exercise
+        - New Track / Topic
+        - Improve or Clarify an Existing Lesson
+        - Fix Lesson Prompt, Hint, Quick Check, or Test Assertion
+        - New Project / Build Drill
+        - Mind Map / Reference Topic
+    validations:
+      required: true
+
+  - type: input
+    id: existing_ref
+    attributes:
+      label: Level, Track, or Lesson (if updating an existing lesson)
+      description: Leave blank if you are proposing a brand-new lesson or track.
+      placeholder: "e.g. Level 2 — CSS Grid & Modern CSS, Lesson 4"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: target_tier
+    attributes:
+      label: Target Level / Area
+      options:
+        - HTML, CSS & Tailwind (Levels 1–4)
+        - JavaScript, DOM & Async (Levels 5–7)
+        - TypeScript, OOP & Testing (Level 8)
+        - Security, Offline & Performance (Levels 9–11)
+        - Svelte 5 & Tauri 2 (Levels 12–13)
+        - Not sure
+    validations:
+      required: false
+
+  - type: textarea
+    id: details
+    attributes:
+      label: What should be added or changed?
+      description: Describe the concept, learning goal, or what feels unclear or needs updating in the current lesson.
+      placeholder: Explain the skill learners should practice, or describe the exact change you want to see...
+    validations:
+      required: true
+
+  - type: textarea
+    id: example_code
+    attributes:
+      label: Sample code, API, or expected behavior (optional)
+      description: Paste example HTML, CSS, JavaScript, TypeScript, Svelte 5, or test assertions if you have something specific in mind.
+      render: html
+    validations:
+      required: false
+
+  - type: textarea
+    id: references
+    attributes:
+      label: Additional context or references
+      description: Add links to MDN, W3C, Svelte, Tauri docs, or related lessons.
+    validations:
+      required: false

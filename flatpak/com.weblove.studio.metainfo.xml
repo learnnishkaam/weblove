@@ -17,5 +17,8 @@
   <url type="homepage">https://learnnishkaam.github.io/weblove/</url>
   <url type="bugtracker">https://github.com/learnnishkaam/weblove/issues</url>
   <url type="vcs-browser">https://github.com/learnnishkaam/weblove</url>
+  <releases>
+    <release version="0.2.0" date="2026-12-14" />
+  </releases>
   <content_rating type="oars-1.1" />
 </component>

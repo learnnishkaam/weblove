@@ -1,13 +1,65 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { handleMindMapKeyZoom, handleMindMapWheelZoom, listenToNativeZoom } from '../src/lib/mindMap';
+import { parse } from '@markmap/parse';
+import { toPlainText, walkTree } from '@markmap/core';
+import {
+  buildMindMapMarkdown,
+  handleMindMapKeyZoom,
+  handleMindMapWheelZoom,
+  listenToNativeZoom
+} from '../src/lib/mindMap';
 import { getMindMapForLevel } from '../src/data/mindMaps';
 
 describe('MindMap Coverage & Zoom Isolation', () => {
-  it('provides Mind Maps across all 13 levels', () => {
+  it('uses scoped @markmap/* 1.x packages and parses all 13 level mind maps without dropped raw HTML', () => {
+    const pkgRaw = fs.readFileSync(path.resolve(__dirname, '..', 'package.json'), 'utf8');
+
+    // SAFETY: package.json conforms to standard npm manifest JSON shape.
+    const pkg = JSON.parse(pkgRaw) as { dependencies: Record<string, string> };
+
+    expect(pkg.dependencies['@markmap/parse']).toBeDefined();
+    expect(pkg.dependencies['@markmap/view']).toBeDefined();
+    expect(pkg.dependencies['@markmap/core']).toBeDefined();
+    expect(pkg.dependencies['markmap-lib']).toBeUndefined();
+    expect(pkg.dependencies['markmap-view']).toBeUndefined();
+
+    const checkedIds = new Set<string>();
+
     for (let lvl = 1; lvl <= 13; lvl++) {
       const map = getMindMapForLevel(lvl);
       expect(map, `Expected MindMapConfig for level ${lvl}`).not.toBeNull();
       expect(map!.categories.length).toBeGreaterThan(0);
+
+      if (checkedIds.has(map!.id)) continue;
+
+      checkedIds.add(map!.id);
+
+      const markdown = buildMindMapMarkdown(map!);
+      expect(markdown).toMatch(/^# \*\*/);
+      expect(markdown).not.toContain('# <strong>');
+      expect(markdown).not.toContain('### <code>');
+      expect(markdown).not.toContain('  - <code>');
+
+      const { root } = parse(markdown);
+      expect(toPlainText(root.content)).toBe(map!.rootTitle);
+
+      const allNodeTexts: string[] = [];
+
+      walkTree(root, (node) => {
+        const text = toPlainText(node.content).trim();
+        expect(text.length, `Unexpected empty node in ${map!.id}`).toBeGreaterThan(0);
+        allNodeTexts.push(text);
+      });
+
+      for (const cat of map!.categories) {
+        for (const item of cat.items) {
+          expect(
+            allNodeTexts.some((t) => t.includes(item.key) && t.includes(item.label)),
+            `Expected parsed node for ${item.key} · ${item.label} in ${map!.id}`
+          ).toBe(true);
+        }
+      }
     }
   });
 

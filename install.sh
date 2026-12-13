@@ -3,8 +3,11 @@ set -euo pipefail
 
 REPO="learnnishkaam/weblove"
 APP_NAME="WebLove"
+APP_ID="com.weblove.studio"
 WEB_URL="https://learnnishkaam.github.io/weblove/"
-RELEASES_API="https://api.github.com/repos/${REPO}/releases"
+RELEASES_URL="https://github.com/${REPO}/releases/latest"
+RELEASES_API="https://api.github.com/repos/${REPO}/releases/latest"
+FLATHUB_REPO="https://dl.flathub.org/repo/flathub.flatpakrepo"
 
 # --- Terminal styling (respects NO_COLOR and non-TTY) ---
 IS_TTY=0
@@ -16,22 +19,24 @@ if [ "$IS_TTY" -eq 1 ] && [ -z "${NO_COLOR:-}" ]; then
   C_RESET='\033[0m'
   C_BOLD='\033[1m'
   C_DIM='\033[2m'
+  C_YELLOW='\033[33m'
   C_CYAN='\033[36m'
   C_GREEN='\033[32m'
-  C_YELLOW='\033[33m'
   C_RED='\033[31m'
 else
   C_RESET=''
   C_BOLD=''
   C_DIM=''
+  C_YELLOW=''
   C_CYAN=''
   C_GREEN=''
-  C_YELLOW=''
   C_RED=''
 fi
 
 SPINNER_PID=""
 TMP_DIR=""
+INSTALL_SCOPE="${WEBLOVE_SCOPE:-}"
+NON_INTERACTIVE=0
 
 cleanup() {
   if [ -n "${SPINNER_PID}" ] && kill -0 "${SPINNER_PID}" 2>/dev/null; then
@@ -47,9 +52,54 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
+print_usage() {
+  cat <<EOF
+${APP_NAME} Linux Flatpak Installer
+
+Usage:
+  curl -fsSL https://raw.githubusercontent.com/${REPO}/main/install.sh | bash
+  ./install.sh [--user | --system] [--yes] [--help]
+
+Options:
+  --user     Install for the current user only (no root password required)
+  --system   Install system-wide for all users (requires sudo / root)
+  -y, --yes  Skip interactive prompts (defaults to --user unless --system is set)
+  -h, --help Show this help message
+
+Environment:
+  WEBLOVE_SCOPE=user|system   Pre-select install scope
+  NO_COLOR=1                  Disable ANSI colors
+EOF
+}
+
+parse_args() {
+  while [ "$#" -gt 0 ]; do
+    case "$1" in
+      --user)
+        INSTALL_SCOPE="user"
+        ;;
+      --system)
+        INSTALL_SCOPE="system"
+        ;;
+      -y|--yes)
+        NON_INTERACTIVE=1
+        ;;
+      -h|--help)
+        print_usage
+        exit 0
+        ;;
+      *)
+        step_fail "Unknown option: $1 (run with --help for usage)"
+        exit 1
+        ;;
+    esac
+    shift
+  done
+}
+
 print_header() {
   printf '\n'
-  printf "  ${C_BOLD}${C_CYAN}%s${C_RESET} ${C_DIM}Desktop Installer${C_RESET}\n" "$APP_NAME"
+  printf "  ${C_BOLD}${C_CYAN}%s${C_RESET} ${C_DIM}Linux Flatpak Installer${C_RESET}\n" "$APP_NAME"
   printf "  ${C_DIM}%s${C_RESET}\n\n" "$WEB_URL"
 }
 
@@ -213,9 +263,8 @@ download_with_progress() {
 }
 
 detect_platform() {
-  # Termux / Android check
   if [ -n "${TERMUX_VERSION:-}" ] || [[ "${PREFIX:-}" == *"com.termux"* ]] || [ "$(uname -o 2>/dev/null || true)" = "Android" ]; then
-    echo "termux"
+    echo "android"
     return
   fi
 
@@ -224,16 +273,16 @@ detect_platform() {
   case "$sys" in
     Linux)
       if grep -qiE '(microsoft|wsl)' /proc/version 2>/dev/null; then
-        echo "windows"
+        echo "wsl"
       else
         echo "linux"
       fi
       ;;
-    MINGW*|MSYS*|CYGWIN*)
-      echo "windows"
-      ;;
     Darwin)
       echo "macos"
+      ;;
+    MINGW*|MSYS*|CYGWIN*)
+      echo "windows"
       ;;
     *)
       echo "unsupported"
@@ -243,25 +292,115 @@ detect_platform() {
 
 unsupported_exit() {
   local platform="$1"
+  step_warn "Unsupported environment for Flatpak desktop installer: ${platform}"
   printf '\n'
-  step_warn "Unsupported environment: ${platform}"
-  printf '\n'
-  printf "  %s desktop builds are currently available for:\n" "$APP_NAME"
-  printf "    ${C_CYAN}•${C_RESET} Linux (x86_64 AppImage)\n"
-  printf "    ${C_CYAN}•${C_RESET} Windows (x86_64 NSIS installer)\n\n"
-  printf "  You can use %s directly in your browser at:\n" "$APP_NAME"
-  printf "    ${C_BOLD}%s${C_RESET}\n\n" "$WEB_URL"
+  printf "  %s is available on:\n" "$APP_NAME"
+  printf "    ${C_CYAN}•${C_RESET} Linux x86_64 Desktop (Flatpak): run this script on Linux\n"
+  printf "    ${C_CYAN}•${C_RESET} Browser (macOS / Windows / Mobile): ${C_BOLD}%s${C_RESET}\n\n" "$WEB_URL"
   exit 0
 }
 
-extract_asset_url() {
-  local json="$1"
-  local ext_pattern="$2"
+check_flatpak() {
+  if command -v flatpak >/dev/null 2>&1; then
+    step_ok "Flatpak detected ($(flatpak --version 2>/dev/null | head -n 1))"
+    return 0
+  fi
 
+  step_fail "Flatpak is not installed on this system."
+  printf '\n'
+  printf "  Install Flatpak first, then re-run this script:\n"
+  printf "    ${C_DIM}Ubuntu / Debian:${C_RESET}  sudo apt install flatpak\n"
+  printf "    ${C_DIM}Fedora:${C_RESET}           sudo dnf install flatpak\n"
+  printf "    ${C_DIM}Arch Linux:${C_RESET}       sudo pacman -S flatpak\n"
+  printf "    ${C_DIM}openSUSE:${C_RESET}         sudo zypper install flatpak\n\n"
+  exit 1
+}
+
+choose_install_scope() {
+  if [ -n "$INSTALL_SCOPE" ]; then
+    case "$INSTALL_SCOPE" in
+      user|system)
+        step_ok "Install scope: --${INSTALL_SCOPE}"
+        return 0
+        ;;
+      *)
+        step_fail "Invalid install scope '${INSTALL_SCOPE}'. Use 'user' or 'system'."
+        exit 1
+        ;;
+    esac
+  fi
+
+  # Default cleanly to user in non-interactive sessions
+  if [ "$NON_INTERACTIVE" -eq 1 ] || [ ! -r /dev/tty ]; then
+    INSTALL_SCOPE="user"
+    step_ok "Install scope: --user (default)"
+    return 0
+  fi
+
+  printf "  ${C_BOLD}Choose Flatpak installation scope:${C_RESET}\n"
+  printf "    ${C_CYAN}[1]${C_RESET} Current user only (${C_CYAN}--user${C_RESET})   ${C_DIM}Recommended — no password required${C_RESET}\n"
+  printf "    ${C_CYAN}[2]${C_RESET} System-wide (${C_CYAN}--system${C_RESET})       ${C_DIM}Available to all users — requires password${C_RESET}\n"
+  printf "  Select scope [1]: "
+
+  local choice=""
+  read -r choice < /dev/tty || choice="1"
+
+  case "$choice" in
+    2|system|System|SYSTEM)
+      INSTALL_SCOPE="system"
+      ;;
+    *)
+      INSTALL_SCOPE="user"
+      ;;
+  esac
+
+  step_ok "Selected install scope: --${INSTALL_SCOPE}"
+}
+
+ensure_system_auth() {
+  if [ "$INSTALL_SCOPE" != "system" ] || [ "$(id -u)" -eq 0 ]; then
+    return 0
+  fi
+
+  if ! command -v sudo >/dev/null 2>&1; then
+    step_fail "System-wide installation requires 'sudo' or running as root (or use --user)."
+    exit 1
+  fi
+
+  printf '\n'
+  printf "  ${C_DIM}Administrator password required for system-wide Flatpak install:${C_RESET}\n"
+  if ! sudo -v; then
+    step_fail "Authentication cancelled or failed."
+    exit 1
+  fi
+  step_ok "Administrator access granted"
+}
+
+run_flatpak() {
+  if [ "$INSTALL_SCOPE" = "system" ] && [ "$(id -u)" -ne 0 ]; then
+    sudo flatpak "$@"
+  else
+    flatpak "$@"
+  fi
+}
+
+ensure_flathub_remote() {
+  if flatpak remotes "--${INSTALL_SCOPE}" --columns=name 2>/dev/null | grep -qx 'flathub'; then
+    step_ok "Flathub remote configured (--${INSTALL_SCOPE})"
+    return 0
+  fi
+
+  run_with_spinner "Adding Flathub remote (--${INSTALL_SCOPE}) for GNOME runtime" \
+    run_flatpak remote-add "--${INSTALL_SCOPE}" --if-not-exists flathub "$FLATHUB_REPO"
+}
+
+extract_flatpak_url() {
+  local json="$1"
   printf '%s' "$json" \
     | grep -oE '"browser_download_url"[[:space:]]*:[[:space:]]*"[^"]+"' \
     | sed -E 's/.*"([^"]+)"$/\1/' \
-    | grep -E "${ext_pattern}$" \
+    | grep -E '\.flatpak$' \
+    | grep -vE '\.asc$' \
     | head -n 1 || true
 }
 
@@ -273,205 +412,67 @@ extract_tag_name() {
     | sed -E 's/.*"([^"]+)"$/\1/' || true
 }
 
-fetch_asset_url() {
-  local ext_pattern="$1"
-  local stable_json=""
-  local any_json=""
-  local stable_url=""
-  local any_url=""
-  local stable_tag=""
-  local any_tag=""
+main() {
+  parse_args "$@"
+  print_header
 
-  stable_json="$(curl -fsSL "${RELEASES_API}/latest" 2>/dev/null || true)"
-  any_json="$(curl -fsSL "${RELEASES_API}?per_page=10" 2>/dev/null || true)"
-
-  if [ -n "$stable_json" ]; then
-    stable_url="$(extract_asset_url "$stable_json" "$ext_pattern")"
-    stable_tag="$(extract_tag_name "$stable_json")"
+  if ! command -v curl >/dev/null 2>&1; then
+    step_fail "curl is required to download ${APP_NAME}."
+    exit 1
   fi
 
-  if [ -n "$any_json" ]; then
-    any_url="$(extract_asset_url "$any_json" "$ext_pattern")"
-    any_tag="$(extract_tag_name "$any_json")"
+  local platform
+  platform="$(detect_platform)"
+  if [ "$platform" != "linux" ]; then
+    unsupported_exit "$platform"
   fi
 
-  if [ -z "$stable_url" ] && [ -z "$any_url" ]; then
-    return 0
-  fi
-
-  local choice="${WEBLOVE_CHANNEL:-}"
-
-  if [ -n "$stable_url" ] && [ -n "$any_url" ] && [ "$stable_url" != "$any_url" ]; then
-    if [ -z "$choice" ]; then
-      printf '\n' >&2
-      printf "  ${C_BOLD}Available releases:${C_RESET}\n" >&2
-      printf "    ${C_CYAN}[1]${C_RESET} Latest stable (${stable_tag:-stable})\n" >&2
-      printf "    ${C_CYAN}[2]${C_RESET} Any latest (${any_tag:-latest}, includes beta)\n" >&2
-
-      if [ -r /dev/tty ]; then
-        printf "  Select release [1]: " >&2
-        read -r choice < /dev/tty || choice="1"
-      else
-        choice="1"
-      fi
-    fi
-
-    case "$choice" in
-      2|latest|beta)
-        step_ok "Selected release: ${any_tag:-latest}" >&2
-        printf '%s' "$any_url"
-        return 0
-        ;;
-      *)
-        step_ok "Selected release: ${stable_tag:-stable}" >&2
-        printf '%s' "$stable_url"
-        return 0
-        ;;
-    esac
-  fi
-
-  if [ -n "$stable_url" ]; then
-    step_ok "Found stable release: ${stable_tag:-latest}" >&2
-    printf '%s' "$stable_url"
-    return 0
-  fi
-
-  # Only prerelease/beta exists so far
-  if [ -z "$choice" ] && [ -r /dev/tty ]; then
-    printf '\n' >&2
-    step_warn "No stable release published yet. Latest available: ${any_tag:-beta}" >&2
-    printf "  Install ${any_tag:-latest} anyway? [Y/n]: " >&2
-    read -r choice < /dev/tty || choice="y"
-    case "$choice" in
-      n|N|no|NO)
-        step_warn "Installation cancelled." >&2
-        exit 0
-        ;;
-    esac
-  else
-    step_warn "No stable release yet; using latest available (${any_tag:-beta})" >&2
-  fi
-
-  printf '%s' "$any_url"
-}
-
-install_linux() {
   local arch
   arch="$(uname -m)"
   if [ "$arch" != "x86_64" ] && [ "$arch" != "amd64" ]; then
     unsupported_exit "Linux (${arch})"
   fi
 
-  local app_dir="${HOME}/.local/share/weblove"
-  local bin_dir="${HOME}/.local/bin"
-  local desktop_dir="${HOME}/.local/share/applications"
-  local icon_dir="${HOME}/.local/share/icons/hicolor/scalable/apps"
-  local appimage_path="${app_dir}/WebLove.AppImage"
-  local icon_path="${icon_dir}/weblove.svg"
-  local desktop_path="${desktop_dir}/weblove.desktop"
-
-  local download_url=""
-  download_url="$(fetch_asset_url '\.AppImage')"
-  if [ -z "$download_url" ]; then
-    step_fail "No Linux AppImage release found on GitHub."
-    exit 1
-  fi
-
-  mkdir -p "$app_dir" "$bin_dir" "$desktop_dir" "$icon_dir"
-
-  download_with_progress "Downloading WebLove AppImage" \
-    "$download_url" "${TMP_DIR}/WebLove.AppImage"
-
-  mv "${TMP_DIR}/WebLove.AppImage" "$appimage_path"
-  chmod +x "$appimage_path"
-
-  run_with_spinner "Installing application icon" \
-    curl -fsSL "https://raw.githubusercontent.com/${REPO}/main/public/logo.svg" -o "$icon_path"
-
-  ln -sf "$appimage_path" "${bin_dir}/weblove"
-
-  cat > "$desktop_path" <<EOF
-[Desktop Entry]
-Name=WebLove
-Comment=Offline-first web and desktop development learning platform
-Exec=${appimage_path} %U
-Icon=weblove
-Terminal=false
-Type=Application
-Categories=Development;Education;
-StartupWMClass=WebLove
-EOF
-  chmod +x "$desktop_path"
-
-  if command -v update-desktop-database >/dev/null 2>&1; then
-    update-desktop-database "$desktop_dir" >/dev/null 2>&1 || true
-  fi
-  step_ok "Created desktop launcher (${desktop_path})"
-
-  printf '\n'
-  printf "  ${C_GREEN}${C_BOLD}Installed!${C_RESET} Launch ${C_BOLD}WebLove${C_RESET} from your app menu or run ${C_CYAN}%s${C_RESET}\n\n" "${bin_dir}/weblove"
-}
-
-install_windows() {
-  local download_url=""
-  download_url="$(fetch_asset_url '-setup\.exe')"
-  if [ -z "$download_url" ]; then
-    step_fail "No Windows installer (.exe) release found on GitHub."
-    exit 1
-  fi
-
-  local exe_path="${TMP_DIR}/WebLove-setup.exe"
-  download_with_progress "Downloading WebLove Windows installer" \
-    "$download_url" "$exe_path"
-
-  local win_exe_path="$exe_path"
-  if command -v cygpath >/dev/null 2>&1; then
-    win_exe_path="$(cygpath -w "$exe_path")"
-  elif command -v wslpath >/dev/null 2>&1; then
-    win_exe_path="$(wslpath -w "$exe_path")"
-  fi
-
-  step_ok "Launching installer (creates Start Menu & Desktop shortcuts)"
-  if command -v cmd.exe >/dev/null 2>&1; then
-    cmd.exe /c start "" "$win_exe_path" >/dev/null 2>&1 || "$exe_path"
-  else
-    "$exe_path"
-  fi
-
-  printf '\n'
-  printf "  ${C_GREEN}${C_BOLD}Ready!${C_RESET} Follow the setup window to finish installing ${C_BOLD}WebLove${C_RESET}.\n\n"
-}
-
-main() {
-  print_header
-
-  if ! command -v curl >/dev/null 2>&1; then
-    step_fail "curl is required to download WebLove."
-    exit 1
-  fi
-
   TMP_DIR="$(mktemp -d)"
 
-  local platform
-  platform="$(detect_platform)"
+  check_flatpak
+  choose_install_scope
+  ensure_system_auth
+  ensure_flathub_remote
 
-  case "$platform" in
-    linux)
-      install_linux
-      ;;
-    windows)
-      install_windows
-      ;;
-    termux)
-      unsupported_exit "Termux / Android"
-      ;;
-    macos)
-      unsupported_exit "macOS"
-      ;;
-    *)
-      unsupported_exit "$(uname -s 2>/dev/null || echo unknown)"
-      ;;
-  esac
+  local release_json=""
+  local release_err="${TMP_DIR}/release.err"
+  if ! release_json="$(curl -fsSL -H 'Accept: application/vnd.github+json' "$RELEASES_API" 2>"$release_err")"; then
+    step_fail "Could not reach GitHub Releases API."
+    if [ -s "$release_err" ]; then
+      sed 's/^/    /' "$release_err" >&2
+    fi
+    exit 1
+  fi
+
+  local tag_name=""
+  local download_url=""
+  tag_name="$(extract_tag_name "$release_json")"
+  download_url="$(extract_flatpak_url "$release_json")"
+
+  if [ -z "$download_url" ]; then
+    step_fail "No stable Linux Flatpak (.flatpak) asset found in the latest GitHub Release (${tag_name:-unknown})."
+    printf "  Check releases manually at: ${C_CYAN}%s${C_RESET}\n\n" "$RELEASES_URL" >&2
+    exit 1
+  fi
+
+  step_ok "Found latest stable release: ${tag_name:-latest}"
+
+  local bundle_path="${TMP_DIR}/WebLove-x86_64.flatpak"
+  download_with_progress "Downloading ${APP_NAME} ${tag_name:-} Flatpak" "$download_url" "$bundle_path"
+
+  run_with_spinner "Installing ${APP_NAME} (--${INSTALL_SCOPE}) and resolving Flatpak runtime" \
+    run_flatpak install "--${INSTALL_SCOPE}" -y --noninteractive --bundle --reinstall "$bundle_path"
+
+  printf '\n'
+  printf "  ${C_GREEN}${C_BOLD}Installed!${C_RESET} ${C_BOLD}%s %s${C_RESET} is ready (${INSTALL_SCOPE} install).\n" "$APP_NAME" "${tag_name:-}"
+  printf "    ${C_DIM}Launch:${C_RESET}     App menu or ${C_CYAN}flatpak run %s${C_RESET}\n" "$APP_ID"
+  printf "    ${C_DIM}Uninstall:${C_RESET}  ${C_CYAN}flatpak uninstall --%s %s${C_RESET}\n\n" "$INSTALL_SCOPE" "$APP_ID"
 }
 
 main "$@"

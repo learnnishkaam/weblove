@@ -1,7 +1,7 @@
 {
   "name": "weblove",
   "private": true,
-  "version": "0.1.1",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -14,23 +14,23 @@
     "lint": "oxlint --import-plugin",
     "tauri": "tauri",
     "desktop:dev": "tauri dev",
-    "desktop:build": "tauri build",
-    "desktop:flatpak": "flatpak-builder --force-clean --repo=flatpak-repo flatpak-build flatpak/com.weblove.studio.yml && flatpak build-bundle flatpak-repo WebLove-x86_64.flatpak com.weblove.studio"
+    "desktop:build": "npm run build && cargo build --release --manifest-path src-tauri/Cargo.toml --features tauri/custom-protocol",
+    "desktop:flatpak": "bash flatpak/build-flatpak.sh",
+    "flatpak:build": "npm run desktop:build && bash flatpak/build-flatpak.sh",
+    "flatpak:test": "bash flatpak/test-local.sh"
   },
   "dependencies": {
     "@codemirror/lang-css": "^6.3.1",
     "@codemirror/lang-html": "^6.4.9",
     "@codemirror/lang-javascript": "^6.2.3",
     "@codemirror/state": "^6.5.2",
-    "@codemirror/theme-one-dark": "^6.1.2",
     "@codemirror/view": "^6.36.4",
     "@lucide/svelte": "^1.81.0",
+    "@markmap/core": "^1.1.2",
+    "@markmap/parse": "^1.1.2",
+    "@markmap/view": "^1.1.2",
     "canvas-confetti": "^1.9.4",
-    "clsx": "^2.1.1",
-    "codemirror": "^6.0.1",
-    "markmap-lib": "^0.18.13",
-    "markmap-view": "^0.18.13",
-    "tailwind-merge": "^3.0.2"
+    "codemirror": "^6.0.1"
   },
   "devDependencies": {
     "@oxlint/plugins": "^1.95.0",

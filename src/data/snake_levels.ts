@@ -280,7 +280,7 @@ const RAW_SNAKE_LEVELS: SnakeLevelItem[] = [
     levelNumber: 13,
     title: 'Tauri 2 Native Desktop',
     shortTitle: 'Tauri 2',
-    tagline: 'Rust IPC with invoke(), OS capabilities, Windows .exe & Linux AppImage',
+    tagline: 'Rust IPC with invoke(), OS capabilities & Linux Flatpak',
     badgeText: 'Desktop',
     color: '#24C8D8',
     borderColor: '#18939F',

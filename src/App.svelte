@@ -16,8 +16,7 @@
     checkForAppUpdate,
     installAppUpdate,
     listenToUpdateProgress,
-    dismissBetaVersion,
-    isBetaVersionDismissed,
+    formatBytes,
     type AppUpdateInfo,
     type UpdateProgress
   } from './lib/updater';
@@ -36,16 +35,43 @@
   let isSettingsOpen: boolean = $state(false);
   let isSearchOpen: boolean = $state(false);
   let pendingUpdate = $state<AppUpdateInfo | null>(null);
-  let betaDotDismissed = $state(false);
   let showUpdatePrompt = $state(false);
-  let isInstallingPromptUpdate = $state(false);
+  let isInstallingUpdate = $state(false);
   let updateProgress = $state<UpdateProgress | null>(null);
   let updateInstallError = $state('');
 
   const hasSettingsUpdateDot = $derived(
-    Boolean(pendingUpdate?.stableUpdate) ||
-      Boolean(pendingUpdate?.betaUpdate && !betaDotDismissed)
+    Boolean(pendingUpdate?.available && !isInstallingUpdate)
   );
+
+  async function handleInstallUpdate(targetUpdate?: AppUpdateInfo | null) {
+    const updateToInstall = targetUpdate ?? pendingUpdate;
+    if (!updateToInstall?.available || isInstallingUpdate) return;
+
+    isInstallingUpdate = true;
+    updateInstallError = '';
+    updateProgress = {
+      stage: 'downloading',
+      percent: 0,
+      downloaded: 0,
+      total: updateToInstall.flatpakSize ?? null
+    };
+
+    const unlisten = await listenToUpdateProgress((progress) => {
+      updateProgress = progress;
+    });
+
+    try {
+      await installAppUpdate(updateToInstall);
+      pendingUpdate = null;
+      showUpdatePrompt = false;
+    } catch (err) {
+      updateInstallError = err instanceof Error ? err.message : String(err);
+    } finally {
+      unlisten();
+      isInstallingUpdate = false;
+    }
+  }
 
   let completedCount = $state(0);
   let progressVersion = $state(0);
@@ -121,18 +147,11 @@
     };
 
     if (isTauriDesktop()) {
-      checkForAppUpdate(true)
+      checkForAppUpdate()
         .then((res) => {
           if (res.available) {
             pendingUpdate = res;
-            betaDotDismissed = Boolean(
-              res.betaUpdate?.version && isBetaVersionDismissed(res.betaUpdate.version)
-            );
-
-            // Bottom-right notification appears only when a stable release is available.
-            if (res.stableUpdate) {
-              showUpdatePrompt = true;
-            }
+            showUpdatePrompt = true;
           }
         })
         .catch(() => {});
@@ -234,8 +253,8 @@
           <span class="hidden sm:inline">Settings</span>
           {#if hasSettingsUpdateDot}
             <span
-              class="w-2 h-2 rounded-full {pendingUpdate?.stableUpdate ? 'bg-emerald-500' : 'bg-amber-500'}"
-              title={pendingUpdate?.stableUpdate ? 'Stable update available' : 'Beta update available'}
+              class="w-2 h-2 rounded-full bg-amber-500"
+              title="Stable update available"
             ></span>
           {/if}
         </button>
@@ -357,15 +376,13 @@
       isDevInspectorOpen = true;
     }}
     availableUpdate={pendingUpdate}
-    betaDotDismissed={betaDotDismissed}
-    onBetaUpdateSeen={() => {
-      betaDotDismissed = true;
-    }}
+    isInstallingUpdate={isInstallingUpdate}
+    updateProgress={updateProgress}
+    updateInstallError={updateInstallError}
+    onInstallUpdate={handleInstallUpdate}
     onUpdateChecked={(res) => {
       pendingUpdate = res.available ? res : null;
-      betaDotDismissed = Boolean(
-        res.betaUpdate?.version && isBetaVersionDismissed(res.betaUpdate.version)
-      );
+      updateInstallError = '';
     }}
     onProgressImported={refreshCompleted}
     homeViewMode={homeViewMode}
@@ -385,53 +402,62 @@
     onSelectLesson={handleSelectLesson}
   />
 
-  <!-- Beta / Stable Update Choice Prompt (Tauri Desktop) -->
+  <!-- Stable Update Prompt (Linux Flatpak Desktop) -->
   {#if showUpdatePrompt && pendingUpdate?.available}
     <div class="fixed bottom-4 right-4 z-50 w-80 sm:w-96 bg-white border-2 border-b-4 border-slate-300 rounded-2xl p-4 shadow-xl">
       <div class="flex items-center justify-between gap-2 mb-1.5">
-        <span class="text-xs font-black uppercase tracking-wider {pendingUpdate.channel === 'beta' ? 'text-amber-700' : 'text-emerald-700'}">
-          {pendingUpdate.channel === 'beta' ? 'Beta Update Available' : 'Update Available'}
+        <span class="text-xs font-black uppercase tracking-wider text-amber-700">
+          Update Available
         </span>
         <span class="text-[11px] font-mono font-bold text-slate-500">v{pendingUpdate.version}</span>
       </div>
 
-      {#if isInstallingPromptUpdate}
+      {#if isInstallingUpdate}
         <div class="mt-2 mb-1">
           <div class="flex items-center justify-between text-xs font-bold text-slate-800 mb-1.5">
             <span>
-              {updateProgress?.stage === 'installing'
-                ? 'Installing & restarting…'
-                : 'Downloading update…'}
+              {#if updateProgress?.stage === 'restarting'}
+                Restarting WebLove…
+              {:else if updateProgress?.stage === 'installing'}
+                Installing Flatpak update…
+              {:else}
+                Downloading update…
+              {/if}
             </span>
             {#if updateProgress?.percent !== null && updateProgress?.percent !== undefined}
               <span class="font-mono tabular-nums">{updateProgress.percent}%</span>
             {/if}
           </div>
-          <div class="h-3 w-full rounded-full border-2 border-slate-300 bg-slate-100 overflow-hidden">
+          <div
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={updateProgress?.percent ?? undefined}
+            aria-label="Update download and install progress"
+            class="h-3 w-full rounded-full border-2 border-slate-300 bg-slate-100 overflow-hidden"
+          >
             {#if updateProgress?.percent !== null && updateProgress?.percent !== undefined}
               <div
-                class="h-full transition-all duration-150 {pendingUpdate.channel === 'beta' ? 'bg-amber-500' : 'bg-emerald-500'}"
+                class="h-full bg-emerald-500 transition-all duration-150"
                 style="width: {updateProgress.percent}%"
               ></div>
             {:else}
-              <div
-                class="h-full w-2/5 animate-pulse {pendingUpdate.channel === 'beta' ? 'bg-amber-500' : 'bg-emerald-500'}"
-              ></div>
+              <div class="h-full w-2/5 animate-pulse bg-emerald-500"></div>
             {/if}
           </div>
-          <p class="text-[11px] text-slate-500 mt-1.5">Your progress &amp; drafts stay saved.</p>
+          <div class="flex items-center justify-between text-[11px] font-mono text-slate-500 mt-1.5">
+            <span>
+              {#if updateProgress?.stage === 'downloading' && updateProgress.downloaded > 0}
+                {formatBytes(updateProgress.downloaded)}{updateProgress.total ? ` / ${formatBytes(updateProgress.total)}` : ''}
+              {:else}
+                Your progress &amp; drafts stay saved.
+              {/if}
+            </span>
+          </div>
         </div>
       {:else}
         <p class="text-xs text-slate-700 font-medium mb-3">
-          {#if pendingUpdate.channel === 'beta'}
-            {#if pendingUpdate.hasStableRelease}
-              Version <span class="font-mono font-bold">{pendingUpdate.version}</span> (beta) is available. Install beta or wait for stable? Your progress stays saved.
-            {:else}
-              Version <span class="font-mono font-bold">{pendingUpdate.version}</span> (beta) is ready to install. Your progress stays saved.
-            {/if}
-          {:else}
-            Version <span class="font-mono font-bold">{pendingUpdate.version}</span> is ready to install. Your progress stays saved.
-          {/if}
+          Stable version <span class="font-mono font-bold">v{pendingUpdate.version}</span> is ready to install. Your progress stays saved.
         </p>
         {#if updateInstallError}
           <p class="text-[11px] font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl px-2.5 py-1.5 mb-3">
@@ -442,37 +468,18 @@
           <button
             type="button"
             onclick={() => {
-              if (pendingUpdate?.channel === 'beta' && pendingUpdate.version) {
-                dismissBetaVersion(pendingUpdate.version);
-              }
               showUpdatePrompt = false;
             }}
             class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border-2 border-b-3 border-slate-200 text-slate-700 text-xs font-bold cursor-pointer transition-colors"
           >
-            {pendingUpdate.channel === 'beta' && pendingUpdate.hasStableRelease ? 'Wait for Stable' : 'Later'}
+            Later
           </button>
           <button
             type="button"
-            onclick={async () => {
-              if (!pendingUpdate?.channel) return;
-              isInstallingPromptUpdate = true;
-              updateInstallError = '';
-              updateProgress = { stage: 'downloading', percent: null, downloaded: 0, total: null };
-              const unlisten = await listenToUpdateProgress((p) => {
-                updateProgress = p;
-              });
-              try {
-                await installAppUpdate('stable', pendingUpdate.stableUpdate ?? undefined);
-              } catch (err) {
-                updateInstallError = err instanceof Error ? err.message : String(err);
-              } finally {
-                unlisten();
-                isInstallingPromptUpdate = false;
-              }
-            }}
-            class="px-3 py-1.5 rounded-xl border-2 border-b-4 {pendingUpdate.channel === 'beta' ? 'bg-amber-500 hover:bg-amber-600 border-amber-700' : 'bg-emerald-500 hover:bg-emerald-600 border-emerald-700'} text-white text-xs font-bold cursor-pointer transition-colors"
+            onclick={() => handleInstallUpdate(pendingUpdate)}
+            class="px-3 py-1.5 rounded-xl border-2 border-b-4 bg-emerald-500 hover:bg-emerald-600 border-emerald-700 text-white text-xs font-bold cursor-pointer transition-colors"
           >
-            {pendingUpdate.channel === 'beta' ? 'Install Beta Update' : 'Update & Restart'}
+            Update &amp; Restart
           </button>
         </div>
       {/if}

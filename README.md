@@ -24,6 +24,9 @@
     <a href="https://github.com/learnnishkaam/weblove/issues/new?template=feature_request.yml&labels=enhancement">
       <img src="https://img.shields.io/badge/Request%20Feature-8B5CF6?style=flat-square&logo=github&logoColor=white" alt="Request Feature" />
     </a>
+    <a href="https://github.com/learnnishkaam/weblove/issues/new?template=lesson_request.yml&labels=curriculum">
+      <img src="https://img.shields.io/badge/Request%20Lesson-10B981?style=flat-square&logo=github&logoColor=white" alt="Request Lesson" />
+    </a>
     <a href="https://github.com/learnnishkaam/weblove/issues">
       <img src="https://img.shields.io/github/issues/learnnishkaam/weblove?style=flat-square&color=F59E0B" alt="Open Issues" />
     </a>
@@ -47,7 +50,7 @@ WebLove pairs short interactive lessons with an offline studio. You write HTML, 
 | Test runner & compilers | Client-side evaluator in `src/lib/validator.ts` with DOM, computed CSS, XPath, console, and interaction checks, plus real in-browser TypeScript (`strictNullChecks`) and Svelte 5 (`svelte/compiler`) compilation and infinite-loop protection |
 | Learning tools | Progressive hints on every lesson, interactive Quick Check quizzes, a spaced-repetition **Review Queue** for assisted lessons, interactive **Mind Maps** for all 13 levels, quick lesson search (`Ctrl+K`), and a multi-file **Playground** with starter templates and ZIP export |
 | Storage | Track-scoped `localStorage` persistence for completed lessons, drafts, multi-lesson projects, and playground saves, with v3 JSON backup export/import |
-| Desktop shell | Frameless Tauri 2 window with custom `WindowControls`, Linux AppImage, Flatpak, and Windows NSIS targets, and stable/beta auto-updates |
+| Desktop shell | Frameless Tauri 2 window with custom `WindowControls`, Linux Flatpak (`com.weblove.studio`), and in-app updates |
 
 ---
 
@@ -67,24 +70,38 @@ WebLove pairs short interactive lessons with an offline studio. You write HTML, 
 
 ## Getting started
 
-### Desktop quick install (Linux AppImage)
+### Web app
 
-This command downloads and installs the **Linux AppImage** release with desktop shortcut integration:
+Open WebLove directly in any modern browser on Linux, macOS, Windows, or mobile:
+
+- **Live Web App:** [learnnishkaam.github.io/weblove](https://learnnishkaam.github.io/weblove/)
+
+### Linux desktop (Flatpak)
+
+Install the latest Linux Flatpak (`com.weblove.studio`) from your terminal:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/learnnishkaam/weblove/main/install.sh | bash
 ```
 
-### Flatpak (Linux)
+The installer runs entirely in the CLI with no GUI password popups. By default, it prompts you to pick either a current-user install (`--user`, no root password required) or a system-wide install (`--system`, authenticates in the terminal via `sudo`). You can also pass flags directly:
 
-Download `WebLove-x86_64.flatpak` from the [Releases](https://github.com/learnnishkaam/weblove/releases) page, then install it either for your user (no `sudo`) or system-wide:
+```bash
+# Non-interactive current-user install (no sudo)
+curl -fsSL https://raw.githubusercontent.com/learnnishkaam/weblove/main/install.sh | bash -s -- --user --yes
+
+# System-wide install (CLI sudo)
+curl -fsSL https://raw.githubusercontent.com/learnnishkaam/weblove/main/install.sh | bash -s -- --system --yes
+```
+
+To install manually from the [Releases](https://github.com/learnnishkaam/weblove/releases/latest) page, download `WebLove-x86_64.flatpak` and run:
 
 ```bash
 # User-level install (recommended, no sudo)
 flatpak install --user WebLove-x86_64.flatpak
 
 # System-level install
-flatpak install WebLove-x86_64.flatpak
+sudo flatpak install --system WebLove-x86_64.flatpak
 ```
 
 ### Prerequisites
@@ -122,11 +139,11 @@ npx svelte-check
 # Build the web app into dist/
 npm run build
 
-# Build native desktop bundles (AppImage on Linux, NSIS on Windows)
-npm run desktop:build
+# Build the web bundle, Tauri release binary, and Linux Flatpak bundle (GNOME 51)
+npm run flatpak:build
 
-# Build the Linux Flatpak bundle
-npm run desktop:flatpak
+# Test the local Flatpak bundle in an isolated temporary sandbox (no files installed to your system)
+npm run flatpak:test
 ```
 
 </details>

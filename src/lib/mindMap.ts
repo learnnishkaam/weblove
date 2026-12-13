@@ -42,25 +42,34 @@ export interface MindMapConfig {
   categories: MindMapCategory[];
 }
 
-function escapeHtml(text: string): string {
-  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function formatInlineCode(text: string): string {
+  const backtickRuns = text.match(/`+/g);
+  const fenceLen = backtickRuns ? Math.max(...backtickRuns.map((run) => run.length)) + 1 : 1;
+  const fence = '`'.repeat(fenceLen);
+  const needsPadding = text.startsWith('`') || text.endsWith('`');
+
+  return needsPadding ? `${fence} ${text} ${fence}` : `${fence}${text}${fence}`;
+}
+
+function escapeMarkdownText(text: string): string {
+  return text.replace(/([\\*_`[\]<>~])/g, '\\$1');
 }
 
 export function buildMindMapMarkdown(config: MindMapConfig): string {
-  const lines: string[] = [`# <strong>${escapeHtml(config.rootTitle)}</strong>`];
+  const lines: string[] = [`# **${escapeMarkdownText(config.rootTitle)}**`];
 
   for (const cat of config.categories) {
-    lines.push(`## ${escapeHtml(cat.title)}`);
+    lines.push(`## ${escapeMarkdownText(cat.title)}`);
 
     for (const item of cat.items) {
-      lines.push(`### <code>${escapeHtml(item.key)}</code> · ${escapeHtml(item.label)}`);
-      lines.push(`- ${escapeHtml(item.summary)}`);
+      lines.push(`### ${formatInlineCode(item.key)} · ${escapeMarkdownText(item.label)}`);
+      lines.push(`- ${escapeMarkdownText(item.summary)}`);
 
       if (item.details.length > 0) {
-        lines.push(`- **${escapeHtml(config.detailSectionLabel)}**`);
+        lines.push(`- **${escapeMarkdownText(config.detailSectionLabel)}**`);
         for (const detail of item.details) {
           lines.push(
-            `  - <code>${escapeHtml(detail.name)}</code> (${escapeHtml(detail.values)}): ${escapeHtml(detail.note)}`
+            `  - ${formatInlineCode(detail.name)} (${escapeMarkdownText(detail.values)}): ${escapeMarkdownText(detail.note)}`
           );
         }
       } else if (config.emptyDetailsNote) {

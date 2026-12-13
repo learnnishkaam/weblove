@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "enables the default permissions",
+  "description": "Default desktop capabilities for WebLove",
   "windows": [
     "main"
   ],
@@ -11,8 +11,6 @@
     "core:window:allow-minimize",
     "core:window:allow-toggle-maximize",
     "core:window:allow-close",
-    "core:window:allow-is-maximized",
-    "updater:default",
-    "process:allow-restart"
+    "core:window:allow-is-maximized"
   ]
 }

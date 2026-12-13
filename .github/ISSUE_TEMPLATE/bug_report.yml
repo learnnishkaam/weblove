@@ -1,5 +1,5 @@
 name: Bug Report
-description: Report a bug in WebLove (web, AppImage, Flatpak, Windows, or lesson validator)
+description: Report a bug in WebLove (web, Linux Flatpak, or lesson validator)
 title: "bug: "
 labels: ["bug"]
 body:
@@ -10,8 +10,6 @@ body:
       options:
         - Web (Browser)
         - Linux (Flatpak)
-        - Linux (AppImage)
-        - Windows (NSIS Installer)
     validations:
       required: true
   - type: input

@@ -11,7 +11,7 @@
 2. Frontend views, helpers, and state
 3. Curriculum loading and inspection
 4. Code execution and validation pipeline
-5. Desktop shell and dual-channel updater
+5. Desktop shell and Flatpak stable updater
 
 ---
 
@@ -107,16 +107,15 @@ User CSS       ──▶ cssSyntax / tailwindRuntime (v4) / css.ts ────�
 
 ---
 
-## 5. Desktop shell and dual-channel updater
+## 5. Desktop shell and Flatpak stable updater
 
 In Tauri (`src-tauri/tauri.conf.json`), `"decorations": false` disables native OS window frames so `src/components/common/WindowControls.svelte` renders custom themed window controls.
 
-`src/lib/updater.ts` checks for desktop updates at startup when `__TAURI_INTERNALS__` is present:
+`src/lib/updater.ts` checks only the latest stable GitHub Release (`releases/latest`) when `__TAURI_INTERNALS__` is present:
 
-1. Invokes `check_channel_update` in `src-tauri/src/lib.rs` (`build_channel_updater`) for the `stable` channel (`releases/latest/download/latest.json`).
-2. If no stable update is available and beta checks are enabled, checks the `beta` channel (`releases/download/beta/latest.json`) using a `beta` `version_comparator` so `1.0.0` base builds also detect `1.0.0-beta.X` releases.
-3. Prompts the user to install the beta update (showing "Wait for Stable" only when `hasStableRelease` is `true`), saving dismissed beta versions in `localStorage` (`weblove_wait_stable_for_beta`).
-4. Installs updates via `install_channel_update` without clearing `localStorage` user progress.
+1. Ignores drafts, prereleases, and non-stable tags (any tag with a `-beta` / `-rc` suffix).
+2. When a newer stable `WebLove-x86_64.flatpak` bundle exists, shows the bottom-right notification and displays an amber indicator dot on Settings (which stays visible if the user chooses **Later** and clears immediately when installation starts).
+3. Invokes `install_flatpak_update` in `src-tauri/src/lib.rs`, streaming live download/install/restart progress events (`update-progress`) to both the bottom-right notification and **Settings → Updates** while keeping `localStorage` user progress intact.
 
 ---
 
@@ -127,5 +126,5 @@ In Tauri (`src-tauri/tauri.conf.json`), `"decorations": false` disables native O
 | Run all 13 Vitest domain suites | `npm test` |
 | Type-check Svelte and TS | `npx svelte-check` |
 | Build web bundle | `npm run build` |
-| Build desktop AppImage / NSIS | `npm run desktop:build` |
-| Build Linux Flatpak bundle | `npm run desktop:flatpak` |
+| Build web + Tauri binary + Linux Flatpak | `npm run flatpak:build` |
+| Test local Flatpak in isolated sandbox | `npm run flatpak:test` |

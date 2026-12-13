@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onDestroy, tick } from 'svelte';
-  import { Transformer } from 'markmap-lib';
-  import { Markmap } from 'markmap-view';
-  import type { IPureNode } from 'markmap-common';
+  import { parse } from '@markmap/parse';
+  import { Markmap, resolveViewOptions } from '@markmap/view';
+  import { findPath, toPlainText, type MarkmapNode } from '@markmap/core';
   import { X, ZoomIn, ZoomOut, Maximize2, ChevronsDown, ChevronsUp, GitBranch, Copy, Check } from '@lucide/svelte';
   import {
     buildMindMapMarkdown,
@@ -23,11 +23,9 @@
 
   let svgEl: SVGSVGElement | null = $state(null);
   let mm: Markmap | null = null;
-  let rootNode: IPureNode | null = null;
+  let rootNode: MarkmapNode | null = null;
   let selectedItem = $state<MindMapEntry | null>(null);
   let copiedExample = $state(false);
-
-  const transformer = new Transformer();
 
   function findItemByText(text: string): MindMapEntry | null {
     for (const cat of config.categories) {
@@ -39,22 +37,12 @@
     return null;
   }
 
-  function applyFoldLevel(node: IPureNode, depth: number, maxOpenDepth: number) {
-    if (!node.payload) node.payload = {};
-    node.payload.fold = depth >= maxOpenDepth && (node.children?.length ?? 0) > 0 ? 1 : 0;
-
-    if (node.children) {
-      for (const child of node.children) {
-        applyFoldLevel(child, depth + 1, maxOpenDepth);
-      }
-    }
-  }
-
   function destroyMarkmap() {
     if (mm) {
       mm.destroy();
       mm = null;
     }
+
     rootNode = null;
   }
 
@@ -68,52 +56,69 @@
     copiedExample = false;
 
     const markdown = buildMindMapMarkdown(config);
-    const { root } = transformer.transform(markdown);
+    const { root } = parse(markdown);
     rootNode = root;
 
-    const { accent, palette } = config.theme;
+    const { accent, palette, codeBg, codeText } = config.theme;
 
-    mm = Markmap.create(
-      svgEl,
+    const { options: resolved } = resolveViewOptions(
       {
-        initialExpandLevel: 2,
+        foldLevel: 2,
         duration: 320,
-        maxWidth: 270,
-        paddingX: 16,
-        spacingHorizontal: 76,
-        spacingVertical: 8,
+        wrapWidth: 270,
+        levelGap: 76,
+        siblingGap: 8,
         zoom: true,
         pan: true,
-        autoFit: true,
-        color: (node) => {
-          const d = node.state?.depth ?? 0;
-
-          if (d === 0) return accent;
-
-          return palette[(node.state?.id ?? 0) % palette.length];
-        }
+        colorScheme: 'light'
       },
-      root
+      {
+        theme: 'classic',
+        color: [accent, ...palette],
+        colorDepth: 2
+      }
     );
+
+    const customTheme = resolved.theme
+      ? {
+          ...resolved.theme,
+          tokens: {
+            ...resolved.theme.tokens,
+            'mm-text': '#111827',
+            'mm-bg': 'transparent',
+            'mm-code-bg': codeBg,
+            'mm-code-text': codeText
+          },
+          font: {
+            ...resolved.theme.font,
+            family: "'Space Grotesk', 'Nunito', sans-serif",
+            size: 13
+          },
+          codeFontFamily: "'JetBrains Mono', monospace"
+        }
+      : undefined;
+
+    mm = Markmap.create(svgEl, root, {
+      ...resolved,
+      theme: customTheme
+    });
   }
 
   function applyImmediateZoom(factor: number) {
     if (!mm || !Number.isFinite(factor) || factor <= 0) return;
 
-    if (mm.svg && mm.zoom) {
-      mm.svg.call(mm.zoom.scaleBy, factor);
-    } else {
-      void mm.rescale(factor);
-    }
+    mm.zoomBy(factor);
   }
 
   function handleWindowWheel(e: WheelEvent) {
     if (!isOpen) return;
+
     handleMindMapWheelZoom(e, (factor) => applyImmediateZoom(factor));
   }
 
   function handleWindowGesture(e: Event) {
     if (!isOpen) return;
+
     e.preventDefault();
     e.stopPropagation();
   }
@@ -147,17 +152,19 @@
     }
 
     if (isOpen && svgEl && _configId) {
-      initMarkmap();
+      void initMarkmap();
     } else if (!isOpen) {
       destroyMarkmap();
     }
 
     return () => {
       disposed = true;
+
       if (unlistenNativeZoom) {
         unlistenNativeZoom();
         unlistenNativeZoom = null;
       }
+
       if (typeof window !== 'undefined') {
         window.removeEventListener('wheel', handleWindowWheel, { capture: true });
         window.removeEventListener('gesturestart', handleWindowGesture, { capture: true });
@@ -171,6 +178,7 @@
     if (typeof document !== 'undefined') {
       document.documentElement.classList.remove('mindmap-modal-open');
     }
+
     destroyMarkmap();
   });
 
@@ -201,29 +209,43 @@
   }
 
   function handleSvgClick(e: MouseEvent) {
-    const target = e.target as HTMLElement | null;
-    const fo = target?.closest('foreignObject');
-    const text = fo?.textContent || '';
-    const matched = findItemByText(text);
+    if (!mm || !rootNode) return;
 
-    if (matched) {
-      selectedItem = matched;
-      copiedExample = false;
+    const hit = mm.hitAt(...mm.layoutPoint(e.clientX, e.clientY));
+    if (hit?.kind === 'toggle' || hit?.kind === 'action' || hit?.kind === 'link') return;
+
+    const targetEl = e.target instanceof Element ? e.target : null;
+    const nodeId = hit?.nodeId ?? targetEl?.closest('[data-node-id]')?.getAttribute('data-node-id');
+    if (!nodeId) return;
+
+    const path = findPath(rootNode, nodeId);
+    if (!path) return;
+
+    for (let i = path.length - 1; i >= 0; i--) {
+      const text = toPlainText(path[i].content);
+      const matched = findItemByText(text);
+
+      if (matched) {
+        selectedItem = matched;
+        copiedExample = false;
+
+        return;
+      }
     }
   }
 
-  async function expandAll() {
-    if (!mm || !rootNode) return;
-    applyFoldLevel(rootNode, 0, 99);
-    await mm.setData(rootNode, { initialExpandLevel: -1 });
-    await mm.fit();
+  function expandAll() {
+    if (!mm) return;
+
+    mm.expandAll();
+    mm.fit();
   }
 
-  async function collapseToCategories() {
-    if (!mm || !rootNode) return;
-    applyFoldLevel(rootNode, 0, 2);
-    await mm.setData(rootNode, { initialExpandLevel: 2 });
-    await mm.fit();
+  function collapseToCategories() {
+    if (!mm) return;
+
+    mm.foldToLevel(2);
+    mm.fit();
   }
 
   async function copySelectedExample() {
@@ -241,7 +263,7 @@
   function handleKeydown(e: KeyboardEvent) {
     if (!isOpen) return;
 
-    if (handleMindMapKeyZoom(e, { rescale: (factor) => mm?.rescale(factor), fit: () => mm?.fit() })) {
+    if (handleMindMapKeyZoom(e, { rescale: (factor) => mm?.zoomBy(factor), fit: () => mm?.fit() })) {
       return;
     }
 
@@ -281,7 +303,7 @@
               {config.title}
             </h2>
             <p class="text-[11px] font-mono text-slate-500">
-              Click any node circle to expand branches &amp; sub-branches · Drag to pan · Scroll to zoom
+              Click any node circle to expand branches &amp; sub-branches · Click a topic for code · Drag to pan · Scroll to zoom
             </p>
           </div>
         </div>
@@ -290,7 +312,7 @@
         <div class="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
-            onclick={() => mm?.rescale(1.25)}
+            onclick={() => mm?.zoomBy(1.25)}
             class="btn-lingo-neutral text-xs py-1.5 px-2.5 flex items-center gap-1 cursor-pointer"
             title="Zoom In"
           >
@@ -298,7 +320,7 @@
           </button>
           <button
             type="button"
-            onclick={() => mm?.rescale(0.8)}
+            onclick={() => mm?.zoomBy(0.8)}
             class="btn-lingo-neutral text-xs py-1.5 px-2.5 flex items-center gap-1 cursor-pointer"
             title="Zoom Out"
           >
@@ -346,18 +368,13 @@
       </div>
 
       <!-- Interactive Markmap SVG Canvas -->
-      <div
-        class="relative flex-1 min-h-0 bg-canvas overflow-hidden"
-        style:--mm-code-bg={config.theme.codeBg}
-        style:--mm-code-text={config.theme.codeText}
-        style:--mm-code-border={config.theme.codeBorder}
-      >
+      <div class="relative flex-1 min-h-0 bg-canvas overflow-hidden">
         <!-- svelte-ignore a11y_click_events_have_key_events -->
         <!-- svelte-ignore a11y_no_static_element_interactions -->
         <svg
           bind:this={svgEl}
           onclick={handleSvgClick}
-          class="w-full h-full select-none markmap-canvas"
+          class="block w-full h-full select-none markmap-canvas"
         ></svg>
 
         <!-- Floating Quick Snippet Bar when a node is clicked -->
@@ -408,22 +425,10 @@
 {/if}
 
 <style>
-  :global(.markmap-canvas .markmap-node) {
+  .markmap-canvas {
+    display: block;
+  }
+  :global(.markmap-canvas [data-node-id]) {
     cursor: pointer;
-  }
-  :global(.markmap-canvas .markmap-foreign) {
-    font-family: 'Space Grotesk', 'Nunito', sans-serif;
-    font-size: 13px;
-    color: #111827;
-  }
-  :global(.markmap-canvas .markmap-foreign code) {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    font-weight: 700;
-    background: var(--mm-code-bg, #fff7ed);
-    color: var(--mm-code-text, #c2410c);
-    padding: 1px 5px;
-    border-radius: 5px;
-    border: 1px solid var(--mm-code-border, #fed7aa);
   }
 </style>
