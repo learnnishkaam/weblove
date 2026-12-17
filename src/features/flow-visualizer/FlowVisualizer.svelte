@@ -120,7 +120,7 @@
       }
 
       activeStepIndex += 1;
-    }, 1850);
+    }, 3600);
   }
 
   function handleWindowKeyDown(e: KeyboardEvent) {

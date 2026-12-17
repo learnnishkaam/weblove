@@ -9,6 +9,8 @@ export function curlToFlowDiagram(result: CurlExecutionResult): FlowDiagram {
   const path = firstHop?.path || '/';
   const host = firstHop?.host || 'api.haydermuhib.me';
   const status = hop?.status ?? 0;
+  const isHttps = firstHop?.protocol === 'https:';
+  const httpProto = isHttps ? 'HTTP/2' : 'HTTP/1.1';
 
   const statusTone: 'ok' | 'warn' | 'danger' =
     status >= 200 && status < 300 ? 'ok' : status >= 300 && status < 400 ? 'warn' : 'danger';
@@ -116,7 +118,7 @@ export function curlToFlowDiagram(result: CurlExecutionResult): FlowDiagram {
           ? 'curl negotiates TLS 1.3 with the server, verifies the certificate, and streams your HTTP request headers and body over the encrypted tunnel.'
           : 'The request travels over unencrypted TCP. Always prefer https:// for credentials and tokens.',
       snippetLabel: 'Request Wire',
-      snippet: `> ${method} ${path} HTTP/2\n> Host: ${host}${
+      snippet: `> ${method} ${path} ${httpProto}\n> Host: ${host}${
         reqHeaderEntries.length > 0
           ? '\n' + reqHeaderEntries.map((h) => `> ${h.key}: ${h.value}`).join('\n')
           : ''
@@ -139,8 +141,8 @@ export function curlToFlowDiagram(result: CurlExecutionResult): FlowDiagram {
           fromSide: 'r',
           to: 'server',
           toSide: 'l',
-          packet: 'Encrypted HTTP/2',
-          tone: firstHop?.protocol === 'https:' ? 'ok' : 'warn',
+          packet: isHttps ? 'Encrypted HTTP/2' : 'Plaintext HTTP/1.1',
+          tone: isHttps ? 'ok' : 'warn',
           active: true
         }
       ]
@@ -155,11 +157,11 @@ export function curlToFlowDiagram(result: CurlExecutionResult): FlowDiagram {
           ? `Because you passed -L, curl followed ${result.hops.length - 1} redirect hop(s) automatically until reaching ${hop?.path} (${status}).`
           : `The API inspected your method (${method}), path (${path}), and headers, returning HTTP ${status} ${hop?.statusText || ''}.`,
       snippetLabel: 'Response Headers',
-      snippet: `< HTTP/2 ${status} ${hop?.statusText || ''}\n${Object.entries(hop?.responseHeaders || {})
+      snippet: `< ${httpProto} ${status} ${hop?.statusText || ''}\n${Object.entries(hop?.responseHeaders || {})
         .slice(0, 4)
         .map(([k, v]) => `< ${k}: ${v}`)
         .join('\n')}`,
-      activeNodeIds: ['server'],
+      activeNodeIds: ['server', 'output'],
       nodeOverrides: {
         server: {
           status: statusTone,
@@ -176,7 +178,7 @@ export function curlToFlowDiagram(result: CurlExecutionResult): FlowDiagram {
           fromSide: 'b',
           to: 'output',
           toSide: 'r',
-          packet: `HTTP/2 ${status}`,
+          packet: `${httpProto} ${status}`,
           tone: statusTone,
           active: true
         }
@@ -190,7 +192,9 @@ export function curlToFlowDiagram(result: CurlExecutionResult): FlowDiagram {
       explanation:
         result.exitCode === 0
           ? 'curl writes the response body to stdout (plus headers with -i/-I and wire trace to stderr with -v), making it easy to pipe into jq or CI scripts.'
-          : 'Because -f (--fail) was set on a 4xx/5xx status, curl exited with code 22 so scripts detect the HTTP failure immediately.',
+          : result.exitCode === 22
+            ? 'Because -f (--fail) was set on a 4xx/5xx status, curl exited with code 22 so scripts detect the HTTP failure immediately.'
+            : `curl exited with code ${result.exitCode} before completing the HTTP transfer (${result.stderr || 'invalid flag or malformed URL'}).`,
       snippetLabel: 'Body Preview',
       snippet: (hop?.responseBody || '(empty response body)').slice(0, 180),
       activeNodeIds: ['server', 'output', 'cli'],

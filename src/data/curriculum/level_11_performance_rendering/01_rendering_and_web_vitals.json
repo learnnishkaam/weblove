@@ -94,7 +94,8 @@
           "correctIndex": 0,
           "explanation": "Separating the read phase from the write phase lets the browser read cached layout once and batch all style mutations into a single reflow at paint time."
         }
-      ]
+      ],
+      "diagramId": "browser_rendering_pipeline"
     },
     "debounce_and_throttle": {
       "id": "debounce_and_throttle",
@@ -261,7 +262,8 @@
           "correctIndex": 3,
           "explanation": "INP measures the latency from user interaction to the next visual paint; blocking the main thread for 420 ms misses the <= 200 ms Good target."
         }
-      ]
+      ],
+      "diagramId": "browser_rendering_pipeline"
     },
     "request_animation_frame_loop": {
       "id": "request_animation_frame_loop",
@@ -305,7 +307,8 @@
           "correctIndex": 1,
           "explanation": "Syncing frame updates to the compositor's repaint cadence prevents mid-frame tearing and avoids wasting battery when the tab is not visible."
         }
-      ]
+      ],
+      "diagramId": "browser_rendering_pipeline"
     },
     "lazy_loading_and_intersection_observer": {
       "id": "lazy_loading_and_intersection_observer",

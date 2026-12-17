@@ -203,7 +203,8 @@
           }
         }
       ],
-      "questions": []
+      "questions": [],
+      "diagramId": "dom_event_propagation"
     },
     "accordion_expandcollapse": {
       "id": "accordion_expandcollapse",
@@ -323,7 +324,8 @@
           "correctIndex": 0,
           "explanation": "element.style only reflects inline styles, not external CSS rules. Checking panel.style.display === \"block\" (or toggling a CSS class) avoids the awkward double-click bug on first open."
         }
-      ]
+      ],
+      "diagramId": "dom_event_propagation"
     },
     "modal_openclose": {
       "id": "modal_openclose",
@@ -446,7 +448,8 @@
           "description": "Sets class=\"dropdown-menu show\" on div"
         }
       ],
-      "questions": []
+      "questions": [],
+      "diagramId": "dom_event_propagation"
     },
     "input_validation": {
       "id": "input_validation",
@@ -627,7 +630,8 @@
           "description": "Displays \"Submitted successfully\" inside .message"
         }
       ],
-      "questions": []
+      "questions": [],
+      "diagramId": "dom_event_propagation"
     },
     "toast_message": {
       "id": "toast_message",

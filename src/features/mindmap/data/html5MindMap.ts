@@ -102,7 +102,7 @@ export const HTML5_MIND_MAP: HtmlMindMapCategory[] = [
           { name: 'href', values: 'URL', note: 'Base URL prefix' },
           { name: 'target', values: '"_self" | "_blank"', note: 'Default link target' }
         ],
-        example: '<base href="https://example.com/docs/">'
+        example: '<base href="https://haydermuhib.me/docs/">'
       },
       {
         tag: '<style>',
@@ -208,7 +208,7 @@ export const HTML5_MIND_MAP: HtmlMindMapCategory[] = [
         name: 'Contact Information',
         summary: 'Author or organization contact details.',
         attributes: [],
-        example: '<address>Contact: <a href="mailto:hi@example.com">hi@example.com</a></address>'
+        example: '<address>Contact: <a href="mailto:hi@haydermuhib.me">hi@haydermuhib.me</a></address>'
       },
       {
         tag: '<search>',
@@ -297,7 +297,7 @@ export const HTML5_MIND_MAP: HtmlMindMapCategory[] = [
         attributes: [
           { name: 'cite', values: 'URL', note: 'Source URL of the quotation' }
         ],
-        example: '<blockquote cite="https://example.com">\n  Simplicity is prerequisite for reliability.\n</blockquote>'
+        example: '<blockquote cite="https://haydermuhib.me">\n  Simplicity is prerequisite for reliability.\n</blockquote>'
       },
       {
         tag: '<q>',
@@ -373,9 +373,48 @@ export const HTML5_MIND_MAP: HtmlMindMapCategory[] = [
       {
         tag: '<sub> / <sup>',
         name: 'Subscript & Superscript',
-        summary: 'Renders chemical formulas (H<sub>2</sub>O) or exponents (x<sup>2</sup>).',
+        summary: 'Renders chemical formulas (H2O) or exponents (x^2).',
         attributes: [],
         example: '<p>H<sub>2</sub>O and 2<sup>10</sup></p>'
+      },
+      {
+        tag: '<small> / <s> / <u>',
+        name: 'Side Comments, Strikethrough & Annotation',
+        summary: '<small> marks fine print/legal notes, <s> marks no-longer-accurate info, <u> marks unarticulated annotations.',
+        attributes: [],
+        example: '<p><s>$99</s> $49 <small>Limited launch offer</small></p>'
+      },
+      {
+        tag: '<var> / <samp> / <data>',
+        name: 'Variables, Program Output & Machine Data',
+        summary: '<var> represents a math/code variable, <samp> represents sample terminal output, and <data> links human text to a machine value.',
+        attributes: [
+          { name: 'value', values: 'string | number', note: 'Machine-readable value on <data>' }
+        ],
+        example: '<p>Exit code <samp>0</samp> for <var>n</var> = <data value="42">forty-two</data>.</p>'
+      },
+      {
+        tag: '<wbr> / <bdi> / <bdo>',
+        name: 'Word Break & Bidirectional Text',
+        summary: '<wbr> suggests an optional line-break point; <bdi> isolates unknown-direction text; <bdo> overrides text direction.',
+        attributes: [
+          { name: 'dir', values: '"ltr" | "rtl"', note: 'Required on <bdo> to force direction' }
+        ],
+        example: '<p>User <bdi>محمد</bdi> scored 98. https://haydermuhib.me/<wbr>very-long-slug</p>'
+      },
+      {
+        tag: '<ruby> / <rt> / <rp>',
+        name: 'Ruby Pronunciation Annotations',
+        summary: 'Displays phonetic guides above East Asian typography, with <rp> fallback parentheses.',
+        attributes: [],
+        example: '<ruby>漢<rp>(</rp><rt>kan</rt><rp>)</rp>字<rp>(</rp><rt>ji</rt><rp>)</rp></ruby>'
+      },
+      {
+        tag: '<hgroup>',
+        name: 'Heading Group',
+        summary: 'Groups a main heading (<h1>-<h6>) with secondary subtitle paragraphs.',
+        attributes: [],
+        example: '<hgroup>\n  <h1>LearnNishkaam</h1>\n  <p>Offline-first full-stack engineering studio</p>\n</hgroup>'
       }
     ]
   },
@@ -400,7 +439,7 @@ export const HTML5_MIND_MAP: HtmlMindMapCategory[] = [
           { name: 'sandbox', values: '"allow-scripts allow-same-origin"', note: 'Restricts embedded page privileges' },
           { name: 'allow', values: 'permissions policy', note: 'Grants features like fullscreen or camera' }
         ],
-        example: '<iframe src="https://example.com" title="Demo Frame" width="600" height="400" loading="lazy"></iframe>'
+        example: '<iframe src="https://haydermuhib.me" title="Demo Frame" width="600" height="400" loading="lazy"></iframe>'
       },
       {
         tag: '<img>',
@@ -409,9 +448,10 @@ export const HTML5_MIND_MAP: HtmlMindMapCategory[] = [
         summary: 'Embeds a raster or SVG image.',
         attributes: [
           { name: 'src', values: 'URL or path', note: 'Image source' },
-          { name: 'alt', values: 'string', note: 'Alternative text for accessibility & broken loads' },
-          { name: 'width / height', values: 'number', note: 'Prevents layout shift (CLS)' },
-          { name: 'loading', values: '"lazy" | "eager"', note: 'Lazy-load offscreen images' }
+          { name: 'alt', values: 'string', note: 'Alternative text for accessibility & broken loads (use alt="" for decorative images)' },
+          { name: 'width / height', values: 'number', note: 'Reserves aspect ratio to prevent layout shift (CLS)' },
+          { name: 'srcset / sizes', values: 'responsive candidates', note: 'Lets browser pick optimal resolution per viewport & DPR' },
+          { name: 'loading / decoding / fetchpriority', values: '"lazy" | "async" | "high"', note: 'Use fetchpriority="high" on LCP hero images and loading="lazy" below the fold' }
         ],
         example: '<img src="/hero.webp" alt="Mountain sunrise" width="800" height="450" loading="lazy">'
       },
@@ -513,6 +553,16 @@ export const HTML5_MIND_MAP: HtmlMindMapCategory[] = [
           { name: 'type', values: 'MIME type', note: 'e.g. "application/pdf"' }
         ],
         example: '<embed src="manual.pdf" type="application/pdf" width="600" height="400">'
+      },
+      {
+        tag: '<map> / <area>',
+        name: 'Clickable Image Map',
+        summary: 'Defines clickable geometric regions on an <img> linked via usemap="#name".',
+        attributes: [
+          { name: 'shape / coords', values: '"rect" | "circle" | "poly"', note: 'Region geometry in pixel coordinates' },
+          { name: 'href / alt', values: 'URL / string', note: 'Destination link and accessible label' }
+        ],
+        example: '<img src="floorplan.png" usemap="#rooms" alt="Office map">\n<map name="rooms"><area shape="rect" coords="0,0,120,80" href="#lab" alt="Lab"></map>'
       }
     ]
   },
@@ -585,6 +635,15 @@ export const HTML5_MIND_MAP: HtmlMindMapCategory[] = [
         summary: 'Provides an accessible title for the parent <table>.',
         attributes: [],
         example: '<table>\n  <caption>Monthly Revenue</caption>\n</table>'
+      },
+      {
+        tag: '<colgroup> / <col>',
+        name: 'Table Column Styling',
+        summary: 'Applies shared width or background classes to whole columns without repeating classes on every <td>.',
+        attributes: [
+          { name: 'span', values: 'positive integer', note: 'Number of consecutive columns targeted' }
+        ],
+        example: '<table>\n  <colgroup><col span="1" class="name-col"><col span="2" class="num-col"></colgroup>\n</table>'
       }
     ]
   },
@@ -623,14 +682,13 @@ export const HTML5_MIND_MAP: HtmlMindMapCategory[] = [
         voidTag: true,
         summary: 'Versatile single-line input control whose behavior changes by type.',
         attributes: [
-          { name: 'type', values: '"text" | "email" | "password" | "number" | "checkbox" | "radio" | "date" | "file" | "range" | "search" | "submit"', note: 'Input control type' },
-          { name: 'name', values: 'string', note: 'Field key sent on submit' },
-          { name: 'value', values: 'string', note: 'Current or default value' },
-          { name: 'placeholder', values: 'string', note: 'Hint text when empty' },
-          { name: 'required / disabled / readonly', values: 'boolean', note: 'Validation & edit state' },
-          { name: 'min / max / step / pattern', values: 'number | regex', note: 'Built-in input constraints' }
+          { name: 'type', values: '"text" | "email" | "password" | "number" | "checkbox" | "radio" | "date" | "file" | "range" | "search" | "tel" | "url" | "color" | "hidden" | "submit"', note: 'Input control type' },
+          { name: 'name / value', values: 'string', note: 'Form field key and value sent on submit' },
+          { name: 'placeholder / required / disabled / readonly', values: 'string / boolean', note: 'Hint text, required constraint, and edit state' },
+          { name: 'min / max / step / pattern / accept', values: 'number | regex | MIME', note: 'Built-in client validation and file-type filtering' },
+          { name: 'autocomplete / inputmode / enterkeyhint', values: '"email" | "numeric" | "search"', note: 'Triggers autofill and optimal mobile virtual keyboards' }
         ],
-        example: '<input type="email" name="email" placeholder="you@example.com" required>'
+        example: '<input type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@haydermuhib.me" required>'
       },
       {
         tag: '<textarea>',
@@ -691,6 +749,16 @@ export const HTML5_MIND_MAP: HtmlMindMapCategory[] = [
           { name: 'low / high / optimum', values: 'number', note: 'Color thresholds on <meter>' }
         ],
         example: '<progress value="70" max="100">70%</progress>\n<meter value="0.8" min="0" max="1">80%</meter>'
+      },
+      {
+        tag: '<output>',
+        name: 'Calculated Result',
+        summary: 'Semantically announces the computed result of a form calculation or user action.',
+        attributes: [
+          { name: 'for', values: 'space-separated input IDs', note: 'Links result back to contributing inputs' },
+          { name: 'name', values: 'string', note: 'Accessible output name' }
+        ],
+        example: '<form oninput="sum.value = Number(a.value) + Number(b.value)">\n  <input id="a" type="number" value="2"> + <input id="b" type="number" value="3"> = <output name="sum" for="a b">5</output>\n</form>'
       }
     ]
   },
@@ -729,6 +797,61 @@ export const HTML5_MIND_MAP: HtmlMindMapCategory[] = [
           { name: 'name', values: 'string', note: 'Named slot identifier' }
         ],
         example: '<template id="row-tpl">\n  <tr><td></td></tr>\n</template>'
+      },
+      {
+        tag: 'popover / popovertarget',
+        name: 'Native Popover API',
+        summary: 'Creates light-dismiss top-layer tooltips, menus, and toasts with zero JavaScript.',
+        attributes: [
+          { name: 'popover', values: '"auto" | "manual"', note: 'auto closes on outside click or Escape; manual requires explicit toggle' },
+          { name: 'popovertarget / popovertargetaction', values: 'id / "toggle" | "show" | "hide"', note: 'Connects a button directly to the target popover element' }
+        ],
+        example: '<button popovertarget="help-tip">Info</button>\n<div id="help-tip" popover>Native top-layer popover!</div>'
+      }
+    ]
+  },
+  {
+    id: 'global_aria',
+    title: 'Global & ARIA Attributes',
+    color: '#4F46E5',
+    bgClass: 'bg-indigo-50',
+    borderClass: 'border-indigo-300',
+    textClass: 'text-indigo-900',
+    description: 'Universal HTML attributes, keyboard focus control, security attributes, and core WAI-ARIA landmarks/states.',
+    tags: [
+      {
+        tag: 'id / class / data-* / hidden',
+        name: 'Core Global Attributes',
+        summary: 'Attributes valid on every HTML element for hooks, styling, custom metadata, and visibility.',
+        attributes: [
+          { name: 'id / class', values: 'unique id / space-separated classes', note: 'Hooks for CSS, JS, <label for>, and #fragment links' },
+          { name: 'data-*', values: 'custom string', note: 'Exposed in JavaScript via element.dataset (camelCased)' },
+          { name: 'hidden / inert', values: 'boolean', note: 'inert disables clicks, focus, and screen-reader access for background UI behind modals' },
+          { name: 'tabindex', values: '0 | -1', note: '0 adds to natural Tab order; -1 makes programmatically focusable only (avoid > 0)' }
+        ],
+        example: '<button data-plan="pro" tabindex="0">Upgrade</button>\n<main inert>Background disabled while modal is open</main>'
+      },
+      {
+        tag: 'role / aria-*',
+        name: 'Accessibility (WAI-ARIA)',
+        summary: 'Communicates interactive states, labels, and live announcements to assistive technologies when native HTML needs extra context.',
+        attributes: [
+          { name: 'aria-label / aria-labelledby / aria-describedby', values: 'string / ID ref', note: 'Provides accessible name (e.g. icon buttons) or error hint linkage' },
+          { name: 'aria-expanded / aria-controls', values: '"true" | "false" / id', note: 'Indicates whether a dropdown, menu, or accordion panel is open' },
+          { name: 'aria-live', values: '"polite" | "assertive"', note: 'Announces dynamic toast/status updates without moving keyboard focus' },
+          { name: 'aria-hidden / aria-current', values: '"true" / "page" | "step"', note: 'Hides decorative icons from screen readers; marks active nav link' }
+        ],
+        example: '<button aria-expanded="false" aria-controls="menu-1" aria-label="Open menu">☰</button>\n<div role="status" aria-live="polite">Saved!</div>'
+      },
+      {
+        tag: 'integrity / crossorigin',
+        name: 'Subresource Integrity (SRI) & CORS',
+        summary: 'Verifies third-party scripts and stylesheets have not been tampered with on a CDN.',
+        attributes: [
+          { name: 'integrity', values: '"sha384-..."', note: 'Browser refuses to execute asset if SHA-384 hash does not match' },
+          { name: 'crossorigin', values: '"anonymous" | "use-credentials"', note: 'Required alongside integrity for cross-origin assets' }
+        ],
+        example: '<script src="https://cdn.haydermuhib.me/app.js" integrity="sha384-abc..." crossorigin="anonymous"></script>'
       }
     ]
   }

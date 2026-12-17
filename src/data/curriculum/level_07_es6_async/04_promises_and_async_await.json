@@ -105,7 +105,8 @@
           "correctIndex": 2,
           "explanation": "A delay of 0ms is a minimum wait time, not a guarantee of immediate execution. The callback cannot run until the current synchronous call stack and all queued microtasks finish."
         }
-      ]
+      ],
+      "diagramId": "js_event_loop"
     },
     "callback_functions": {
       "id": "callback_functions",
@@ -447,7 +448,8 @@
           "correctIndex": 0,
           "explanation": "A Promise settles at most once. Once resolve('ok') transitions it from pending to fulfilled, any subsequent resolve() or reject() calls are ignored."
         }
-      ]
+      ],
+      "diagramId": "js_event_loop"
     },
     "chaining_promises": {
       "id": "chaining_promises",
@@ -536,7 +538,8 @@
           "correctIndex": 2,
           "explanation": "For a Promise chain to wait on an inner async step and pass its value forward, the callback must return that Promise. Without return, the callback implicitly returns undefined."
         }
-      ]
+      ],
+      "diagramId": "js_event_loop"
     },
     "handling_errors": {
       "id": "handling_errors",
@@ -1198,7 +1201,8 @@
           "correctIndex": 2,
           "explanation": "An async function always returns a Promise. Any returned non-Promise value is automatically wrapped in a fulfilled Promise."
         }
-      ]
+      ],
+      "diagramId": "js_event_loop"
     },
     "error_handling_with_trycatch": {
       "id": "error_handling_with_trycatch",

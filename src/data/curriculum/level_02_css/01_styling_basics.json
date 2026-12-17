@@ -2818,7 +2818,8 @@
           "description": "Sets style to 30px on <h2>"
         }
       ],
-      "questions": []
+      "questions": [],
+      "diagramId": "css_cascade_and_box_model"
     },
     "margins": {
       "id": "margins",
@@ -2922,7 +2923,8 @@
           "correctIndex": 0,
           "explanation": "With two values in the margin shorthand, the first value sets top and bottom (vertical) margins and the second sets left and right (horizontal) margins."
         }
-      ]
+      ],
+      "diagramId": "css_cascade_and_box_model"
     },
     "borders": {
       "id": "borders",
@@ -2986,7 +2988,8 @@
           "description": "Sets style to 5px dotted rgb(0, 128, 0) on <div> #3"
         }
       ],
-      "questions": []
+      "questions": [],
+      "diagramId": "css_cascade_and_box_model"
     },
     "width_and_height": {
       "id": "width_and_height",
@@ -3330,7 +3333,8 @@
           "correctIndex": 2,
           "explanation": "Under default content-box, left+right padding (40px) and left+right border (10px) add to 300px for 350px total. Under border-box, padding and border fit inside the declared 300px width."
         }
-      ]
+      ],
+      "diagramId": "css_cascade_and_box_model"
     },
     "border_radius": {
       "id": "border_radius",

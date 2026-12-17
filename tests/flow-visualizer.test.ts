@@ -13,6 +13,7 @@ import {
   resolveNodesForStep
 } from '../src/features/flow-visualizer/geometry';
 import { getAllDiagrams, getDiagram } from '../src/features/flow-visualizer/diagrams';
+import { curlToFlowDiagram, executeCurl } from '../src/features/curl-sandbox';
 import { getLevels, getTrack } from '../src/lib/curriculum';
 
 describe('Interactive Flow Visualizer Engine & Diagram Registry', () => {
@@ -54,7 +55,7 @@ describe('Interactive Flow Visualizer Engine & Diagram Registry', () => {
 
   it('validates every registered flow diagram topology, step references, and Bezier edge geometry', () => {
     const diagrams = getAllDiagrams();
-    expect(diagrams.length).toBeGreaterThanOrEqual(15);
+    expect(diagrams.length).toBeGreaterThanOrEqual(27);
 
     for (const diagram of diagrams) {
       expect(getDiagram(diagram.id)).toBe(diagram);
@@ -83,11 +84,24 @@ describe('Interactive Flow Visualizer Engine & Diagram Registry', () => {
         expect(bounds.maxX).toBeGreaterThan(bounds.minX);
         expect(bounds.maxY).toBeGreaterThan(bounds.minY);
 
+        const activeSet = new Set(step.activeNodeIds);
+
         for (const edge of step.edges) {
           const fromNode = byId.get(edge.from);
           const toNode = byId.get(edge.to);
           expect(fromNode, `Missing edge.from '${edge.from}' in ${diagram.id}/${step.id}`).toBeDefined();
           expect(toNode, `Missing edge.to '${edge.to}' in ${diagram.id}/${step.id}`).toBeDefined();
+
+          if (edge.active !== false) {
+            expect(
+              activeSet.has(edge.from),
+              `Active edge '${edge.id}' starts at dimmed node '${edge.from}' in ${diagram.id}/${step.id}`
+            ).toBe(true);
+            expect(
+              activeSet.has(edge.to),
+              `Active edge '${edge.id}' ends at dimmed node '${edge.to}' in ${diagram.id}/${step.id}`
+            ).toBe(true);
+          }
 
           const bez = computeBezierEdge(edge, fromNode!, toNode!);
           expect(bez.d).toMatch(/^M .+ C .+/);
@@ -130,5 +144,28 @@ describe('Interactive Flow Visualizer Engine & Diagram Registry', () => {
     }
 
     expect(diagramLinkedLessons).toBeGreaterThanOrEqual(18);
+  });
+
+  it('enforces writing hygiene, official domains, and accurate protocol labels in static and dynamic curl flows', () => {
+    for (const diagram of getAllDiagrams()) {
+      const serialized = JSON.stringify(diagram);
+
+      expect(serialized, `Em/en dash found in flow diagram '${diagram.id}'`).not.toMatch(/[—–]/);
+      expect(serialized, `Non-official domain found in flow diagram '${diagram.id}'`).not.toMatch(
+        /site\.dev|app\.example|weblove\.dev/i
+      );
+    }
+
+    const httpFlow = curlToFlowDiagram(executeCurl('curl http://localhost/health'));
+    const wireStep = httpFlow.steps.find((s) => s.id === 'wire');
+
+    expect(wireStep?.snippet).toContain('HTTP/1.1');
+    expect(wireStep?.edges.some((e) => e.packet === 'Plaintext HTTP/1.1')).toBe(true);
+    expect(wireStep?.edges.some((e) => e.packet === 'Encrypted HTTP/2')).toBe(false);
+
+    const badUrlFlow = curlToFlowDiagram(executeCurl('curl not-a-valid-url://'));
+    const returnStep = badUrlFlow.steps.find((s) => s.id === 'cli-return');
+
+    expect(returnStep?.explanation).not.toContain('exit code 22');
   });
 });

@@ -93,7 +93,7 @@ export const BACKEND_REQUEST_PIPELINE: FlowDiagram = {
       stage: '2. Pipeline',
       title: 'Middleware chain logs, parses, and validates input before the handler',
       explanation:
-        'Each middleware inspects req, attaches context (like reqId or user), and calls next() to pass control forward — or short-circuits immediately with 400/422 if the body fails schema validation.',
+        'Each middleware inspects req, attaches context (like reqId or user), and calls next() to pass control forward, or short-circuits immediately with 400/422 if the body fails schema validation.',
       snippetLabel: 'Middleware',
       snippet: 'router.use(requestId, parseJson, validateSchema(orderSchema));',
       activeNodeIds: ['middleware', 'handler'],
@@ -239,7 +239,7 @@ export const SQL_INJECTION_VS_PARAMETERIZED: FlowDiagram = {
       y: 210,
       w: 245,
       fields: [
-        { key: 'SQL', value: 'WHERE email = ?' },
+        { key: 'SQL', value: 'WHERE email = $1 (or ?)' },
         { key: 'Param $1', value: 'Inert literal string ✓' }
       ]
     },
@@ -277,7 +277,7 @@ export const SQL_INJECTION_VS_PARAMETERIZED: FlowDiagram = {
       stage: '2. Vulnerable Path',
       title: 'String interpolation lets data become executable SQL code',
       explanation:
-        'When your server builds SQL with template literals (`WHERE email = \'${email}\'`), the database parser cannot tell where your SQL ends and user input begins — returning every row in users!',
+        'When your server builds SQL with template literals (`WHERE email = \'${email}\'`), the database parser cannot tell where your SQL ends and user input begins, returning every row in users!',
       snippetLabel: 'Vulnerable SQL',
       snippet: "SELECT * FROM users WHERE email = '' OR '1'='1' --' AND active = 1",
       activeNodeIds: ['input', 'vuln', 'db'],
@@ -327,18 +327,18 @@ export const SQL_INJECTION_VS_PARAMETERIZED: FlowDiagram = {
       id: 'prepare',
       label: 'Prepare Plan',
       stage: '3. Safe Defense',
-      title: 'Prepared statement compiles SQL structure with `?` placeholder FIRST',
+      title: 'Prepared statement compiles SQL structure with $1 (PostgreSQL) or ? (SQLite) FIRST',
       explanation:
-        'With a parameterized query, the database parses and locks the SQL AST (`WHERE email = ?`) BEFORE any user input arrives. The structure can never change.',
+        'With a parameterized query, the database parses and locks the SQL AST (`WHERE email = $1`) BEFORE any user input arrives. The structure can never change.',
       snippetLabel: 'Parameterized',
-      snippet: 'db.query("SELECT id, email FROM users WHERE email = ?", [userEmail]);',
+      snippet: 'db.query("SELECT id, email FROM users WHERE email = $1", [userEmail]); // or ? in SQLite/MySQL',
       activeNodeIds: ['input', 'safe'],
       nodeOverrides: {
         safe: {
           status: 'active',
           fields: [
-            { key: '1. Template', value: 'WHERE email = ? (locked)', highlight: true, tone: 'info' },
-            { key: '2. Bind [0]', value: "' OR '1'='1' -- (data)", highlight: true, tone: 'ok' }
+            { key: '1. Template', value: 'WHERE email = $1 (locked)', highlight: true, tone: 'info' },
+            { key: '2. Bind $1', value: "' OR '1'='1' -- (data)", highlight: true, tone: 'ok' }
           ]
         }
       },

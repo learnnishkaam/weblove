@@ -32,7 +32,7 @@ export const SEO_CRAWLER_PIPELINE: FlowDiagram = {
       fields: [
         { key: '<title>', value: 'Core Web Vitals Guide' },
         { key: 'description', value: '150-char search summary' },
-        { key: 'canonical', value: 'https://site.dev/vitals' }
+        { key: 'canonical', value: 'https://haydermuhib.me/blog/web-vitals' }
       ]
     },
     {
@@ -46,7 +46,7 @@ export const SEO_CRAWLER_PIPELINE: FlowDiagram = {
       w: 245,
       fields: [
         { key: 'og:title', value: 'Core Web Vitals Guide' },
-        { key: 'og:image', value: '/img/vitals-card.png' },
+        { key: 'og:image', value: 'https://haydermuhib.me/img/vitals-card.png' },
         { key: '@type', value: 'Article (JSON-LD)' }
       ]
     },
@@ -61,7 +61,7 @@ export const SEO_CRAWLER_PIPELINE: FlowDiagram = {
       w: 235,
       fields: [
         { key: 'Title', value: 'Core Web Vitals Guide' },
-        { key: 'URL', value: 'site.dev/vitals' },
+        { key: 'URL', value: 'haydermuhib.me/blog/web-vitals' },
         { key: 'Preview', value: '1200×630 card + snippet' }
       ]
     }
@@ -108,14 +108,14 @@ export const SEO_CRAWLER_PIPELINE: FlowDiagram = {
         'The crawler reads <title> for the clickable search headline and <meta name="description"> for the summary snippet. Missing or duplicate titles weaken search relevance.',
       snippetLabel: 'HTML',
       snippet: '<title>Core Web Vitals Guide | WebLove</title>\n<meta name="description" content="Measure and optimize LCP, INP, and CLS.">',
-      activeNodeIds: ['head'],
+      activeNodeIds: ['crawler', 'head'],
       nodeOverrides: {
         head: {
           status: 'active',
           fields: [
             { key: '<title>', value: 'Core Web Vitals Guide', highlight: true, tone: 'ok' },
             { key: 'description', value: 'Measure LCP, INP & CLS', highlight: true, tone: 'ok' },
-            { key: 'canonical', value: 'https://site.dev/vitals' }
+            { key: 'canonical', value: 'https://haydermuhib.me/blog/web-vitals' }
           ]
         }
       },
@@ -140,14 +140,14 @@ export const SEO_CRAWLER_PIPELINE: FlowDiagram = {
       explanation:
         'If the same article is reachable via query parameters (?utm_source=x), <link rel="canonical"> consolidates ranking signals to one authoritative URL.',
       snippetLabel: 'Canonical',
-      snippet: '<link rel="canonical" href="https://site.dev/blog/web-vitals">\n<meta name="robots" content="index, follow">',
+      snippet: '<link rel="canonical" href="https://haydermuhib.me/blog/web-vitals">\n<meta name="robots" content="index, follow">',
       activeNodeIds: ['head', 'serp'],
       nodeOverrides: {
         head: {
           status: 'ok',
           fields: [
             { key: '<title>', value: 'Core Web Vitals Guide' },
-            { key: 'canonical', value: 'https://site.dev/vitals', highlight: true, tone: 'info' },
+            { key: 'canonical', value: 'https://haydermuhib.me/blog/web-vitals', highlight: true, tone: 'info' },
             { key: 'robots', value: 'index, follow', highlight: true, tone: 'ok' }
           ]
         }
@@ -189,7 +189,7 @@ export const SEO_CRAWLER_PIPELINE: FlowDiagram = {
           status: 'active',
           fields: [
             { key: 'og:title', value: 'Core Web Vitals Guide', highlight: true, tone: 'ok' },
-            { key: 'og:image', value: 'https://site.dev/card.png', highlight: true, tone: 'ok' },
+            { key: 'og:image', value: 'https://haydermuhib.me/img/vitals-card.png', highlight: true, tone: 'ok' },
             { key: '@type', value: 'Article (schema.org)', highlight: true, tone: 'info' }
           ]
         }

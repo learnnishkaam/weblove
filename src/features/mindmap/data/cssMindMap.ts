@@ -129,7 +129,7 @@ export const CSS_MIND_MAP: CssMindMapCategory[] = [
         name: 'Rounded Corners',
         summary: 'Rounds the outer corners of an element box and its background/border.',
         values: [
-          { name: 'Uniform / Per-Corner', values: '12px | 12px 12px 0 0', note: 'Supports 1–4 values (TL TR BR BL)' },
+          { name: 'Uniform / Per-Corner', values: '12px | 12px 12px 0 0', note: 'Supports 1 to 4 values (TL TR BR BL)' },
           { name: 'Pill & Circle', values: '9999px (pill) | 50% (circle)', note: '50% creates a circle on square elements, ellipse on rectangles' },
           { name: 'Elliptical', values: '24px / 12px', note: 'Slash separates horizontal and vertical corner radii' }
         ],
@@ -162,7 +162,7 @@ export const CSS_MIND_MAP: CssMindMapCategory[] = [
         values: [
           { name: 'font-family', values: '"Inter", system-ui, sans-serif', note: 'Always include fallback generic family' },
           { name: 'font-size', values: '1rem, clamp(1.5rem, 4vw, 3rem)', note: 'Use rem for accessibility; clamp() for fluid headings' },
-          { name: 'font-weight', values: '400 (normal), 600 (semibold), 700 (bold)', note: 'Variable fonts support any weight 100–900' },
+          { name: 'font-weight', values: '400 (normal), 600 (semibold), 700 (bold)', note: 'Variable fonts support any weight 100 to 900' },
           { name: 'line-height', values: '1.5 (body), 1.15 (headings)', note: 'Unitless numbers scale proportionally with font-size' }
         ],
         example: `h1 {\n  font-size: clamp(1.75rem, 3vw, 2.75rem);\n  line-height: 1.15;\n  letter-spacing: -0.02em;\n}`
@@ -174,7 +174,8 @@ export const CSS_MIND_MAP: CssMindMapCategory[] = [
         values: [
           { name: 'text-align', values: 'left, center, right, start, end', note: 'start/end adapt automatically to RTL languages' },
           { name: 'Single-Line Ellipsis', values: 'white-space: nowrap; overflow: hidden; text-overflow: ellipsis;', note: 'Requires constrained width and hidden overflow' },
-          { name: 'Multi-Line Clamp', values: 'line-clamp: 2; (with -webkit-box)', note: 'Truncates long descriptions cleanly after N lines' }
+          { name: 'Multi-Line Clamp', values: 'line-clamp: 2; (with -webkit-box)', note: 'Truncates long descriptions cleanly after N lines' },
+          { name: 'Wrapping', values: 'text-wrap: balance | pretty; overflow-wrap: anywhere;', note: 'Balances multi-line headings and stops long URLs from overflowing' }
         ],
         example: `.truncate {\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}`
       }
@@ -192,9 +193,9 @@ export const CSS_MIND_MAP: CssMindMapCategory[] = [
         summary: 'Specify solid and translucent colors across sRGB and wide-gamut spaces.',
         values: [
           { name: 'Hex & RGB', values: '#2563eb, rgb(37 99 235 / 0.8)', note: 'Modern space-separated syntax uses / for alpha opacity' },
-          { name: 'HSL', values: 'hsl(221 83% 53%)', note: 'Hue (0–360), Saturation %, Lightness % — intuitive for themes' },
-          { name: 'OKLCH', values: 'oklch(62% 0.21 255)', note: 'Perceptually uniform lightness and vibrant wide-gamut colors' },
-          { name: 'currentColor', values: 'border-color: currentColor;', note: 'Inherits the element’s current text color' }
+          { name: 'HSL', values: 'hsl(221 83% 53%)', note: 'Hue (0 to 360), Saturation %, Lightness %: intuitive for themes' },
+          { name: 'OKLCH & color-mix()', values: 'oklch(62% 0.21 255), color-mix(in oklch, var(--brand) 20%, white)', note: 'Perceptually uniform wide-gamut colors and dynamic tinting' },
+          { name: 'light-dark() & currentColor', values: 'light-dark(#0f172a, #f8fafc)', note: 'Switches automatically with color-scheme: light dark' }
         ],
         example: `.chip {\n  color: oklch(48% 0.2 260);\n  background: oklch(95% 0.03 260);\n}`
       },
@@ -270,6 +271,17 @@ export const CSS_MIND_MAP: CssMindMapCategory[] = [
     description: 'Modern 1D/2D layouts, sticky headers, z-index stacking, and overflow control.',
     items: [
       {
+        property: 'display Modes',
+        name: 'Flow, Inline, Flex, Grid & Contents',
+        summary: 'Determines how an element participates in layout and formats its children.',
+        values: [
+          { name: 'block / inline / inline-block', values: 'Classic document flow', note: 'inline ignores width/height; inline-block respects both while sitting inline' },
+          { name: 'flex / grid', values: '1D / 2D layout engines', note: 'Turns children into flex or grid items with native gap support' },
+          { name: 'none / contents / flow-root', values: 'Visibility & BFC', note: 'flow-root creates a clean Block Formatting Context; contents promotes children' }
+        ],
+        example: `.wrapper {\n  display: flow-root;\n}`
+      },
+      {
         property: 'Flexbox (display: flex)',
         name: '1D Flexible Box Layout',
         summary: 'Align, distribute, and wrap items along a single row or column axis.',
@@ -289,7 +301,7 @@ export const CSS_MIND_MAP: CssMindMapCategory[] = [
         values: [
           { name: 'grid-template-columns', values: 'repeat(3, 1fr) | 260px 1fr', note: 'fr divides remaining free space proportionally' },
           { name: 'Responsive Auto-Fit', values: 'repeat(auto-fit, minmax(240px, 1fr))', note: 'Creates responsive columns with zero media queries' },
-          { name: 'Spanning', values: 'grid-column: span 2; grid-row: 1 / 3;', note: 'Make bento cards span multiple tracks' },
+          { name: 'Spanning & Subgrid', values: 'grid-column: span 2; grid-template-rows: subgrid;', note: 'subgrid aligns nested card internals to the outer grid tracks' },
           { name: 'place-items', values: 'place-items: center;', note: 'Shorthand for align-items + justify-items' }
         ],
         example: `.bento {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));\n  gap: 1.25rem;\n}`
@@ -302,7 +314,7 @@ export const CSS_MIND_MAP: CssMindMapCategory[] = [
           { name: 'relative', values: 'Establishes anchor + z-index', note: 'Offsets from normal flow without leaving a gap' },
           { name: 'absolute', values: 'inset: 0; / top: 8px; right: 8px;', note: 'Positions relative to nearest positioned ancestor' },
           { name: 'fixed / sticky', values: 'position: sticky; top: 0;', note: 'fixed pins to viewport; sticky sticks inside its scroll container' },
-          { name: 'z-index', values: 'z-index: 50;', note: 'Controls overlap order within the same stacking context' }
+          { name: 'z-index & Stacking Context', values: 'z-index: 50; isolation: isolate;', note: 'isolation: isolate creates a clean stacking boundary without side effects' }
         ],
         example: `.sticky-header {\n  position: sticky;\n  top: 0;\n  z-index: 40;\n}`
       },
@@ -315,6 +327,17 @@ export const CSS_MIND_MAP: CssMindMapCategory[] = [
           { name: 'overscroll-behavior', values: 'contain', note: 'Stops modal scrolling from chaining to the page body' }
         ],
         example: `.scroll-pane {\n  max-height: 400px;\n  overflow-y: auto;\n}`
+      },
+      {
+        property: 'object-fit & Interaction UX',
+        name: 'Media Cropping, Cursor & Pointer Events',
+        summary: 'Control how images/videos fill boxes and how elements respond to mouse/touch interaction.',
+        values: [
+          { name: 'object-fit / object-position', values: 'cover | contain | top center', note: 'Crops or fits <img>/<video> cleanly inside fixed aspect ratios' },
+          { name: 'cursor / pointer-events', values: 'pointer | not-allowed / none', note: 'pointer-events: none lets clicks pass through decorative overlays' },
+          { name: 'user-select / accent-color', values: 'none / #2563eb', note: 'Prevents accidental text highlight on buttons; themes native checkboxes' }
+        ],
+        example: `.avatar {\n  width: 64px;\n  height: 64px;\n  object-fit: cover;\n  border-radius: 50%;\n}`
       }
     ]
   },
@@ -402,6 +425,16 @@ export const CSS_MIND_MAP: CssMindMapCategory[] = [
           { name: 'scroll-snap', values: 'scroll-snap-type: x mandatory; scroll-snap-align: center;', note: 'Native smooth-snapping carousels with zero JS' }
         ],
         example: `.carousel {\n  display: flex;\n  overflow-x: auto;\n  scroll-snap-type: x mandatory;\n}`
+      },
+      {
+        property: 'CSS Nesting (&) & @property',
+        name: 'Native Nesting & Typed Custom Properties',
+        summary: 'Write scoped nested rules without a preprocessor and register typed CSS variables that can animate smoothly.',
+        values: [
+          { name: 'Native Nesting', values: '.card { &:hover { ... } }', note: '& references the parent selector directly in modern browsers' },
+          { name: '@property', values: 'syntax: "<color>"; inherits: false;', note: 'Enables smooth transitions on gradients and custom properties' }
+        ],
+        example: `@property --angle {\n  syntax: "<angle>";\n  initial-value: 0deg;\n  inherits: false;\n}\n.card { &:hover { --angle: 180deg; } }`
       }
     ]
   },
@@ -441,7 +474,8 @@ export const CSS_MIND_MAP: CssMindMapCategory[] = [
           { name: 'Breakpoints', values: 'sm: (640px), md: (768px), lg: (1024px), xl: (1280px)', note: 'Mobile-first: grid-cols-1 md:grid-cols-3' },
           { name: 'States', values: 'hover:, focus-visible:, active:, disabled:', note: 'Can stack: md:hover:bg-blue-600' },
           { name: 'Parent / Sibling', values: 'group + group-hover:translate-x-1, peer + peer-checked:', note: 'Style children when parent or sibling state changes' },
-          { name: 'Dark Mode', values: 'dark:bg-slate-900 dark:text-slate-100', note: 'Adapts automatically to dark theme' }
+          { name: 'Arbitrary & Modern Selectors', values: 'w-[320px], has-[:checked]:border-blue-500, data-[open]:block, @container', note: 'Escape hatch for exact values plus :has() and container queries' },
+          { name: 'Accessibility & Dark Mode', values: 'sr-only, dark:bg-slate-900, motion-reduce:transition-none', note: 'Screen-reader-only utility, dark theme, and reduced motion' }
         ],
         example: `<button class="group rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 transition">\n  <span class="inline-block group-hover:translate-x-1 transition-transform">→</span>\n</button>`
       },

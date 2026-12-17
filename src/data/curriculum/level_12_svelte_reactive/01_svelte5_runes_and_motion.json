@@ -98,7 +98,8 @@
           "correctIndex": 3,
           "explanation": "In Svelte 5 runes mode, reactivity is explicit: plain let bindings are ordinary non-reactive variables unless initialized with $state()."
         }
-      ]
+      ],
+      "diagramId": "svelte5_reactivity_signals"
     },
     "svelte_events_and_bindings": {
       "id": "svelte_events_and_bindings",
@@ -281,7 +282,8 @@
           "correctIndex": 1,
           "explanation": "$derived signals mark themselves dirty when a tracked dependency changes and synchronously recompute the fresh value (150) on read."
         }
-      ]
+      ],
+      "diagramId": "svelte5_reactivity_signals"
     },
     "derived_by_multiline": {
       "id": "derived_by_multiline",
@@ -346,7 +348,8 @@
           "correctIndex": 0,
           "explanation": "$derived() accepts a single expression, while $derived.by() accepts a zero-argument function body for multi-step pure computations."
         }
-      ]
+      ],
+      "diagramId": "svelte5_reactivity_signals"
     },
     "effect_rune_side_effects": {
       "id": "effect_rune_side_effects",
@@ -909,7 +912,8 @@
           "correctIndex": 1,
           "explanation": "Svelte 5 $state() proxies nested objects inside arrays, allowing ergonomic direct property mutations like item.done = !item.done to trigger fine-grained updates."
         }
-      ]
+      ],
+      "diagramId": "svelte5_reactivity_signals"
     },
     "svelte5_live_compiler_counter": {
       "id": "svelte5_live_compiler_counter",
@@ -979,7 +983,8 @@
           "correctIndex": 0,
           "explanation": "A plain const evaluates once at component creation; $derived() creates a reactive signal that automatically updates whenever the $state values it reads change."
         }
-      ]
+      ],
+      "diagramId": "svelte5_reactivity_signals"
     }
   }
 }

@@ -273,7 +273,8 @@
           "correctIndex": 3,
           "explanation": "Waiting prevents a new Service Worker from suddenly serving incompatible cached assets to an already-loaded page that expects the previous version."
         }
-      ]
+      ],
+      "diagramId": "service_worker_caching"
     },
     "the_cache_storage_api": {
       "id": "the_cache_storage_api",
@@ -328,7 +329,8 @@
           "correctIndex": 0,
           "explanation": "cache.addAll() is all-or-nothing: if any asset fails to fetch or returns a non-OK status, the Promise rejects so a half-populated app shell is not installed."
         }
-      ]
+      ],
+      "diagramId": "service_worker_caching"
     },
     "cache_versioning_and_cleanup": {
       "id": "cache_versioning_and_cleanup",
@@ -393,7 +395,8 @@
           "correctIndex": 2,
           "explanation": "During install, the previous Service Worker may still be serving active tabs from the old cache. Cleaning up in activate waits until the new worker owns control."
         }
-      ]
+      ],
+      "diagramId": "service_worker_caching"
     },
     "offline_caching_strategies_cookbook": {
       "id": "offline_caching_strategies_cookbook",
@@ -460,7 +463,8 @@
           "correctIndex": 1,
           "explanation": "Network First attempts the live server first so online users see up-to-date data, falling back to Cache Storage only if the network request fails."
         }
-      ]
+      ],
+      "diagramId": "service_worker_caching"
     },
     "offline_detection_and_storage": {
       "id": "offline_detection_and_storage",
@@ -568,7 +572,8 @@
           "correctIndex": 2,
           "explanation": "Running queued mutations concurrently lets a later update or delete reach the server before an earlier create, corrupting remote state."
         }
-      ]
+      ],
+      "diagramId": "service_worker_caching"
     },
     "proj_offline_notes_sync": {
       "id": "proj_offline_notes_sync",
@@ -622,7 +627,8 @@
           "correctIndex": 1,
           "explanation": "Clearing the queue before requests succeed drops unsent offline changes on network failure; items should only be removed once confirmed sent."
         }
-      ]
+      ],
+      "diagramId": "service_worker_caching"
     }
   }
 }

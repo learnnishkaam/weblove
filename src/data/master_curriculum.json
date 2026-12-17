@@ -583,8 +583,8 @@
           "id": "sql_and_injection_defense",
           "title": "Relational Databases, SQL & Injection Defense",
           "source": "curriculum/level_16_sql_databases/01_sql_and_injection_defense.json",
-          "lessonCount": 8,
-          "testCount": 16
+          "lessonCount": 9,
+          "testCount": 18
         }
       ]
     },

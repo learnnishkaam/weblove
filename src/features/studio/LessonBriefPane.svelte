@@ -2,6 +2,7 @@
   import { CheckCircle2, GitBranch, HelpCircle, Maximize2 } from '@lucide/svelte';
   import { enhanceLessonHtml } from './contentFormatter';
   import { playSound } from '../../lib/sound';
+  import { getEmbedBridgeOrigin, isTauriDesktop, openExternalUrl } from '../../lib/updater';
   import { getFlowCategoryTheme } from '../flow-visualizer/flowTheme';
   import type { FlowDiagram } from '../flow-visualizer/types';
   import type { Lesson, ProjectInfo } from '../../lib/curriculum';
@@ -33,9 +34,27 @@
   let quizSelections = $state<Record<number, number>>({});
   let quizChecked = $state<Record<number, boolean>>({});
   let revealedHintCount = $state(1);
+  let embedBridgeOrigin = $state<string | null>(null);
+
+  $effect(() => {
+    if (!isTauriDesktop() || embedBridgeOrigin) return;
+
+    void getEmbedBridgeOrigin().then((origin) => {
+      if (origin) embedBridgeOrigin = origin;
+    });
+  });
 
   function handleCopyUrlClick(event: MouseEvent) {
     if (!(event.target instanceof HTMLElement)) return;
+
+    const externalLink = event.target.closest('a[href^="https://"], a[href^="http://"]');
+
+    if (externalLink instanceof HTMLAnchorElement && isTauriDesktop()) {
+      event.preventDefault();
+      void openExternalUrl(externalLink.href);
+
+      return;
+    }
 
     const btn = event.target.closest('.copy-url-btn');
 
@@ -82,7 +101,7 @@
     <!-- Lesson Theory Body -->
     <div class="lesson-theory-content">
       {#if lesson?.body}
-        {@html enhanceLessonHtml(lesson.body)}
+        {@html enhanceLessonHtml(lesson.body, { embedBridgeOrigin })}
       {:else if projectInfo}
         <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-emerald-950 text-xs leading-relaxed space-y-2">
           <div class="font-black uppercase tracking-wider text-emerald-900 flex items-center gap-1.5">

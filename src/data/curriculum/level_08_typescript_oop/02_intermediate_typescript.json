@@ -149,7 +149,8 @@
           "description": "Outputs \"-6\" for input \"{\"price\":-2,\"count\":3}\""
         }
       ],
-      "questions": []
+      "questions": [],
+      "diagramId": "ts_compile_and_narrowing"
     },
     "object_shapes_and_optionality": {
       "id": "object_shapes_and_optionality",
@@ -359,7 +360,8 @@
           "correctIndex": 2,
           "explanation": "An as assertion tells the compiler to trust you without inspecting the runtime value. Typing boundary input as unknown forces explicit runtime checks before trusting its shape."
         }
-      ]
+      ],
+      "diagramId": "ts_compile_and_narrowing"
     },
     "recap_safe_labels": {
       "id": "recap_safe_labels",
@@ -514,7 +516,8 @@
           "correctIndex": 0,
           "explanation": "Because typeof null === 'object' is a historical quirk of JavaScript, checking typeof x === 'object' alone leaves null in the narrowed type unless you also guard x !== null."
         }
-      ]
+      ],
+      "diagramId": "ts_compile_and_narrowing"
     },
     "nullish_values": {
       "id": "nullish_values",
@@ -669,7 +672,8 @@
           "correctIndex": 3,
           "explanation": "Exhaustiveness checking with never turns missed union variants into immediate compile-time errors whenever the union grows."
         }
-      ]
+      ],
+      "diagramId": "ts_compile_and_narrowing"
     },
     "typed_loop_accumulators": {
       "id": "typed_loop_accumulators",

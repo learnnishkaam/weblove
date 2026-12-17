@@ -213,7 +213,8 @@
           "correctIndex": 1,
           "explanation": "Tauri's IPC bridge asynchronously dispatches serialized command payloads to Rust handlers and marshals Ok/Err responses back to the frontend Promise."
         }
-      ]
+      ],
+      "diagramId": "tauri2_ipc_capabilities"
     },
     "handling_tauri_events_and_listeners": {
       "id": "handling_tauri_events_and_listeners",
@@ -323,7 +324,8 @@
           "correctIndex": 0,
           "explanation": "Restricting filesystem access to narrow scopes and explicit user-chosen files minimizes the blast radius if frontend JavaScript is ever compromised."
         }
-      ]
+      ],
+      "diagramId": "tauri2_ipc_capabilities"
     },
     "tauri_security_model_and_permissions": {
       "id": "tauri_security_model_and_permissions",
@@ -412,7 +414,8 @@
           "correctIndex": 1,
           "explanation": "Because capabilities are enforced on the trusted Rust side, a compromised WebView cannot invoke commands or touch directories outside its declared permissions."
         }
-      ]
+      ],
+      "diagramId": "tauri2_ipc_capabilities"
     },
     "tauri_window_management": {
       "id": "tauri_window_management",
@@ -771,7 +774,8 @@
           "correctIndex": 2,
           "explanation": "A uniform Promise return type prevents subtle caller bugs where code expecting .then() or error handling breaks when switched between desktop and browser."
         }
-      ]
+      ],
+      "diagramId": "tauri2_ipc_capabilities"
     }
   }
 }

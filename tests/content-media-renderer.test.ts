@@ -159,5 +159,38 @@ describe('Content Media Renderer & Classifier Suite', () => {
         expect(enhancedBg).toContain('/media/nature/');
       }
     });
+
+    it('renders the Level 16 Learn DuckDB companion video tour as an interactive YouTube iframe on web and poster fallback on Tauri custom protocol', async () => {
+      const track = await getTrack('sql_and_injection_defense');
+
+      expect(track).toBeDefined();
+      expect(track!.lessons[0].id).toBe('sql_companion_learn_duckdb');
+
+      const webEnhanced = enhanceLessonHtml(track!.lessons[0].body, { isCustomProtocol: false });
+
+      expect(webEnhanced).toContain('class="embedded-video-card"');
+      expect(webEnhanced).toContain('src="https://www.youtube.com/embed/wdXg2N3P2ww"');
+      expect(webEnhanced).toContain('referrerpolicy="strict-origin-when-cross-origin"');
+      expect(webEnhanced).toContain('learnnishkaam.github.io/learn-duckdb');
+      expect(webEnhanced).toContain('<pre><code class="language-bash">');
+
+      const tauriWithBridge = enhanceLessonHtml(track!.lessons[0].body, {
+        isCustomProtocol: true,
+        embedBridgeOrigin: 'http://127.0.0.1:45123'
+      });
+
+      expect(tauriWithBridge).toContain('<iframe');
+      expect(tauriWithBridge).toContain('src="http://127.0.0.1:45123/yt/wdXg2N3P2ww"');
+
+      const tauriNoBridgeFallback = enhanceLessonHtml(track!.lessons[0].body, {
+        isCustomProtocol: true,
+        embedBridgeOrigin: null
+      });
+
+      expect(tauriNoBridgeFallback).toContain('class="embedded-video-poster"');
+      expect(tauriNoBridgeFallback).toContain('https://i.ytimg.com/vi/wdXg2N3P2ww/hqdefault.jpg');
+      expect(tauriNoBridgeFallback).toContain('https://www.youtube.com/watch?v=wdXg2N3P2ww');
+      expect(tauriNoBridgeFallback).not.toContain('<iframe');
+    });
   });
 });

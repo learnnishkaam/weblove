@@ -164,7 +164,7 @@ export const DEVTOOLS_DEBUGGING_WORKFLOW: FlowDiagram = {
       title: 'Record flame charts for long tasks, CLS & memory leaks',
       explanation:
         'For janky scrolling or slow interactions, record a Performance trace to spot Long Tasks (>50ms), Layout Thrashing, and Layout Shifts, or take Heap Snapshots in Memory to catch leaked listeners.',
-      activeNodeIds: ['application', 'perf'],
+      activeNodeIds: ['console_sources', 'perf'],
       edges: [
         {
           id: 'e4',
@@ -294,7 +294,7 @@ export const NETWORK_WATERFALL_LIFECYCLE: FlowDiagram = {
       stage: '3. Backend',
       title: 'Green Waiting bar measures server computation + latency',
       explanation:
-        'A long green TTFB bar in DevTools means the server (slow database query, cold start, or distant region) took a long time before sending byte 1 — not that your JSON payload was huge.',
+        'A long green TTFB bar in DevTools means the server (slow database query, cold start, or distant region) took a long time before sending byte 1, not that your JSON payload was huge.',
       activeNodeIds: ['ttfb'],
       nodeOverrides: {
         ttfb: {

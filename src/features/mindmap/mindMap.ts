@@ -55,6 +55,83 @@ function escapeMarkdownText(text: string): string {
   return text.replace(/([\\*_`[\]<>~])/g, '\\$1');
 }
 
+export interface MindMapSearchMatch {
+  categoryTitle: string;
+  categoryColor: string;
+  item: MindMapEntry;
+}
+
+export function findMindMapItemByText(config: MindMapConfig, rawText: string): MindMapEntry | null {
+  const normalized = rawText.replace(/\s+/g, ' ').trim();
+
+  if (!normalized) return null;
+
+  const sepIdx = normalized.indexOf(' · ');
+  const keyPart = sepIdx !== -1 ? normalized.slice(0, sepIdx).trim() : normalized;
+  const labelPart = sepIdx !== -1 ? normalized.slice(sepIdx + 3).trim() : '';
+
+  for (const cat of config.categories) {
+    for (const item of cat.items) {
+      if (keyPart === item.key && (!labelPart || labelPart === item.label)) {
+        return item;
+      }
+    }
+  }
+
+  for (const cat of config.categories) {
+    for (const item of cat.items) {
+      if (normalized === item.key || normalized === item.label) {
+        return item;
+      }
+    }
+  }
+
+  return null;
+}
+
+export function searchMindMapItems(
+  config: MindMapConfig,
+  rawQuery: string,
+  limit = 12
+): MindMapSearchMatch[] {
+  const query = rawQuery.trim().toLowerCase();
+
+  if (!query) return [];
+
+  const exactOrPrefix: MindMapSearchMatch[] = [];
+  const secondary: MindMapSearchMatch[] = [];
+
+  for (const cat of config.categories) {
+    for (const item of cat.items) {
+      const keyLower = item.key.toLowerCase();
+      const labelLower = item.label.toLowerCase();
+
+      if (keyLower === query || keyLower.startsWith(query) || labelLower.startsWith(query)) {
+        exactOrPrefix.push({ categoryTitle: cat.title, categoryColor: cat.color, item });
+        continue;
+      }
+
+      const detailHit = item.details.some(
+        (d) =>
+          d.name.toLowerCase().includes(query) ||
+          d.values.toLowerCase().includes(query) ||
+          d.note.toLowerCase().includes(query)
+      );
+
+      if (
+        keyLower.includes(query) ||
+        labelLower.includes(query) ||
+        item.summary.toLowerCase().includes(query) ||
+        detailHit
+      ) {
+        secondary.push({ categoryTitle: cat.title, categoryColor: cat.color, item });
+      }
+    }
+  }
+
+  return [...exactOrPrefix, ...secondary].slice(0, limit);
+}
+
 export function buildMindMapMarkdown(config: MindMapConfig): string {
   const lines: string[] = [`# **${escapeMarkdownText(config.rootTitle)}**`];
 

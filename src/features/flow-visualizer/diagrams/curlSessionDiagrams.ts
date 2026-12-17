@@ -70,9 +70,9 @@ export const CURL_REQUEST_LIFECYCLE: FlowDiagram = {
       stage: '1. Construct',
       title: 'Flags compose the exact HTTP request without a browser',
       explanation:
-        'Passing -d automatically defaults the method to POST, while -H attaches Content-Type or Authorization headers. Unlike browsers, curl never sends hidden cookies or runs CORS checks unless you explicitly ask.',
+        'Passing -d automatically uses POST (omit redundant -X POST so redirects work safely; use -X for PUT, PATCH, or DELETE). -H attaches Content-Type or Authorization headers, and curl never sends hidden cookies unless you pass -b.',
       snippetLabel: 'curl',
-      snippet: 'curl -i -X POST https://api.haydermuhib.me/tasks -H "Content-Type: application/json" -d \'{"title":"Ship"}\'',
+      snippet: 'curl -i https://api.haydermuhib.me/tasks -H "Content-Type: application/json" -d \'{"title":"Ship"}\'',
       activeNodeIds: ['cli'],
       edges: []
     },
@@ -82,7 +82,7 @@ export const CURL_REQUEST_LIFECYCLE: FlowDiagram = {
       stage: '2. Inspect Wire',
       title: '-v prints TLS setup (*), outgoing headers (>), and incoming headers (<)',
       explanation:
-        'When an API rejects your request, adding -v reveals the exact headers sent (did you forget Content-Type: application/json?) and the exact status/headers returned — written to stderr so stdout stays clean.',
+        'When an API rejects your request, adding -v reveals the exact headers sent (did you forget Content-Type: application/json?) and the exact status/headers returned, written to stderr so stdout stays clean.',
       snippetLabel: 'stderr (-v)',
       snippet: '> POST /tasks HTTP/2\n> Content-Type: application/json\n< HTTP/2 201 Created',
       activeNodeIds: ['cli', 'wire', 'api'],
@@ -116,8 +116,8 @@ export const CURL_REQUEST_LIFECYCLE: FlowDiagram = {
       title: 'Follow 301/302 redirects (-L) and persist session cookies (-c / -b)',
       explanation:
         'By default curl stops on 301/302 redirects and discards Set-Cookie headers. Add -L to follow Location headers automatically, -c cookies.txt to save cookies, and -b cookies.txt to send them on later calls.',
-      snippetLabel: 'Session Flow',
-      snippet: 'curl -X POST -c cookies.txt https://api.haydermuhib.me/auth/login\ncurl -b cookies.txt https://api.haydermuhib.me/protected',
+      snippetLabel: 'Redirects & Cookies',
+      snippet: 'curl -i -L https://api.haydermuhib.me/redirect\ncurl -X POST -c cookies.txt https://api.haydermuhib.me/auth/login\ncurl -b cookies.txt https://api.haydermuhib.me/protected',
       activeNodeIds: ['api', 'streams'],
       edges: [
         {
@@ -126,7 +126,7 @@ export const CURL_REQUEST_LIFECYCLE: FlowDiagram = {
           fromSide: 'b',
           to: 'streams',
           toSide: 'r',
-          packet: 'Set-Cookie / 201',
+          packet: 'Set-Cookie / 200 OK',
           tone: 'ok',
           active: true
         }
@@ -271,7 +271,7 @@ export const CORS_PREFLIGHT_CURL: FlowDiagram = {
           id: 'c1',
           anchorNodeId: 'curl_opt',
           side: 'b',
-          text: 'curl never blocks CORS — it shows raw server headers!',
+          text: 'curl never blocks CORS: it shows raw server headers!',
           tone: 'info'
         }
       ]
@@ -460,7 +460,7 @@ export const AUTHENTICATED_SESSION_FLOW: FlowDiagram = {
       stage: '2. Authenticated Data',
       title: 'Every follow-up request carries the session token so the stateless server knows who you are',
       explanation:
-        'HTTP itself is stateless — the server has no memory between requests. On every call to /auth/me or /tasks, the browser (automatically via Cookie) or curl (-b cookies.txt or -H "Authorization: Bearer ...") attaches the session token. The API verifies it against the Session Store, attaches req.user, and returns only that user\'s data.',
+        'HTTP itself is stateless: the server has no memory between requests. On every call to /auth/me or /tasks, the browser (automatically via Cookie) or curl (-b cookies.txt or -H "Authorization: Bearer ...") attaches the session token. The API verifies it against the Session Store, attaches req.user, and returns only that user\'s data.',
       snippetLabel: 'Authenticated Request (-b)',
       snippet: 'curl -i -b cookies.txt https://api.haydermuhib.me/auth/me\n# or: curl -i -H "Authorization: Bearer demo-token" https://api.haydermuhib.me/auth/me',
       activeNodeIds: ['client', 'data_api', 'session_store'],
@@ -577,7 +577,7 @@ export const AUTHENTICATED_SESSION_FLOW: FlowDiagram = {
       stage: '5. Termination',
       title: 'POST /auth/logout deletes server session and clears client cookie (Max-Age=0)',
       explanation:
-        'Logging out must invalidate the session on the server — not just delete local UI state! The Auth server removes the session ID from the Session Store and responds with Set-Cookie: session_id=; Max-Age=0. Any attempt to replay the old cookie now fails immediately with 401 Unauthorized.',
+        'Logging out must invalidate the session on the server, not just delete local UI state! The Auth server removes the session ID from the Session Store and responds with Set-Cookie: session_id=; Max-Age=0. Any attempt to replay the old cookie now fails immediately with 401 Unauthorized.',
       snippetLabel: 'curl Logout & Verify',
       snippet: 'curl -i -X POST -b cookies.txt -c cookies.txt https://api.haydermuhib.me/auth/logout\n# Replay old cookie → 401 Session revoked!',
       activeNodeIds: ['client', 'auth_api', 'session_store'],

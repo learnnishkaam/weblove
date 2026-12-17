@@ -354,7 +354,7 @@ const RAW_SNAKE_LEVELS: SnakeLevelItem[] = [
     lessonCount: 8,
     testCount: 13,
     firstTrackId: 'sql_and_injection_defense',
-    firstLessonId: 'sql_schema_keys_and_normalization',
+    firstLessonId: 'sql_companion_learn_duckdb',
     row: 3,
     col: 2,
     direction: 'rtl'

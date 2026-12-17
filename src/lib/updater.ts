@@ -89,6 +89,30 @@ export async function openExternalUrl(url: string): Promise<boolean> {
   }
 }
 
+let cachedEmbedBridgeOrigin: string | null = null;
+
+export async function getEmbedBridgeOrigin(): Promise<string | null> {
+  if (cachedEmbedBridgeOrigin) return cachedEmbedBridgeOrigin;
+
+  const internals = getTauriInternals();
+
+  if (!internals) return null;
+
+  try {
+    const origin = await internals.invoke<string>('get_embed_bridge_origin');
+
+    if (origin && origin.startsWith('http://127.0.0.1:')) {
+      cachedEmbedBridgeOrigin = origin;
+
+      return origin;
+    }
+
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 export async function openPreviewInBrowser(html: string): Promise<boolean> {
   const internals = getTauriInternals();
 

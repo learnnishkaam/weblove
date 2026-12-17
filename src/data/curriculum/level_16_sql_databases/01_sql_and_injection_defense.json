@@ -6,8 +6,9 @@
     {
       "index": 1,
       "title": "Relational Modeling, Queries & ACID Transactions",
-      "lessonCount": 5,
+      "lessonCount": 6,
       "lessonIds": [
+        "sql_companion_learn_duckdb",
         "sql_schema_keys_and_normalization",
         "sql_select_filter_sort_limit",
         "sql_joins_and_aggregations",
@@ -27,13 +28,105 @@
     }
   ],
   "lessons": {
+    "sql_companion_learn_duckdb": {
+      "id": "sql_companion_learn_duckdb",
+      "sectionId": "sql_and_injection_defense",
+      "chapterIndex": 1,
+      "chapterTitle": "Relational Modeling, Queries & ACID Transactions",
+      "title": "Companion App: Learn DuckDB (Full SQL Studio & Video Tour)",
+      "body": "<h1>Want Deep SQL Practice? Meet Learn DuckDB</h1><p>Before diving into the core relational SQL and SQL Injection defense lessons here, meet our dedicated companion SQL studio: <strong>Learn DuckDB</strong>. We keep it as a separate app so WebLove stays lightweight (avoiding bundling the multi-megabyte DuckDB WebAssembly engine here), while giving you a complete offline SQL environment whenever you want to go much deeper.</p><p>Watch the full video tour of Learn DuckDB right below:</p><pre><code>https://youtu.be/wdXg2N3P2ww</code></pre><h2>What Is Inside Learn DuckDB</h2><ul><li><strong>167 SQL Exercises across 19 Modules:</strong> Covers <code>SELECT</code>, <code>WHERE</code>, multi-table <code>JOIN</code>s, <code>GROUP BY</code>, subqueries, CTEs, window functions (<code>OVER</code>, <code>PARTITION BY</code>, <code>QUALIFY</code>), recursive CTEs, DDL/DML, interview problems, and modern analytical syntax (<code>GROUP BY ALL</code>, <code>SELECT * EXCLUDE</code>, <code>PIVOT</code>, <code>ASOF JOIN</code>).</li><li><strong>Interactive SQL Query Visualizer:</strong> Step through query execution and watch rows move across <code>FROM</code>, <code>JOIN</code>, <code>WHERE</code>, <code>GROUP BY</code>, <code>HAVING</code>, <code>ORDER BY</code>, <code>SELECT</code>, and <code>LIMIT</code> with row-lineage tracing.</li><li><strong>SQL Mind Map &amp; DuckDB Cheat Sheet:</strong> Search 66+ analytical functions, data types, format specifiers, and browse DQL, DDL, DML, Window, Date, and Regex clauses visually.</li><li><strong>Offline File Playground:</strong> Runs real <code>@duckdb/duckdb-wasm</code> in a dedicated Web Worker with local CSV, TSV, JSON, and Parquet file uploads, zero backend server, no account wall, and zero telemetry.</li></ul><h2>Open or Download Learn DuckDB</h2><ul><li><strong>Web App:</strong> <a href=\"https://learnnishkaam.github.io/learn-duckdb/\" target=\"_blank\" rel=\"noopener noreferrer\">learnnishkaam.github.io/learn-duckdb</a></li><li><strong>Linux Flatpak &amp; Android APK:</strong> <a href=\"https://github.com/learnnishkaam/learn-duckdb/releases/latest\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub Releases (latest)</a></li></ul><p>One-line Linux Flatpak installer:</p><pre><code class=\"language-bash\">curl -fsSL https://raw.githubusercontent.com/learnnishkaam/learn-duckdb/main/install.sh | bash</code></pre><p>You can continue right here in Level 16 for full-stack relational SQL fundamentals and SQL Injection defense, and switch to <strong>Learn DuckDB</strong> anytime for deep analytical SQL practice.</p>",
+      "task": "<p>Try a quick warm-up query in the <strong>SQL</strong> editor against the <code>companion_apps</code> table (columns: <code>name</code>, <code>exercises</code>, <code>engine</code>, <code>offline</code>):</p><ol><li>Project ONLY <code>name</code>, <code>exercises</code>, and <code>engine</code> (do not use <code>SELECT *</code>).</li><li>Filter with <code>WHERE offline = 1</code> and sort with <code>ORDER BY exercises DESC</code>.</li></ol>",
+      "hints": [
+        "<p>Write <code>SELECT name, exercises, engine FROM companion_apps WHERE offline = 1 ORDER BY exercises DESC;</code>.</p>",
+        "<p>Watch the live SQL Result Table in the preview panel update as you type.</p>"
+      ],
+      "starterCodes": {
+        "js": "-- Warm-up: select name, exercises, and engine from companion_apps where offline = 1\n-- Sort by exercises DESC (do not use SELECT *)\n"
+      },
+      "solutionCodes": {
+        "js": "SELECT name, exercises, engine\nFROM companion_apps\nWHERE offline = 1\nORDER BY exercises DESC;\n"
+      },
+      "tests": [
+        {
+          "description": "Projects name, exercises, and engine for offline apps sorted by exercises DESC",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "type": "sql_exec",
+            "forbidSelectStar": true,
+            "sqlSeed": {
+              "tables": {
+                "companion_apps": [
+                  { "name": "Learn DuckDB", "exercises": 167, "engine": "DuckDB-Wasm", "offline": 1 },
+                  { "name": "WebLove SQL", "exercises": 9, "engine": "Offline SQL Engine", "offline": 1 },
+                  { "name": "Cloud Sandbox", "exercises": 40, "engine": "Remote Server", "offline": 0 }
+                ]
+              }
+            },
+            "expectedColumns": [
+              "name",
+              "exercises",
+              "engine"
+            ],
+            "expectedRows": [
+              { "name": "Learn DuckDB", "exercises": 167, "engine": "DuckDB-Wasm" },
+              { "name": "WebLove SQL", "exercises": 9, "engine": "Offline SQL Engine" }
+            ]
+          }
+        },
+        {
+          "description": "Filters and sorts dynamically against a second dataset",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "type": "sql_exec",
+            "forbidSelectStar": true,
+            "sqlSeed": {
+              "tables": {
+                "companion_apps": [
+                  { "name": "SQL Lab A", "exercises": 25, "engine": "SQLite", "offline": 1 },
+                  { "name": "SQL Lab B", "exercises": 120, "engine": "DuckDB-Wasm", "offline": 1 },
+                  { "name": "Remote DB", "exercises": 200, "engine": "Hosted", "offline": 0 }
+                ]
+              }
+            },
+            "expectedColumns": [
+              "name",
+              "exercises",
+              "engine"
+            ],
+            "expectedRows": [
+              { "name": "SQL Lab B", "exercises": 120, "engine": "DuckDB-Wasm" },
+              { "name": "SQL Lab A", "exercises": 25, "engine": "SQLite" }
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why does Learn DuckDB ship as a dedicated companion studio alongside WebLove?",
+          "options": [
+            "It keeps WebLove's bundle small while giving learners a full DuckDB-Wasm engine with 167 SQL exercises, a step-by-step Query Visualizer, a SQL Mind Map, and local CSV/Parquet support",
+            "SQL queries cannot be learned without paying for a hosted cloud cluster",
+            "WebLove does not allow any SQL lessons at all",
+            "DuckDB only runs inside command-line servers without a browser UI"
+          ],
+          "correctIndex": 0,
+          "explanation": "Shipping Learn DuckDB as a focused companion app keeps WebLove fast and lightweight while offering a full vectorized DuckDB-Wasm studio on Web, Linux Flatpak, and Android."
+        }
+      ]
+    },
     "sql_schema_keys_and_normalization": {
       "id": "sql_schema_keys_and_normalization",
       "sectionId": "sql_and_injection_defense",
       "chapterIndex": 1,
       "chapterTitle": "Relational Modeling, Queries & ACID Transactions",
       "title": "Relational Schemas: Primary Keys & Foreign Keys",
-      "diagramId": "sql_injection_vs_parameterized",
+      "diagramId": "sql_execution_and_indexes",
       "body": "<h1>Relational Schemas: Primary Keys &amp; Foreign Keys</h1><p>Relational databases (PostgreSQL, SQLite, MySQL) prevent duplicate and inconsistent data through <strong>normalization</strong> and <strong>referential integrity</strong>:</p><ul><li><strong>Primary Key (<code>PRIMARY KEY</code>):</strong> Uniquely identifies every row in a table (never <code>NULL</code>, never duplicated).</li><li><strong>Foreign Key (<code>REFERENCES users(id)</code>):</strong> Links a child row (like <code>orders.user_id</code>) to an existing parent row so orphan records cannot exist.</li></ul><pre><code class=\"language-sql\">CREATE TABLE users (\n  id INTEGER PRIMARY KEY,\n  email TEXT NOT NULL UNIQUE\n);\nCREATE TABLE orders (\n  id INTEGER PRIMARY KEY,\n  user_id INTEGER NOT NULL REFERENCES users(id)\n);</code></pre>",
       "task": "<p>Write <code>validateForeignKeyInsert(parentRows, newChildRow, foreignKeyField)</code> that enforces referential integrity:</p><ol><li>Verify <code>newChildRow.id != null</code> (primary key required): else return <code>{ ok: false, error: 'missing_primary_key' }</code>.</li><li>Check whether <code>parentRows</code> contains a row whose <code>id === newChildRow[foreignKeyField]</code>.</li><li>If found, return <code>{ ok: true, error: '' }</code>; otherwise return <code>{ ok: false, error: 'foreign_key_violation' }</code>.</li></ol>",
       "hints": [
@@ -113,10 +206,30 @@
             "sqlSeed": {
               "tables": {
                 "users": [
-                  { "id": 1, "name": "Amina", "score": 50, "password_hash": "hash_a" },
-                  { "id": 2, "name": "Bilal", "score": 90, "password_hash": "hash_b" },
-                  { "id": 3, "name": "Clara", "score": 75, "password_hash": "hash_c" },
-                  { "id": 4, "name": "Devon", "score": 60, "password_hash": "hash_d" }
+                  {
+                    "id": 1,
+                    "name": "Amina",
+                    "score": 50,
+                    "password_hash": "hash_a"
+                  },
+                  {
+                    "id": 2,
+                    "name": "Bilal",
+                    "score": 90,
+                    "password_hash": "hash_b"
+                  },
+                  {
+                    "id": 3,
+                    "name": "Clara",
+                    "score": 75,
+                    "password_hash": "hash_c"
+                  },
+                  {
+                    "id": 4,
+                    "name": "Devon",
+                    "score": 60,
+                    "password_hash": "hash_d"
+                  }
                 ]
               }
             },
@@ -125,8 +238,14 @@
               "score"
             ],
             "expectedRows": [
-              { "name": "Bilal", "score": 90 },
-              { "name": "Clara", "score": 75 }
+              {
+                "name": "Bilal",
+                "score": 90
+              },
+              {
+                "name": "Clara",
+                "score": 75
+              }
             ]
           }
         },
@@ -142,10 +261,30 @@
             "sqlSeed": {
               "tables": {
                 "users": [
-                  { "id": 10, "name": "Noor", "score": 59, "password_hash": "x" },
-                  { "id": 11, "name": "Omar", "score": 82, "password_hash": "y" },
-                  { "id": 12, "name": "Zara", "score": 98, "password_hash": "z" },
-                  { "id": 13, "name": "Tariq", "score": 60, "password_hash": "w" }
+                  {
+                    "id": 10,
+                    "name": "Noor",
+                    "score": 59,
+                    "password_hash": "x"
+                  },
+                  {
+                    "id": 11,
+                    "name": "Omar",
+                    "score": 82,
+                    "password_hash": "y"
+                  },
+                  {
+                    "id": 12,
+                    "name": "Zara",
+                    "score": 98,
+                    "password_hash": "z"
+                  },
+                  {
+                    "id": 13,
+                    "name": "Tariq",
+                    "score": 60,
+                    "password_hash": "w"
+                  }
                 ]
               }
             },
@@ -154,8 +293,14 @@
               "score"
             ],
             "expectedRows": [
-              { "name": "Zara", "score": 98 },
-              { "name": "Omar", "score": 82 }
+              {
+                "name": "Zara",
+                "score": 98
+              },
+              {
+                "name": "Omar",
+                "score": 82
+              }
             ]
           }
         }
@@ -172,7 +317,8 @@
           "correctIndex": 1,
           "explanation": "Explicit column lists avoid accidental exposure of private columns and reduce database/network I/O."
         }
-      ]
+      ],
+      "diagramId": "sql_execution_and_indexes"
     },
     "sql_joins_and_aggregations": {
       "id": "sql_joins_and_aggregations",
@@ -204,12 +350,26 @@
             "sqlSeed": {
               "tables": {
                 "users": [
-                  { "id": 1, "name": "Amina" },
-                  { "id": 2, "name": "Bilal" }
+                  {
+                    "id": 1,
+                    "name": "Amina"
+                  },
+                  {
+                    "id": 2,
+                    "name": "Bilal"
+                  }
                 ],
                 "orders": [
-                  { "id": 101, "user_id": 1, "total": 40 },
-                  { "id": 102, "user_id": 1, "total": 60 }
+                  {
+                    "id": 101,
+                    "user_id": 1,
+                    "total": 40
+                  },
+                  {
+                    "id": 102,
+                    "user_id": 1,
+                    "total": 60
+                  }
                 ]
               }
             },
@@ -219,8 +379,16 @@
               "revenue"
             ],
             "expectedRows": [
-              { "name": "Amina", "order_count": 2, "revenue": 100 },
-              { "name": "Bilal", "order_count": 0, "revenue": 0 }
+              {
+                "name": "Amina",
+                "order_count": 2,
+                "revenue": 100
+              },
+              {
+                "name": "Bilal",
+                "order_count": 0,
+                "revenue": 0
+              }
             ]
           }
         },
@@ -235,8 +403,14 @@
             "sqlSeed": {
               "tables": {
                 "users": [
-                  { "id": 1, "name": "Noor" },
-                  { "id": 2, "name": "Zaid" }
+                  {
+                    "id": 1,
+                    "name": "Noor"
+                  },
+                  {
+                    "id": 2,
+                    "name": "Zaid"
+                  }
                 ],
                 "orders": []
               }
@@ -247,8 +421,16 @@
               "revenue"
             ],
             "expectedRows": [
-              { "name": "Noor", "order_count": 0, "revenue": 0 },
-              { "name": "Zaid", "order_count": 0, "revenue": 0 }
+              {
+                "name": "Noor",
+                "order_count": 0,
+                "revenue": 0
+              },
+              {
+                "name": "Zaid",
+                "order_count": 0,
+                "revenue": 0
+              }
             ]
           }
         }
@@ -265,7 +447,8 @@
           "correctIndex": 0,
           "explanation": "LEFT JOIN preserves every row from the left table (users) even when no matching rows exist in the right table (orders)."
         }
-      ]
+      ],
+      "diagramId": "sql_execution_and_indexes"
     },
     "sql_indexes_and_query_plans": {
       "id": "sql_indexes_and_query_plans",
@@ -298,15 +481,43 @@
             "sqlSeed": {
               "tables": {
                 "orders": [
-                  { "id": 1, "tenant_id": "acme", "status": "paid", "amount": 120, "created_at": "2026-01-01" },
-                  { "id": 2, "tenant_id": "acme", "status": "pending", "amount": 45, "created_at": "2026-01-02" },
-                  { "id": 3, "tenant_id": "beta", "status": "paid", "amount": 300, "created_at": "2026-01-03" },
-                  { "id": 4, "tenant_id": "acme", "status": "paid", "amount": 80, "created_at": "2026-01-04" }
+                  {
+                    "id": 1,
+                    "tenant_id": "acme",
+                    "status": "paid",
+                    "amount": 120,
+                    "created_at": "2026-01-01"
+                  },
+                  {
+                    "id": 2,
+                    "tenant_id": "acme",
+                    "status": "pending",
+                    "amount": 45,
+                    "created_at": "2026-01-02"
+                  },
+                  {
+                    "id": 3,
+                    "tenant_id": "beta",
+                    "status": "paid",
+                    "amount": 300,
+                    "created_at": "2026-01-03"
+                  },
+                  {
+                    "id": 4,
+                    "tenant_id": "acme",
+                    "status": "paid",
+                    "amount": 80,
+                    "created_at": "2026-01-04"
+                  }
                 ]
               },
               "indexes": {
                 "orders": [
-                  ["tenant_id", "status", "created_at"]
+                  [
+                    "tenant_id",
+                    "status",
+                    "created_at"
+                  ]
                 ]
               }
             },
@@ -316,8 +527,16 @@
               "amount"
             ],
             "expectedRows": [
-              { "id": 1, "status": "paid", "amount": 120 },
-              { "id": 4, "status": "paid", "amount": 80 }
+              {
+                "id": 1,
+                "status": "paid",
+                "amount": 120
+              },
+              {
+                "id": 4,
+                "status": "paid",
+                "amount": 80
+              }
             ],
             "expectedPlanContains": "INDEX SCAN ON orders(tenant_id, status, created_at)"
           }
@@ -334,19 +553,45 @@
             "sqlSeed": {
               "tables": {
                 "orders": [
-                  { "id": 10, "tenant_id": "acme", "status": "refunded", "amount": 50, "created_at": "2026-02-01" },
-                  { "id": 11, "tenant_id": "acme", "status": "paid", "amount": 250, "created_at": "2026-02-02" },
-                  { "id": 12, "tenant_id": "gamma", "status": "paid", "amount": 90, "created_at": "2026-02-03" }
+                  {
+                    "id": 10,
+                    "tenant_id": "acme",
+                    "status": "refunded",
+                    "amount": 50,
+                    "created_at": "2026-02-01"
+                  },
+                  {
+                    "id": 11,
+                    "tenant_id": "acme",
+                    "status": "paid",
+                    "amount": 250,
+                    "created_at": "2026-02-02"
+                  },
+                  {
+                    "id": 12,
+                    "tenant_id": "gamma",
+                    "status": "paid",
+                    "amount": 90,
+                    "created_at": "2026-02-03"
+                  }
                 ]
               },
               "indexes": {
                 "orders": [
-                  ["tenant_id", "status", "created_at"]
+                  [
+                    "tenant_id",
+                    "status",
+                    "created_at"
+                  ]
                 ]
               }
             },
             "expectedRows": [
-              { "id": 11, "status": "paid", "amount": 250 }
+              {
+                "id": 11,
+                "status": "paid",
+                "amount": 250
+              }
             ],
             "expectedPlanContains": "INDEX SCAN"
           }
@@ -364,7 +609,8 @@
           "correctIndex": 0,
           "explanation": "Like a phone book sorted by (LastName, FirstName), searching by FirstName alone requires scanning every page."
         }
-      ]
+      ],
+      "diagramId": "sql_execution_and_indexes"
     },
     "sql_acid_transactions": {
       "id": "sql_acid_transactions",

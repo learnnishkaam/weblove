@@ -1282,6 +1282,7 @@
     "backend_rest_architecture:proj_backend_mini_rest_router"
   ],
   "level_16_sql_databases": [
+    "sql_and_injection_defense:sql_companion_learn_duckdb",
     "sql_and_injection_defense:sql_schema_keys_and_normalization",
     "sql_and_injection_defense:sql_select_filter_sort_limit",
     "sql_and_injection_defense:sql_joins_and_aggregations",

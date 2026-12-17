@@ -113,12 +113,32 @@ export function classifySnippet(rawCode: string): SnippetClassification {
   return { type: 'code' };
 }
 
+function extractYouTubeVideoId(embedUrl: string): string | null {
+  const match = embedUrl.match(/youtube(?:-nocookie)?\.com\/embed\/([a-zA-Z0-9_-]+)/i);
+
+  return match ? match[1] : null;
+}
+
+function isCustomProtocolRuntime(): boolean {
+  if (typeof window === 'undefined' || !window.location) return false;
+
+  const proto = window.location.protocol;
+
+  return proto === 'tauri:' || proto === 'file:';
+}
+
 /**
  * Transforms lesson theory or task HTML, converting standalone video and image URLs
  * in <pre><code> into interactive embeds and visual cards, while preserving code snippets.
  */
-export function enhanceLessonHtml(html: string): string {
+export function enhanceLessonHtml(
+  html: string,
+  options?: { isCustomProtocol?: boolean; embedBridgeOrigin?: string | null }
+): string {
   if (!html) return '';
+
+  const useExternalYouTubeCard = options?.isCustomProtocol ?? isCustomProtocolRuntime();
+  const bridgeOrigin = options?.embedBridgeOrigin?.replace(/\/+$/, '') || null;
 
   return html.replace(/<pre><code([^>]*)>([\s\S]*?)<\/code><\/pre>/gi, (match, attrs, code) => {
     const classification = classifySnippet(code);
@@ -126,31 +146,72 @@ export function enhanceLessonHtml(html: string): string {
     if (classification.type === 'video' && classification.embedUrl && classification.url) {
       const safeEmbed = classification.embedUrl.replace(/"/g, '&quot;');
       const safeRawUrl = classification.url.replace(/"/g, '&quot;');
+      const ytId = extractYouTubeVideoId(classification.embedUrl);
+      const watchUrl = ytId ? `https://www.youtube.com/watch?v=${ytId}` : safeRawUrl;
+      const iframeSrc = ytId && bridgeOrigin ? `${bridgeOrigin}/yt/${ytId}` : safeEmbed;
 
-      return `
-<div class="embedded-video-card">
+      const mediaBody =
+        ytId && useExternalYouTubeCard && !bridgeOrigin
+          ? `
+  <a
+    href="${watchUrl}"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="embedded-video-poster"
+    aria-label="Watch video on YouTube"
+  >
+    <img
+      src="https://i.ytimg.com/vi/${ytId}/hqdefault.jpg"
+      alt="YouTube Video Preview"
+      loading="lazy"
+    />
+    <span class="embedded-video-poster-overlay">
+      <span class="embedded-video-play-btn" aria-hidden="true">&#9654;</span>
+      <span class="embedded-video-poster-label">Watch Video Tour on YouTube</span>
+      <span class="embedded-video-poster-sub">Opens in your default browser</span>
+    </span>
+  </a>`
+          : `
   <div class="embedded-video-wrapper">
     <iframe
-      src="${safeEmbed}"
+      src="${iframeSrc}"
       title="Embedded Video Player"
       loading="lazy"
+      referrerpolicy="strict-origin-when-cross-origin"
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
       allowfullscreen
     ></iframe>
-  </div>
+  </div>`;
+
+      const openBtn = ytId
+        ? `<a
+      href="${watchUrl}"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="embedded-open-btn"
+    >
+      YouTube
+    </a>`
+        : '';
+
+      return `
+<div class="embedded-video-card">${mediaBody}
   <div class="embedded-media-bar">
     <div class="embedded-media-info">
       <span class="w-2 h-2 rounded-full bg-red-500 shrink-0"></span>
-      <span class="text-slate-300 font-bold shrink-0">Video Embed:</span>
+      <span class="text-slate-300 font-bold shrink-0">Video:</span>
       <code title="${safeRawUrl}">${safeRawUrl}</code>
     </div>
-    <button
-      type="button"
-      class="copy-url-btn bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600"
-      data-copy-url="${safeRawUrl}"
-    >
-      Copy URL
-    </button>
+    <div class="embedded-media-actions">
+      ${openBtn}
+      <button
+        type="button"
+        class="copy-url-btn bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600"
+        data-copy-url="${safeRawUrl}"
+      >
+        Copy URL
+      </button>
+    </div>
   </div>
 </div>`.trim();
     }

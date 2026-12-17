@@ -5,6 +5,8 @@ import { parse } from '@markmap/parse';
 import { toPlainText, walkTree } from '@markmap/core';
 import {
   buildMindMapMarkdown,
+  findMindMapItemByText,
+  searchMindMapItems,
   handleMindMapKeyZoom,
   handleMindMapWheelZoom,
   listenToNativeZoom
@@ -71,6 +73,50 @@ describe('MindMap Coverage & Zoom Isolation', () => {
     expect(l17ByNumberAndTitle?.id).toBe('fullstack_backend');
     expect(l17ByTitleOnly?.id).toBe('fullstack_backend');
     expect(l9ByNumberAndTitle?.id).toBe('systems');
+  });
+
+  it('matches mind map items by exact heading tokens without substring collisions and searches entries', () => {
+    const htmlMap = getMindMapForLevel(1)!;
+    const anchor = findMindMapItemByText(htmlMap, '<a> · Anchor Link');
+    const unrelated = findMindMapItemByText(htmlMap, 'Random text mentioning <a> inline');
+
+    expect(anchor?.key).toBe('<a>');
+    expect(unrelated).toBeNull();
+
+    const matches = searchMindMapItems(htmlMap, 'iframe');
+
+    expect(matches.length).toBeGreaterThan(0);
+    expect(matches[0].item.key).toBe('<iframe>');
+
+    // Every mind map across all 17 levels must have deep mental-model coverage and clean writing hygiene
+    const checked = new Set<string>();
+
+    for (let lvl = 1; lvl <= 17; lvl++) {
+      const map = getMindMapForLevel(lvl)!;
+
+      if (checked.has(map.id)) continue;
+
+      checked.add(map.id);
+
+      const totalItems = map.categories.reduce((acc, cat) => acc + cat.items.length, 0);
+
+      expect(totalItems, `Mind map '${map.id}' is too shallow`).toBeGreaterThanOrEqual(10);
+
+      const serialized = JSON.stringify(map);
+
+      expect(serialized, `Em/en dash found in mind map '${map.id}'`).not.toMatch(/[—–]/);
+      expect(serialized, `Non-official domain found in mind map '${map.id}'`).not.toMatch(
+        /example\.com|weblove\.dev/i
+      );
+    }
+
+    // Verify search finds JS array methods and curl flags
+    const jsMap = getMindMapForLevel(5)!;
+    const curlMap = getMindMapForLevel(14)!;
+
+    expect(searchMindMapItems(jsMap, 'reduce').length).toBeGreaterThan(0);
+    expect(searchMindMapItems(curlMap, '--fail-with-body').length).toBeGreaterThan(0);
+    expect(searchMindMapItems(curlMap, '%{time_starttransfer}').length).toBeGreaterThan(0);
   });
 
   it('ignores non-ctrl/non-meta wheel events so normal scroll/pan works', () => {

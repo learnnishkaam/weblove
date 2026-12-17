@@ -125,14 +125,14 @@ describe('Curriculum Loader, Navigation & Inspector', () => {
     expect(level13?.firstLessonId).toBe('tauri_web_to_desktop_config');
   });
 
-  it('profiles all 1,268 lessons with healthy SVGs, solutions, and progressive hints', () => {
+  it('profiles all 1,269 lessons with healthy SVGs, solutions, and progressive hints', () => {
     const { profiles, stats } = profileCurriculum();
 
-    expect(profiles.length).toBe(1268);
-    expect(stats.totalLessons).toBe(1268);
+    expect(profiles.length).toBe(1269);
+    expect(stats.totalLessons).toBe(1269);
     expect(stats.totalLevels).toBe(17);
     expect(stats.totalTracks).toBe(64);
-    expect(stats.withSolutionCount).toBe(1268);
+    expect(stats.withSolutionCount).toBe(1269);
     expect(stats.missingSolutionCount).toBe(0);
     expect(stats.withAnySvg).toBeGreaterThan(0);
     expect(stats.brokenSvgCount).toBe(0);

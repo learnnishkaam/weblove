@@ -110,7 +110,7 @@ export const CANVAS_RENDER_PIPELINE: FlowDiagram = {
           status: 'active',
           fields: [
             { key: 'size', value: '300 × 150 px' },
-            { key: 'pixels', value: 'Circle painted @ (100,84)', highlight: true, tone: 'ok' }
+            { key: 'pixels', value: 'Circle @ (40+30*2, 24+30*2) = (100,84)', highlight: true, tone: 'ok' }
           ]
         }
       },
@@ -131,7 +131,7 @@ export const CANVAS_RENDER_PIPELINE: FlowDiagram = {
           id: 'c1',
           anchorNodeId: 'bitmap',
           side: 'b',
-          text: 'Pixels only — no DOM elements created',
+          text: 'Pixels only: no DOM elements created',
           tone: 'info'
         }
       ]
@@ -145,7 +145,7 @@ export const CANVAS_RENDER_PIPELINE: FlowDiagram = {
         'Calling ctx.restore() resets the transform matrix, fillStyle, and lineWidth back to the snapshot taken by save(), keeping the next drawing operation isolated.',
       snippetLabel: 'JS',
       snippet: 'ctx.restore(); // Back to identity matrix (0, 0, 1x)',
-      activeNodeIds: ['stack', 'bitmap'],
+      activeNodeIds: ['stack', 'js', 'bitmap'],
       nodeOverrides: {
         stack: {
           status: 'ok',
@@ -264,7 +264,7 @@ export const DRAG_DROP_LIFECYCLE: FlowDiagram = {
         'By default, browsers reject drops on every element. Calling event.preventDefault() inside the dragover handler signals that this drop zone accepts the dragged payload.',
       snippetLabel: 'JS',
       snippet: 'zone.addEventListener("dragover", (e) => {\n  e.preventDefault(); // Required to allow drop!\n  e.dataTransfer.dropEffect = "move";\n});',
-      activeNodeIds: ['dropzone'],
+      activeNodeIds: ['transfer', 'dropzone'],
       nodeOverrides: {
         transfer: { status: 'ok', fields: [{ key: 'text/plain', value: '"task-42"' }, { key: 'dropEffect', value: '"move"' }] },
         dropzone: {
@@ -389,7 +389,7 @@ export const GEOLOCATION_PERMISSION_FLOW: FlowDiagram = {
       y: 95,
       w: 220,
       fields: [
-        { key: 'origin', value: 'https://app.example' },
+        { key: 'origin', value: 'https://haydermuhib.me' },
         { key: 'timeout', value: '5000 ms' }
       ]
     },
@@ -467,7 +467,7 @@ export const GEOLOCATION_PERMISSION_FLOW: FlowDiagram = {
       title: 'Browser enforces HTTPS and prompts the user',
       explanation:
         'Browsers block Geolocation on insecure http:// origins (except localhost) and show an explicit permission dialog. JavaScript cannot bypass or auto-accept this prompt.',
-      activeNodeIds: ['gate'],
+      activeNodeIds: ['app', 'gate'],
       nodeOverrides: {
         gate: {
           status: 'warn',
@@ -549,20 +549,21 @@ export const GEOLOCATION_PERMISSION_FLOW: FlowDiagram = {
       id: 'denied',
       label: 'Error Fallback',
       stage: '3b. Denied / Timeout',
-      title: 'Permission denied or timeout triggers onError(err)',
+      title: 'Permission denied (Gate) or GPS timeout (Provider) triggers onError(err)',
       explanation:
-        'Production apps must handle err.code === 1 (PERMISSION_DENIED), 2 (POSITION_UNAVAILABLE), and 3 (TIMEOUT) gracefully — for example, falling back to manual city search.',
+        'Production apps must handle err.code === 1 (PERMISSION_DENIED from the Privacy Gate) as well as code 2 (POSITION_UNAVAILABLE) and code 3 (TIMEOUT) from the OS Location Provider, falling back gracefully to manual city search.',
       snippetLabel: 'Error Handling',
       snippet: 'if (err.code === 1) showManualCityPicker("Location permission denied");',
-      activeNodeIds: ['gate', 'error', 'app'],
+      activeNodeIds: ['gate', 'provider', 'error', 'app'],
       nodeOverrides: {
-        gate: { status: 'danger', fields: [{ key: 'permission', value: 'denied / timeout', highlight: true, tone: 'danger' }] },
+        gate: { status: 'danger', fields: [{ key: 'code 1', value: 'PERMISSION_DENIED', highlight: true, tone: 'danger' }] },
+        provider: { status: 'warn', fields: [{ key: 'code 2 / 3', value: 'UNAVAILABLE / TIMEOUT', highlight: true, tone: 'warn' }] },
         error: {
           status: 'danger',
           fields: [
-            { key: 'code 1', value: 'PERMISSION_DENIED', highlight: true, tone: 'danger' },
-            { key: 'code 2', value: 'POSITION_UNAVAILABLE' },
-            { key: 'code 3', value: 'TIMEOUT', highlight: true, tone: 'warn' }
+            { key: 'code 1', value: 'PERMISSION_DENIED (Gate)', highlight: true, tone: 'danger' },
+            { key: 'code 2', value: 'POSITION_UNAVAILABLE (OS)' },
+            { key: 'code 3', value: 'TIMEOUT (OS)', highlight: true, tone: 'warn' }
           ]
         }
       },
@@ -573,8 +574,19 @@ export const GEOLOCATION_PERMISSION_FLOW: FlowDiagram = {
           fromSide: 'r',
           to: 'error',
           toSide: 'l',
-          packet: 'err.code = 1 | 2 | 3',
+          packet: 'code 1 (denied)',
           tone: 'danger',
+          active: true
+        },
+        {
+          id: 'e4b',
+          from: 'provider',
+          fromSide: 'b',
+          to: 'error',
+          toSide: 't',
+          packet: 'code 2 / 3 (OS fail)',
+          tone: 'warn',
+          dashed: true,
           active: true
         },
         {

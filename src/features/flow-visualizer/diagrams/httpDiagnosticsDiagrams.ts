@@ -210,7 +210,7 @@ export const HTTP_RESPONSE_DIAGNOSTICS: FlowDiagram = {
       explanation:
         '500 = unhandled exception in your app code (log X-Request-Id!). 502 Bad Gateway = Nginx/Cloudflare got a broken/HTML response because the backend crashed or isn\'t listening. 503 = server overloaded/deploying (check Retry-After). 504 = backend took too long to reply before proxy timeout.',
       snippetLabel: 'Spot 502 HTML Proxy Trap',
-      snippet: 'curl -i https://api.haydermuhib.me/status/502\n# Returns text/html proxy error page — never blindly call JSON.parse()!',
+      snippet: 'curl -i https://api.haydermuhib.me/status/502\n# Returns text/html proxy error page: never blindly call JSON.parse()!',
       activeNodeIds: ['probe', 'edge', 'origin'],
       nodeOverrides: {
         edge: {

@@ -322,48 +322,96 @@ fn open_external_url(url: String) -> Result<(), String> {
   }
 }
 
-#[tauri::command]
-fn open_preview_in_browser(html: String) -> Result<(), String> {
+fn ensure_local_bridge_server() -> Result<&'static (u16, std::sync::Arc<std::sync::Mutex<String>>), String> {
   use std::io::{Read, Write};
   use std::net::TcpListener;
   use std::sync::{Arc, Mutex, OnceLock};
 
-  static PREVIEW_SERVER: OnceLock<(u16, Arc<Mutex<String>>)> = OnceLock::new();
+  static LOCAL_BRIDGE_SERVER: OnceLock<(u16, Arc<Mutex<String>>)> = OnceLock::new();
 
-  let (port, shared_html) = if let Some(existing) = PREVIEW_SERVER.get() {
-    existing
-  } else {
-    let listener = TcpListener::bind("127.0.0.1:0")
-      .map_err(|e| format!("Failed to start preview server: {e}"))?;
-    let port = listener
-      .local_addr()
-      .map_err(|e| format!("Failed to read preview server port: {e}"))?
-      .port();
-    let store = Arc::new(Mutex::new(String::new()));
-    let store_bg = Arc::clone(&store);
+  if let Some(existing) = LOCAL_BRIDGE_SERVER.get() {
+    return Ok(existing);
+  }
 
-    std::thread::spawn(move || {
-      for stream in listener.incoming().flatten() {
-        let mut stream = stream;
-        let mut buf = [0u8; 2048];
-        let _ = stream.read(&mut buf);
+  let listener = TcpListener::bind("127.0.0.1:0")
+    .map_err(|e| format!("Failed to start local bridge server: {e}"))?;
+  let port = listener
+    .local_addr()
+    .map_err(|e| format!("Failed to read local bridge port: {e}"))?
+    .port();
+  let store = Arc::new(Mutex::new(String::new()));
+  let store_bg = Arc::clone(&store);
 
-        let body = store_bg
-          .lock()
-          .map(|guard| guard.clone())
-          .unwrap_or_default();
+  std::thread::spawn(move || {
+    for stream in listener.incoming().flatten() {
+      let mut stream = stream;
+      let mut buf = [0u8; 2048];
+      let n = stream.read(&mut buf).unwrap_or(0);
+      let req = String::from_utf8_lossy(&buf[..n]);
+      let req_path = req
+        .lines()
+        .next()
+        .and_then(|line| line.split_whitespace().nth(1))
+        .unwrap_or("/");
+
+      if let Some(raw_id) = req_path.strip_prefix("/yt/") {
+        let video_id = raw_id.split('?').next().unwrap_or("");
+        let valid_id = (6..=20).contains(&video_id.len())
+          && video_id
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-');
+
+        if valid_id {
+          let body = format!(
+            "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"referrer\" content=\"strict-origin-when-cross-origin\"><style>html,body{{margin:0;padding:0;width:100%;height:100%;background:#000;overflow:hidden}}iframe{{width:100%;height:100%;border:0;display:block}}</style></head><body><iframe src=\"https://www.youtube.com/embed/{video_id}?rel=0\" title=\"YouTube Video Player\" referrerpolicy=\"strict-origin-when-cross-origin\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" allowfullscreen></iframe></body></html>"
+          );
+          let header = format!(
+            "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nReferrer-Policy: strict-origin-when-cross-origin\r\nContent-Length: {}\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n",
+            body.len()
+          );
+          let _ = stream.write_all(header.as_bytes());
+          let _ = stream.write_all(body.as_bytes());
+          let _ = stream.flush();
+          continue;
+        }
+
+        let body = "Invalid video ID";
         let header = format!(
-          "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: {}\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n",
+          "HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
           body.len()
         );
         let _ = stream.write_all(header.as_bytes());
         let _ = stream.write_all(body.as_bytes());
         let _ = stream.flush();
+        continue;
       }
-    });
 
-    PREVIEW_SERVER.get_or_init(|| (port, store))
-  };
+      let body = store_bg
+        .lock()
+        .map(|guard| guard.clone())
+        .unwrap_or_default();
+      let header = format!(
+        "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: {}\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n",
+        body.len()
+      );
+      let _ = stream.write_all(header.as_bytes());
+      let _ = stream.write_all(body.as_bytes());
+      let _ = stream.flush();
+    }
+  });
+
+  Ok(LOCAL_BRIDGE_SERVER.get_or_init(|| (port, store)))
+}
+
+#[tauri::command]
+fn get_embed_bridge_origin() -> Result<String, String> {
+  let (port, _) = ensure_local_bridge_server()?;
+  Ok(format!("http://127.0.0.1:{port}"))
+}
+
+#[tauri::command]
+fn open_preview_in_browser(html: String) -> Result<(), String> {
+  let (port, shared_html) = ensure_local_bridge_server()?;
 
   if let Ok(mut guard) = shared_html.lock() {
     *guard = html;
@@ -381,7 +429,8 @@ pub fn run() {
       install_flatpak_update,
       play_ui_sound,
       open_external_url,
-      open_preview_in_browser
+      open_preview_in_browser,
+      get_embed_bridge_origin
     ])
     .setup(|app| {
       #[cfg(target_os = "linux")]

@@ -64,21 +64,21 @@ export const AUTH_SESSION_VS_RBAC: FlowDiagram = {
   ],
   steps: [
     {
-      id: 'authn-fail',
+      id: 'authn-check',
       label: 'AuthN (401)',
       stage: '1. Identity Gate',
-      title: 'Missing or expired session/token stops immediately at 401 Unauthorized',
+      title: 'Authentication verifies caller identity first (missing/expired stops at 401)',
       explanation:
-        'Authentication proves WHO the caller is (via salted password hash on login, followed by a verified HttpOnly session cookie or signed JWT). Invalid or expired credentials always return 401.',
-      snippetLabel: '401',
+        'Authentication proves WHO the caller is (via salted password hash on login, followed by a verified HttpOnly session cookie or signed JWT). If credentials are missing, revoked, or expired, the gate stops immediately with 401 Unauthorized.',
+      snippetLabel: '401 Guard',
       snippet: 'if (!session || session.revoked) return res.status(401).json({ error: "unauthenticated" });',
       activeNodeIds: ['client', 'authn'],
       nodeOverrides: {
         authn: {
-          status: 'warn',
+          status: 'ok',
           fields: [
             { key: 'Session', value: 'Verified: userId=7 ✓', highlight: true, tone: 'ok' },
-            { key: 'Missing?', value: '→ 401 Unauthorized', highlight: true, tone: 'danger' }
+            { key: 'If Invalid', value: 'Stops with 401 Unauthorized', highlight: true, tone: 'warn' }
           ]
         }
       },
@@ -92,6 +92,15 @@ export const AUTH_SESSION_VS_RBAC: FlowDiagram = {
           packet: 'Verify Identity',
           tone: 'info',
           active: true
+        }
+      ],
+      callouts: [
+        {
+          id: 'c0',
+          anchorNodeId: 'authn',
+          side: 't',
+          text: 'No valid token? Reject here with 401!',
+          tone: 'warn'
         }
       ]
     },
@@ -176,8 +185,15 @@ export const AUTH_SESSION_VS_RBAC: FlowDiagram = {
         'When the caller owns the resource (or holds an explicit admin permission), the database mutation runs and returns 200/204.',
       activeNodeIds: ['authz', 'db', 'client'],
       nodeOverrides: {
+        client: {
+          status: 'ok',
+          fields: [
+            { key: 'Cookie/JWT', value: 'userId=99, role=member (owner)', highlight: true, tone: 'ok' },
+            { key: 'Target', value: 'doc #42 (owner=99)' }
+          ]
+        },
         authn: { status: 'ok' },
-        authz: { status: 'ok', fields: [{ key: 'Policy', value: 'Owner match ✓', highlight: true, tone: 'ok' }] },
+        authz: { status: 'ok', fields: [{ key: 'Policy', value: 'ownerId === 99 ✓', highlight: true, tone: 'ok' }] },
         db: { status: 'ok', fields: [{ key: 'doc #42', value: 'Deleted safely ✓', highlight: true, tone: 'ok' }] }
       },
       edges: [
@@ -209,7 +225,7 @@ export const AUTH_SESSION_VS_RBAC: FlowDiagram = {
 export const OAUTH2_PKCE_FLOW: FlowDiagram = {
   id: 'oauth2_pkce_flow',
   title: 'OAuth 2.0 Authorization Code + PKCE Flow',
-  subtitle: 'Delegated login without sharing passwords — protected by state (CSRF) and PKCE (code interception)',
+  subtitle: 'Delegated login without sharing passwords, protected by state (CSRF) and PKCE (code interception)',
   category: 'security',
   nodes: [
     {
@@ -278,7 +294,7 @@ export const OAUTH2_PKCE_FLOW: FlowDiagram = {
       explanation:
         'Before redirecting, the client keeps `code_verifier` secret locally, computes `code_challenge = Base64URL(SHA256(code_verifier))`, and stores a random `state` nonce to stop login CSRF attacks.',
       snippetLabel: 'Authorize URL',
-      snippet: 'GET /authorize?response_type=code&client_id=weblove&code_challenge=E9Mel...&code_challenge_method=S256&state=csrf_nonce_9a2f',
+      snippet: 'GET /authorize?response_type=code&client_id=weblove&redirect_uri=https://haydermuhib.me/auth/callback&scope=openid+profile&code_challenge=E9Mel...&code_challenge_method=S256&state=csrf_nonce_9a2f',
       activeNodeIds: ['app', 'auth_server'],
       edges: [
         {
@@ -361,8 +377,8 @@ export const OAUTH2_PKCE_FLOW: FlowDiagram = {
       title: 'Token endpoint hashes code_verifier and issues access tokens',
       explanation:
         'Even if someone stole the authorization `code` from browser history, they cannot exchange it without the original `code_verifier` whose SHA-256 matches `code_challenge`.',
-      snippetLabel: 'Token Exchange',
-      snippet: 'SHA256(code_verifier) === stored_code_challenge  →  200 OK { access_token, expires_in: 900 }',
+      snippetLabel: 'Token Exchange (RFC 7636 S256)',
+      snippet: 'Base64URL(SHA256(code_verifier)) === stored_code_challenge  →  200 OK { access_token, expires_in: 900 }',
       activeNodeIds: ['backend', 'app'],
       nodeOverrides: {
         backend: {

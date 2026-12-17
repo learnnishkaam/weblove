@@ -105,9 +105,9 @@ export const JWT_LIFECYCLE: FlowDiagram = {
       stage: '2. Client Pitfall',
       title: 'Anyone on the client can Base64URL-decode the payload',
       explanation:
-        'Base64URL is encoding, NOT encryption. Never put passwords, credit cards, or private secrets inside a JWT payload — anyone with DevTools can decode it in one line of JavaScript.',
-      snippetLabel: 'Client Decode',
-      snippet: 'const payload = JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));',
+        'Base64URL is encoding, NOT encryption. Never put passwords, credit cards, or private secrets inside a JWT payload: anyone with DevTools can decode it in one line of JavaScript.',
+      snippetLabel: 'Client Decode (UTF-8 Safe)',
+      snippet: 'const b64 = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(token.split(".")[1].length / 4) * 4, "="); const payload = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))));',
       activeNodeIds: ['token', 'client'],
       nodeOverrides: {
         token: {
@@ -148,8 +148,8 @@ export const JWT_LIFECYCLE: FlowDiagram = {
       title: 'Browser attaches token over HTTPS',
       explanation:
         'Prefer HttpOnly + Secure + SameSite cookies so XSS cannot steal the token via localStorage. If using Authorization: Bearer in memory, pair short-lived access tokens with HttpOnly refresh cookies.',
-      snippetLabel: 'HTTP Header',
-      snippet: 'Cookie: session_jwt=eyJ...; HttpOnly; Secure; SameSite=Strict\n// OR in-memory short-lived token:\nAuthorization: Bearer eyJhbGciOiJIUzI1NiJ9...',
+      snippetLabel: 'Response vs Request Headers',
+      snippet: '// 1. Server sets flags on Set-Cookie (response):\nSet-Cookie: session_jwt=eyJ...; HttpOnly; Secure; SameSite=Strict\n// 2. Browser sends ONLY name=value on requests:\nCookie: session_jwt=eyJ...',
       activeNodeIds: ['client', 'api'],
       nodeOverrides: {
         client: {
@@ -181,8 +181,8 @@ export const JWT_LIFECYCLE: FlowDiagram = {
       explanation:
         'The server rejects alg: "none", recomputes the cryptographic signature using its own key, and checks exp (expiration), nbf (not before), and iss (issuer) before authorizing access.',
       snippetLabel: 'Validation',
-      snippet: 'if (header.alg !== "HS256" || !validSig || nowSec >= payload.exp) return 401;',
-      activeNodeIds: ['api'],
+      snippet: 'if (header.alg !== "HS256" || !validSig || payload.iss !== "haydermuhib.me" || nowSec >= payload.exp || (payload.nbf && nowSec < payload.nbf)) return 401;',
+      activeNodeIds: ['api', 'client'],
       nodeOverrides: {
         api: {
           status: 'ok',

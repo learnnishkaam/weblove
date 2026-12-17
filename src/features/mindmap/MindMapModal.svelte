@@ -3,9 +3,11 @@
   import { parse } from '@markmap/parse';
   import { Markmap, resolveViewOptions } from '@markmap/view';
   import { findPath, toPlainText, type MarkmapNode } from '@markmap/core';
-  import { X, ZoomIn, ZoomOut, Maximize2, ChevronsDown, ChevronsUp, GitBranch, Copy, Check } from '@lucide/svelte';
+  import { X, ZoomIn, ZoomOut, Maximize2, ChevronsDown, ChevronsUp, GitBranch, Copy, Check, Search } from '@lucide/svelte';
   import {
     buildMindMapMarkdown,
+    findMindMapItemByText,
+    searchMindMapItems,
     handleMindMapKeyZoom,
     handleMindMapWheelZoom,
     listenToNativeZoom,
@@ -26,15 +28,14 @@
   let rootNode: MarkmapNode | null = null;
   let selectedItem = $state<MindMapEntry | null>(null);
   let copiedExample = $state(false);
+  let searchQuery = $state('');
 
-  function findItemByText(text: string): MindMapEntry | null {
-    for (const cat of config.categories) {
-      for (const item of cat.items) {
-        if (text.includes(item.key) || text.includes(item.label)) return item;
-      }
-    }
+  let searchResults = $derived(searchMindMapItems(config, searchQuery, 10));
 
-    return null;
+  function selectSearchItem(item: MindMapEntry) {
+    selectedItem = item;
+    copiedExample = false;
+    searchQuery = '';
   }
 
   function destroyMarkmap() {
@@ -54,6 +55,7 @@
     destroyMarkmap();
     selectedItem = null;
     copiedExample = false;
+    searchQuery = '';
 
     const markdown = buildMindMapMarkdown(config);
     const { root } = parse(markdown);
@@ -226,7 +228,7 @@
 
     for (let i = path.length - 1; i >= 0; i--) {
       const text = toPlainText(path[i].content);
-      const matched = findItemByText(text);
+      const matched = findMindMapItemByText(config, text);
 
       if (matched) {
         selectedItem = matched;
@@ -266,13 +268,25 @@
   function handleKeydown(e: KeyboardEvent) {
     if (!isOpen) return;
 
-    if (handleMindMapKeyZoom(e, { rescale: (factor) => mm?.zoomBy(factor), fit: () => mm?.fit() })) {
-      return;
-    }
+    const target = e.target instanceof HTMLElement ? e.target : null;
+    const isTyping = Boolean(target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA'));
 
     if (e.key === 'Escape') {
       e.preventDefault();
-      onClose();
+
+      if (searchQuery.trim()) {
+        searchQuery = '';
+      } else {
+        onClose();
+      }
+
+      return;
+    }
+
+    if (isTyping) return;
+
+    if (handleMindMapKeyZoom(e, { rescale: (factor) => mm?.zoomBy(factor), fit: () => mm?.fit() })) {
+      return;
     }
   }
 </script>
@@ -313,6 +327,41 @@
 
         <!-- Mind Map Controls -->
         <div class="flex flex-wrap items-center gap-1.5">
+          <div class="relative mr-1">
+            <Search size={13} class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+            <input
+              type="search"
+              bind:value={searchQuery}
+              placeholder="Search tags, methods, flags..."
+              aria-label="Search mind map entries"
+              class="w-44 sm:w-56 pl-8 pr-3 py-1.5 text-xs font-mono bg-surface border-2 border-slate-300 focus:border-ink rounded-xl outline-none transition-colors"
+            />
+            {#if searchQuery.trim()}
+              <div class="absolute right-0 top-full mt-1.5 w-80 max-h-72 overflow-y-auto bg-surface border-2 border-ink rounded-2xl shadow-brutal z-30 p-1.5">
+                {#if searchResults.length === 0}
+                  <p class="px-3 py-2 text-xs text-slate-500 font-mono">No matching entries.</p>
+                {:else}
+                  {#each searchResults as match (match.categoryTitle + match.item.key)}
+                    <button
+                      type="button"
+                      onclick={() => selectSearchItem(match.item)}
+                      class="w-full text-left px-2.5 py-2 rounded-xl hover:bg-slate-100 transition-colors cursor-pointer flex flex-col gap-0.5"
+                    >
+                      <div class="flex items-center justify-between gap-2">
+                        <code class="text-xs font-mono font-black truncate" style:color={match.categoryColor}>
+                          {match.item.key}
+                        </code>
+                        <span class="text-[10px] font-bold text-slate-400 shrink-0 truncate max-w-[120px]">
+                          {match.categoryTitle}
+                        </span>
+                      </div>
+                      <span class="text-[11px] font-semibold text-slate-600 truncate">{match.item.label}</span>
+                    </button>
+                  {/each}
+                {/if}
+              </div>
+            {/if}
+          </div>
           <button
             type="button"
             onclick={() => mm?.zoomBy(1.25)}
@@ -382,8 +431,8 @@
 
         <!-- Floating Quick Snippet Bar when a node is clicked -->
         {#if selectedItem}
-          <div class="absolute bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:w-[440px] bg-surface border-2 border-ink rounded-2xl shadow-brutal p-3.5 z-10">
-            <div class="flex items-center justify-between gap-2 mb-2">
+          <div class="absolute bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:w-[460px] max-h-[65%] overflow-y-auto bg-surface border-2 border-ink rounded-2xl shadow-brutal p-3.5 z-10 scrollbar-themed">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
               <div class="flex items-center gap-2 min-w-0">
                 <code
                   class="text-xs font-mono font-black truncate"
@@ -419,6 +468,17 @@
                 </button>
               </div>
             </div>
+            <p class="text-xs text-slate-600 leading-relaxed mb-2">{selectedItem.summary}</p>
+            {#if selectedItem.details.length > 0}
+              <ul class="space-y-1 mb-2.5 text-[11px] text-slate-700">
+                {#each selectedItem.details.slice(0, 6) as d (d.name)}
+                  <li class="leading-snug">
+                    <code class="font-mono font-bold text-ink">{d.name}</code>
+                    <span class="text-slate-400 font-mono"> ({d.values})</span>: {d.note}
+                  </li>
+                {/each}
+              </ul>
+            {/if}
             <pre class="p-2.5 rounded-xl bg-slate-900 text-slate-100 font-mono text-[11px] overflow-x-auto scrollbar-themed mindmap-modal-scroll"><code>{selectedItem.example}</code></pre>
           </div>
         {/if}
