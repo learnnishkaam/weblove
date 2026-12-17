@@ -1,0 +1,480 @@
+{
+  "id": "fullstack_server_security",
+  "title": "Full-Stack Auth, OAuth 2.0, RBAC & Rate Limiting",
+  "description": "Salted hashing, sessions, RBAC/IDOR, JWT rotation, OAuth 2.0 PKCE, and rate limiting.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Authentication, Passwords & RBAC Authorization",
+      "lessonCount": 4,
+      "lessonIds": [
+        "sec_password_hashing_and_salts",
+        "sec_authentication_sessions_and_rotation",
+        "sec_authorization_rbac_and_ownership",
+        "sec_jwt_signing_and_refresh_rotation"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "OAuth 2.0 + PKCE, Rate Limiting & Security Gateway",
+      "lessonCount": 4,
+      "lessonIds": [
+        "sec_oauth2_pkce_challenge_and_state",
+        "sec_oauth2_callback_and_token_exchange",
+        "sec_rate_limiting_token_bucket",
+        "proj_fullstack_security_gateway"
+      ]
+    }
+  ],
+  "lessons": {
+    "sec_password_hashing_and_salts": {
+      "id": "sec_password_hashing_and_salts",
+      "sectionId": "fullstack_server_security",
+      "chapterIndex": 1,
+      "chapterTitle": "Authentication, Passwords & RBAC Authorization",
+      "title": "Server Password Hashing: Salts & Slow KDFs",
+      "diagramId": "auth_session_vs_rbac",
+      "body": "<h1>Server Password Hashing: Salts &amp; Slow KDFs</h1><p>Never store plaintext passwords: and never hash passwords with fast digests like plain <code>MD5</code> or <code>SHA-256</code> (GPUs crack billions of unsalted SHA-256 hashes per second!). Always use a memory-hard or intentionally slow KDF (<strong>Argon2id</strong>, <strong>scrypt</strong>, <strong>bcrypt</strong>, or high-iteration <strong>PBKDF2</strong>) paired with a unique cryptographically random <strong>per-user salt</strong> stored alongside the hash (for example, <code>argon2id$19456$&lt;salt&gt;$&lt;hash&gt;</code>).</p><pre><code class=\"language-text\"># Structured PHC hash format (algorithm + cost + per-user salt + digest)\n$argon2id$v=19$m=19456,t=2,p=1$&lt;16-byte-salt&gt;$&lt;hash&gt;</code></pre>",
+      "task": "<p>Write <code>auditPasswordRecord(record)</code> where <code>record</code> is <code>{ algorithm, saltBytes, iterations, storedString }</code> and return <code>{ strong, issues }</code>:</p><ol><li>Allowlist <code>algorithm</code> to <code>['argon2id', 'scrypt', 'bcrypt', 'pbkdf2-sha256']</code> (else push <code>'weak_algorithm'</code>).</li><li>Require <code>saltBytes &gt;= 16</code> (128-bit random salt; else push <code>'short_salt'</code>).</li><li>If <code>algorithm === 'pbkdf2-sha256' &amp;&amp; iterations &lt; 600000</code>, push <code>'low_iterations'</code>.</li><li>If <code>!storedString || !storedString.includes('$')</code> (missing structured algorithm/salt/hash metadata), push <code>'unstructured_hash'</code>.</li><li>Return <code>{ strong: issues.length === 0, issues }</code>.</li></ol>",
+      "hints": [
+        "<p>Check lowercase algorithm names against <code>['argon2id', 'scrypt', 'bcrypt', 'pbkdf2-sha256']</code>.</p>",
+        "<p>Reject fast hashes like <code>'md5'</code> or <code>'sha256'</code> as <code>'weak_algorithm'</code> and salts shorter than 16 bytes as <code>'short_salt'</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function auditPasswordRecord(record) {\n  // Audit password KDF algorithm, per-user salt length, and cost\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function auditPasswordRecord(record) {\n  const issues = [];\n  const allowed = ['argon2id', 'scrypt', 'bcrypt', 'pbkdf2-sha256'];\n  const alg = String(record?.algorithm || '').toLowerCase();\n  if (!allowed.includes(alg)) {\n    issues.push('weak_algorithm');\n  }\n  if (typeof record?.saltBytes !== 'number' || record.saltBytes < 16) {\n    issues.push('short_salt');\n  }\n  if (alg === 'pbkdf2-sha256' && (typeof record?.iterations !== 'number' || record.iterations < 600000)) {\n    issues.push('low_iterations');\n  }\n  if (!record?.storedString || !String(record.storedString).includes('$')) {\n    issues.push('unstructured_hash');\n  }\n  return { strong: issues.length === 0, issues };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Approves Argon2id and 600k-iteration PBKDF2 with 16-byte random salt",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const a = auditPasswordRecord({ algorithm: 'argon2id', saltBytes: 16, iterations: 3, storedString: '$argon2id$v=19$m=19456$salt$hash' }); const b = auditPasswordRecord({ algorithm: 'pbkdf2-sha256', saltBytes: 16, iterations: 600000, storedString: 'pbkdf2$600000$salt$hash' }); a.strong === true && b.strong === true"
+          }
+        },
+        {
+          "description": "Flags SHA-256, short salts, and low PBKDF2 iterations",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const bad = auditPasswordRecord({ algorithm: 'sha256', saltBytes: 4, iterations: 1, storedString: 'abcdef' }); const low = auditPasswordRecord({ algorithm: 'pbkdf2-sha256', saltBytes: 16, iterations: 1000, storedString: 'pbkdf2$1000$s$h' }); bad.strong === false && bad.issues.includes('weak_algorithm') && bad.issues.includes('short_salt') && bad.issues.includes('unstructured_hash') && low.issues.includes('low_iterations')"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why must every user's password hash use a unique random salt instead of one global salt for the whole database?",
+          "options": [
+            "Unique per-user salts defeat rainbow tables and prevent attackers from spotting two users who chose the same password",
+            "Global salts cause SQL syntax errors",
+            "Per-user salts let the server decrypt passwords back into plaintext",
+            "Salts reduce password hash length to 4 bytes"
+          ],
+          "correctIndex": 0,
+          "explanation": "A unique random 16+ byte salt per user guarantees identical passwords produce completely different hashes and blocks precomputed table attacks."
+        }
+      ]
+    },
+    "sec_authentication_sessions_and_rotation": {
+      "id": "sec_authentication_sessions_and_rotation",
+      "sectionId": "fullstack_server_security",
+      "chapterIndex": 1,
+      "chapterTitle": "Authentication, Passwords & RBAC Authorization",
+      "title": "Authentication: Login, Session Rotation & Revocation",
+      "diagramId": "auth_session_vs_rbac",
+      "body": "<h1>Authentication: Login, Session Rotation &amp; Revocation</h1><p><strong>Authentication (AuthN)</strong> verifies a user's identity and establishes a trusted session. Hardened server-side session stores follow three critical rules:</p><ol><li><strong>Generic login failures:</strong> Return the same <code>'Invalid email or password'</code> message whether the email doesn't exist or the password mismatches (prevents account enumeration).</li><li><strong>Session ID rotation on login:</strong> Always mint a brand-new random session ID and invalidate any prior anonymous session ID (defeats <strong>Session Fixation</strong>).</li><li><strong>Server-side revocation on logout:</strong> Deleting the session record from the server store immediately invalidates stolen cookies even before their cookie expiry.</li></ol><pre><code class=\"language-js\">// Rotate session ID on login to stop Session Fixation\nif (oldSessionId) sessions.delete(oldSessionId);\nconst newSessionId = crypto.randomUUID();\nsessions.set(newSessionId, { userId: user.id, role: user.role, expiresAt });</code></pre>",
+      "task": "<p>Implement <code>createSessionAuthManager(usersByEmail)</code> where each user is <code>{ id, email, passwordHash, role }</code> and return <code>{ login(email, passwordHash, oldSessionId), verifySession(sessionId, nowMs), logout(sessionId) }</code>:</p><ol><li><code>login</code>: if user does not exist or <code>user.passwordHash !== passwordHash</code>, return <code>{ ok: false, status: 401, error: 'Invalid email or password' }</code>. Otherwise delete <code>oldSessionId</code> (if any), mint a new unique <code>sessionId</code> (never equal to <code>oldSessionId</code>), store <code>{ userId: user.id, role: user.role, expiresAt: Date.now() + 3600000 }</code>, and return <code>{ ok: true, status: 200, sessionId, user: { id: user.id, role: user.role } }</code>.</li><li><code>verifySession(sessionId, nowMs = Date.now())</code>: return <code>{ authenticated: true, userId, role }</code> if active and <code>nowMs &lt; session.expiresAt</code>; else <code>{ authenticated: false, status: 401 }</code>.</li><li><code>logout(sessionId)</code>: deletes the session so future <code>verifySession</code> calls fail with <code>401</code>.</li></ol>",
+      "hints": [
+        "<p>Keep a private <code>const sessions = new Map();</code> and a counter/random suffix so every login generates a fresh <code>sessionId</code> distinct from <code>oldSessionId</code>.</p>",
+        "<p>Never reveal whether the email or the password was wrong: return <code>'Invalid email or password'</code> in both cases.</p>"
+      ],
+      "starterCodes": {
+        "js": "function createSessionAuthManager(usersByEmail) {\n  // Return { login, verifySession, logout }\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function createSessionAuthManager(usersByEmail) {\n  const sessions = new Map();\n  let seq = 1;\n  return {\n    login(email, passwordHash, oldSessionId) {\n      const user = usersByEmail[email];\n      if (!user || user.passwordHash !== passwordHash) {\n        return { ok: false, status: 401, error: 'Invalid email or password' };\n      }\n      if (oldSessionId) {\n        sessions.delete(oldSessionId);\n      }\n      const sessionId = `sess_${seq++}_${Math.random().toString(36).slice(2, 10)}`;\n      sessions.set(sessionId, {\n        userId: user.id,\n        role: user.role,\n        expiresAt: Date.now() + 3600000\n      });\n      return {\n        ok: true,\n        status: 200,\n        sessionId,\n        user: { id: user.id, role: user.role }\n      };\n    },\n    verifySession(sessionId, nowMs = Date.now()) {\n      const sess = sessions.get(sessionId);\n      if (!sess || nowMs >= sess.expiresAt) {\n        return { authenticated: false, status: 401 };\n      }\n      return { authenticated: true, userId: sess.userId, role: sess.role };\n    },\n    logout(sessionId) {\n      sessions.delete(sessionId);\n    }\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Rotates session ID on login, verifies active sessions, and revokes immediately on logout",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { const auth = createSessionAuthManager({ 'a@b.dev': { id: 7, email: 'a@b.dev', passwordHash: 'h1', role: 'member' } }); const res = auth.login('a@b.dev', 'h1', 'fixed_old'); const v1 = auth.verifySession(res.sessionId); auth.logout(res.sessionId); const v2 = auth.verifySession(res.sessionId); return res.ok === true && res.sessionId !== 'fixed_old' && v1.authenticated === true && v1.userId === 7 && v2.authenticated === false && v2.status === 401; })()"
+          }
+        },
+        {
+          "description": "Returns identical generic 401 message for unknown email and wrong password",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { const auth = createSessionAuthManager({ 'a@b.dev': { id: 7, email: 'a@b.dev', passwordHash: 'h1', role: 'member' } }); const r1 = auth.login('nobody@b.dev', 'h1'); const r2 = auth.login('a@b.dev', 'wrong'); return r1.status === 401 && r2.status === 401 && r1.error === 'Invalid email or password' && r1.error === r2.error; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why should a server rotate (regenerate) the session ID immediately upon successful login?",
+          "options": [
+            "To prevent Session Fixation attacks where an attacker pre-sets a known session ID in the victim's browser before login",
+            "Because cookies expire every 3 seconds unless renamed",
+            "To allow the same session to work on HTTP without TLS",
+            "So JavaScript can read HttpOnly cookies"
+          ],
+          "correctIndex": 0,
+          "explanation": "Rotating the session ID on authentication invalidates any pre-login session identifier an attacker might have planted."
+        }
+      ]
+    },
+    "sec_authorization_rbac_and_ownership": {
+      "id": "sec_authorization_rbac_and_ownership",
+      "sectionId": "fullstack_server_security",
+      "chapterIndex": 1,
+      "chapterTitle": "Authentication, Passwords & RBAC Authorization",
+      "title": "Authorization: RBAC, Resource Ownership & IDOR Defense",
+      "diagramId": "auth_session_vs_rbac",
+      "body": "<h1>Authorization: RBAC &amp; Resource Ownership (IDOR Defense)</h1><p><strong>Authentication (<code>401</code>)</strong> answers <em>\"Who are you?\"</em>. <strong>Authorization (<code>403</code>)</strong> answers <em>\"Are you allowed to perform this action on this specific record?\"</em>.</p><p>The #1 OWASP API vulnerability is <strong>Broken Object Level Authorization (BOLA / IDOR)</strong>: checking that the user is logged in, but forgetting to check that <code>resource.ownerId === req.user.id</code> (or that the caller is an <code>admin</code>).</p><pre><code class=\"language-js\">// Enforce AuthN (401) first, then RBAC role + resource ownership (403)\nif (!user) return { allowed: false, status: 401, reason: 'unauthenticated' };\nconst isOwner = resource.ownerId === user.id;</code></pre>",
+      "task": "<p>Write <code>authorizeResourceAction(user, action, resource)</code> returning <code>{ allowed, status, reason }</code>:</p><ol><li>If <code>!user</code>, return <code>{ allowed: false, status: 401, reason: 'unauthenticated' }</code>.</li><li>Role rules:<ul><li><code>'admin'</code> may perform <code>'read'</code>, <code>'write'</code>, and <code>'delete'</code> on any resource.</li><li><code>'member'</code> may <code>'read'</code> public resources (<code>resource.isPublic === true</code>) or resources they own (<code>resource.ownerId === user.id</code>), and may <code>'write'</code> or <code>'delete'</code> ONLY resources they own.</li><li><code>'viewer'</code> may ONLY <code>'read'</code> public resources or resources they own (never <code>'write'</code> or <code>'delete'</code>).</li></ul></li><li>Return <code>{ allowed: true, status: 200, reason: 'ok' }</code> when permitted, else <code>{ allowed: false, status: 403, reason: 'forbidden' }</code>.</li></ol>",
+      "hints": [
+        "<p>Return <code>401</code> first when <code>!user</code>, then check <code>user.role === 'admin'</code>.</p>",
+        "<p>Compute <code>const isOwner = resource?.ownerId === user.id;</code> and enforce both role capabilities and ownership to stop IDOR.</p>"
+      ],
+      "starterCodes": {
+        "js": "function authorizeResourceAction(user, action, resource) {\n  // Enforce 401 auth check, RBAC role matrix, and ownerId IDOR guard\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function authorizeResourceAction(user, action, resource) {\n  if (!user) {\n    return { allowed: false, status: 401, reason: 'unauthenticated' };\n  }\n  const allowedActions = ['read', 'write', 'delete'];\n  if (!allowedActions.includes(action)) {\n    return { allowed: false, status: 403, reason: 'forbidden' };\n  }\n  if (user.role === 'admin') {\n    return { allowed: true, status: 200, reason: 'ok' };\n  }\n  const isOwner = resource?.ownerId === user.id;\n  const canRead = Boolean(resource?.isPublic) || isOwner;\n  if (user.role === 'viewer') {\n    return action === 'read' && canRead\n      ? { allowed: true, status: 200, reason: 'ok' }\n      : { allowed: false, status: 403, reason: 'forbidden' };\n  }\n  if (user.role === 'member') {\n    if (action === 'read' && canRead) {\n      return { allowed: true, status: 200, reason: 'ok' };\n    }\n    if ((action === 'write' || action === 'delete') && isOwner) {\n      return { allowed: true, status: 200, reason: 'ok' };\n    }\n  }\n  return { allowed: false, status: 403, reason: 'forbidden' };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Distinguishes 401 unauthenticated from 403 IDOR/RBAC denials",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const anon = authorizeResourceAction(null, 'read', { ownerId: 1, isPublic: true }); const idor = authorizeResourceAction({ id: 7, role: 'member' }, 'delete', { ownerId: 99, isPublic: false }); const viewerWrite = authorizeResourceAction({ id: 7, role: 'viewer' }, 'write', { ownerId: 7, isPublic: false }); anon.status === 401 && idor.status === 403 && viewerWrite.status === 403"
+          }
+        },
+        {
+          "description": "Allows owners to modify their own records and admins to manage any record",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const own = authorizeResourceAction({ id: 7, role: 'member' }, 'delete', { ownerId: 7, isPublic: false }); const adm = authorizeResourceAction({ id: 1, role: 'admin' }, 'delete', { ownerId: 99, isPublic: false }); const pub = authorizeResourceAction({ id: 5, role: 'viewer' }, 'read', { ownerId: 99, isPublic: true }); own.allowed === true && adm.allowed === true && pub.allowed === true"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "A logged-in user changes GET /api/invoices/1042 to /api/invoices/1043 and sees another customer's invoice. What is this bug called and what HTTP status should the fixed server return?",
+          "options": [
+            "IDOR / Broken Object Level Authorization: fixed by checking invoice.ownerId === req.user.id and returning 403 Forbidden (or 404)",
+            "CSS Specificity Leak: fixed by returning 304 Not Modified",
+            "Mixed Content: fixed by adding a meta description",
+            "Clickjacking: fixed by adding Content-Type: text/plain"
+          ],
+          "correctIndex": 0,
+          "explanation": "Every resource endpoint must verify object ownership or explicit admin permission on the server, never trusting client-supplied IDs."
+        }
+      ]
+    },
+    "sec_jwt_signing_and_refresh_rotation": {
+      "id": "sec_jwt_signing_and_refresh_rotation",
+      "sectionId": "fullstack_server_security",
+      "chapterIndex": 1,
+      "chapterTitle": "Authentication, Passwords & RBAC Authorization",
+      "title": "JWT Refresh Token Rotation & Reuse Detection",
+      "diagramId": "jwt_lifecycle",
+      "body": "<h1>JWT Refresh Token Rotation &amp; Reuse Detection</h1><p>Because stateless JWT access tokens cannot be revoked easily before expiry, production systems keep access tokens <strong>short-lived (5-15 min)</strong> and pair them with <strong>single-use rotating Refresh Tokens</strong> stored in <code>HttpOnly</code> cookies.</p><p>Each refresh call marks the old refresh token as used and issues a new one in the same token family. If an attacker steals an already-used refresh token and replays it, the server detects <strong>refresh token reuse</strong> and immediately revokes the entire token family!</p><pre><code class=\"language-js\">// Single-use refresh token rotation with family revocation on replay\nif (entry.used) {\n  revokedFamilies.add(entry.familyId);\n  return { ok: false, status: 401, reason: 'token_reuse_detected', familyRevoked: true };\n}</code></pre>",
+      "task": "<p>Implement <code>createRefreshTokenRotator()</code> returning <code>{ issueFamily(userId), rotate(tokenId) }</code>:</p><ol><li><code>issueFamily(userId)</code>: creates a new family ID and active token ID, returning <code>{ familyId, tokenId }</code>.</li><li><code>rotate(tokenId)</code>:<ul><li>If <code>tokenId</code> is unknown or its family was revoked, return <code>{ ok: false, status: 401, reason: 'invalid_or_revoked' }</code>.</li><li>If <code>tokenId</code> was ALREADY used earlier (<strong>reuse attack!</strong>), revoke the entire family and return <code>{ ok: false, status: 401, reason: 'token_reuse_detected', familyRevoked: true }</code>.</li><li>Otherwise mark <code>tokenId</code> as used, mint a brand-new active <code>nextTokenId</code> in the same family, and return <code>{ ok: true, status: 200, userId, familyId, nextTokenId }</code>.</li></ul></li></ol>",
+      "hints": [
+        "<p>Track <code>tokens = new Map()</code> storing <code>{ userId, familyId, used: false }</code> and <code>revokedFamilies = new Set()</code>.</p>",
+        "<p>When <code>entry.used === true</code>, add <code>entry.familyId</code> to <code>revokedFamilies</code> so both the stolen token AND the newer legitimate token in that family are immediately invalidated.</p>"
+      ],
+      "starterCodes": {
+        "js": "function createRefreshTokenRotator() {\n  // Implement single-use refresh rotation with family revocation on reuse\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function createRefreshTokenRotator() {\n  const tokens = new Map();\n  const revokedFamilies = new Set();\n  let seq = 1;\n  const mint = (userId, familyId) => {\n    const tokenId = `rt_${seq++}_${Math.random().toString(36).slice(2, 8)}`;\n    tokens.set(tokenId, { userId, familyId, used: false });\n    return tokenId;\n  };\n  return {\n    issueFamily(userId) {\n      const familyId = `fam_${seq++}`;\n      const tokenId = mint(userId, familyId);\n      return { familyId, tokenId };\n    },\n    rotate(tokenId) {\n      const entry = tokens.get(tokenId);\n      if (!entry || revokedFamilies.has(entry.familyId)) {\n        return { ok: false, status: 401, reason: 'invalid_or_revoked' };\n      }\n      if (entry.used) {\n        revokedFamilies.add(entry.familyId);\n        return { ok: false, status: 401, reason: 'token_reuse_detected', familyRevoked: true };\n      }\n      entry.used = true;\n      const nextTokenId = mint(entry.userId, entry.familyId);\n      return {\n        ok: true,\n        status: 200,\n        userId: entry.userId,\n        familyId: entry.familyId,\n        nextTokenId\n      };\n    }\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Rotates an active refresh token into a new token within the same family",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { const rot = createRefreshTokenRotator(); const fam = rot.issueFamily('u1'); const r1 = rot.rotate(fam.tokenId); return r1.ok === true && r1.status === 200 && r1.familyId === fam.familyId && r1.nextTokenId !== fam.tokenId; })()"
+          }
+        },
+        {
+          "description": "Detects replay of a used token and revokes the entire token family",
+          "expected": {
+            "type": "string",
+            "value": "token_reuse_detected|true|invalid_or_revoked",
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const rot = createRefreshTokenRotator(); const { tokenId: t1 } = rot.issueFamily('u1'); const r1 = rot.rotate(t1); const reuse = rot.rotate(t1); const afterRevoke = rot.rotate(r1.nextTokenId); return `${reuse.reason}|${reuse.familyRevoked}|${afterRevoke.reason}`; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why does refresh token reuse detection revoke the entire token family instead of just rejecting the replayed old token?",
+          "options": [
+            "A replayed refresh token proves the token was stolen, so revoking the entire family immediately kicks out the attacker's newer rotated token too",
+            "Because browsers can only store one cookie per domain",
+            "To make access tokens last 10 years",
+            "Because JWTs cannot include an exp claim"
+          ],
+          "correctIndex": 0,
+          "explanation": "If an attacker rotated the stolen token first (or replayed an older one), revoking the entire family forces re-authentication and stops silent session hijacking."
+        }
+      ]
+    },
+    "sec_oauth2_pkce_challenge_and_state": {
+      "id": "sec_oauth2_pkce_challenge_and_state",
+      "sectionId": "fullstack_server_security",
+      "chapterIndex": 2,
+      "chapterTitle": "OAuth 2.0 + PKCE, Rate Limiting & Security Gateway",
+      "title": "OAuth 2.0: PKCE Challenge & Anti-CSRF State",
+      "diagramId": "oauth2_pkce_flow",
+      "body": "<h1>OAuth 2.0: PKCE &amp; Anti-CSRF <code>state</code></h1><p><strong>OAuth 2.0 Authorization Code + PKCE (RFC 7636)</strong> is the modern standard for delegated login (\"Sign in with ...\"). Before redirecting the user to the Identity Provider's <code>/authorize</code> endpoint, your app generates:</p><ul><li><code>code_verifier</code>: High-entropy secret string (43-128 chars) kept on the client/session.</li><li><code>code_challenge</code>: <code>Base64URL(SHA-256(code_verifier))</code> sent in the authorize URL alongside <code>code_challenge_method=S256</code>.</li><li><code>state</code>: Unpredictable nonce stored in the user's session and verified on callback to block login CSRF.</li></ul><pre><code class=\"language-js\">const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(codeVerifier));\n// Base64URL-encode digest bytes and pass code_challenge_method=S256</code></pre>",
+      "task": "<p>Write an async function <code>buildOAuthAuthorizeUrl({ authEndpoint, clientId, redirectUri, scope, codeVerifier, state })</code> that:</p><ol><li>Computes <code>code_challenge</code> by SHA-256 hashing <code>codeVerifier</code> with <code>crypto.subtle.digest('SHA-256', new TextEncoder().encode(codeVerifier))</code> and Base64URL-encoding the bytes (replace <code>+</code>→<code>-</code>, <code>/</code>→<code>_</code>, strip <code>=</code>).</li><li>Returns the full authorization URL with query params: <code>response_type=code</code>, <code>client_id</code>, <code>redirect_uri</code>, <code>scope</code>, <code>state</code>, <code>code_challenge</code>, and <code>code_challenge_method=S256</code>.</li></ol>",
+      "hints": [
+        "<p>Convert the <code>ArrayBuffer</code> from <code>crypto.subtle.digest</code> via <code>new Uint8Array(buf)</code>, build a binary string with <code>String.fromCharCode(...bytes)</code>, then call <code>btoa(...)</code> and swap <code>+</code>/<code>/</code> and strip <code>=</code>.</p>",
+        "<p>Use <code>const url = new URL(authEndpoint);</code> and <code>url.searchParams.set(...)</code> so all query parameters are safely URL-encoded.</p>"
+      ],
+      "starterCodes": {
+        "js": "async function buildOAuthAuthorizeUrl(params) {\n  // Compute S256 PKCE code_challenge and build the /authorize URL\n}\n"
+      },
+      "solutionCodes": {
+        "js": "async function buildOAuthAuthorizeUrl({ authEndpoint, clientId, redirectUri, scope, codeVerifier, state }) {\n  const data = new TextEncoder().encode(codeVerifier);\n  const digest = await crypto.subtle.digest('SHA-256', data);\n  const bytes = new Uint8Array(digest);\n  let bin = '';\n  for (const b of bytes) bin += String.fromCharCode(b);\n  const challenge = btoa(bin).split('+').join('-').split('/').join('_').replace(/=+$/, '');\n  const url = new URL(authEndpoint);\n  url.searchParams.set('response_type', 'code');\n  url.searchParams.set('client_id', clientId);\n  url.searchParams.set('redirect_uri', redirectUri);\n  url.searchParams.set('scope', scope);\n  url.searchParams.set('state', state);\n  url.searchParams.set('code_challenge', challenge);\n  url.searchParams.set('code_challenge_method', 'S256');\n  return url.toString();\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Computes RFC 7636 S256 PKCE code_challenge accurately",
+          "expected": {
+            "type": "string",
+            "value": "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM",
+            "inverse": false
+          },
+          "properties": {
+            "code": "await (async () => { const u = await buildOAuthAuthorizeUrl({ authEndpoint: 'https://idp.haydermuhib.me/authorize', clientId: 'weblove_app', redirectUri: 'https://haydermuhib.me/cb', scope: 'openid email', codeVerifier: 'dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk', state: 'st_99' }); return new URL(u).searchParams.get('code_challenge'); })()"
+          }
+        },
+        {
+          "description": "Sets response_type=code, code_challenge_method=S256, client_id, redirect_uri, scope, and state",
+          "expected": {
+            "type": "string",
+            "value": "code|S256|weblove_app|st_99",
+            "inverse": false
+          },
+          "properties": {
+            "code": "await (async () => { const u = await buildOAuthAuthorizeUrl({ authEndpoint: 'https://idp.haydermuhib.me/authorize', clientId: 'weblove_app', redirectUri: 'https://haydermuhib.me/cb', scope: 'openid email', codeVerifier: 'dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk', state: 'st_99' }); const sp = new URL(u).searchParams; return `${sp.get('response_type')}|${sp.get('code_challenge_method')}|${sp.get('client_id')}|${sp.get('state')}`; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What attack does PKCE (code_verifier + S256 code_challenge) stop in OAuth 2.0?",
+          "options": [
+            "Authorization code interception: even if an attacker steals the ?code=... from a redirect URL, they cannot exchange it without the original code_verifier",
+            "SQL injection in database tables",
+            "CSS layout shift during page load",
+            "Missing alt text on images"
+          ],
+          "correctIndex": 0,
+          "explanation": "PKCE cryptographically binds the authorization request to the token exchange request, protecting public and confidential clients alike."
+        }
+      ]
+    },
+    "sec_oauth2_callback_and_token_exchange": {
+      "id": "sec_oauth2_callback_and_token_exchange",
+      "sectionId": "fullstack_server_security",
+      "chapterIndex": 2,
+      "chapterTitle": "OAuth 2.0 + PKCE, Rate Limiting & Security Gateway",
+      "title": "OAuth 2.0: State Verification & PKCE Token Exchange",
+      "diagramId": "oauth2_pkce_flow",
+      "body": "<h1>OAuth 2.0: Callback <code>state</code> &amp; Token Exchange</h1><p>When the Identity Provider redirects back to <code>/auth/callback?code=...&amp;state=...</code>, two security checks MUST pass before issuing a session:</p><ol><li><strong>Client callback check:</strong> Returned <code>state</code> equals the session's stored <code>expectedState</code> (rejects login CSRF).</li><li><strong>Token endpoint PKCE check:</strong> The authorization code is single-use, matches the exact <code>redirectUri</code>, and <code>Base64URL(SHA-256(codeVerifier)) === storedCodeChallenge</code>.</li></ol><pre><code class=\"language-js\">if (callbackState !== expectedState) return { ok: false, status: 400, error: 'state_mismatch' };\nif (storedRecord.used) return { ok: false, status: 400, error: 'code_already_used' };\n// Verify S256(codeVerifier) === storedRecord.codeChallenge before issuing token</code></pre>",
+      "task": "<p>Write an async function <code>exchangeOAuthCode({ callbackState, expectedState, codeVerifier, storedRecord, redirectUri })</code> where <code>storedRecord</code> is <code>{ codeChallenge, redirectUri, used, userId }</code>:</p><ol><li>If <code>!callbackState || callbackState !== expectedState</code>, return <code>{ ok: false, status: 400, error: 'state_mismatch' }</code>.</li><li>If <code>!storedRecord || storedRecord.used</code>, return <code>{ ok: false, status: 400, error: 'code_already_used' }</code>.</li><li>If <code>storedRecord.redirectUri !== redirectUri</code>, return <code>{ ok: false, status: 400, error: 'redirect_uri_mismatch' }</code>.</li><li>Compute S256 Base64URL hash of <code>codeVerifier</code>; if it does not equal <code>storedRecord.codeChallenge</code>, return <code>{ ok: false, status: 401, error: 'pkce_verification_failed' }</code>.</li><li>Mark <code>storedRecord.used = true</code> and return <code>{ ok: true, status: 200, userId: storedRecord.userId, tokenType: 'Bearer' }</code>.</li></ol>",
+      "hints": [
+        "<p>Verify <code>state</code>, <code>used</code>, and <code>redirectUri</code> before hashing <code>codeVerifier</code>.</p>",
+        "<p>Set <code>storedRecord.used = true</code> once PKCE verification succeeds so the authorization code cannot be replayed.</p>"
+      ],
+      "starterCodes": {
+        "js": "async function exchangeOAuthCode(input) {\n  // Verify state, one-time code, redirectUri, and PKCE S256 challenge\n}\n"
+      },
+      "solutionCodes": {
+        "js": "async function exchangeOAuthCode({ callbackState, expectedState, codeVerifier, storedRecord, redirectUri }) {\n  if (!callbackState || callbackState !== expectedState) {\n    return { ok: false, status: 400, error: 'state_mismatch' };\n  }\n  if (!storedRecord || storedRecord.used) {\n    return { ok: false, status: 400, error: 'code_already_used' };\n  }\n  if (storedRecord.redirectUri !== redirectUri) {\n    return { ok: false, status: 400, error: 'redirect_uri_mismatch' };\n  }\n  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(codeVerifier));\n  let bin = '';\n  for (const b of new Uint8Array(digest)) bin += String.fromCharCode(b);\n  const computed = btoa(bin).split('+').join('-').split('/').join('_').replace(/=+$/, '');\n  if (computed !== storedRecord.codeChallenge) {\n    return { ok: false, status: 401, error: 'pkce_verification_failed' };\n  }\n  storedRecord.used = true;\n  return { ok: true, status: 200, userId: storedRecord.userId, tokenType: 'Bearer' };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Rejects state mismatch, redirect_uri mismatch, and invalid PKCE verifier",
+          "expected": {
+            "type": "string",
+            "value": "state_mismatch|redirect_uri_mismatch|pkce_verification_failed",
+            "inverse": false
+          },
+          "properties": {
+            "code": "await (async () => { const rec = { codeChallenge: 'E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM', redirectUri: 'https://haydermuhib.me/cb', used: false, userId: 'u_42' }; const badState = await exchangeOAuthCode({ callbackState: 'evil', expectedState: 'ok', codeVerifier: 'dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk', storedRecord: rec, redirectUri: 'https://haydermuhib.me/cb' }); const badUri = await exchangeOAuthCode({ callbackState: 'ok', expectedState: 'ok', codeVerifier: 'dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk', storedRecord: rec, redirectUri: 'https://evil.test/cb' }); const badPkce = await exchangeOAuthCode({ callbackState: 'ok', expectedState: 'ok', codeVerifier: 'wrong_verifier', storedRecord: rec, redirectUri: 'https://haydermuhib.me/cb' }); return `${badState.error}|${badUri.error}|${badPkce.error}`; })()"
+          }
+        },
+        {
+          "description": "Exchanges a valid PKCE authorization code once and blocks replay",
+          "expected": {
+            "type": "string",
+            "value": "200:u_42:Bearer|400:code_already_used",
+            "inverse": false
+          },
+          "properties": {
+            "code": "await (async () => { const rec = { codeChallenge: 'E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM', redirectUri: 'https://haydermuhib.me/cb', used: false, userId: 'u_42' }; const good = await exchangeOAuthCode({ callbackState: 'ok', expectedState: 'ok', codeVerifier: 'dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk', storedRecord: rec, redirectUri: 'https://haydermuhib.me/cb' }); const replay = await exchangeOAuthCode({ callbackState: 'ok', expectedState: 'ok', codeVerifier: 'dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk', storedRecord: rec, redirectUri: 'https://haydermuhib.me/cb' }); return `${good.status}:${good.userId}:${good.tokenType}|${replay.status}:${replay.error}`; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why does OAuth 2.0 require verifying the state parameter on the /auth/callback redirect?",
+          "options": [
+            "To prevent login CSRF attacks where an attacker tricks a victim into signing into the attacker's OAuth account",
+            "To compress the authorization code",
+            "To bypass HTTPS requirements on localhost",
+            "To store the user's password in sessionStorage"
+          ],
+          "correctIndex": 0,
+          "explanation": "Verifying an unpredictable per-session state nonce confirms the redirect originated from the same browser session that initiated the login."
+        }
+      ]
+    },
+    "sec_rate_limiting_token_bucket": {
+      "id": "sec_rate_limiting_token_bucket",
+      "sectionId": "fullstack_server_security",
+      "chapterIndex": 2,
+      "chapterTitle": "OAuth 2.0 + PKCE, Rate Limiting & Security Gateway",
+      "title": "Rate Limiting: Token Bucket & 429 Throttling",
+      "diagramId": "rate_limiting_token_bucket",
+      "body": "<h1>Rate Limiting: Token Bucket &amp; <code>429</code> Throttling</h1><p>Without <strong>rate limiting</strong>, attackers can brute-force <code>/auth/login</code>, abuse expensive AI/search endpoints, or knock your database offline. The <strong>Token Bucket</strong> algorithm tracks a per-client bucket (by IP, API key, or <code>userId</code>):</p><ol><li>Bucket starts full at <code>capacity</code> tokens.</li><li>On each request at timestamp <code>nowMs</code>, refill <code>(elapsedMs / 1000) * refillPerSec</code> tokens (capped at <code>capacity</code>).</li><li>If <code>tokens &gt;= 1</code>: deduct 1 token and allow (<code>200</code> + <code>X-RateLimit-Remaining</code>).</li><li>If <code>tokens &lt; 1</code>: reject with <code>429 Too Many Requests</code> + <code>Retry-After</code> seconds until 1 token is available.</li></ol><pre><code class=\"language-js\">const elapsedSec = Math.max(0, nowMs - bucket.lastRefillMs) / 1000;\nbucket.tokens = Math.min(capacity, bucket.tokens + elapsedSec * refillPerSec);</code></pre>",
+      "task": "<p>Implement <code>createTokenBucketLimiter({ capacity, refillPerSec })</code> returning <code>{ check(clientKey, nowMs) }</code>:</p><ol><li>Initialize unseen clients with <code>{ tokens: capacity, lastRefillMs: nowMs }</code>.</li><li>Refill tokens based on <code>Math.max(0, nowMs - bucket.lastRefillMs) / 1000 * refillPerSec</code>, capped at <code>capacity</code>, and update <code>lastRefillMs = nowMs</code>.</li><li>If <code>bucket.tokens &gt;= 1</code>: decrement by 1 and return <code>{ allowed: true, status: 200, remaining: Math.floor(bucket.tokens), retryAfterSec: 0 }</code>.</li><li>Otherwise return <code>{ allowed: false, status: 429, remaining: 0, retryAfterSec: Math.ceil((1 - bucket.tokens) / refillPerSec) }</code>.</li></ol>",
+      "hints": [
+        "<p>Store per-client state in <code>const buckets = new Map();</code> keyed by <code>clientKey</code>.</p>",
+        "<p>Use <code>Math.min(capacity, bucket.tokens + elapsedSec * refillPerSec)</code> for refill and <code>Math.ceil((1 - bucket.tokens) / refillPerSec)</code> for <code>retryAfterSec</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function createTokenBucketLimiter({ capacity, refillPerSec }) {\n  // Return { check(clientKey, nowMs) } returning { allowed, status, remaining, retryAfterSec }\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function createTokenBucketLimiter({ capacity, refillPerSec }) {\n  const buckets = new Map();\n  return {\n    check(clientKey, nowMs) {\n      let bucket = buckets.get(clientKey);\n      if (!bucket) {\n        bucket = { tokens: capacity, lastRefillMs: nowMs };\n        buckets.set(clientKey, bucket);\n      }\n      const elapsedSec = Math.max(0, nowMs - bucket.lastRefillMs) / 1000;\n      bucket.tokens = Math.min(capacity, bucket.tokens + elapsedSec * refillPerSec);\n      bucket.lastRefillMs = nowMs;\n      if (bucket.tokens >= 1) {\n        bucket.tokens -= 1;\n        return {\n          allowed: true,\n          status: 200,\n          remaining: Math.floor(bucket.tokens),\n          retryAfterSec: 0\n        };\n      }\n      return {\n        allowed: false,\n        status: 429,\n        remaining: 0,\n        retryAfterSec: Math.ceil((1 - bucket.tokens) / refillPerSec)\n      };\n    }\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Allows burst up to capacity and returns 429 with retryAfterSec when empty",
+          "expected": {
+            "type": "string",
+            "value": "200:1|200:0|429:1",
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const lim = createTokenBucketLimiter({ capacity: 2, refillPerSec: 1 }); const r1 = lim.check('ip:1', 1000); const r2 = lim.check('ip:1', 1000); const r3 = lim.check('ip:1', 1000); return `${r1.status}:${r1.remaining}|${r2.status}:${r2.remaining}|${r3.status}:${r3.retryAfterSec}`; })()"
+          }
+        },
+        {
+          "description": "Refills tokens over elapsed time and isolates separate client keys",
+          "expected": {
+            "type": "string",
+            "value": "refilled=true|otherClient=true",
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const lim = createTokenBucketLimiter({ capacity: 1, refillPerSec: 1 }); lim.check('ip:1', 1000); const other = lim.check('ip:2', 1000); const refilled = lim.check('ip:1', 2100); return `refilled=${refilled.allowed}|otherClient=${other.allowed}`; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Which HTTP status code and response header should an API gateway return when a client exceeds its rate limit?",
+          "options": [
+            "429 Too Many Requests with a Retry-After header",
+            "200 OK with an empty JSON array",
+            "301 Moved Permanently with a Location header",
+            "404 Not Found with a Set-Cookie header"
+          ],
+          "correctIndex": 0,
+          "explanation": "HTTP 429 Too Many Requests plus Retry-After communicates throttling clearly to clients and automated retry libraries."
+        }
+      ]
+    },
+    "proj_fullstack_security_gateway": {
+      "id": "proj_fullstack_security_gateway",
+      "sectionId": "fullstack_server_security",
+      "chapterIndex": 2,
+      "chapterTitle": "OAuth 2.0 + PKCE, Rate Limiting & Security Gateway",
+      "title": "Proj: Full-Stack Protected API Security Gateway",
+      "diagramId": "rate_limiting_token_bucket",
+      "body": "<h1>Project: Full-Stack Protected API Security Gateway</h1><p>Assemble the complete backend defense-in-depth pipeline in exact execution order: <strong>1. Rate Limit (<code>429</code>) → 2. Authentication (<code>401</code>) → 3. RBAC / Ownership Authorization (<code>403</code>) → 4. Parameterized DB Query (<code>200</code>)</strong>.</p><pre><code class=\"language-text\">Request -&gt; 1. Rate Limit (429) -&gt; 2. AuthN (401) -&gt; 3. RBAC/Owner (403) -&gt; 4. Parameterized SQL (200)</code></pre>",
+      "task": "<p>Implement <code>createProtectedGateway({ rateLimiter, verifyToken, db })</code> returning <code>{ handleDeleteDoc(req) }</code> where <code>req</code> is <code>{ clientIp, nowMs, token, docId, docOwnerId }</code>:</p><ol><li>First check <code>rateLimiter.check(req.clientIp, req.nowMs)</code>: if <code>!limit.allowed</code>, return <code>{ status: 429, error: 'rate_limited', retryAfterSec: limit.retryAfterSec }</code>.</li><li>Next verify <code>const user = verifyToken(req.token)</code>: if <code>!user</code>, return <code>{ status: 401, error: 'unauthenticated' }</code>.</li><li>Next enforce ownership/RBAC: allow ONLY if <code>user.role === 'admin' || user.id === req.docOwnerId</code>; else return <code>{ status: 403, error: 'forbidden' }</code>.</li><li>Finally call <code>db.query('DELETE FROM docs WHERE id = $1', [req.docId])</code> and return <code>{ status: 200, deletedId: req.docId }</code>.</li></ol>",
+      "hints": [
+        "<p>Run the rate limiter BEFORE token verification and database calls so floods get rejected cheaply at the edge.</p>",
+        "<p>Use a strictly parameterized SQL statement <code>'DELETE FROM docs WHERE id = $1'</code> with <code>[req.docId]</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function createProtectedGateway({ rateLimiter, verifyToken, db }) {\n  // Enforce Rate Limit (429) -> Auth (401) -> RBAC/Owner (403) -> Parameterized SQL (200)\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function createProtectedGateway({ rateLimiter, verifyToken, db }) {\n  return {\n    handleDeleteDoc(req) {\n      const limit = rateLimiter.check(req.clientIp, req.nowMs);\n      if (!limit.allowed) {\n        return { status: 429, error: 'rate_limited', retryAfterSec: limit.retryAfterSec };\n      }\n      const user = verifyToken(req.token);\n      if (!user) {\n        return { status: 401, error: 'unauthenticated' };\n      }\n      if (user.role !== 'admin' && user.id !== req.docOwnerId) {\n        return { status: 403, error: 'forbidden' };\n      }\n      db.query('DELETE FROM docs WHERE id = $1', [req.docId]);\n      return { status: 200, deletedId: req.docId };\n    }\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Rejects traffic in strict order: 429 rate limit, 401 auth, then 403 IDOR/RBAC",
+          "expected": {
+            "type": "string",
+            "value": "429:5|401|403|queries=0",
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const queries = []; const db = { query: (sql, params) => queries.push({ sql, params }) }; const verifyToken = (t) => (t === 'ok_member' ? { id: 7, role: 'member' } : null); const allowLim = { check: () => ({ allowed: true, retryAfterSec: 0 }) }; const blockLim = { check: () => ({ allowed: false, retryAfterSec: 5 }) }; const r429 = createProtectedGateway({ rateLimiter: blockLim, verifyToken, db }).handleDeleteDoc({ clientIp: '1.1.1.1', nowMs: 1, token: 'ok_member', docId: 9, docOwnerId: 7 }); const gw = createProtectedGateway({ rateLimiter: allowLim, verifyToken, db }); const r401 = gw.handleDeleteDoc({ clientIp: '1.1.1.1', nowMs: 1, token: 'bad', docId: 9, docOwnerId: 7 }); const r403 = gw.handleDeleteDoc({ clientIp: '1.1.1.1', nowMs: 1, token: 'ok_member', docId: 9, docOwnerId: 99 }); return `${r429.status}:${r429.retryAfterSec}|${r401.status}|${r403.status}|queries=${queries.length}`; })()"
+          }
+        },
+        {
+          "description": "Executes parameterized DELETE query for document owners and admins",
+          "expected": {
+            "type": "string",
+            "value": "200:9|DELETE FROM docs WHERE id = $1|9",
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const queries = []; const db = { query: (sql, params) => queries.push({ sql, params }) }; const verifyToken = (t) => (t === 'ok_member' ? { id: 7, role: 'member' } : null); const allowLim = { check: () => ({ allowed: true, retryAfterSec: 0 }) }; const gw = createProtectedGateway({ rateLimiter: allowLim, verifyToken, db }); const r200 = gw.handleDeleteDoc({ clientIp: '1.1.1.1', nowMs: 1, token: 'ok_member', docId: 9, docOwnerId: 7 }); return `${r200.status}:${r200.deletedId}|${queries[0].sql}|${queries[0].params[0]}`; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why should Rate Limiting run BEFORE Authentication and Database queries in a backend request pipeline?",
+          "options": [
+            "To drop abusive traffic cheaply at the edge before wasting CPU on crypto/password hashing or exhausting database connection pools",
+            "Because rate limiters require SQL DELETE permissions",
+            "Because HTTP 429 can only be returned after a database crash",
+            "To bypass RBAC checks for frequent callers"
+          ],
+          "correctIndex": 0,
+          "explanation": "Rejecting excessive traffic at the outermost gate protects both CPU-intensive auth verification and backend databases."
+        }
+      ]
+    }
+  }
+}

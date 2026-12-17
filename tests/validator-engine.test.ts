@@ -16,6 +16,7 @@ describe('Test Validator Engine & Sandboxed Runtime', () => {
       properties: { by: 'tag', byValue: 'h1', type: 'exist' },
       description: 'Document must contain an <h1> tag'
     };
+
     expect((await evaluateCode('<h1>Title</h1>', '', '', [existTest]))[0].passed).toBe(true);
     expect((await evaluateCode('<p>No h1 here</p>', '', '', [existTest]))[0].passed).toBe(false);
 
@@ -24,6 +25,7 @@ describe('Test Validator Engine & Sandboxed Runtime', () => {
       properties: { by: 'tag', byValue: 'p', type: 'text' },
       description: 'Paragraph should say Hello HTML!'
     };
+
     expect((await evaluateCode('<p>Hello HTML!</p>', '', '', [textTest]))[0].passed).toBe(true);
     expect((await evaluateCode('<p>Different text</p>', '', '', [textTest]))[0].passed).toBe(false);
 
@@ -32,6 +34,7 @@ describe('Test Validator Engine & Sandboxed Runtime', () => {
       properties: { by: 'tag', byValue: 'a', type: 'attr', attribute: 'href' },
       description: 'Link must point to https://haydermuhib.me'
     };
+
     expect((await evaluateCode('<a href="https://haydermuhib.me">Visit</a>', '', '', [attrTest]))[0].passed).toBe(true);
     expect((await evaluateCode('<a href="https://other.invalid">Visit</a>', '', '', [attrTest]))[0].passed).toBe(false);
 
@@ -40,6 +43,7 @@ describe('Test Validator Engine & Sandboxed Runtime', () => {
       properties: { by: 'selector', byValue: '.highlight', type: 'css_prop', property: 'color' },
       description: '.highlight text color should be red'
     };
+
     expect((await evaluateCode('<p class="highlight">Red text</p>', '.highlight { color: rgb(255, 0, 0); }', '', [cssTest]))[0].passed).toBe(true);
   });
 
@@ -49,31 +53,37 @@ describe('Test Validator Engine & Sandboxed Runtime', () => {
       properties: { code: 'solution()' },
       description: 'solution() must return 42'
     };
+
     expect((await evaluateCode('', '', 'function solution() { return 42; }', [codeTest]))[0].passed).toBe(true);
     expect((await evaluateCode('', '', 'function solution() { return 10; }', [codeTest]))[0].passed).toBe(false);
 
     const logResults = await evaluateCode('', '', 'console.log("Hello JavaScript!"); console.log("Second line");', [
       { expected: { type: 'string', value: '', inverse: true }, properties: {}, description: 'Outputs to console' }
     ]);
+
     expect(logResults[0].passed).toBe(true);
     expect(logResults.logs).toEqual(['Hello JavaScript!', 'Second line']);
     expect(logResults.output).toContain('Hello JavaScript!');
     expect(logResults[0].received).toContain('Hello JavaScript!');
 
     const b64 = Buffer.from('Hello Base64 Output').toString('base64');
+
     const b64Results = await evaluateCode('', '', 'console.log("Hello Base64 Output");', [
       { expected: { type: 'base64', value: b64, inverse: false }, properties: {}, description: 'Matches base64 string' }
     ]);
+
     expect(b64Results[0].passed).toBe(true);
 
     const varResults = await evaluateCode('', '', 'let c = 5;', [
       { expected: { type: 'string', value: 'c = 5\n', inverse: false }, properties: {}, description: 'Inspects c = 5' }
     ]);
+
     expect(varResults[0].passed).toBe(true);
 
     const errResults = await evaluateCode('', '', 'throw new Error("Syntax or Reference Problem");', [
       { expected: { type: 'string', value: '', inverse: true }, properties: {}, description: 'Runs without throwing' }
     ]);
+
     expect(errResults[0].passed).toBe(false);
     expect(errResults[0].error).toContain('Syntax or Reference Problem');
     expect(errResults.logs).toContain('Error: Syntax or Reference Problem');
@@ -90,10 +100,12 @@ describe('Test Validator Engine & Sandboxed Runtime', () => {
         </div>
       </section>
     `;
+
     const basicXpath = await evaluateCode(html, '', '', [
       { expected: { type: 'string', value: 'Second Paragraph' }, properties: { by: 'xpath', byValue: '//p[2]', type: 'text' } },
       { expected: { type: 'string', value: 'password' }, properties: { by: 'xpath', byValue: '(//input)[2]', type: 'attr', attr: 'type' } }
     ]);
+
     expect(basicXpath.every((r) => r.passed)).toBe(true);
 
     const hostNav = document.createElement('ul');
@@ -103,10 +115,12 @@ describe('Test Validator Engine & Sandboxed Runtime', () => {
     try {
       const nestedHtml =
         '<html><body><ul><li>Electronics<ol><li>Phone</li><li>Tablet</li><li>Laptop</li></ol></li><li>Books<ul><li>Fiction</li><li>Non-Fiction</li><li>Reference</li></ul></li></ul></body></html>';
+
       const scoped = await evaluateCode(nestedHtml, '', '', [
         { expected: { type: 'base64', value: 'RWxlY3Ryb25pY3MgUGhvbmUgVGFibGV0IExhcHRvcA==', inverse: false }, properties: { by: 'xpath', byValue: '//ul/li[1]', type: 'text' } },
         { expected: { type: 'base64', value: 'Qm9va3MgRmljdGlvbiBOb24tRmljdGlvbiBSZWZlcmVuY2U=', inverse: false }, properties: { by: 'xpath', byValue: '//ul/li[2]', type: 'text' } }
       ]);
+
       expect(scoped.every((r) => r.passed)).toBe(true);
     } finally {
       hostNav.remove();
@@ -121,6 +135,7 @@ describe('Test Validator Engine & Sandboxed Runtime', () => {
          line */
       const msg = '/* preserved */';
     `;
+
     const cleanJs = stripJsComments(js);
     expect(cleanJs).toContain('const url = "https://haydermuhib.me//test";');
     expect(cleanJs).toContain("const msg = '/* preserved */';");
@@ -138,6 +153,7 @@ describe('Test Validator Engine & Sandboxed Runtime', () => {
     const varRes = await evaluateCode('', '', '// let fakeVar = 99;\n/* const ignored = 100; */\nlet realVar = 42;', [
       { expected: { type: 'string', value: 'realVar = 42', inverse: false }, properties: {} }
     ]);
+
     expect(varRes[0].passed).toBe(true);
     expect(varRes.logs.join('\n')).not.toContain('fakeVar');
     expect(varRes.logs.join('\n')).not.toContain('ignored');
@@ -149,6 +165,7 @@ describe('Test Validator Engine & Sandboxed Runtime', () => {
         properties: { by: 'css', type: 'regex', regex: '::(before|after)\\s*\\{[^}]*content\\s*:' }
       }
     ];
+
     expect((await evaluateCode('<div>Hi</div>', '/* .box::before { content: "*"; } */', '', regexTest))[0].passed).toBe(false);
     expect((await evaluateCode('<div>Hi</div>', '.box::before { content: "*"; }', '', regexTest))[0].passed).toBe(true);
     expect((await evaluateCode('<div>Hi</div>', '.box { color: red; }', '', regexTest))[0].passed).toBe(false);
@@ -173,11 +190,13 @@ describe('Test Validator Engine & Sandboxed Runtime', () => {
     const emptyComments = await evaluateCode('', '', '', [
       { expected: { type: 'string', value: 'Hello, JavaScript!\n', inverse: false }, properties: {} }
     ]);
+
     expect(emptyComments[0].passed).toBe(false);
 
     const unknownType = await evaluateCode('<div>Hi</div>', '', '', [
       { expected: { type: 'boolean', value: true }, properties: { by: 'tag', byValue: 'div', type: 'made_up_type' } }
     ]);
+
     expect(unknownType[0].passed).toBe(false);
     expect(unknownType[0].error).toContain('Unsupported test type');
   });
@@ -186,11 +205,13 @@ describe('Test Validator Engine & Sandboxed Runtime', () => {
     const colorRes = await evaluateCode('<div id="c">Hi</div>', '#c { background-color: lightgray; }', '', [
       { expected: { type: 'string', value: 'rgb(211, 211, 211)' }, properties: { by: 'id', byValue: 'c', type: 'css_prop', attr: 'background-color' } }
     ]);
+
     expect(colorRes[0].passed).toBe(true);
 
     const widthRes = await evaluateCode('<div id="w" style="width: 250px">Hi</div>', '', '', [
       { expected: { type: 'string', value: '0px' }, properties: { by: 'id', byValue: 'w', type: 'css_prop', attr: 'width' } }
     ]);
+
     expect(widthRes[0].passed).toBe(false);
 
     const stdinJs = `
@@ -200,9 +221,11 @@ describe('Test Validator Engine & Sandboxed Runtime', () => {
       const input = inp[0];
       console.log('val:' + input);
     `;
+
     const stdinRes = await evaluateCode('', '', stdinJs, [
       { expected: { type: 'string', value: 'val:20', inverse: false }, properties: {} }
     ]);
+
     expect(stdinRes[0].passed).toBe(true);
 
     const tsStripCode = `
@@ -215,15 +238,18 @@ describe('Test Validator Engine & Sandboxed Runtime', () => {
       console.log(totalScore);
       console.log(firstItem(["ok", 1]));
     `;
+
     const tsStripRes = await evaluateCode('', '', tsStripCode, [
       { expected: { type: 'string', value: '95\nok', inverse: false }, properties: {} }
     ]);
+
     expect(tsStripRes[0].passed).toBe(true);
   });
 
   it('compiles Tailwind CSS v4 utilities, @theme tokens, arbitrary values, and responsive/dark variants offline', async () => {
     const html =
       '<div id="target" class="flex items-center justify-between p-6 bg-feature rounded-feature border-[3px] md:flex-row dark:bg-slate-900">Card</div>';
+
     const css = `
       @import 'tailwindcss';
       @theme {
@@ -246,6 +272,7 @@ describe('Test Validator Engine & Sandboxed Runtime', () => {
     const evalRes = await evaluateCode(html, css, '', [
       { expected: { type: 'string', value: 'flex' }, properties: { by: 'id', byValue: 'target', type: 'css_prop', attr: 'display' } }
     ]);
+
     expect(evalRes[0].passed).toBe(true);
   });
 });

@@ -1,9 +1,9 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import LevelsDashboard from './components/levels/LevelsDashboard.svelte';
-  import LevelTracksView from './components/levels/LevelTracksView.svelte';
-  import StudioLayout from './components/studio/StudioLayout.svelte';
-  import CurriculumExplorer from './components/explorer/CurriculumExplorer.svelte';
+  import LevelsDashboard from './features/curriculum/LevelsDashboard.svelte';
+  import LevelTracksView from './features/curriculum/LevelTracksView.svelte';
+  import StudioLayout from './features/studio/StudioLayout.svelte';
+  import CurriculumExplorer from './features/curriculum/CurriculumExplorer.svelte';
   import SettingsModal from './components/common/SettingsModal.svelte';
   import LessonSearchModal from './components/common/LessonSearchModal.svelte';
   import WindowControls from './components/common/WindowControls.svelte';
@@ -46,6 +46,7 @@
 
   async function handleInstallUpdate(targetUpdate?: AppUpdateInfo | null) {
     const updateToInstall = targetUpdate ?? pendingUpdate;
+
     if (!updateToInstall?.available || isInstallingUpdate) return;
 
     isInstallingUpdate = true;
@@ -334,7 +335,7 @@
           onSelectLesson={handleSelectLesson}
         />
       {:else if currentView === 'playground'}
-        {#await import('./components/playground/PlaygroundView.svelte') then { default: PlaygroundView }}
+        {#await import('./features/playground/PlaygroundView.svelte') then { default: PlaygroundView }}
           <PlaygroundView />
         {/await}
       {:else if currentView === 'studio'}
@@ -358,7 +359,7 @@
 
   <!-- Curriculum & Exercise Inspector (lazy-loaded on demand) -->
   {#if isDevInspectorOpen}
-    {#await import('./components/dev/CurriculumDevInspector.svelte') then { default: CurriculumDevInspector }}
+    {#await import('./features/curriculum/CurriculumDevInspector.svelte') then { default: CurriculumDevInspector }}
       <CurriculumDevInspector
         isOpen={isDevInspectorOpen}
         onClose={() => (isDevInspectorOpen = false)}

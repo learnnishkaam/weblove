@@ -3,7 +3,7 @@ import {
   PLAYGROUND_TEMPLATES,
   buildProjectFiles,
   createZipArchive
-} from '../src/lib/projectExport';
+} from '../src/features/playground/projectExport';
 import { createPlaygroundProject, resetAllProgress } from '../src/lib/storage';
 
 describe('Playground Multi-File Export & Starter Templates', () => {

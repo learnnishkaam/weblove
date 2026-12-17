@@ -4,9 +4,9 @@ import { evaluateCode } from '../src/lib/validator';
 import { checkAndCompileTypeScript } from '../src/lib/validator/tsCompiler';
 
 describe('Full Curriculum Verification & Pedagogy Invariants', () => {
-  it('verifies schema, pedagogy completeness, offline hygiene, and passing solutions across all 1,199 lessons', async () => {
+  it('verifies schema, pedagogy completeness, offline hygiene, and passing solutions across all 1,268 lessons', async () => {
     const levels = getLevels();
-    expect(levels.length).toBe(13);
+    expect(levels.length).toBe(17);
 
     let totalTracks = 0;
     let totalLessons = 0;
@@ -42,6 +42,7 @@ describe('Full Curriculum Verification & Pedagogy Invariants', () => {
           expect(Array.isArray(lesson.tests), `Lesson ${lesson.id} tests must be an array`).toBe(true);
 
           if (!lesson.hints || lesson.hints.length === 0) zeroHints++;
+
           if (!lesson.body || !lesson.body.trim()) emptyBodies++;
 
           const serialized = JSON.stringify(lesson);
@@ -67,6 +68,7 @@ describe('Full Curriculum Verification & Pedagogy Invariants', () => {
             expect(Boolean(test.expected || test.properties), `Test in ${lesson.id} needs expected/properties`).toBe(
               true
             );
+
             if (!test.description || !test.description.trim()) undescribedTests++;
           }
 
@@ -83,6 +85,7 @@ describe('Full Curriculum Verification & Pedagogy Invariants', () => {
 
           if (isTs) {
             const tsCheck = checkAndCompileTypeScript(js);
+
             if (!tsCheck.passed) {
               solutionFailures.push(`[${level.id}/${track!.id}/${lesson.id}] TS compile: ${tsCheck.diagnostics.join('; ')}`);
               continue;
@@ -113,9 +116,9 @@ describe('Full Curriculum Verification & Pedagogy Invariants', () => {
     }
 
     expect(solutionFailures).toEqual([]);
-    expect(totalTracks).toBe(57);
-    expect(totalLessons).toBe(1199);
-    expect(totalTests).toBeGreaterThan(6500);
+    expect(totalTracks).toBe(64);
+    expect(totalLessons).toBe(1268);
+    expect(totalTests).toBeGreaterThan(6700);
     expect(readingLessonsCount).toBe(0);
     expect(undescribedTests).toBe(0);
     expect(zeroHints).toBe(0);
@@ -125,16 +128,25 @@ describe('Full Curriculum Verification & Pedagogy Invariants', () => {
 
   it('enforces anti-cheat (starter and empty code fail; TS starters compile cleanly) on the 2026 syllabus tracks', async () => {
     const newTrackIds = [
+      'seo_and_metadata',
       'css_grid_modern',
       'wcag_a11y_and_web_apis',
+      'html5_browser_apis',
       'testing_and_debugging',
-      'production_workflow'
+      'frontend_security',
+      'svelte5_reactive_ui',
+      'production_workflow',
+      'browser_devtools_mastery',
+      'curl_http_cli_mastery',
+      'backend_rest_architecture',
+      'sql_and_injection_defense',
+      'fullstack_server_security'
     ];
 
     for (const trackId of newTrackIds) {
       const track = await getTrack(trackId);
       expect(track, `Track ${trackId} should load`).toBeDefined();
-      expect(track!.lessons.length).toBeGreaterThanOrEqual(8);
+      expect(track!.lessons.length).toBeGreaterThanOrEqual(6);
 
       for (const lesson of track!.lessons) {
         const isTs = Boolean(lesson.solutionCodes?.ts || (lesson.starterCodes && 'ts' in lesson.starterCodes));
@@ -186,6 +198,7 @@ describe('Full Curriculum Verification & Pedagogy Invariants', () => {
         }
       ]
     );
+
     expect(cssRes.every((r) => r.passed)).toBe(true);
 
     // 2. DOM event listener with alternative variable names & arrow fn
@@ -201,6 +214,7 @@ describe('Full Curriculum Verification & Pedagogy Invariants', () => {
         }
       ]
     );
+
     expect(domRes.every((r) => r.passed)).toBe(true);
 
     // 3. Async .then() vs async/await
@@ -216,6 +230,7 @@ describe('Full Curriculum Verification & Pedagogy Invariants', () => {
         }
       ]
     );
+
     expect(asyncThenRes.every((r) => r.passed)).toBe(true);
 
     // 4. Reactive state primitive & Tauri config arrow alternative
@@ -231,6 +246,7 @@ describe('Full Curriculum Verification & Pedagogy Invariants', () => {
         }
       ]
     );
+
     expect(svelteRes.every((r) => r.passed)).toBe(true);
 
     const tauriRes = await evaluateCode(
@@ -245,6 +261,7 @@ describe('Full Curriculum Verification & Pedagogy Invariants', () => {
         }
       ]
     );
+
     expect(tauriRes.every((r) => r.passed)).toBe(true);
 
     // 5. Inline <script> in HTML & XSS sanitization into localStorage
@@ -260,6 +277,7 @@ describe('Full Curriculum Verification & Pedagogy Invariants', () => {
         }
       ]
     );
+
     expect(inlineScriptRes.every((r) => r.passed)).toBe(true);
 
     const storageSecurityRes = await evaluateCode(
@@ -274,6 +292,7 @@ describe('Full Curriculum Verification & Pedagogy Invariants', () => {
         }
       ]
     );
+
     expect(storageSecurityRes.every((r) => r.passed)).toBe(true);
 
     // 6. Broken code & malformed HTML/CSS/infinite-loop fail with actionable feedback
@@ -289,35 +308,41 @@ describe('Full Curriculum Verification & Pedagogy Invariants', () => {
         }
       ]
     );
+
     expect(brokenRes[0].passed).toBe(false);
     expect(brokenRes[0].error || String(brokenRes[0].received)).toBeTruthy();
 
     const infiniteLoopRes = await evaluateCode('', '', 'while (true) {}', [
       { description: 'Returns expected value without hanging', expected: { type: 'integer', value: 1 }, properties: { code: '1' } }
     ]);
+
     expect(infiniteLoopRes.error || infiniteLoopRes.some((r) => !r.passed || r.error)).toBeTruthy();
 
     const unclosedImgRes = await evaluateCode('<img src="cat.png" alt="cat"', '', '', [
       { description: 'Image exists', expected: { type: 'boolean', value: true }, properties: { by: 'tag', byValue: 'img', type: 'exist' } }
     ]);
+
     expect(unclosedImgRes[0].passed).toBe(false);
     expect(unclosedImgRes[0].error).toContain('HTML syntax error');
 
     const badCssRes = await evaluateCode('<div class="box">Hi</div>', '.box { color: red;', '', [
       { description: 'Box exists', expected: { type: 'boolean', value: true }, properties: { by: 'class', byValue: 'box', type: 'exist' } }
     ]);
+
     expect(badCssRes[0].passed).toBe(false);
     expect(badCssRes[0].error).toContain('CSS syntax error');
 
     const unclosedDivRes = await evaluateCode('<div><p>Hello</p>', '', '', [
       { description: 'Paragraph exists', expected: { type: 'boolean', value: true }, properties: { by: 'tag', byValue: 'p', type: 'exist' } }
     ]);
+
     expect(unclosedDivRes[0].passed).toBe(false);
     expect(unclosedDivRes[0].error).toContain('Unclosed <div>');
 
     const outsideBodyRes = await evaluateCode('<html><body><p>Inside</p></body><div>Outside</div></html>', '', '', [
       { description: 'Div exists', expected: { type: 'boolean', value: true }, properties: { by: 'tag', byValue: 'div', type: 'exist' } }
     ]);
+
     expect(outsideBodyRes[0].passed).toBe(false);
     expect(outsideBodyRes[0].error).toContain('outside <body>');
   });

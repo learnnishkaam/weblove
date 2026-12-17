@@ -5,7 +5,7 @@ import {
   isImageUrl,
   isVideoEmbedUrl,
   toEmbedUrl
-} from '../src/lib/contentFormatter';
+} from '../src/features/studio/contentFormatter';
 import { getTrack } from '../src/lib/curriculum';
 
 describe('Content Media Renderer & Classifier Suite', () => {

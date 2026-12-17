@@ -311,6 +311,13 @@ interface Console {
   info(...data: any[]): void;
   warn(...data: any[]): void;
   error(...data: any[]): void;
+  table(tabularData: any, properties?: readonly string[]): void;
+  group(label?: string): void;
+  groupCollapsed(label?: string): void;
+  groupEnd(): void;
+  time(label?: string): void;
+  timeEnd(label?: string): void;
+  assert(condition?: boolean, ...data: any[]): void;
 }
 declare var console: Console;
 
@@ -318,21 +325,151 @@ declare function isNaN(number: number): boolean;
 declare function isFinite(number: number): boolean;
 declare function parseInt(string: string, radix?: number): number;
 declare function parseFloat(string: string): number;
+declare function encodeURIComponent(uriComponent: string | number | boolean): string;
+declare function decodeURIComponent(encodedURIComponent: string): string;
+declare function btoa(data: string): string;
+declare function atob(data: string): string;
 declare function setTimeout(handler: (...args: any[]) => void, timeout?: number, ...args: any[]): number;
 declare function clearTimeout(id?: number): void;
 declare function setInterval(handler: (...args: any[]) => void, timeout?: number, ...args: any[]): number;
 declare function clearInterval(id?: number): void;
+declare function requestAnimationFrame(callback: (time: number) => void): number;
+declare function cancelAnimationFrame(handle: number): void;
 declare function structuredClone<T>(value: T): T;
-declare function fetch(input: string | URL, init?: Record<string, any>): Promise<any>;
 
-interface Event { readonly target: any; readonly currentTarget: any; preventDefault(): void; stopPropagation(): void; }
+interface ArrayBuffer { readonly byteLength: number; slice(begin: number, end?: number): ArrayBuffer; }
+interface Uint8Array extends Iterable<number> {
+  readonly length: number;
+  readonly byteLength: number;
+  readonly buffer: ArrayBuffer;
+  [index: number]: number;
+  fill(value: number, start?: number, end?: number): this;
+  slice(start?: number, end?: number): Uint8Array;
+  set(array: ArrayLike<number>, offset?: number): void;
+}
+interface Uint8ArrayConstructor {
+  new (length: number): Uint8Array;
+  new (buffer: ArrayBuffer): Uint8Array;
+  new (values: Iterable<number>): Uint8Array;
+  from(values: ArrayLike<number> | Iterable<number>): Uint8Array;
+}
+declare var Uint8Array: Uint8ArrayConstructor;
+
+interface TextEncoder { encode(input?: string): Uint8Array; }
+declare var TextEncoder: { new (): TextEncoder };
+interface TextDecoder { decode(input?: ArrayBuffer | Uint8Array): string; }
+declare var TextDecoder: { new (label?: string): TextDecoder };
+
+interface CryptoKey { readonly type: string; readonly extractable: boolean; readonly algorithm: Record<string, any>; readonly usages: string[]; }
+interface SubtleCrypto {
+  digest(algorithm: string | { name: string }, data: ArrayBuffer | Uint8Array): Promise<ArrayBuffer>;
+  importKey(format: string, keyData: ArrayBuffer | Uint8Array | Record<string, any>, algorithm: string | Record<string, any>, extractable: boolean, keyUsages: string[]): Promise<CryptoKey>;
+  deriveKey(algorithm: Record<string, any>, baseKey: CryptoKey, derivedKeyType: Record<string, any>, extractable: boolean, keyUsages: string[]): Promise<CryptoKey>;
+  generateKey(algorithm: Record<string, any>, extractable: boolean, keyUsages: string[]): Promise<CryptoKey>;
+  encrypt(algorithm: Record<string, any>, key: CryptoKey, data: ArrayBuffer | Uint8Array): Promise<ArrayBuffer>;
+  decrypt(algorithm: Record<string, any>, key: CryptoKey, data: ArrayBuffer | Uint8Array): Promise<ArrayBuffer>;
+  sign(algorithm: string | Record<string, any>, key: CryptoKey, data: ArrayBuffer | Uint8Array): Promise<ArrayBuffer>;
+  verify(algorithm: string | Record<string, any>, key: CryptoKey, signature: ArrayBuffer | Uint8Array, data: ArrayBuffer | Uint8Array): Promise<boolean>;
+}
+interface Crypto {
+  readonly subtle: SubtleCrypto;
+  getRandomValues<T extends Uint8Array>(array: T): T;
+  randomUUID(): string;
+}
+declare var crypto: Crypto;
+
+interface Headers {
+  get(name: string): string | null;
+  has(name: string): boolean;
+  set(name: string, value: string): void;
+  append(name: string, value: string): void;
+  forEach(cb: (value: string, key: string) => void): void;
+}
+declare var Headers: { new (init?: Record<string, string> | [string, string][]): Headers };
+
+interface Response {
+  readonly ok: boolean;
+  readonly status: number;
+  readonly statusText: string;
+  readonly headers: Headers;
+  json(): Promise<any>;
+  text(): Promise<string>;
+  clone(): Response;
+}
+declare var Response: { new (body?: string | null, init?: { status?: number; statusText?: string; headers?: Record<string, string> | Headers }): Response };
+
+interface AbortSignal { readonly aborted: boolean; readonly reason?: any; addEventListener(type: string, listener: () => void): void; }
+interface AbortController { readonly signal: AbortSignal; abort(reason?: any): void; }
+declare var AbortController: { new (): AbortController };
+
+interface FormData { append(name: string, value: string | Blob): void; get(name: string): string | null; entries(): IterableIterator<[string, string]>; }
+declare var FormData: { new (form?: HTMLFormElement): FormData };
+interface Blob { readonly size: number; readonly type: string; text(): Promise<string>; }
+declare var Blob: { new (parts?: any[], options?: { type?: string }): Blob };
+
+declare function fetch(input: string | URL, init?: Record<string, any>): Promise<Response>;
+
+interface Performance { now(): number; mark(name: string): void; measure(name: string, startMark?: string, endMark?: string): void; }
+declare var performance: Performance;
+
+interface IntersectionObserverEntry { readonly target: HTMLElement; readonly isIntersecting: boolean; readonly intersectionRatio: number; }
+interface IntersectionObserver { observe(target: HTMLElement): void; unobserve(target: HTMLElement): void; disconnect(): void; }
+declare var IntersectionObserver: { new (cb: (entries: IntersectionObserverEntry[]) => void, options?: Record<string, any>): IntersectionObserver };
+
+interface ResizeObserverEntry { readonly target: HTMLElement; readonly contentRect: { width: number; height: number }; }
+interface ResizeObserver { observe(target: HTMLElement): void; unobserve(target: HTMLElement): void; disconnect(): void; }
+declare var ResizeObserver: { new (cb: (entries: ResizeObserverEntry[]) => void): ResizeObserver };
+
+interface GeolocationPosition { readonly coords: { readonly latitude: number; readonly longitude: number; readonly accuracy: number }; }
+interface GeolocationPositionError { readonly code: number; readonly message: string; }
+interface Navigator {
+  readonly onLine: boolean;
+  readonly userAgent: string;
+  readonly clipboard?: { writeText(text: string): Promise<void>; readText(): Promise<string> };
+  readonly geolocation?: { getCurrentPosition(success: (pos: GeolocationPosition) => void, error?: (err: GeolocationPositionError) => void, options?: Record<string, any>): void };
+  readonly serviceWorker?: { register(scriptURL: string): Promise<any>; ready: Promise<any> };
+}
+declare var navigator: Navigator;
+declare var indexedDB: { open(name: string, version?: number): any };
+declare var caches: { open(cacheName: string): Promise<any>; keys(): Promise<string[]>; delete(cacheName: string): Promise<boolean> };
+
+interface DataTransfer {
+  dropEffect: string;
+  effectAllowed: string;
+  setData(format: string, data: string): void;
+  getData(format: string): string;
+}
+interface Event { readonly target: any; readonly currentTarget: any; readonly defaultPrevented: boolean; preventDefault(): void; stopPropagation(): void; }
 interface MouseEvent extends Event { readonly clientX: number; readonly clientY: number; }
 interface KeyboardEvent extends Event { readonly key: string; readonly code: string; }
+interface DragEvent extends Event { readonly dataTransfer: DataTransfer | null; }
+interface CanvasRenderingContext2D {
+  fillStyle: string;
+  strokeStyle: string;
+  lineWidth: number;
+  clearRect(x: number, y: number, w: number, h: number): void;
+  fillRect(x: number, y: number, w: number, h: number): void;
+  strokeRect(x: number, y: number, w: number, h: number): void;
+  beginPath(): void;
+  closePath(): void;
+  moveTo(x: number, y: number): void;
+  lineTo(x: number, y: number): void;
+  arc(x: number, y: number, r: number, startAngle: number, endAngle: number, counterclockwise?: boolean): void;
+  fill(): void;
+  stroke(): void;
+  save(): void;
+  restore(): void;
+  translate(x: number, y: number): void;
+  scale(x: number, y: number): void;
+  rotate(angle: number): void;
+}
 interface HTMLElement {
   id: string;
   className: string;
+  draggable: boolean;
   textContent: string | null;
   innerHTML: string;
+  readonly children: ArrayLike<HTMLElement>;
   style: Record<string, string>;
   dataset: Record<string, string | undefined>;
   classList: { add(...c: string[]): void; remove(...c: string[]): void; toggle(c: string, force?: boolean): boolean; contains(c: string): boolean };
@@ -342,12 +479,15 @@ interface HTMLElement {
   querySelector<E extends HTMLElement = HTMLElement>(selectors: string): E | null;
   querySelectorAll<E extends HTMLElement = HTMLElement>(selectors: string): E[];
   appendChild<T>(node: T): T;
+  contains(other: HTMLElement | null): boolean;
   remove(): void;
 }
+interface HTMLCanvasElement extends HTMLElement { width: number; height: number; getContext(contextId: '2d'): CanvasRenderingContext2D | null; }
 interface HTMLInputElement extends HTMLElement { value: string; checked: boolean; disabled: boolean; }
 interface HTMLFormElement extends HTMLElement { reset(): void; }
 interface Document {
   body: HTMLElement;
+  cookie: string;
   getElementById(id: string): HTMLElement | null;
   querySelector<E extends HTMLElement = HTMLElement>(selectors: string): E | null;
   querySelectorAll<E extends HTMLElement = HTMLElement>(selectors: string): E[];
@@ -363,8 +503,8 @@ declare var document: Document;
 declare var window: any;
 declare var localStorage: Storage;
 declare var sessionStorage: Storage;
-declare var URL: { new (url: string, base?: string): { href: string; pathname: string; searchParams: { get(k: string): string | null; set(k: string, v: string): void; toString(): string } } };
-declare var URLSearchParams: { new (init?: string | Record<string, string>): { get(k: string): string | null; set(k: string, v: string): void; toString(): string } };
+declare var URL: { new (url: string, base?: string): { href: string; origin: string; protocol: string; host: string; hostname: string; pathname: string; search: string; searchParams: { get(k: string): string | null; set(k: string, v: string): void; toString(): string }; toString(): string } };
+declare var URLSearchParams: { new (init?: string | Record<string, string>): { get(k: string): string | null; set(k: string, v: string): void; entries(): IterableIterator<[string, string]>; toString(): string } };
 declare function require(mod: string): any;
 declare var inp: any;
 declare var input: any;

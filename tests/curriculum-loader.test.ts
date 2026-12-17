@@ -9,13 +9,13 @@ import {
   getNextUnsolvedLessonInLevel,
   isConceptualReadingLesson
 } from '../src/lib/curriculum';
-import { profileCurriculum } from '../src/lib/curriculumInspector';
-import { SNAKE_LEVELS } from '../src/data/snake_levels';
+import { profileCurriculum } from '../src/features/curriculum/curriculumInspector';
+import { SNAKE_LEVELS } from '../src/features/curriculum/snake_levels';
 
 describe('Curriculum Loader, Navigation & Inspector', () => {
-  it('loads all 13 core curriculum levels and retrieves levels, tracks, and lessons', async () => {
+  it('loads all 17 core curriculum levels and retrieves levels, tracks, and lessons', async () => {
     const levels = getLevels();
-    expect(levels.length).toBe(13);
+    expect(levels.length).toBe(17);
     expect(levels[0].id).toBe('level_1_html_craftsperson');
     expect(levels[0].title).toContain('HTML Craftsperson');
 
@@ -45,17 +45,24 @@ describe('Curriculum Loader, Navigation & Inspector', () => {
     const testCases = [
       { trackId: 'html_fundamentals', expectedLevel: 'level_1_html_craftsperson', expectedLevelNumber: 1 },
       { trackId: 'cool_tags', expectedLevel: 'level_1_html_craftsperson', expectedLevelNumber: 1 },
+      { trackId: 'seo_and_metadata', expectedLevel: 'level_1_html_craftsperson', expectedLevelNumber: 1 },
       { trackId: 'css_styling', expectedLevel: 'level_2_css_mastery', expectedLevelNumber: 2 },
       { trackId: 'css_grid_modern', expectedLevel: 'level_2_css_mastery', expectedLevelNumber: 2 },
       { trackId: 'css_animations', expectedLevel: 'level_3_animations_and_clones', expectedLevelNumber: 3 },
       { trackId: 'tailwind_fundamentals', expectedLevel: 'level_4_tailwind_branch', expectedLevelNumber: 4 },
       { trackId: 'js_fundamentals', expectedLevel: 'level_5_js_fundamentals_and_logic', expectedLevelNumber: 5 },
       { trackId: 'wcag_a11y_and_web_apis', expectedLevel: 'level_6_dom_and_interactive_apps', expectedLevelNumber: 6 },
+      { trackId: 'html5_browser_apis', expectedLevel: 'level_6_dom_and_interactive_apps', expectedLevelNumber: 6 },
       { trackId: 'intro_typescript', expectedLevel: 'level_8_typescript_and_oop', expectedLevelNumber: 8 },
       { trackId: 'testing_and_debugging', expectedLevel: 'level_8_typescript_and_oop', expectedLevelNumber: 8 },
       { trackId: 'svelte5_reactive_ui', expectedLevel: 'level_12_svelte_modern_ui', expectedLevelNumber: 12 },
       { trackId: 'tauri2_desktop_bridge', expectedLevel: 'level_13_tauri_native_desktop', expectedLevelNumber: 13 },
-      { trackId: 'production_workflow', expectedLevel: 'level_13_tauri_native_desktop', expectedLevelNumber: 13 }
+      { trackId: 'production_workflow', expectedLevel: 'level_13_tauri_native_desktop', expectedLevelNumber: 13 },
+      { trackId: 'browser_devtools_mastery', expectedLevel: 'level_14_devtools_and_curl', expectedLevelNumber: 14 },
+      { trackId: 'curl_http_cli_mastery', expectedLevel: 'level_14_devtools_and_curl', expectedLevelNumber: 14 },
+      { trackId: 'backend_rest_architecture', expectedLevel: 'level_15_backend_apis', expectedLevelNumber: 15 },
+      { trackId: 'sql_and_injection_defense', expectedLevel: 'level_16_sql_databases', expectedLevelNumber: 16 },
+      { trackId: 'fullstack_server_security', expectedLevel: 'level_17_fullstack_security', expectedLevelNumber: 17 }
     ];
 
     for (const tc of testCases) {
@@ -110,6 +117,7 @@ describe('Curriculum Loader, Navigation & Inspector', () => {
       'level_1_html_craftsperson',
       (id) => id === 'basic_structure_of_an_html'
     );
+
     expect(next).not.toBeNull();
     expect(next?.lessonId).not.toBe('basic_structure_of_an_html');
 
@@ -117,14 +125,14 @@ describe('Curriculum Loader, Navigation & Inspector', () => {
     expect(level13?.firstLessonId).toBe('tauri_web_to_desktop_config');
   });
 
-  it('profiles all 1,199 lessons with healthy SVGs, solutions, and progressive hints', () => {
+  it('profiles all 1,268 lessons with healthy SVGs, solutions, and progressive hints', () => {
     const { profiles, stats } = profileCurriculum();
 
-    expect(profiles.length).toBe(1199);
-    expect(stats.totalLessons).toBe(1199);
-    expect(stats.totalLevels).toBe(13);
-    expect(stats.totalTracks).toBe(57);
-    expect(stats.withSolutionCount).toBe(1199);
+    expect(profiles.length).toBe(1268);
+    expect(stats.totalLessons).toBe(1268);
+    expect(stats.totalLevels).toBe(17);
+    expect(stats.totalTracks).toBe(64);
+    expect(stats.withSolutionCount).toBe(1268);
     expect(stats.missingSolutionCount).toBe(0);
     expect(stats.withAnySvg).toBeGreaterThan(0);
     expect(stats.brokenSvgCount).toBe(0);

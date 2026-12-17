@@ -1,0 +1,589 @@
+{
+  "id": "sql_and_injection_defense",
+  "title": "Relational Databases, SQL & Injection Defense",
+  "description": "Relational schemas, JOINs, indexes, ACID transactions, and SQL injection defense.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Relational Modeling, Queries & ACID Transactions",
+      "lessonCount": 5,
+      "lessonIds": [
+        "sql_schema_keys_and_normalization",
+        "sql_select_filter_sort_limit",
+        "sql_joins_and_aggregations",
+        "sql_indexes_and_query_plans",
+        "sql_acid_transactions"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "SQL Injection Prevention & Safe Query Builders",
+      "lessonCount": 3,
+      "lessonIds": [
+        "sql_injection_attack_mechanics",
+        "sql_parameterized_queries_defense",
+        "proj_sql_safe_query_builder"
+      ]
+    }
+  ],
+  "lessons": {
+    "sql_schema_keys_and_normalization": {
+      "id": "sql_schema_keys_and_normalization",
+      "sectionId": "sql_and_injection_defense",
+      "chapterIndex": 1,
+      "chapterTitle": "Relational Modeling, Queries & ACID Transactions",
+      "title": "Relational Schemas: Primary Keys & Foreign Keys",
+      "diagramId": "sql_injection_vs_parameterized",
+      "body": "<h1>Relational Schemas: Primary Keys &amp; Foreign Keys</h1><p>Relational databases (PostgreSQL, SQLite, MySQL) prevent duplicate and inconsistent data through <strong>normalization</strong> and <strong>referential integrity</strong>:</p><ul><li><strong>Primary Key (<code>PRIMARY KEY</code>):</strong> Uniquely identifies every row in a table (never <code>NULL</code>, never duplicated).</li><li><strong>Foreign Key (<code>REFERENCES users(id)</code>):</strong> Links a child row (like <code>orders.user_id</code>) to an existing parent row so orphan records cannot exist.</li></ul><pre><code class=\"language-sql\">CREATE TABLE users (\n  id INTEGER PRIMARY KEY,\n  email TEXT NOT NULL UNIQUE\n);\nCREATE TABLE orders (\n  id INTEGER PRIMARY KEY,\n  user_id INTEGER NOT NULL REFERENCES users(id)\n);</code></pre>",
+      "task": "<p>Write <code>validateForeignKeyInsert(parentRows, newChildRow, foreignKeyField)</code> that enforces referential integrity:</p><ol><li>Verify <code>newChildRow.id != null</code> (primary key required): else return <code>{ ok: false, error: 'missing_primary_key' }</code>.</li><li>Check whether <code>parentRows</code> contains a row whose <code>id === newChildRow[foreignKeyField]</code>.</li><li>If found, return <code>{ ok: true, error: '' }</code>; otherwise return <code>{ ok: false, error: 'foreign_key_violation' }</code>.</li></ol>",
+      "hints": [
+        "<p>Check <code>if (newChildRow?.id == null)</code> first.</p>",
+        "<p>Use <code>parentRows.some((p) =&gt; p.id === newChildRow[foreignKeyField])</code> to confirm the referenced parent exists.</p>"
+      ],
+      "starterCodes": {
+        "js": "function validateForeignKeyInsert(parentRows, newChildRow, foreignKeyField) {\n  // Enforce primary key and foreign key referential integrity\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function validateForeignKeyInsert(parentRows, newChildRow, foreignKeyField) {\n  if (newChildRow == null || newChildRow.id == null) {\n    return { ok: false, error: 'missing_primary_key' };\n  }\n  const exists = parentRows.some((p) => p.id === newChildRow[foreignKeyField]);\n  if (!exists) {\n    return { ok: false, error: 'foreign_key_violation' };\n  }\n  return { ok: true, error: '' };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Allows child row whose foreign key references an existing parent ID",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = validateForeignKeyInsert([{ id: 1 }, { id: 2 }], { id: 10, user_id: 2 }, 'user_id'); r.ok === true && r.error === ''"
+          }
+        },
+        {
+          "description": "Rejects orphan foreign keys and missing primary keys",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const fk = validateForeignKeyInsert([{ id: 1 }], { id: 10, user_id: 99 }, 'user_id'); const pk = validateForeignKeyInsert([{ id: 1 }], { user_id: 1 }, 'user_id'); fk.ok === false && fk.error === 'foreign_key_violation' && pk.ok === false && pk.error === 'missing_primary_key'"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What does a FOREIGN KEY constraint on orders.user_id REFERENCES users(id) guarantee?",
+          "options": [
+            "Every order row must reference a real user ID that exists in users, preventing orphan records",
+            "All user passwords are automatically hashed with Argon2",
+            "Orders cannot contain more than one column",
+            "SQL queries execute without a WHERE clause"
+          ],
+          "correctIndex": 0,
+          "explanation": "Foreign keys enforce referential integrity at the database engine level so application bugs cannot insert dangling references."
+        }
+      ]
+    },
+    "sql_select_filter_sort_limit": {
+      "id": "sql_select_filter_sort_limit",
+      "sectionId": "sql_and_injection_defense",
+      "chapterIndex": 1,
+      "chapterTitle": "Relational Modeling, Queries & ACID Transactions",
+      "title": "SQL Execution Order: FROM, WHERE, ORDER BY, LIMIT",
+      "body": "<h1>SQL Execution Order: <code>FROM</code> → <code>WHERE</code> → <code>ORDER BY</code> → <code>LIMIT</code></h1><p>Even though you write <code>SELECT name, price FROM products WHERE in_stock = 1 ORDER BY price ASC LIMIT 2</code>, the SQL engine executes clauses in logical order:</p><ol><li><code>FROM</code> loads the table rows.</li><li><code>WHERE</code> filters out non-matching rows first.</li><li><code>ORDER BY</code> sorts the remaining rows.</li><li><code>LIMIT</code> caps how many rows are returned.</li><li><code>SELECT</code> projects only the requested columns (avoid <code>SELECT *</code> in production so you never accidentally leak columns like <code>password_hash</code>!).</li></ol><pre><code class=\"language-sql\">SELECT name, price\nFROM products\nWHERE in_stock = 1\nORDER BY price ASC\nLIMIT 2;</code></pre>",
+      "task": "<p>Write a SQL query in the <strong>SQL</strong> editor against the <code>users</code> table (columns: <code>id</code>, <code>name</code>, <code>score</code>, <code>password_hash</code>):</p><ol><li>Project ONLY <code>name</code> and <code>score</code> (do not use <code>SELECT *</code> or expose <code>password_hash</code>).</li><li>Filter rows with <code>WHERE score &gt;= 60</code>.</li><li>Sort highest scores first with <code>ORDER BY score DESC</code> and return at most <code>LIMIT 2</code> rows.</li></ol>",
+      "hints": [
+        "<p>Write explicit column names: <code>SELECT name, score FROM users</code> instead of <code>SELECT *</code>.</p>",
+        "<p>Place clauses in standard SQL order: <code>SELECT ... FROM ... WHERE score &gt;= 60 ORDER BY score DESC LIMIT 2;</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "-- Write a SELECT query on users projecting name and score (no SELECT *)\n-- Filter score >= 60, sort by score DESC, and limit to 2 rows\nSELECT * FROM users;\n"
+      },
+      "solutionCodes": {
+        "js": "SELECT name, score\nFROM users\nWHERE score >= 60\nORDER BY score DESC\nLIMIT 2;\n"
+      },
+      "tests": [
+        {
+          "description": "Projects explicit name and score columns (no SELECT *), filters score >= 60, sorts DESC, and applies LIMIT 2",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "type": "sql_exec",
+            "forbidSelectStar": true,
+            "sqlSeed": {
+              "tables": {
+                "users": [
+                  { "id": 1, "name": "Amina", "score": 50, "password_hash": "hash_a" },
+                  { "id": 2, "name": "Bilal", "score": 90, "password_hash": "hash_b" },
+                  { "id": 3, "name": "Clara", "score": 75, "password_hash": "hash_c" },
+                  { "id": 4, "name": "Devon", "score": 60, "password_hash": "hash_d" }
+                ]
+              }
+            },
+            "expectedColumns": [
+              "name",
+              "score"
+            ],
+            "expectedRows": [
+              { "name": "Bilal", "score": 90 },
+              { "name": "Clara", "score": 75 }
+            ]
+          }
+        },
+        {
+          "description": "Evaluates dynamically against a second dataset with different scores and boundaries",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "type": "sql_exec",
+            "forbidSelectStar": true,
+            "sqlSeed": {
+              "tables": {
+                "users": [
+                  { "id": 10, "name": "Noor", "score": 59, "password_hash": "x" },
+                  { "id": 11, "name": "Omar", "score": 82, "password_hash": "y" },
+                  { "id": 12, "name": "Zara", "score": 98, "password_hash": "z" },
+                  { "id": 13, "name": "Tariq", "score": 60, "password_hash": "w" }
+                ]
+              }
+            },
+            "expectedColumns": [
+              "name",
+              "score"
+            ],
+            "expectedRows": [
+              { "name": "Zara", "score": 98 },
+              { "name": "Omar", "score": 82 }
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why is selecting explicit columns (SELECT id, email FROM users) safer than SELECT * in API endpoints?",
+          "options": [
+            "SELECT * prevents WHERE clauses from working",
+            "Explicit projections prevent sensitive columns added later (like password_hash or reset_token) from accidentally leaking in JSON responses",
+            "SELECT * deletes rows after reading them",
+            "Explicit columns automatically encrypt network traffic"
+          ],
+          "correctIndex": 1,
+          "explanation": "Explicit column lists avoid accidental exposure of private columns and reduce database/network I/O."
+        }
+      ]
+    },
+    "sql_joins_and_aggregations": {
+      "id": "sql_joins_and_aggregations",
+      "sectionId": "sql_and_injection_defense",
+      "chapterIndex": 1,
+      "chapterTitle": "Relational Modeling, Queries & ACID Transactions",
+      "title": "Relational JOINs & GROUP BY Aggregations",
+      "body": "<h1>Relational <code>JOIN</code>s &amp; <code>GROUP BY</code> Aggregations</h1><p>Because relational data is normalized across tables (<code>users</code> and <code>orders</code>), you combine them using <code>JOIN</code>s and summarize metrics with <code>GROUP BY</code>:</p><pre><code class=\"language-sql\">SELECT u.name, COUNT(o.id) AS order_count, COALESCE(SUM(o.total), 0) AS revenue\nFROM users u\nLEFT JOIN orders o ON o.user_id = u.id\nGROUP BY u.id, u.name\nORDER BY u.name ASC;</code></pre><p>Notice the difference: <code>INNER JOIN</code> drops users who have 0 orders, while <code>LEFT JOIN</code> preserves every user with <code>order_count: 0</code> and <code>COALESCE(..., 0)</code> replaces <code>NULL</code> sums with <code>0</code>.</p>",
+      "task": "<p>Write a SQL query joining <code>users u</code> with <code>orders o</code> (<code>ON o.user_id = u.id</code>):</p><ol><li>Use a <code>LEFT JOIN</code> so users with zero orders still appear in the result table.</li><li>Select <code>u.name</code>, <code>COUNT(o.id) AS order_count</code>, and <code>COALESCE(SUM(o.total), 0) AS revenue</code>.</li><li>Group by <code>u.id, u.name</code> and sort alphabetically with <code>ORDER BY u.name ASC</code>.</li></ol>",
+      "hints": [
+        "<p>Use <code>LEFT JOIN orders o ON o.user_id = u.id</code> instead of <code>INNER JOIN</code> so zero-order users are preserved.</p>",
+        "<p>Wrap <code>SUM(o.total)</code> in <code>COALESCE(SUM(o.total), 0) AS revenue</code> so users with no orders return <code>0</code> instead of <code>NULL</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "-- Fix this query: use LEFT JOIN and COALESCE so users with 0 orders appear with revenue 0\nSELECT u.name, COUNT(o.id) AS order_count, SUM(o.total) AS revenue\nFROM users u\nINNER JOIN orders o ON o.user_id = u.id\nGROUP BY u.id, u.name\nORDER BY u.name ASC;\n"
+      },
+      "solutionCodes": {
+        "js": "SELECT u.name, COUNT(o.id) AS order_count, COALESCE(SUM(o.total), 0) AS revenue\nFROM users u\nLEFT JOIN orders o ON o.user_id = u.id\nGROUP BY u.id, u.name\nORDER BY u.name ASC;\n"
+      },
+      "tests": [
+        {
+          "description": "Aggregates order_count and revenue per user while preserving zero-order users via LEFT JOIN",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "type": "sql_exec",
+            "sqlSeed": {
+              "tables": {
+                "users": [
+                  { "id": 1, "name": "Amina" },
+                  { "id": 2, "name": "Bilal" }
+                ],
+                "orders": [
+                  { "id": 101, "user_id": 1, "total": 40 },
+                  { "id": 102, "user_id": 1, "total": 60 }
+                ]
+              }
+            },
+            "expectedColumns": [
+              "name",
+              "order_count",
+              "revenue"
+            ],
+            "expectedRows": [
+              { "name": "Amina", "order_count": 2, "revenue": 100 },
+              { "name": "Bilal", "order_count": 0, "revenue": 0 }
+            ]
+          }
+        },
+        {
+          "description": "Returns 0 order_count and 0 revenue for every user when the orders table is empty",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "type": "sql_exec",
+            "sqlSeed": {
+              "tables": {
+                "users": [
+                  { "id": 1, "name": "Noor" },
+                  { "id": 2, "name": "Zaid" }
+                ],
+                "orders": []
+              }
+            },
+            "expectedColumns": [
+              "name",
+              "order_count",
+              "revenue"
+            ],
+            "expectedRows": [
+              { "name": "Noor", "order_count": 0, "revenue": 0 },
+              { "name": "Zaid", "order_count": 0, "revenue": 0 }
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "When computing total revenue per customer, why choose LEFT JOIN over INNER JOIN?",
+          "options": [
+            "LEFT JOIN keeps customers with zero orders (showing 0 revenue), whereas INNER JOIN drops them from the report",
+            "INNER JOIN cannot be used with GROUP BY",
+            "LEFT JOIN sorts results alphabetically automatically",
+            "INNER JOIN deletes rows without orders from the database"
+          ],
+          "correctIndex": 0,
+          "explanation": "LEFT JOIN preserves every row from the left table (users) even when no matching rows exist in the right table (orders)."
+        }
+      ]
+    },
+    "sql_indexes_and_query_plans": {
+      "id": "sql_indexes_and_query_plans",
+      "sectionId": "sql_and_injection_defense",
+      "chapterIndex": 1,
+      "chapterTitle": "Relational Modeling, Queries & ACID Transactions",
+      "title": "B-Tree Indexes & Composite Index Prefix Rules",
+      "body": "<h1>B-Tree Indexes &amp; Composite Index Prefix Rules</h1><p>Without an index, <code>SELECT id, status FROM orders WHERE status = 'paid'</code> runs a slow <strong>Sequential / Full Table Scan</strong> (<code>O(N)</code>). Adding a B-Tree index makes lookups <code>O(log N)</code>.</p><p>For a <strong>composite index</strong> like <code>INDEX (tenant_id, status, created_at)</code>, B-Tree follows the <strong>leftmost prefix rule</strong>: a query filtering on <code>tenant_id</code> or <code>(tenant_id, status)</code> triggers an <code>INDEX SCAN</code>, whereas filtering ONLY on <code>status</code> (skipping the leftmost column) falls back to a <code>FULL TABLE SCAN</code>!</p><pre><code class=\"language-sql\">-- Composite index on orders: (tenant_id, status, created_at)\nSELECT id, status, amount\nFROM orders\nWHERE tenant_id = 'acme' AND status = 'paid'\nORDER BY id ASC;</code></pre>",
+      "task": "<p>The <code>orders</code> table has a composite B-Tree index on <code>(tenant_id, status, created_at)</code>. Watch the live Query Plan badge in the preview panel, then fix the query:</p><ol><li>Select <code>id, status, amount</code> from <code>orders</code> (no <code>SELECT *</code>).</li><li>Update the <code>WHERE</code> clause to filter by the leftmost index column <code>tenant_id = 'acme'</code> AND <code>status = 'paid'</code> so the query planner switches from <code>FULL TABLE SCAN</code> to <code>INDEX SCAN</code>.</li><li>Keep results ordered by <code>id ASC</code>.</li></ol>",
+      "hints": [
+        "<p>Include <code>tenant_id = 'acme'</code> in your <code>WHERE</code> clause alongside <code>status = 'paid'</code>.</p>",
+        "<p>Watch the live SQL preview badge flip from yellow <code>FULL TABLE SCAN</code> to green <code>INDEX SCAN ON orders(tenant_id, status, created_at)</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "-- Currently triggers FULL TABLE SCAN because it skips leftmost column tenant_id!\nSELECT id, status, amount\nFROM orders\nWHERE status = 'paid'\nORDER BY id ASC;\n"
+      },
+      "solutionCodes": {
+        "js": "SELECT id, status, amount\nFROM orders\nWHERE tenant_id = 'acme' AND status = 'paid'\nORDER BY id ASC;\n"
+      },
+      "tests": [
+        {
+          "description": "Triggers an INDEX SCAN on composite index (tenant_id, status, created_at) and returns paid acme orders",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "type": "sql_exec",
+            "forbidSelectStar": true,
+            "sqlSeed": {
+              "tables": {
+                "orders": [
+                  { "id": 1, "tenant_id": "acme", "status": "paid", "amount": 120, "created_at": "2026-01-01" },
+                  { "id": 2, "tenant_id": "acme", "status": "pending", "amount": 45, "created_at": "2026-01-02" },
+                  { "id": 3, "tenant_id": "beta", "status": "paid", "amount": 300, "created_at": "2026-01-03" },
+                  { "id": 4, "tenant_id": "acme", "status": "paid", "amount": 80, "created_at": "2026-01-04" }
+                ]
+              },
+              "indexes": {
+                "orders": [
+                  ["tenant_id", "status", "created_at"]
+                ]
+              }
+            },
+            "expectedColumns": [
+              "id",
+              "status",
+              "amount"
+            ],
+            "expectedRows": [
+              { "id": 1, "status": "paid", "amount": 120 },
+              { "id": 4, "status": "paid", "amount": 80 }
+            ],
+            "expectedPlanContains": "INDEX SCAN ON orders(tenant_id, status, created_at)"
+          }
+        },
+        {
+          "description": "Filters both tenant_id and status accurately on a second dataset",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "type": "sql_exec",
+            "forbidSelectStar": true,
+            "sqlSeed": {
+              "tables": {
+                "orders": [
+                  { "id": 10, "tenant_id": "acme", "status": "refunded", "amount": 50, "created_at": "2026-02-01" },
+                  { "id": 11, "tenant_id": "acme", "status": "paid", "amount": 250, "created_at": "2026-02-02" },
+                  { "id": 12, "tenant_id": "gamma", "status": "paid", "amount": 90, "created_at": "2026-02-03" }
+                ]
+              },
+              "indexes": {
+                "orders": [
+                  ["tenant_id", "status", "created_at"]
+                ]
+              }
+            },
+            "expectedRows": [
+              { "id": 11, "status": "paid", "amount": 250 }
+            ],
+            "expectedPlanContains": "INDEX SCAN"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "If a table has a composite index on (tenant_id, email), why does WHERE email = 'a@b.com' alone often trigger a full table scan?",
+          "options": [
+            "B-Tree composite indexes are sorted first by the leftmost column (tenant_id), so filtering without tenant_id cannot binary-search the tree from the root",
+            "Email strings cannot be stored in B-Tree indexes",
+            "Composite indexes only work with DELETE statements",
+            "SQL databases ignore indexes whenever WHERE is present"
+          ],
+          "correctIndex": 0,
+          "explanation": "Like a phone book sorted by (LastName, FirstName), searching by FirstName alone requires scanning every page."
+        }
+      ]
+    },
+    "sql_acid_transactions": {
+      "id": "sql_acid_transactions",
+      "sectionId": "sql_and_injection_defense",
+      "chapterIndex": 1,
+      "chapterTitle": "Relational Modeling, Queries & ACID Transactions",
+      "title": "ACID Transactions: BEGIN, COMMIT & ROLLBACK",
+      "body": "<h1>ACID Transactions: <code>BEGIN</code>, <code>COMMIT</code> &amp; <code>ROLLBACK</code></h1><p>Transferring money requires two updates: debiting Account A and crediting Account B. If the server crashes or validation fails between those two queries, money vanishes! Wrapping both updates in an <strong>ACID transaction</strong> guarantees <strong>Atomicity</strong> (all-or-nothing) and <strong>Consistency</strong> (invariants like balance &gt;= 0 always hold): either every step commits together, or <code>ROLLBACK</code> restores the exact pre-transaction state.</p><pre><code class=\"language-sql\">BEGIN;\nUPDATE accounts SET balance = balance - 40 WHERE id = 'alice';\nUPDATE accounts SET balance = balance + 40 WHERE id = 'bob';\nCOMMIT;</code></pre>",
+      "task": "<p>Write <code>transferFundsAtomic(accounts, fromId, toId, amount)</code> where <code>accounts</code> is an object map (e.g. <code>{ alice: 100, bob: 50 }</code>):</p><ol><li>Take a snapshot copy before mutating.</li><li>Validate <code>amount &gt; 0</code>, both <code>fromId</code> and <code>toId</code> exist in <code>accounts</code>, <code>fromId !== toId</code>, and <code>accounts[fromId] &gt;= amount</code>.</li><li>If any check fails, leave <code>accounts</code> completely untouched (rolled back) and return <code>{ committed: false, reason }</code>.</li><li>Otherwise update both balances atomically and return <code>{ committed: true, balances: { ...accounts } }</code>.</li></ol>",
+      "hints": [
+        "<p>Validate every precondition before mutating (or clone into a staging object and apply only on commit).</p>",
+        "<p>Return descriptive reasons like <code>'insufficient_funds'</code> or <code>'invalid_transfer'</code> on rollback.</p>"
+      ],
+      "starterCodes": {
+        "js": "function transferFundsAtomic(accounts, fromId, toId, amount) {\n  // Perform atomic debit + credit or rollback with zero partial mutation\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function transferFundsAtomic(accounts, fromId, toId, amount) {\n  if (typeof amount !== 'number' || amount <= 0 || fromId === toId) {\n    return { committed: false, reason: 'invalid_transfer' };\n  }\n  if (!(fromId in accounts) || !(toId in accounts)) {\n    return { committed: false, reason: 'account_not_found' };\n  }\n  if (accounts[fromId] < amount) {\n    return { committed: false, reason: 'insufficient_funds' };\n  }\n  accounts[fromId] -= amount;\n  accounts[toId] += amount;\n  return { committed: true, balances: { ...accounts } };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Commits both debit and credit atomically on valid transfers",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const acc = { alice: 100, bob: 50 }; const r = transferFundsAtomic(acc, 'alice', 'bob', 40); r.committed === true && acc.alice === 60 && acc.bob === 90"
+          }
+        },
+        {
+          "description": "Rolls back with zero mutation on insufficient funds or missing recipient",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const acc = { alice: 30, bob: 50 }; const r1 = transferFundsAtomic(acc, 'alice', 'bob', 80); const r2 = transferFundsAtomic(acc, 'alice', 'ghost', 10); r1.committed === false && r2.committed === false && acc.alice === 30 && acc.bob === 50"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What does the 'A' (Atomicity) in ACID transactions guarantee?",
+          "options": [
+            "All SQL statements in the transaction succeed together or fail and roll back together: never leaving half-applied state",
+            "Queries always run asynchronously in browser Web Workers",
+            "Every column is converted to ASCII text",
+            "Tables cannot have more than one foreign key"
+          ],
+          "correctIndex": 0,
+          "explanation": "Atomicity prevents partial updates (such as debiting one account without crediting the other) when an error or crash occurs mid-transaction."
+        }
+      ]
+    },
+    "sql_injection_attack_mechanics": {
+      "id": "sql_injection_attack_mechanics",
+      "sectionId": "sql_and_injection_defense",
+      "chapterIndex": 2,
+      "chapterTitle": "SQL Injection Prevention & Safe Query Builders",
+      "title": "SQL Injection Mechanics (' OR '1'='1)",
+      "diagramId": "sql_injection_vs_parameterized",
+      "body": "<h1>SQL Injection Mechanics</h1><p><strong>SQL Injection (SQLi)</strong> happens whenever untrusted user input is spliced directly into a SQL string:</p><pre><code class=\"language-js\">// VULNERABLE!\nconst sql = `SELECT * FROM users WHERE email = '${email}' AND active = 1`;</code></pre><p>If an attacker sends <code>' OR '1'='1' --</code>, the query becomes:</p><pre><code class=\"language-sql\">SELECT * FROM users WHERE email = '' OR '1'='1' --' AND active = 1</code></pre><p>Because <code>'1'='1'</code> is always true and <code>--</code> comments out the rest of the query, the database dumps the entire <code>users</code> table or logs the attacker in as admin!</p>",
+      "task": "<p>Write <code>detectUnsafeSqlInterpolation(codeSnippet)</code> that audits a JS backend snippet for vulnerable SQL string building and returns <code>{ vulnerable, findings }</code>:</p><ol><li>Flag <code>'template_literal_sql'</code> if <code>codeSnippet</code> matches a SQL keyword (<code>SELECT|INSERT|UPDATE|DELETE</code>) followed by <code>${</code> inside the same string/snippet.</li><li>Flag <code>'string_concat_sql'</code> if <code>codeSnippet</code> matches a SQL keyword followed by <code>+</code> concatenation (e.g. <code>\"SELECT ... \" + userId</code>).</li><li>Return <code>{ vulnerable: findings.length &gt; 0, findings }</code>.</li></ol>",
+      "hints": [
+        "<p>Test case-insensitively for SQL keywords followed by <code>${</code>: <code>/\\b(SELECT|INSERT|UPDATE|DELETE)\\b[\\s\\S]*\\$\\{/i.test(codeSnippet)</code>.</p>",
+        "<p>Test for quote-plus concatenation: <code>/\\b(SELECT|INSERT|UPDATE|DELETE)\\b[^;\\n]*['\"]\\s*\\+/i.test(codeSnippet)</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function detectUnsafeSqlInterpolation(codeSnippet) {\n  // Detect vulnerable SQL template interpolation or + string concatenation\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function detectUnsafeSqlInterpolation(codeSnippet) {\n  const findings = [];\n  if (/\\b(SELECT|INSERT|UPDATE|DELETE)\\b[\\s\\S]*\\$\\{/i.test(codeSnippet)) {\n    findings.push('template_literal_sql');\n  }\n  if (/\\b(SELECT|INSERT|UPDATE|DELETE)\\b[^;\\n]*['\"]\\s*\\+/i.test(codeSnippet)) {\n    findings.push('string_concat_sql');\n  }\n  return { vulnerable: findings.length > 0, findings };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Flags template literal interpolation and string concatenation in SQL",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const a = detectUnsafeSqlInterpolation('db.query(`SELECT * FROM users WHERE email = \\'${email}\\'`)'); const b = detectUnsafeSqlInterpolation('db.query(\"DELETE FROM tasks WHERE id = \" + id)'); a.vulnerable === true && a.findings.includes('template_literal_sql') && b.vulnerable === true && b.findings.includes('string_concat_sql')"
+          }
+        },
+        {
+          "description": "Passes parameterized queries using ? or $1 placeholders",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const safe = detectUnsafeSqlInterpolation('db.query(\"SELECT id, email FROM users WHERE email = $1\", [email])'); safe.vulnerable === false && safe.findings.length === 0"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why is trying to block SQL injection by stripping words like 'OR' or 'DROP' with a regex NOT a reliable defense?",
+          "options": [
+            "Attackers can bypass denylists with case variations, comments, encodings, or alternative SQL syntax: whereas parameterized queries separate code from data completely",
+            "Regexes cannot match uppercase letters in JavaScript",
+            "SQL databases do not support the OR keyword",
+            "Stripping 'OR' breaks HTTPS certificates"
+          ],
+          "correctIndex": 0,
+          "explanation": "Denylists are brittle and break legitimate data (like last names 'O\\'Connor' or words containing 'or'). Parameterized prepared statements solve SQLi structurally."
+        }
+      ]
+    },
+    "sql_parameterized_queries_defense": {
+      "id": "sql_parameterized_queries_defense",
+      "sectionId": "sql_and_injection_defense",
+      "chapterIndex": 2,
+      "chapterTitle": "SQL Injection Prevention & Safe Query Builders",
+      "title": "SQL Injection Prevention: Parameterized Queries & Allowlists",
+      "diagramId": "sql_injection_vs_parameterized",
+      "body": "<h1>Parameterized Queries &amp; Identifier Allowlists</h1><p>Two golden rules eliminate SQL injection completely:</p><ol><li><strong>Bind ALL values as parameters (<code>$1, $2</code> or <code>?</code>):</strong> The database compiles the query structure first and binds user values strictly as inert data.</li><li><strong>Allowlist dynamic identifiers (column names &amp; sort directions):</strong> SQL placeholders cannot parameterize column names (like <code>ORDER BY $1</code>). Map user sort input through a strict server-side allowlist!</li></ol><pre><code class=\"language-js\">const sql = 'SELECT id, name, role, score FROM users WHERE role = $1 ORDER BY score DESC';\nawait db.query(sql, [roleInput]); // Bound safely as data, never SQL syntax</code></pre>",
+      "task": "<p>Write <code>buildSafeUserSearchQuery({ role, minScore, sortBy = 'created_at', sortDir = 'DESC' })</code> returning <code>{ sql, params }</code>:</p><ol><li>Allowlist <code>sortBy</code> to <code>['created_at', 'name', 'score']</code> (throw Error if invalid) and <code>sortDir</code> to <code>['ASC', 'DESC']</code> (case-insensitive, throw Error if invalid).</li><li>Build parameterized <code>WHERE</code> clauses with <code>$1</code>, <code>$2</code> placeholders: add <code>role = $N</code> when <code>role</code> is truthy, and <code>score &gt;= $N</code> when <code>typeof minScore === 'number'</code>.</li><li>Return <code>{ sql, params }</code> selecting <code>id, name, role, score</code> from <code>users</code> with optional <code>WHERE ...</code> and <code>ORDER BY ${sortBy} ${dir}</code>.</li></ol>",
+      "hints": [
+        "<p>Push values into <code>params</code> and use <code>`$${params.length}`</code> as the placeholder number so indexes always stay synchronized.</p>",
+        "<p>Never interpolate <code>role</code> or <code>minScore</code> directly into <code>sql</code>: only verified allowlisted <code>sortBy</code> and <code>dir</code> appear in the SQL string.</p>"
+      ],
+      "starterCodes": {
+        "js": "function buildSafeUserSearchQuery(filters) {\n  // Return { sql, params } using $1/$2 placeholders and strict sort allowlists\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function buildSafeUserSearchQuery({ role, minScore, sortBy = 'created_at', sortDir = 'DESC' } = {}) {\n  const allowedSort = ['created_at', 'name', 'score'];\n  const allowedDir = ['ASC', 'DESC'];\n  if (!allowedSort.includes(sortBy)) {\n    throw new Error('Invalid sort column');\n  }\n  const dir = String(sortDir).toUpperCase();\n  if (!allowedDir.includes(dir)) {\n    throw new Error('Invalid sort direction');\n  }\n  const clauses = [];\n  const params = [];\n  if (role) {\n    params.push(role);\n    clauses.push(`role = $${params.length}`);\n  }\n  if (typeof minScore === 'number') {\n    params.push(minScore);\n    clauses.push(`score >= $${params.length}`);\n  }\n  const whereSql = clauses.length > 0 ? ` WHERE ${clauses.join(' AND ')}` : '';\n  const sql = `SELECT id, name, role, score FROM users${whereSql} ORDER BY ${sortBy} ${dir}`;\n  return { sql, params };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Produces parameterized SQL with $1/$2 placeholders keeping hostile input strictly inside params",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const q = buildSafeUserSearchQuery({ role: \"' OR '1'='1\", minScore: 80, sortBy: 'score', sortDir: 'desc' }); q.sql === 'SELECT id, name, role, score FROM users WHERE role = $1 AND score >= $2 ORDER BY score DESC' && q.params[0] === \"' OR '1'='1\" && q.params[1] === 80"
+          }
+        },
+        {
+          "description": "Rejects injected SQL inside ORDER BY column or sort direction",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { let a = false; let b = false; try { buildSafeUserSearchQuery({ sortBy: 'name; DROP TABLE users;--' }); } catch { a = true; } try { buildSafeUserSearchQuery({ sortDir: 'ASC; --' }); } catch { b = true; } return a && b; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why do you need an allowlist for ORDER BY column names even when using parameterized queries?",
+          "options": [
+            "SQL engines only allow parameters (? / $1) for data values, not SQL identifiers like table names, column names, or ASC/DESC keywords",
+            "ORDER BY is deprecated in PostgreSQL",
+            "Parameters cannot hold strings longer than 10 characters",
+            "Allowlists automatically create B-Tree indexes"
+          ],
+          "correctIndex": 0,
+          "explanation": "Because identifiers cannot be bound via prepared-statement placeholders, mapping them against an explicit server allowlist prevents second-order ORDER BY injection."
+        }
+      ]
+    },
+    "proj_sql_safe_query_builder": {
+      "id": "proj_sql_safe_query_builder",
+      "sectionId": "sql_and_injection_defense",
+      "chapterIndex": 2,
+      "chapterTitle": "SQL Injection Prevention & Safe Query Builders",
+      "title": "Proj: Safe Parameterized User Repository",
+      "diagramId": "sql_injection_vs_parameterized",
+      "body": "<h1>Project: Safe Parameterized User Repository</h1><p>Build a clean repository layer that wraps a parameterized database driver: every lookup uses bound parameters, projects safe non-secret columns, and runs account updates atomically.</p><pre><code class=\"language-js\">await db.query('SELECT id, email, role FROM users WHERE email = $1', [email]);\nawait db.query('UPDATE users SET role = $1 WHERE id = $2', [newRole, userId]);</code></pre>",
+      "task": "<p>Implement <code>createSafeUserRepo(db)</code> where <code>db.query(sql, params)</code> executes parameterized queries, returning:</p><ol><li><code>findByEmail(email)</code>: calls <code>db.query('SELECT id, email, role FROM users WHERE email = $1', [email])</code>.</li><li><code>updateRole(userId, newRole)</code>: validates <code>['viewer', 'member', 'admin'].includes(newRole)</code> (throws Error if invalid) and calls <code>db.query('UPDATE users SET role = $1 WHERE id = $2', [newRole, userId])</code>.</li><li><code>deleteById(userId)</code>: calls <code>db.query('DELETE FROM users WHERE id = $1', [userId])</code>.</li></ol>",
+      "hints": [
+        "<p>Never concatenate <code>email</code>, <code>newRole</code>, or <code>userId</code> into the SQL strings: always pass them inside the second <code>params</code> array argument.</p>",
+        "<p>Throw an Error in <code>updateRole</code> before touching <code>db.query</code> if <code>newRole</code> is outside the allowed role list.</p>"
+      ],
+      "starterCodes": {
+        "js": "function createSafeUserRepo(db) {\n  // Return { findByEmail, updateRole, deleteById } using parameterized db.query\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function createSafeUserRepo(db) {\n  const allowedRoles = ['viewer', 'member', 'admin'];\n  return {\n    findByEmail(email) {\n      return db.query('SELECT id, email, role FROM users WHERE email = $1', [email]);\n    },\n    updateRole(userId, newRole) {\n      if (!allowedRoles.includes(newRole)) {\n        throw new Error('Invalid role');\n      }\n      return db.query('UPDATE users SET role = $1 WHERE id = $2', [newRole, userId]);\n    },\n    deleteById(userId) {\n      return db.query('DELETE FROM users WHERE id = $1', [userId]);\n    }\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Sends strictly parameterized SELECT, UPDATE, and DELETE queries with safe projections",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { const calls = []; const db = { query: (sql, params) => { calls.push({ sql, params }); return { rows: [] }; } }; const repo = createSafeUserRepo(db); repo.findByEmail(\"' OR 1=1--\"); repo.updateRole(7, 'admin'); repo.deleteById(7); return calls[0].sql === 'SELECT id, email, role FROM users WHERE email = $1' && calls[0].params[0] === \"' OR 1=1--\" && !calls[0].sql.includes('password') && calls[1].sql === 'UPDATE users SET role = $1 WHERE id = $2' && calls[1].params[0] === 'admin' && calls[2].sql === 'DELETE FROM users WHERE id = $1' && calls[2].params[0] === 7; })()"
+          }
+        },
+        {
+          "description": "Rejects invalid role values before issuing any database query",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { let ran = false; const repo = createSafeUserRepo({ query: () => { ran = true; } }); try { repo.updateRole(1, 'superroot'); return false; } catch { return ran === false; } })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why does separating database access into a parameterized Repository module strengthen backend security?",
+          "options": [
+            "It centralizes bound parameters, explicit non-secret column projections, and input allowlists in one audited layer",
+            "It eliminates the need for authentication middleware",
+            "It runs SQL queries directly inside the user's browser",
+            "It turns POST requests into GET requests"
+          ],
+          "correctIndex": 0,
+          "explanation": "A disciplined repository layer ensures every query uses prepared statements and never leaks sensitive columns like password_hash."
+        }
+      ]
+    }
+  }
+}

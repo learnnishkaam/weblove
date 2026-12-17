@@ -1,0 +1,461 @@
+{
+  "id": "html5_browser_apis",
+  "title": "HTML5 Browser APIs: Canvas, Drag & Drop, Geolocation",
+  "description": "Native browser APIs: Canvas 2D rendering, Drag and Drop, and Geolocation.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "HTML5 Canvas 2D Graphics",
+      "lessonCount": 2,
+      "lessonIds": [
+        "html5_canvas_2d_drawing",
+        "html5_canvas_state_and_transforms"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Drag & Drop and Geolocation APIs",
+      "lessonCount": 5,
+      "lessonIds": [
+        "html5_drag_and_drop_source",
+        "html5_drag_and_drop_dropzone",
+        "html5_geolocation_request_and_coords",
+        "html5_geolocation_error_handling",
+        "proj_html5_apis_kanban_card"
+      ]
+    }
+  ],
+  "lessons": {
+    "html5_canvas_2d_drawing": {
+      "id": "html5_canvas_2d_drawing",
+      "sectionId": "html5_browser_apis",
+      "chapterIndex": 1,
+      "chapterTitle": "HTML5 Canvas 2D Graphics",
+      "title": "Drawing Shapes with the Canvas 2D API",
+      "diagramId": "canvas_render_pipeline",
+      "body": "<h1>Drawing Shapes with the Canvas 2D API</h1><p>The HTML5 <code>&lt;canvas&gt;</code> element provides a high-speed, immediate-mode pixel surface for charts, games, image editors, and visualizers. Call <code>canvas.getContext('2d')</code> to access the 2D drawing context.</p><ul><li><code>ctx.clearRect(x, y, w, h)</code> clears previous pixels before redrawing.</li><li><code>ctx.fillStyle</code> and <code>ctx.fillRect(x, y, w, h)</code> paint filled rectangles.</li><li><code>ctx.beginPath()</code>, <code>ctx.arc(x, y, r, 0, Math.PI * 2)</code>, and <code>ctx.fill()</code> draw circles cleanly without connecting to previous paths.</li></ul><pre><code class=\"language-js\">function drawBadge(ctx) {\n  ctx.fillStyle = '#0f172a';\n  ctx.fillRect(0, 0, 200, 100);\n  ctx.beginPath();\n  ctx.fillStyle = '#10b981';\n  ctx.arc(100, 50, 24, 0, Math.PI * 2);\n  ctx.fill();\n}</code></pre>",
+      "task": "<p>Implement <code>drawStatusBanner(ctx, width, height)</code> so it:</p><ol><li>Calls <code>ctx.clearRect(0, 0, width, height)</code>.</li><li>Sets <code>ctx.fillStyle = '#1e293b'</code> and fills the background with <code>ctx.fillRect(0, 0, width, height)</code>.</li><li>Starts a new path (<code>ctx.beginPath()</code>), sets <code>ctx.fillStyle = '#22c55e'</code>, draws a circle centered at <code>(width / 2, height / 2)</code> with radius <code>20</code> (<code>0</code> to <code>Math.PI * 2</code>), and calls <code>ctx.fill()</code>.</li></ol>",
+      "hints": [
+        "<p>Call <code>ctx.clearRect(0, 0, width, height)</code> first, then set <code>ctx.fillStyle = '#1e293b'</code> and call <code>ctx.fillRect(0, 0, width, height)</code>.</p>",
+        "<p>For the status circle: <code>ctx.beginPath(); ctx.fillStyle = '#22c55e'; ctx.arc(width / 2, height / 2, 20, 0, Math.PI * 2); ctx.fill();</code></p>"
+      ],
+      "starterCodes": {
+        "html": "<canvas id=\"status-canvas\" width=\"240\" height=\"120\" style=\"border:2px solid #0f172a;border-radius:12px;\"></canvas>",
+        "js": "function drawStatusBanner(ctx, width, height) {\n  // Clear canvas, paint background rectangle, and draw centered green status dot\n}\n\nconst el = document.getElementById('status-canvas');\nif (el && el.getContext) {\n  const ctx = el.getContext('2d');\n  if (ctx) drawStatusBanner(ctx, el.width, el.height);\n}\n"
+      },
+      "solutionCodes": {
+        "html": "<canvas id=\"status-canvas\" width=\"240\" height=\"120\" style=\"border:2px solid #0f172a;border-radius:12px;\"></canvas>",
+        "js": "function drawStatusBanner(ctx, width, height) {\n  ctx.clearRect(0, 0, width, height);\n  ctx.fillStyle = '#1e293b';\n  ctx.fillRect(0, 0, width, height);\n  ctx.beginPath();\n  ctx.fillStyle = '#22c55e';\n  ctx.arc(width / 2, height / 2, 20, 0, Math.PI * 2);\n  ctx.fill();\n}\n\nconst el = document.getElementById('status-canvas');\nif (el && el.getContext) {\n  const ctx = el.getContext('2d');\n  if (ctx) drawStatusBanner(ctx, el.width, el.height);\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Clears the canvas and fills the dark background rectangle",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { const calls = []; const ctx = { fillStyle: '', clearRect: (...a) => calls.push(['clearRect', ...a]), fillRect: (...a) => calls.push(['fillRect', ctx.fillStyle, ...a]), beginPath: () => calls.push(['beginPath']), arc: (...a) => calls.push(['arc', ...a]), fill: () => calls.push(['fill', ctx.fillStyle]) }; drawStatusBanner(ctx, 240, 120); return calls[0][0] === 'clearRect' && calls[0][3] === 240 && calls.some(c => c[0] === 'fillRect' && c[1] === '#1e293b' && c[4] === 240 && c[5] === 120); })()"
+          }
+        },
+        {
+          "description": "Starts a path and draws a centered green circle with radius 20",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { const calls = []; const ctx = { fillStyle: '', clearRect: () => {}, fillRect: () => {}, beginPath: () => calls.push(['beginPath']), arc: (...a) => calls.push(['arc', ...a]), fill: () => calls.push(['fill', ctx.fillStyle]) }; drawStatusBanner(ctx, 240, 120); const arcCall = calls.find(c => c[0] === 'arc'); const fillCall = calls.find(c => c[0] === 'fill'); return calls.some(c => c[0] === 'beginPath') && Boolean(arcCall) && arcCall[1] === 120 && arcCall[2] === 60 && arcCall[3] === 20 && Boolean(fillCall) && fillCall[1] === '#22c55e'; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why should you call ctx.beginPath() before drawing a new circle or line on a Canvas 2D context?",
+          "options": [
+            "It resizes the canvas element to fit the viewport",
+            "It clears the current sub-path list so stroke() or fill() does not accidentally repaint or connect previous paths",
+            "It converts the canvas into an SVG DOM tree",
+            "It automatically calls ctx.clearRect() on the entire canvas"
+          ],
+          "correctIndex": 1,
+          "explanation": "Canvas accumulates path segments until beginPath() resets the path buffer. Without it, calling fill() or stroke() re-renders earlier sub-paths."
+        }
+      ]
+    },
+    "html5_canvas_state_and_transforms": {
+      "id": "html5_canvas_state_and_transforms",
+      "sectionId": "html5_browser_apis",
+      "chapterIndex": 1,
+      "chapterTitle": "HTML5 Canvas 2D Graphics",
+      "title": "Canvas Transforms & State Stack (save / restore)",
+      "diagramId": "canvas_render_pipeline",
+      "body": "<h1>Canvas Transforms &amp; State Stack</h1><p>Canvas coordinate transforms (<code>translate</code>, <code>scale</code>, <code>rotate</code>) are cumulative: each call modifies the current transformation matrix for every subsequent draw call.</p><p>Always wrap temporary transforms in <code>ctx.save()</code> and <code>ctx.restore()</code> so your drawing helper leaves the coordinate system and styles clean for the rest of the frame:</p><pre><code class=\"language-js\">ctx.save();\nctx.translate(x, y);\nctx.scale(2, 2);\nctx.fillRect(0, 0, 20, 20);\nctx.restore(); // Matrix &amp; fillStyle return to their previous values</code></pre>",
+      "task": "<p>Write <code>drawScaledTile(ctx, x, y, factor, color)</code> that:</p><ol><li>Snapshots state with <code>ctx.save()</code>.</li><li>Moves the origin using <code>ctx.translate(x, y)</code> and scales uniformly with <code>ctx.scale(factor, factor)</code>.</li><li>Sets <code>ctx.fillStyle = color</code> and draws a <code>20 × 20</code> rectangle at <code>(0, 0)</code>.</li><li>Restores the previous state with <code>ctx.restore()</code>.</li></ol>",
+      "hints": [
+        "<p>Call <code>ctx.save()</code> before calling <code>ctx.translate(x, y)</code> and <code>ctx.scale(factor, factor)</code>.</p>",
+        "<p>End the function with <code>ctx.restore()</code> after <code>ctx.fillRect(0, 0, 20, 20)</code>.</p>"
+      ],
+      "starterCodes": {
+        "html": "<canvas id=\"tile-canvas\" width=\"240\" height=\"120\" style=\"border:2px solid #0f172a;border-radius:12px;\"></canvas>",
+        "js": "function drawScaledTile(ctx, x, y, factor, color) {\n  // Save, translate, scale, fillRect(0, 0, 20, 20), and restore\n}\n\nconst el = document.getElementById('tile-canvas');\nif (el && el.getContext) {\n  const ctx = el.getContext('2d');\n  if (ctx) {\n    drawScaledTile(ctx, 20, 20, 1.5, '#2563eb');\n    drawScaledTile(ctx, 110, 20, 2, '#f59e0b');\n  }\n}\n"
+      },
+      "solutionCodes": {
+        "html": "<canvas id=\"tile-canvas\" width=\"240\" height=\"120\" style=\"border:2px solid #0f172a;border-radius:12px;\"></canvas>",
+        "js": "function drawScaledTile(ctx, x, y, factor, color) {\n  ctx.save();\n  ctx.translate(x, y);\n  ctx.scale(factor, factor);\n  ctx.fillStyle = color;\n  ctx.fillRect(0, 0, 20, 20);\n  ctx.restore();\n}\n\nconst el = document.getElementById('tile-canvas');\nif (el && el.getContext) {\n  const ctx = el.getContext('2d');\n  if (ctx) {\n    drawScaledTile(ctx, 20, 20, 1.5, '#2563eb');\n    drawScaledTile(ctx, 110, 20, 2, '#f59e0b');\n  }\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Wraps translate, scale, and fillRect between save() and restore()",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { const ops = []; const ctx = { fillStyle: '', save: () => ops.push('save'), translate: (x, y) => ops.push(['translate', x, y]), scale: (sx, sy) => ops.push(['scale', sx, sy]), fillRect: (...a) => ops.push(['fillRect', ctx.fillStyle, ...a]), restore: () => ops.push('restore') }; drawScaledTile(ctx, 30, 40, 2, '#f59e0b'); return ops[0] === 'save' && ops[ops.length - 1] === 'restore' && JSON.stringify(ops[1]) === JSON.stringify(['translate', 30, 40]) && JSON.stringify(ops[2]) === JSON.stringify(['scale', 2, 2]) && JSON.stringify(ops[3]) === JSON.stringify(['fillRect', '#f59e0b', 0, 0, 20, 20]); })()"
+          }
+        },
+        {
+          "description": "Balances save and restore count cleanly across multiple calls",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { let depth = 0; const ctx = { fillStyle: '', save: () => depth++, translate: () => {}, scale: () => {}, fillRect: () => {}, restore: () => depth-- }; drawScaledTile(ctx, 0, 0, 1, '#000'); drawScaledTile(ctx, 10, 10, 3, '#fff'); return depth === 0; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What happens if a helper calls ctx.translate(50, 0) inside a loop without calling ctx.save() and ctx.restore()?",
+          "options": [
+            "Canvas resets the origin to (0, 0) automatically after each fillRect()",
+            "Each iteration compounds the translation (50, 100, 150, ...), shifting all subsequent shapes off target",
+            "The browser throws a RangeError on the second call",
+            "Only fillStyle is affected; transforms never persist"
+          ],
+          "correctIndex": 1,
+          "explanation": "Canvas transforms multiply onto the current matrix. save() and restore() isolate each draw call so transforms do not leak into later shapes."
+        }
+      ]
+    },
+    "html5_drag_and_drop_source": {
+      "id": "html5_drag_and_drop_source",
+      "sectionId": "html5_browser_apis",
+      "chapterIndex": 2,
+      "chapterTitle": "Drag & Drop and Geolocation APIs",
+      "title": "Draggable Sources & DataTransfer Payloads",
+      "diagramId": "drag_drop_lifecycle",
+      "body": "<h1>Draggable Sources &amp; DataTransfer Payloads</h1><p>Native HTML5 Drag and Drop lets users move cards, files, or widgets across the page without third-party libraries. Setting up a draggable source takes two steps:</p><ol><li>Mark the element draggable: <code>element.draggable = true</code> (or <code>draggable=\"true\"</code> in HTML).</li><li>Listen for <code>dragstart</code> and attach a string payload with <code>event.dataTransfer.setData('text/plain', id)</code>, optionally setting <code>event.dataTransfer.effectAllowed = 'move'</code>.</li></ol><p>Use <code>dragend</code> to clean up any visual dragging class when the drag finishes or cancels.</p><pre><code class=\"language-js\">card.draggable = true;\ncard.addEventListener('dragstart', (event) =&gt; {\n  event.dataTransfer.setData('text/plain', card.id);\n  event.dataTransfer.effectAllowed = 'move';\n  card.classList.add('is-dragging');\n});\ncard.addEventListener('dragend', () =&gt; card.classList.remove('is-dragging'));</code></pre>",
+      "task": "<p>Implement <code>makeCardDraggable(cardEl)</code> so that:</p><ol><li>It sets <code>cardEl.draggable = true</code> (or sets attribute <code>draggable=\"true\"</code>).</li><li>On <code>dragstart</code>, it stores <code>cardEl.id</code> under <code>'text/plain'</code> via <code>event.dataTransfer.setData('text/plain', cardEl.id)</code>, sets <code>event.dataTransfer.effectAllowed = 'move'</code>, and adds class <code>'is-dragging'</code>.</li><li>On <code>dragend</code>, it removes class <code>'is-dragging'</code>.</li></ol>",
+      "hints": [
+        "<p>Set <code>cardEl.setAttribute('draggable', 'true')</code> and <code>cardEl.draggable = true</code> so both property and attribute checks pass.</p>",
+        "<p>Attach listeners for <code>'dragstart'</code> and <code>'dragend'</code> using <code>cardEl.addEventListener(...)</code>.</p>"
+      ],
+      "starterCodes": {
+        "html": "<div id=\"task-1\" class=\"card\">Ship SEO audit</div>",
+        "css": ".card { padding: 10px 14px; border: 2px solid #0f172a; border-radius: 10px; background: #fff; cursor: grab; display: inline-block; }\n.card.is-dragging { opacity: 0.45; }",
+        "js": "function makeCardDraggable(cardEl) {\n  // Enable dragging and handle dragstart / dragend\n}\n\nconst card = document.getElementById('task-1');\nif (card) makeCardDraggable(card);\n"
+      },
+      "solutionCodes": {
+        "html": "<div id=\"task-1\" class=\"card\">Ship SEO audit</div>",
+        "css": ".card { padding: 10px 14px; border: 2px solid #0f172a; border-radius: 10px; background: #fff; cursor: grab; display: inline-block; }\n.card.is-dragging { opacity: 0.45; }",
+        "js": "function makeCardDraggable(cardEl) {\n  cardEl.draggable = true;\n  cardEl.setAttribute('draggable', 'true');\n  cardEl.addEventListener('dragstart', (event) => {\n    event.dataTransfer.setData('text/plain', cardEl.id);\n    event.dataTransfer.effectAllowed = 'move';\n    cardEl.classList.add('is-dragging');\n  });\n  cardEl.addEventListener('dragend', () => {\n    cardEl.classList.remove('is-dragging');\n  });\n}\n\nconst card = document.getElementById('task-1');\nif (card) makeCardDraggable(card);\n"
+      },
+      "tests": [
+        {
+          "description": "Marks the card element as draggable",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { const el = document.createElement('div'); el.id = 'card-9'; makeCardDraggable(el); return el.draggable === true || el.getAttribute('draggable') === 'true'; })()"
+          }
+        },
+        {
+          "description": "Stores card ID in DataTransfer on dragstart and adds is-dragging class",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { const el = document.createElement('div'); el.id = 'card-9'; makeCardDraggable(el); const store = {}; const ev = new Event('dragstart'); ev.dataTransfer = { effectAllowed: '', setData: (k, v) => { store[k] = v; } }; el.dispatchEvent(ev); return store['text/plain'] === 'card-9' && ev.dataTransfer.effectAllowed === 'move' && el.classList.contains('is-dragging'); })()"
+          }
+        },
+        {
+          "description": "Removes is-dragging class when dragend fires",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { const el = document.createElement('div'); el.id = 'card-9'; makeCardDraggable(el); const ev = new Event('dragstart'); ev.dataTransfer = { effectAllowed: '', setData: () => {} }; el.dispatchEvent(ev); el.dispatchEvent(new Event('dragend')); return !el.classList.contains('is-dragging'); })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What is the purpose of event.dataTransfer.setData('text/plain', id) during dragstart?",
+          "options": [
+            "It permanently writes the element's HTML into localStorage",
+            "It attaches a MIME-typed string payload that the receiving drop zone reads via getData() when dropped",
+            "It forces the browser to upload the dragged element to a server",
+            "It automatically appends the element to the document body"
+          ],
+          "correctIndex": 1,
+          "explanation": "DataTransfer acts as a transient clipboard for the drag operation, letting source and target communicate cleanly via MIME-typed payloads."
+        }
+      ]
+    },
+    "html5_drag_and_drop_dropzone": {
+      "id": "html5_drag_and_drop_dropzone",
+      "sectionId": "html5_browser_apis",
+      "chapterIndex": 2,
+      "chapterTitle": "Drag & Drop and Geolocation APIs",
+      "title": "Drop Zones: dragover preventDefault() & drop",
+      "diagramId": "drag_drop_lifecycle",
+      "body": "<h1>Drop Zones: <code>dragover</code> &amp; <code>drop</code></h1><p>The single most common HTML5 Drag and Drop bug is forgetting to cancel <code>dragover</code>. By default, browsers disallow dropping onto elements: the <code>drop</code> event will <strong>never fire</strong> unless your <code>dragover</code> listener calls <code>event.preventDefault()</code>.</p><pre><code class=\"language-js\">zone.addEventListener('dragover', (event) => {\n  event.preventDefault();\n  event.dataTransfer.dropEffect = 'move';\n  zone.classList.add('is-over');\n});\nzone.addEventListener('drop', (event) => {\n  event.preventDefault();\n  zone.classList.remove('is-over');\n  const id = event.dataTransfer.getData('text/plain');\n  const item = document.getElementById(id);\n  if (item) zone.appendChild(item);\n});</code></pre>",
+      "task": "<p>Implement <code>bindDropZone(zoneEl, rootDoc = document)</code> so that:</p><ol><li>On <code>dragover</code>, it calls <code>event.preventDefault()</code>, sets <code>event.dataTransfer.dropEffect = 'move'</code>, and adds class <code>'is-over'</code> to <code>zoneEl</code>.</li><li>On <code>dragleave</code>, it removes class <code>'is-over'</code>.</li><li>On <code>drop</code>, it calls <code>event.preventDefault()</code>, removes <code>'is-over'</code>, reads <code>id = event.dataTransfer.getData('text/plain')</code>, finds <code>rootDoc.getElementById(id)</code>, and appends it to <code>zoneEl</code> if found.</li></ol>",
+      "hints": [
+        "<p>Always call <code>event.preventDefault()</code> inside both <code>dragover</code> and <code>drop</code>.</p>",
+        "<p>Use the optional <code>rootDoc</code> parameter (<code>rootDoc.getElementById(id)</code>) so the helper works cleanly with both the live document and isolated test DOMs.</p>"
+      ],
+      "starterCodes": {
+        "html": "<div id=\"done-zone\" class=\"drop-zone\">Drop completed cards here</div>",
+        "css": ".drop-zone { min-height: 80px; padding: 14px; border: 2px dashed #64748b; border-radius: 12px; }\n.drop-zone.is-over { border-color: #10b981; background: #ecfdf5; }",
+        "js": "function bindDropZone(zoneEl, rootDoc = document) {\n  // Wire dragover, dragleave, and drop\n}\n"
+      },
+      "solutionCodes": {
+        "html": "<div id=\"done-zone\" class=\"drop-zone\">Drop completed cards here</div>",
+        "css": ".drop-zone { min-height: 80px; padding: 14px; border: 2px dashed #64748b; border-radius: 12px; }\n.drop-zone.is-over { border-color: #10b981; background: #ecfdf5; }",
+        "js": "function bindDropZone(zoneEl, rootDoc = document) {\n  zoneEl.addEventListener('dragover', (event) => {\n    event.preventDefault();\n    if (event.dataTransfer) event.dataTransfer.dropEffect = 'move';\n    zoneEl.classList.add('is-over');\n  });\n  zoneEl.addEventListener('dragleave', () => {\n    zoneEl.classList.remove('is-over');\n  });\n  zoneEl.addEventListener('drop', (event) => {\n    event.preventDefault();\n    zoneEl.classList.remove('is-over');\n    const id = event.dataTransfer.getData('text/plain');\n    const item = rootDoc.getElementById(id);\n    if (item) zoneEl.appendChild(item);\n  });\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Cancels dragover default, sets dropEffect to move, and adds is-over class",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { const zone = document.createElement('div'); bindDropZone(zone); const ev = new Event('dragover', { cancelable: true }); ev.dataTransfer = { dropEffect: '' }; zone.dispatchEvent(ev); return ev.defaultPrevented === true && ev.dataTransfer.dropEffect === 'move' && zone.classList.contains('is-over'); })()"
+          }
+        },
+        {
+          "description": "Removes is-over on dragleave",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { const zone = document.createElement('div'); bindDropZone(zone); const over = new Event('dragover', { cancelable: true }); over.dataTransfer = { dropEffect: '' }; zone.dispatchEvent(over); zone.dispatchEvent(new Event('dragleave')); return !zone.classList.contains('is-over'); })()"
+          }
+        },
+        {
+          "description": "Reads dragged ID on drop, prevents default, and moves the element into the zone",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { const zone = document.createElement('div'); const card = document.createElement('div'); card.id = 'item-7'; const fakeDoc = { getElementById: (id) => (id === 'item-7' ? card : null) }; bindDropZone(zone, fakeDoc); const ev = new Event('drop', { cancelable: true }); ev.dataTransfer = { getData: (k) => (k === 'text/plain' ? 'item-7' : '') }; zone.dispatchEvent(ev); return ev.defaultPrevented === true && !zone.classList.contains('is-over') && zone.contains(card); })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why does a drop listener never trigger on a target container if you omit event.preventDefault() in dragover?",
+          "options": [
+            "Because dragover is deprecated in HTML5",
+            "Because the browser's default action for dragover is to reject drops on that element",
+            "Because DataTransfer only works on <form> elements",
+            "Because drop events require double-clicking the target"
+          ],
+          "correctIndex": 1,
+          "explanation": "Browsers treat every element as non-droppable by default. Calling event.preventDefault() inside dragover explicitly opts the element into accepting drops."
+        }
+      ]
+    },
+    "html5_geolocation_request_and_coords": {
+      "id": "html5_geolocation_request_and_coords",
+      "sectionId": "html5_browser_apis",
+      "chapterIndex": 2,
+      "chapterTitle": "Drag & Drop and Geolocation APIs",
+      "title": "Reading Coordinates with the Geolocation API",
+      "diagramId": "geolocation_permission_flow",
+      "body": "<h1>Reading Coordinates with the Geolocation API</h1><p>The browser <code>navigator.geolocation</code> API requests the user's geographic location only inside a <strong>secure context (HTTPS or localhost)</strong> and only after explicit user consent.</p><p>Because <code>getCurrentPosition(onSuccess, onError, options)</code> uses legacy callbacks, modern apps wrap it in a <code>Promise</code> with clear timeout options and round coordinates cleanly:</p><pre><code class=\"language-js\">function locateUser(geo = navigator.geolocation) {\n  return new Promise((resolve, reject) => {\n    if (!geo) return reject(new Error('Geolocation unsupported'));\n    geo.getCurrentPosition(\n      (pos) => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),\n      (err) => reject(err),\n      { enableHighAccuracy: true, timeout: 5000, maximumAge: 60000 }\n    );\n  });\n}</code></pre>",
+      "task": "<p>Write an async helper <code>getFormattedLocation(geo = navigator.geolocation)</code> that returns a Promise:</p><ol><li>If <code>!geo || typeof geo.getCurrentPosition !== 'function'</code>, reject with an <code>Error('Geolocation is not supported')</code>.</li><li>Call <code>geo.getCurrentPosition(onSuccess, onError, { enableHighAccuracy: true, timeout: 5000 })</code>.</li><li>On success, resolve with <code>{ lat: Number(coords.latitude.toFixed(4)), lng: Number(coords.longitude.toFixed(4)), accuracy: coords.accuracy }</code>.</li><li>On error, reject with the error object.</li></ol>",
+      "hints": [
+        "<p>Return <code>new Promise((resolve, reject) =&gt; { ... })</code> and guard <code>if (!geo || typeof geo.getCurrentPosition !== 'function')</code> first.</p>",
+        "<p>Use <code>Number(position.coords.latitude.toFixed(4))</code> and pass <code>{ enableHighAccuracy: true, timeout: 5000 }</code> as the third argument to <code>getCurrentPosition</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function getFormattedLocation(geo = navigator.geolocation) {\n  // Wrap geo.getCurrentPosition in a Promise and format coords\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function getFormattedLocation(geo = navigator.geolocation) {\n  return new Promise((resolve, reject) => {\n    if (!geo || typeof geo.getCurrentPosition !== 'function') {\n      reject(new Error('Geolocation is not supported'));\n      return;\n    }\n    geo.getCurrentPosition(\n      (position) => {\n        const { latitude, longitude, accuracy } = position.coords;\n        resolve({\n          lat: Number(latitude.toFixed(4)),\n          lng: Number(longitude.toFixed(4)),\n          accuracy\n        });\n      },\n      (err) => reject(err),\n      { enableHighAccuracy: true, timeout: 5000 }\n    );\n  });\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Resolves rounded latitude, longitude, and accuracy from getCurrentPosition",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "await (async () => { let seenOpts = null; const mockGeo = { getCurrentPosition: (ok, _err, opts) => { seenOpts = opts; ok({ coords: { latitude: 37.774929, longitude: -122.419416, accuracy: 18 } }); } }; const res = await getFormattedLocation(mockGeo); return res.lat === 37.7749 && res.lng === -122.4194 && res.accuracy === 18 && seenOpts?.enableHighAccuracy === true && seenOpts?.timeout === 5000; })()"
+          }
+        },
+        {
+          "description": "Rejects cleanly when geolocation API is unavailable",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "await (async () => { try { await getFormattedLocation(null); return false; } catch (e) { return /not supported/i.test(e.message); } })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why does navigator.geolocation require a secure context (HTTPS or localhost)?",
+          "options": [
+            "GPS chips only emit numbers over TCP port 443",
+            "Physical coordinates are sensitive personal data that must be protected from network eavesdropping and spoofed HTTP origins",
+            "JavaScript Promises do not work on HTTP pages",
+            "HTTP does not support floating-point coordinates"
+          ],
+          "correctIndex": 1,
+          "explanation": "Browsers restrict privacy-sensitive APIs like Geolocation, Camera, and Web Crypto to secure contexts so an attacker on Wi-Fi cannot hijack permissions."
+        }
+      ]
+    },
+    "html5_geolocation_error_handling": {
+      "id": "html5_geolocation_error_handling",
+      "sectionId": "html5_browser_apis",
+      "chapterIndex": 2,
+      "chapterTitle": "Drag & Drop and Geolocation APIs",
+      "title": "Handling Geolocation Permission & Timeout Errors",
+      "diagramId": "geolocation_permission_flow",
+      "body": "<h1>Handling Geolocation Permission &amp; Timeout Errors</h1><p>Users frequently deny location permissions, lose GPS signal indoors, or hit request timeouts. Every <code>GeolocationPositionError</code> carries a numeric <code>code</code>:</p><ul><li><code>1</code> (<code>PERMISSION_DENIED</code>): User or browser policy refused location access → offer manual city/ZIP input.</li><li><code>2</code> (<code>POSITION_UNAVAILABLE</code>): OS/network could not determine location → let the user retry or pick manually.</li><li><code>3</code> (<code>TIMEOUT</code>): Request exceeded your <code>timeout</code> option → retry with a relaxed timeout or fallback.</li></ul><pre><code class=\"language-js\">function handleGeoError(err) {\n  if (err.code === 1) return 'Ask the user to enter a city manually';\n  if (err.code === 2) return 'Position unavailable, retry later';\n  return 'Request timed out, offer retry';\n}</code></pre>",
+      "task": "<p>Write <code>classifyGeoError(error)</code> returning an object <code>{ kind, retryable, message }</code>:</p><ol><li><code>code === 1</code> → <code>{ kind: 'permission_denied', retryable: false, message: 'Location permission denied. Enter your city manually.' }</code></li><li><code>code === 2</code> → <code>{ kind: 'position_unavailable', retryable: true, message: 'Location is currently unavailable. Please try again.' }</code></li><li><code>code === 3</code> → <code>{ kind: 'timeout', retryable: true, message: 'Location request timed out. Please retry.' }</code></li><li>Any other value → <code>{ kind: 'unknown', retryable: true, message: 'Unable to determine location.' }</code></li></ol>",
+      "hints": [
+        "<p>Switch on <code>error?.code</code> for cases <code>1</code>, <code>2</code>, and <code>3</code> with a <code>default</code> fallback.</p>",
+        "<p>Only <code>code === 1</code> (<code>permission_denied</code>) has <code>retryable: false</code> because re-prompting immediately after refusal is blocked by browsers.</p>"
+      ],
+      "starterCodes": {
+        "js": "function classifyGeoError(error) {\n  // Map GeolocationPositionError codes 1, 2, 3 to structured UI guidance\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function classifyGeoError(error) {\n  switch (error?.code) {\n    case 1:\n      return {\n        kind: 'permission_denied',\n        retryable: false,\n        message: 'Location permission denied. Enter your city manually.'\n      };\n    case 2:\n      return {\n        kind: 'position_unavailable',\n        retryable: true,\n        message: 'Location is currently unavailable. Please try again.'\n      };\n    case 3:\n      return {\n        kind: 'timeout',\n        retryable: true,\n        message: 'Location request timed out. Please retry.'\n      };\n    default:\n      return {\n        kind: 'unknown',\n        retryable: true,\n        message: 'Unable to determine location.'\n      };\n  }\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Classifies code 1 as non-retryable permission_denied",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = classifyGeoError({ code: 1 }); r.kind === 'permission_denied' && r.retryable === false && /manually/i.test(r.message)"
+          }
+        },
+        {
+          "description": "Classifies code 2 as retryable position_unavailable",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = classifyGeoError({ code: 2 }); r.kind === 'position_unavailable' && r.retryable === true"
+          }
+        },
+        {
+          "description": "Classifies code 3 as retryable timeout and unknown codes cleanly",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const t = classifyGeoError({ code: 3 }); const u = classifyGeoError({}); t.kind === 'timeout' && t.retryable === true && u.kind === 'unknown' && u.retryable === true"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "When Geolocation fails with code 1 (PERMISSION_DENIED), what is the best UX recovery?",
+          "options": [
+            "Call getCurrentPosition() in a tight while-loop until the user clicks Allow",
+            "Crash the page so the user reloads",
+            "Show a non-blocking explanation and fall back to manual location entry",
+            "Switch the website from HTTPS to HTTP"
+          ],
+          "correctIndex": 2,
+          "explanation": "Browsers suppress repeated prompts after denial. Always degrade gracefully with a manual search or city selector."
+        }
+      ]
+    },
+    "proj_html5_apis_kanban_card": {
+      "id": "proj_html5_apis_kanban_card",
+      "sectionId": "html5_browser_apis",
+      "chapterIndex": 2,
+      "chapterTitle": "Drag & Drop and Geolocation APIs",
+      "title": "Proj: Drag-and-Drop Board with Canvas Progress Ring",
+      "diagramId": "drag_drop_lifecycle",
+      "body": "<h1>Project: Drag-and-Drop Board with Canvas Progress</h1><p>Combine HTML5 Drag &amp; Drop with Canvas 2D rendering in one interactive mini-widget: dragging task cards into the <strong>Done</strong> column updates the live completion progress bar rendered on a <code>&lt;canvas&gt;</code>.</p><pre><code class=\"language-js\">function paintProgress(ctx, done, total) {\n  const ratio = total === 0 ? 0 : done / total;\n  ctx.clearRect(0, 0, 200, 20);\n  ctx.fillStyle = '#e2e8f0';\n  ctx.fillRect(0, 0, 200, 20);\n  ctx.fillStyle = '#10b981';\n  ctx.fillRect(0, 0, Math.round(200 * ratio), 20);\n}</code></pre>",
+      "task": "<p>Implement <code>createKanbanController(todoEl, doneEl, progressCtx)</code> returning <code>{ attachCard, attachDoneZone, renderProgress }</code>:</p><ol><li><code>attachCard(cardEl)</code>: marks <code>cardEl.draggable = true</code> and sets <code>event.dataTransfer.setData('text/plain', cardEl.id)</code> on <code>dragstart</code>.</li><li><code>attachDoneZone()</code>: cancels <code>dragover</code>, and on <code>drop</code> prevents default, moves the card matching <code>getData('text/plain')</code> from <code>todoEl</code> (or <code>document</code>) into <code>doneEl</code>, and calls <code>renderProgress()</code>.</li><li><code>renderProgress()</code>: computes <code>ratio = total === 0 ? 0 : doneCount / total</code> (where <code>total = todoEl.children.length + doneEl.children.length</code>), clears a <code>200 × 20</code> bar on <code>progressCtx</code>, draws a <code>#e2e8f0</code> background rect <code>(0, 0, 200, 20)</code>, and fills a <code>#10b981</code> foreground bar of width <code>Math.round(200 * ratio)</code>, returning <code>ratio</code>.</li></ol>",
+      "hints": [
+        "<p>To find the dragged card cleanly even inside detached DOM elements, look up <code>todoEl.querySelector('#' + id) || document.getElementById(id)</code>.</p>",
+        "<p>In <code>renderProgress()</code>, call <code>clearRect(0, 0, 200, 20)</code>, draw the track rectangle, then draw the green progress bar with width <code>Math.round(200 * ratio)</code> and return <code>ratio</code>.</p>"
+      ],
+      "starterCodes": {
+        "html": "<div class=\"board\">\n  <div id=\"todo\" class=\"col\"><div id=\"c1\" class=\"card\">Build Canvas</div><div id=\"c2\" class=\"card\">Wire Drop</div></div>\n  <div id=\"done\" class=\"col\"></div>\n</div>\n<canvas id=\"bar\" width=\"200\" height=\"20\"></canvas>",
+        "css": ".board { display: flex; gap: 12px; margin-bottom: 10px; }\n.col { flex: 1; min-height: 70px; padding: 8px; border: 2px dashed #94a3b8; border-radius: 10px; }\n.card { padding: 6px 10px; margin-bottom: 6px; border: 2px solid #0f172a; border-radius: 8px; background: #fff; cursor: grab; }",
+        "js": "function createKanbanController(todoEl, doneEl, progressCtx) {\n  // Return { attachCard, attachDoneZone, renderProgress }\n}\n"
+      },
+      "solutionCodes": {
+        "html": "<div class=\"board\">\n  <div id=\"todo\" class=\"col\"><div id=\"c1\" class=\"card\">Build Canvas</div><div id=\"c2\" class=\"card\">Wire Drop</div></div>\n  <div id=\"done\" class=\"col\"></div>\n</div>\n<canvas id=\"bar\" width=\"200\" height=\"20\"></canvas>",
+        "css": ".board { display: flex; gap: 12px; margin-bottom: 10px; }\n.col { flex: 1; min-height: 70px; padding: 8px; border: 2px dashed #94a3b8; border-radius: 10px; }\n.card { padding: 6px 10px; margin-bottom: 6px; border: 2px solid #0f172a; border-radius: 8px; background: #fff; cursor: grab; }",
+        "js": "function createKanbanController(todoEl, doneEl, progressCtx) {\n  function renderProgress() {\n    const doneCount = doneEl.children.length;\n    const total = todoEl.children.length + doneCount;\n    const ratio = total === 0 ? 0 : doneCount / total;\n    if (progressCtx) {\n      progressCtx.clearRect(0, 0, 200, 20);\n      progressCtx.fillStyle = '#e2e8f0';\n      progressCtx.fillRect(0, 0, 200, 20);\n      progressCtx.fillStyle = '#10b981';\n      progressCtx.fillRect(0, 0, Math.round(200 * ratio), 20);\n    }\n    return ratio;\n  }\n\n  function attachCard(cardEl) {\n    cardEl.draggable = true;\n    cardEl.addEventListener('dragstart', (event) => {\n      event.dataTransfer.setData('text/plain', cardEl.id);\n    });\n  }\n\n  function attachDoneZone() {\n    doneEl.addEventListener('dragover', (event) => {\n      event.preventDefault();\n    });\n    doneEl.addEventListener('drop', (event) => {\n      event.preventDefault();\n      const id = event.dataTransfer.getData('text/plain');\n      const card = todoEl.querySelector('#' + id) || document.getElementById(id);\n      if (card) doneEl.appendChild(card);\n      renderProgress();\n    });\n  }\n\n  return { attachCard, attachDoneZone, renderProgress };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Attaches draggable source and transfers card ID on dragstart",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { const todo = document.createElement('div'); const done = document.createElement('div'); const c1 = document.createElement('div'); c1.id = 'c1'; todo.appendChild(c1); const ctrl = createKanbanController(todo, done, null); ctrl.attachCard(c1); const data = {}; const ev = new Event('dragstart'); ev.dataTransfer = { setData: (k, v) => { data[k] = v; } }; c1.dispatchEvent(ev); return c1.draggable === true && data['text/plain'] === 'c1'; })()"
+          }
+        },
+        {
+          "description": "Moves dropped card into done column and repaints Canvas progress bar at 50%",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { const todo = document.createElement('div'); const done = document.createElement('div'); const c1 = document.createElement('div'); c1.id = 'c1'; const c2 = document.createElement('div'); c2.id = 'c2'; todo.appendChild(c1); todo.appendChild(c2); const fills = []; const ctx = { fillStyle: '', clearRect: () => {}, fillRect: (x, y, w, h) => fills.push({ color: ctx.fillStyle, w, h }) }; const ctrl = createKanbanController(todo, done, ctx); ctrl.attachDoneZone(); const over = new Event('dragover', { cancelable: true }); done.dispatchEvent(over); const drop = new Event('drop', { cancelable: true }); drop.dataTransfer = { getData: () => 'c1' }; done.dispatchEvent(drop); const green = fills.find(f => f.color === '#10b981'); return over.defaultPrevented && drop.defaultPrevented && done.contains(c1) && Boolean(green) && green.w === 100 && ctrl.renderProgress() === 0.5; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why does renderProgress() call clearRect(0, 0, 200, 20) before drawing updated bar widths?",
+          "options": [
+            "Canvas remembers old bar widths and layers pixels permanently unless cleared before redrawing",
+            "clearRect() saves the canvas as a PNG file",
+            "Without clearRect(), drop events stop firing",
+            "clearRect() resets draggable attributes on cards"
+          ],
+          "correctIndex": 0,
+          "explanation": "Canvas is immediate-mode: pixels from earlier renders stay painted on the bitmap until explicitly cleared or overwritten."
+        }
+      ]
+    }
+  }
+}

@@ -5,15 +5,15 @@
 
   <p>
     Offline-first learning platform for modern web and desktop engineering.<br />
-    Runs in the browser and as a native Tauri 2 desktop app with an embedded CodeMirror 6 editor, sandboxed live preview, client-side compilers and test runner, and a 13-level curriculum.
+    Runs in the browser and as a native Tauri 2 desktop app with an embedded CodeMirror 6 editor, sandboxed live preview, DevTools drawer, offline `curl` lab, pan/zoom Flow Visualizer, and a 17-level full-stack curriculum.
   </p>
 
   <p>
     <img src="https://img.shields.io/badge/Svelte-5-FF3E00?style=flat-square&logo=svelte&logoColor=white" alt="Svelte 5" />
     <img src="https://img.shields.io/badge/Tauri-2-24C8D8?style=flat-square&logo=tauri&logoColor=white" alt="Tauri 2" />
     <img src="https://img.shields.io/badge/Vite-5-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite 5" />
-    <img src="https://img.shields.io/badge/Lessons-1%2C199-10B981?style=flat-square" alt="1,199 Lessons" />
-    <img src="https://img.shields.io/badge/Tests-6%2C589-0284C7?style=flat-square" alt="6,589 Tests" />
+    <img src="https://img.shields.io/badge/Lessons-1%2C260-10B981?style=flat-square" alt="1,260 Lessons" />
+    <img src="https://img.shields.io/badge/Tests-6%2C719-0284C7?style=flat-square" alt="6,719 Tests" />
     <img src="https://img.shields.io/badge/License-GPLv3-blue?style=flat-square" alt="License: GPLv3" />
   </p>
 
@@ -44,9 +44,9 @@ WebLove pairs short interactive lessons with an offline studio. You write HTML, 
 
 | Component | Purpose |
 | :--- | :--- |
-| Curriculum | 13 levels, 57 tracks, 1,199 interactive lessons, 6,589 automated tests, and 433 formative Quick Check quizzes covering HTML5, CSS Grid & Modern CSS, Tailwind CSS v4, JavaScript, WCAG 2.2 Accessibility & Modern Web APIs, TypeScript, OOP, Testing/TDD & Debugging, Frontend Security & Web Crypto, IndexedDB & Service Workers, Browser Rendering Performance, Svelte 5, Tauri 2, and Production Engineering Workflow |
+| Curriculum | 17 levels, 64 tracks, 1,260 interactive lessons, 6,719 automated tests, and 494+ formative Quick Check quizzes covering HTML5 & SEO, CSS Grid & Modern CSS, Tailwind CSS v4, JavaScript, WCAG 2.2 Accessibility & HTML5 Browser APIs, TypeScript, OOP, Testing/TDD, Frontend Security, JWT & HTTPS/TLS, IndexedDB & Service Workers, Performance, Svelte 5, Tauri 2, Complete Browser DevTools, `curl` HTTP CLI, Backend REST Architecture, Relational SQL & Injection Defense, and Full-Stack Auth, OAuth 2.0 PKCE, RBAC & Rate Limiting |
 | Editor | CodeMirror 6 tabs for HTML, CSS, JS, and TS with IntelliSense completions, live TypeScript/JS diagnostics, auto-closing tags, selection wrapping, inline CSS color swatches, and code formatting |
-| Live preview | Sandboxed `iframe` rendered via `srcdoc` with a **Yours / Target** visual preview toggle, offline Tailwind CSS v4 runtime, TypeScript transpilation, responsive desktop/tablet/mobile viewports, and a collapsible console |
+| Live preview, DevTools & `curl` lab | Sandboxed `iframe` with **Yours / Target / Flow / curl** modes, a 4-tab Studio **DevTools Drawer** (`Console`, `Elements` Box Model, `Network` with Copy as `curl`, `Storage`), pan/zoom step-through **Flow Visualizer** with live `curl` request tracing, offline Tailwind CSS v4 runtime, and TypeScript transpilation |
 | Test runner & compilers | Client-side evaluator in `src/lib/validator.ts` with DOM, computed CSS, XPath, console, and interaction checks, plus real in-browser TypeScript (`strictNullChecks`) and Svelte 5 (`svelte/compiler`) compilation and infinite-loop protection |
 | Learning tools | Progressive hints on every lesson, interactive Quick Check quizzes, a spaced-repetition **Review Queue** for assisted lessons, interactive **Mind Maps** for all 13 levels, quick lesson search (`Ctrl+K`), and a multi-file **Playground** with starter templates and ZIP export |
 | Storage | Track-scoped `localStorage` persistence for completed lessons, drafts, multi-lesson projects, and playground saves, with v3 JSON backup export/import |

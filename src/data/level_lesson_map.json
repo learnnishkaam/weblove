@@ -75,7 +75,13 @@
     "contact_form:styling_the_form",
     "video_player_project:iframe",
     "video_player_project:autoplay_and_mute",
-    "video_player_project:loop_and_controls"
+    "video_player_project:loop_and_controls",
+    "seo_and_metadata:seo_meta_description_and_title",
+    "seo_and_metadata:seo_open_graph_social_cards",
+    "seo_and_metadata:seo_canonical_and_robots",
+    "seo_and_metadata:seo_heading_hierarchy_and_alt",
+    "seo_and_metadata:seo_json_ld_structured_data",
+    "seo_and_metadata:proj_seo_article_launch_audit"
   ],
   "level_2_css_mastery": [
     "css_styling:css_syntax",
@@ -893,7 +899,14 @@
     "wcag_a11y_and_web_apis:web_fetch_abort_controller",
     "wcag_a11y_and_web_apis:web_custom_error_subclasses",
     "wcag_a11y_and_web_apis:web_url_search_params_state",
-    "wcag_a11y_and_web_apis:wcag_accessible_tabs_capstone"
+    "wcag_a11y_and_web_apis:wcag_accessible_tabs_capstone",
+    "html5_browser_apis:html5_canvas_2d_drawing",
+    "html5_browser_apis:html5_canvas_state_and_transforms",
+    "html5_browser_apis:html5_drag_and_drop_source",
+    "html5_browser_apis:html5_drag_and_drop_dropzone",
+    "html5_browser_apis:html5_geolocation_request_and_coords",
+    "html5_browser_apis:html5_geolocation_error_handling",
+    "html5_browser_apis:proj_html5_apis_kanban_card"
   ],
   "level_7_modern_es6_functional_async": [
     "array_methods:introduction_to_array",
@@ -1159,7 +1172,13 @@
     "frontend_security:cors_and_same_origin_policy",
     "frontend_security:prototype_pollution_defense",
     "frontend_security:clickjacking_and_frame_options",
-    "frontend_security:proj_xss_sanitizer_gateway"
+    "frontend_security:proj_xss_sanitizer_gateway",
+    "frontend_security:jwt_anatomy_and_base64url",
+    "frontend_security:jwt_claims_and_expiry_checks",
+    "frontend_security:jwt_safe_token_handling",
+    "frontend_security:https_tls_handshake_and_secure_contexts",
+    "frontend_security:hsts_and_mixed_content_defense",
+    "frontend_security:proj_security_transport_and_token_auditor"
   ],
   "level_10_offline_first_and_indexeddb": [
     "offline_first:opening_indexeddb_and_schema_upgrades",
@@ -1223,5 +1242,63 @@
     "production_workflow:prod_ci_quality_gate",
     "production_workflow:prod_http_cache_control",
     "production_workflow:prod_release_readiness_capstone"
+  ],
+  "level_14_devtools_and_curl": [
+    "browser_devtools_mastery:devtools_elements_box_model",
+    "browser_devtools_mastery:devtools_computed_specificity",
+    "browser_devtools_mastery:devtools_console_power_api",
+    "browser_devtools_mastery:devtools_network_waterfall_triage",
+    "browser_devtools_mastery:devtools_network_cors_and_copy_curl",
+    "browser_devtools_mastery:devtools_live_session_and_auth_debugging",
+    "browser_devtools_mastery:devtools_security_and_headers_audit",
+    "browser_devtools_mastery:devtools_device_emulation_and_throttling",
+    "browser_devtools_mastery:devtools_application_storage_audit",
+    "browser_devtools_mastery:devtools_sources_breakpoints_stack",
+    "browser_devtools_mastery:devtools_performance_cls_and_memory",
+    "browser_devtools_mastery:proj_devtools_production_bug_triage",
+    "curl_http_cli_mastery:curl_get_headers_and_head",
+    "curl_http_cli_mastery:curl_verbose_wire_debugging",
+    "curl_http_cli_mastery:curl_post_json_payloads",
+    "curl_http_cli_mastery:curl_put_patch_delete_mutations",
+    "curl_http_cli_mastery:curl_forms_uploads_and_streaming",
+    "curl_http_cli_mastery:curl_diagnosing_every_http_response",
+    "curl_http_cli_mastery:curl_server_health_and_timing_probes",
+    "curl_http_cli_mastery:curl_redirects_status_and_fail_fast",
+    "curl_http_cli_mastery:curl_auth_bearer_and_basic",
+    "curl_http_cli_mastery:curl_cookie_jar_sessions",
+    "curl_http_cli_mastery:curl_authenticated_session_lifecycle",
+    "curl_http_cli_mastery:curl_session_refresh_and_logout_revocation",
+    "curl_http_cli_mastery:curl_debugging_cors_preflights",
+    "curl_http_cli_mastery:proj_curl_api_smoke_test_suite"
+  ],
+  "level_15_backend_apis": [
+    "backend_rest_architecture:backend_rest_routing_and_params",
+    "backend_rest_architecture:backend_middleware_pipeline",
+    "backend_rest_architecture:backend_request_validation_and_422",
+    "backend_rest_architecture:backend_centralized_error_handling",
+    "backend_rest_architecture:backend_pagination_and_filtering",
+    "backend_rest_architecture:backend_http_caching_and_etag",
+    "backend_rest_architecture:backend_idempotency_keys",
+    "backend_rest_architecture:proj_backend_mini_rest_router"
+  ],
+  "level_16_sql_databases": [
+    "sql_and_injection_defense:sql_schema_keys_and_normalization",
+    "sql_and_injection_defense:sql_select_filter_sort_limit",
+    "sql_and_injection_defense:sql_joins_and_aggregations",
+    "sql_and_injection_defense:sql_indexes_and_query_plans",
+    "sql_and_injection_defense:sql_acid_transactions",
+    "sql_and_injection_defense:sql_injection_attack_mechanics",
+    "sql_and_injection_defense:sql_parameterized_queries_defense",
+    "sql_and_injection_defense:proj_sql_safe_query_builder"
+  ],
+  "level_17_fullstack_security": [
+    "fullstack_server_security:sec_password_hashing_and_salts",
+    "fullstack_server_security:sec_authentication_sessions_and_rotation",
+    "fullstack_server_security:sec_authorization_rbac_and_ownership",
+    "fullstack_server_security:sec_jwt_signing_and_refresh_rotation",
+    "fullstack_server_security:sec_oauth2_pkce_challenge_and_state",
+    "fullstack_server_security:sec_oauth2_callback_and_token_exchange",
+    "fullstack_server_security:sec_rate_limiting_token_bucket",
+    "fullstack_server_security:proj_fullstack_security_gateway"
   ]
 }

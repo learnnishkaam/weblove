@@ -1,0 +1,574 @@
+{
+  "id": "seo_and_metadata",
+  "title": "SEO Basics & Crawlable Metadata",
+  "description": "Semantic metadata, Open Graph cards, canonical URLs, and JSON-LD structured data.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Search Metadata & Social Previews",
+      "lessonCount": 3,
+      "lessonIds": [
+        "seo_meta_description_and_title",
+        "seo_open_graph_social_cards",
+        "seo_canonical_and_robots"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Crawlable Structure & JSON-LD",
+      "lessonCount": 3,
+      "lessonIds": [
+        "seo_heading_hierarchy_and_alt",
+        "seo_json_ld_structured_data",
+        "proj_seo_article_launch_audit"
+      ]
+    }
+  ],
+  "lessons": {
+    "seo_meta_description_and_title": {
+      "id": "seo_meta_description_and_title",
+      "sectionId": "seo_and_metadata",
+      "chapterIndex": 1,
+      "chapterTitle": "Search Metadata & Social Previews",
+      "title": "Search Titles & Meta Descriptions",
+      "diagramId": "seo_crawler_pipeline",
+      "body": "<h1>Search Titles &amp; Meta Descriptions</h1><p>Search Engine Optimization (SEO) starts inside the HTML <code>&lt;head&gt;</code>. Before a user ever opens your site, search engines build a preview snippet using two critical elements:</p><ul><li><code>&lt;title&gt;</code>: The clickable blue headline shown in search results and browser tabs. Keep it unique, specific, and concise (around 50-60 characters).</li><li><code>&lt;meta name=\"description\" content=\"...\"&gt;</code>: The short summary displayed below the title on search engine results pages (SERPs). Aim for 120-160 clear, human-readable characters.</li></ul><p>Also include <code>&lt;html lang=\"en\"&gt;</code> so crawlers and screen readers know the page language, and <code>&lt;meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"&gt;</code> so mobile indexing recognizes the page as responsive.</p><pre><code class=\"language-html\">&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"&gt;\n  &lt;head&gt;\n    &lt;meta charset=\"UTF-8\"&gt;\n    &lt;meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"&gt;\n    &lt;title&gt;Offline Web Engineering Guide | WebLove&lt;/title&gt;\n    &lt;meta name=\"description\" content=\"Learn modern HTML, CSS, JavaScript, and web security offline with interactive lessons.\"&gt;\n  &lt;/head&gt;\n  &lt;body&gt;...&lt;/body&gt;\n&lt;/html&gt;</code></pre>",
+      "task": "<p>Upgrade the starter HTML document for search discovery:</p><ol><li>Set <code>lang=\"en\"</code> on the <code>&lt;html&gt;</code> element.</li><li>Update <code>&lt;title&gt;</code> to <code>WebLove Performance Checklist</code>.</li><li>Add a <code>&lt;meta name=\"description\"&gt;</code> tag inside <code>&lt;head&gt;</code> whose <code>content</code> describes Core Web Vitals optimization (at least 30 characters).</li><li>Add a responsive <code>&lt;meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"&gt;</code> tag inside <code>&lt;head&gt;</code>.</li></ol>",
+      "hints": [
+        "<p>Add <code>lang=\"en\"</code> directly to the opening <code>&lt;html lang=\"en\"&gt;</code> tag.</p>",
+        "<p>Inside <code>&lt;head&gt;</code>, add both <code>&lt;meta name=\"description\" content=\"...\"&gt;</code> and <code>&lt;meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"&gt;</code>.</p>"
+      ],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n  <head>\n    <meta charset=\"UTF-8\">\n    <title>Untitled Page</title>\n  </head>\n  <body>\n    <main>\n      <h1>WebLove Performance Checklist</h1>\n      <p>Practical techniques for faster first paint and smooth interactions.</p>\n    </main>\n  </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>WebLove Performance Checklist</title>\n    <meta name=\"description\" content=\"Measure and optimize Core Web Vitals including LCP, INP, and CLS with practical frontend engineering techniques.\">\n  </head>\n  <body>\n    <main>\n      <h1>WebLove Performance Checklist</h1>\n      <p>Practical techniques for faster first paint and smooth interactions.</p>\n    </main>\n  </body>\n</html>"
+      },
+      "tests": [
+        {
+          "description": "Sets lang=\"en\" on the root html element",
+          "expected": {
+            "type": "string",
+            "value": "en",
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "byValue": "html",
+            "type": "attr",
+            "attr": "lang"
+          }
+        },
+        {
+          "description": "Sets title to WebLove Performance Checklist",
+          "expected": {
+            "type": "string",
+            "value": "WebLove Performance Checklist",
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "byValue": "title",
+            "type": "text"
+          }
+        },
+        {
+          "description": "Includes a meta description tag with a meaningful summary",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "html",
+            "type": "regex",
+            "regex": "<meta\\s+[^>]*name=[\"']description[\"'][^>]*content=[\"'][^\"']{30,}[\"']|<meta\\s+[^>]*content=[\"'][^\"']{30,}[\"'][^>]*name=[\"']description[\"']"
+          }
+        },
+        {
+          "description": "Includes a responsive viewport meta tag",
+          "expected": {
+            "type": "string",
+            "value": "width=device-width, initial-scale=1.0",
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": "meta[name=\"viewport\"]",
+            "type": "attr",
+            "attr": "content"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why should every public route on a website define its own unique <title> and <meta name=\"description\">?",
+          "options": [
+            "Browsers refuse to load CSS stylesheets when two pages share a title",
+            "Search engines use them to distinguish pages and display accurate, high-click-through snippets in search results",
+            "Meta descriptions encrypt the page body during HTTP requests",
+            "The title element controls how many images the browser downloads"
+          ],
+          "correctIndex": 1,
+          "explanation": "Unique titles and meta descriptions tell crawlers and humans what each specific URL is about, preventing duplicate snippet confusion in search results."
+        }
+      ]
+    },
+    "seo_open_graph_social_cards": {
+      "id": "seo_open_graph_social_cards",
+      "sectionId": "seo_and_metadata",
+      "chapterIndex": 1,
+      "chapterTitle": "Search Metadata & Social Previews",
+      "title": "Open Graph Social Preview Cards",
+      "diagramId": "seo_crawler_pipeline",
+      "body": "<h1>Open Graph Social Preview Cards</h1><p>When someone pastes your link into chat apps or social feeds, link-preview bots fetch your HTML and look for <strong>Open Graph (<code>og:*</code>)</strong> metadata inside <code>&lt;head&gt;</code>.</p><p>Notice that Open Graph tags use <code>property=\"og:...\"</code> (not <code>name</code>), whereas Twitter/X card tags use <code>name=\"twitter:card\"</code>:</p><pre><code class=\"language-html\">&lt;meta property=\"og:title\" content=\"Build Offline Web Apps\"&gt;\n&lt;meta property=\"og:description\" content=\"Step-by-step guide to Service Workers and IndexedDB.\"&gt;\n&lt;meta property=\"og:type\" content=\"article\"&gt;\n&lt;meta property=\"og:image\" content=\"https://haydermuhib.me/cards/offline-guide.png\"&gt;\n&lt;meta name=\"twitter:card\" content=\"summary_large_image\"&gt;</code></pre><p>Always use an absolute <code>https://</code> URL for <code>og:image</code> because link unfurlers do not reliably resolve relative image paths.</p>",
+      "task": "<p>Add Open Graph and social card tags inside <code>&lt;head&gt;</code> for the article:</p><ol><li>Add <code>&lt;meta property=\"og:title\" content=\"CSS Grid Layout Playbook\"&gt;</code>.</li><li>Add <code>&lt;meta property=\"og:description\" content=\"Build two-dimensional layouts with CSS Grid tracks, areas, and subgrid.\"&gt;</code>.</li><li>Add <code>&lt;meta property=\"og:type\" content=\"article\"&gt;</code>.</li><li>Add <code>&lt;meta property=\"og:image\" content=\"https://haydermuhib.me/images/css-grid-card.png\"&gt;</code>.</li><li>Add <code>&lt;meta name=\"twitter:card\" content=\"summary_large_image\"&gt;</code>.</li></ol>",
+      "hints": [
+        "<p>Open Graph tags use the <code>property</code> attribute (for example, <code>property=\"og:title\"</code>), while <code>twitter:card</code> uses the <code>name</code> attribute.</p>",
+        "<p>Double-check that <code>og:image</code> uses the full <code>https://haydermuhib.me/images/css-grid-card.png</code> URL.</p>"
+      ],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <title>CSS Grid Layout Playbook</title>\n    <!-- Add Open Graph and twitter:card metadata below -->\n  </head>\n  <body>\n    <article>\n      <h1>CSS Grid Layout Playbook</h1>\n      <p>Learn responsive two-dimensional layouts without fragile hacks.</p>\n    </article>\n  </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <title>CSS Grid Layout Playbook</title>\n    <meta property=\"og:title\" content=\"CSS Grid Layout Playbook\">\n    <meta property=\"og:description\" content=\"Build two-dimensional layouts with CSS Grid tracks, areas, and subgrid.\">\n    <meta property=\"og:type\" content=\"article\">\n    <meta property=\"og:image\" content=\"https://haydermuhib.me/images/css-grid-card.png\">\n    <meta name=\"twitter:card\" content=\"summary_large_image\">\n  </head>\n  <body>\n    <article>\n      <h1>CSS Grid Layout Playbook</h1>\n      <p>Learn responsive two-dimensional layouts without fragile hacks.</p>\n    </article>\n  </body>\n</html>"
+      },
+      "tests": [
+        {
+          "description": "Defines og:title meta tag",
+          "expected": {
+            "type": "string",
+            "value": "CSS Grid Layout Playbook",
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": "meta[property=\"og:title\"]",
+            "type": "attr",
+            "attr": "content"
+          }
+        },
+        {
+          "description": "Defines og:description meta tag",
+          "expected": {
+            "type": "string",
+            "value": "Build two-dimensional layouts with CSS Grid tracks, areas, and subgrid.",
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": "meta[property=\"og:description\"]",
+            "type": "attr",
+            "attr": "content"
+          }
+        },
+        {
+          "description": "Sets og:type to article",
+          "expected": {
+            "type": "string",
+            "value": "article",
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": "meta[property=\"og:type\"]",
+            "type": "attr",
+            "attr": "content"
+          }
+        },
+        {
+          "description": "Sets an absolute HTTPS og:image URL",
+          "expected": {
+            "type": "string",
+            "value": "https://haydermuhib.me/images/css-grid-card.png",
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": "meta[property=\"og:image\"]",
+            "type": "attr",
+            "attr": "content"
+          }
+        },
+        {
+          "description": "Sets twitter:card to summary_large_image",
+          "expected": {
+            "type": "string",
+            "value": "summary_large_image",
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": "meta[name=\"twitter:card\"]",
+            "type": "attr",
+            "attr": "content"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why do social link previews often break when og:* tags are injected only after client-side JavaScript runs?",
+          "options": [
+            "Open Graph tags are only valid inside the <footer> element",
+            "Most chat and social link unfurlers parse the initial raw HTML response without executing client-side JavaScript",
+            "Browsers strip property=\"og:*\" attributes when JavaScript loads",
+            "Open Graph requires WebSockets to deliver metadata"
+          ],
+          "correctIndex": 1,
+          "explanation": "Link preview bots usually perform a lightweight HTTP GET and inspect the initial HTML <head> without booting a full JavaScript browser engine."
+        }
+      ]
+    },
+    "seo_canonical_and_robots": {
+      "id": "seo_canonical_and_robots",
+      "sectionId": "seo_and_metadata",
+      "chapterIndex": 1,
+      "chapterTitle": "Search Metadata & Social Previews",
+      "title": "Canonical URLs & Robots Directives",
+      "diagramId": "seo_crawler_pipeline",
+      "body": "<h1>Canonical URLs &amp; Robots Directives</h1><p>A single page is often reachable through multiple URLs: for example, <code>?utm_source=newsletter</code>, trailing slashes, or sorting query strings. Without guidance, search engines can split ranking signals across duplicate URLs.</p><ul><li><code>&lt;link rel=\"canonical\" href=\"https://...\"&gt;</code>: Declares the single authoritative URL that should be indexed.</li><li><code>&lt;meta name=\"robots\" content=\"...\"&gt;</code>: Instructs search crawlers whether to index a page and follow its links (such as <code>index, follow</code> for public pages, or <code>noindex, nofollow</code> for private checkout/staging views).</li></ul><pre><code class=\"language-html\">&lt;link rel=\"canonical\" href=\"https://haydermuhib.me/guides/http-caching\"&gt;\n&lt;meta name=\"robots\" content=\"index, follow\"&gt;</code></pre>",
+      "task": "<p>Configure canonical deduplication and crawler rules inside <code>&lt;head&gt;</code>:</p><ol><li>Add <code>&lt;link rel=\"canonical\" href=\"https://haydermuhib.me/guides/web-security\"&gt;</code>.</li><li>Add <code>&lt;meta name=\"robots\" content=\"index, follow\"&gt;</code>.</li></ol>",
+      "hints": [
+        "<p>Use a void <code>&lt;link&gt;</code> element inside <code>&lt;head&gt;</code> with <code>rel=\"canonical\"</code> and <code>href=\"https://haydermuhib.me/guides/web-security\"</code>.</p>",
+        "<p>Add <code>&lt;meta name=\"robots\" content=\"index, follow\"&gt;</code> right beneath the canonical link.</p>"
+      ],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <title>Web Security Guide</title>\n  </head>\n  <body>\n    <main>\n      <h1>Web Security Guide</h1>\n      <p>Protect users from XSS, CSRF, and transport downgrades.</p>\n    </main>\n  </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <title>Web Security Guide</title>\n    <link rel=\"canonical\" href=\"https://haydermuhib.me/guides/web-security\">\n    <meta name=\"robots\" content=\"index, follow\">\n  </head>\n  <body>\n    <main>\n      <h1>Web Security Guide</h1>\n      <p>Protect users from XSS, CSRF, and transport downgrades.</p>\n    </main>\n  </body>\n</html>"
+      },
+      "tests": [
+        {
+          "description": "Declares canonical link pointing to the authoritative HTTPS URL",
+          "expected": {
+            "type": "string",
+            "value": "https://haydermuhib.me/guides/web-security",
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": "link[rel=\"canonical\"]",
+            "type": "attr",
+            "attr": "href"
+          }
+        },
+        {
+          "description": "Declares robots meta directive set to index, follow",
+          "expected": {
+            "type": "string",
+            "value": "index, follow",
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": "meta[name=\"robots\"]",
+            "type": "attr",
+            "attr": "content"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "A blog post is linked with '?utm_source=email' and '?ref=social'. What does <link rel=\"canonical\" href=\"https://haydermuhib.me/post\"> accomplish?",
+          "options": [
+            "It blocks all users with query parameters from opening the page",
+            "It tells search engines that the clean URL is the authoritative version so ranking signals consolidate instead of splitting",
+            "It deletes query parameters from window.location automatically",
+            "It replaces HTTPS with HTTP for faster crawling"
+          ],
+          "correctIndex": 1,
+          "explanation": "A canonical link consolidates duplicate URL variants (such as campaign tracking parameters) under one preferred canonical URL in search indexes."
+        }
+      ]
+    },
+    "seo_heading_hierarchy_and_alt": {
+      "id": "seo_heading_hierarchy_and_alt",
+      "sectionId": "seo_and_metadata",
+      "chapterIndex": 2,
+      "chapterTitle": "Crawlable Structure & JSON-LD",
+      "title": "Heading Hierarchy & Descriptive Image Alt",
+      "body": "<h1>Heading Hierarchy &amp; Descriptive Image Alt</h1><p>Both search crawlers and assistive screen readers parse your page outline from heading tags (<code>&lt;h1&gt;</code> through <code>&lt;h6&gt;</code>) and understand images from their <code>alt</code> attributes.</p><ul><li>Use a single descriptive <code>&lt;h1&gt;</code> for the main page topic.</li><li>Nest subsections cleanly (<code>&lt;h1&gt;</code> → <code>&lt;h2&gt;</code> → <code>&lt;h3&gt;</code>) without skipping levels just for font sizes (style sizes with CSS instead).</li><li>Write descriptive <code>alt</code> text for informative images (never generic filenames like <code>img_01.png</code>).</li><li>Use descriptive anchor text (<code>Read the TLS 1.3 guide</code>) instead of vague text like <code>Click here</code>.</li></ul><pre><code class=\"language-html\">&lt;article&gt;\n  &lt;h1&gt;Web Caching Basics&lt;/h1&gt;\n  &lt;img src=\"/icons/logo.svg\" alt=\"Diagram showing browser cache lookup flow\"&gt;\n  &lt;h2&gt;How Browsers Cache Assets&lt;/h2&gt;\n  &lt;h3&gt;Cache-Control Directives&lt;/h3&gt;\n  &lt;a href=\"/guides/caching\"&gt;Read the Caching Guide&lt;/a&gt;\n&lt;/article&gt;</code></pre>",
+      "task": "<p>Fix the broken SEO outline in the starter article:</p><ol><li>Change the main title into a single <code>&lt;h1&gt;</code> element inside <code>&lt;article&gt;</code>.</li><li>Fix the skipped <code>&lt;h4&gt;</code> subheading so it uses <code>&lt;h2&gt;</code>, and keep its nested subsection as <code>&lt;h3&gt;</code>.</li><li>Add meaningful <code>alt</code> text (at least 15 characters) to the architecture diagram <code>&lt;img&gt;</code>.</li><li>Replace the generic <code>Click here</code> link text with <code>Read the Caching Guide</code>.</li></ol>",
+      "hints": [
+        "<p>Replace <code>&lt;div class=\"title\"&gt;</code> with <code>&lt;h1&gt;</code>, and change <code>&lt;h4&gt;How Browsers Cache Assets&lt;/h4&gt;</code> to <code>&lt;h2&gt;</code>.</p>",
+        "<p>Add a descriptive <code>alt=\"...\"</code> attribute on the <code>&lt;img&gt;</code> element and update the text inside the <code>&lt;a&gt;</code> tag.</p>"
+      ],
+      "starterCodes": {
+        "html": "<main>\n  <article>\n    <div class=\"title\">Modern Browser Caching</div>\n    <img src=\"/icons/logo.svg\">\n    <h4>How Browsers Cache Assets</h4>\n    <p>HTTP cache headers avoid redundant network round trips.</p>\n    <h3>Cache-Control Directives</h3>\n    <p>Use immutable hashed bundles for long-term static caching.</p>\n    <a href=\"/guides/caching\">Click here</a>\n  </article>\n</main>"
+      },
+      "solutionCodes": {
+        "html": "<main>\n  <article>\n    <h1>Modern Browser Caching</h1>\n    <img src=\"/icons/logo.svg\" alt=\"Browser cache lookup flow showing memory cache and HTTP revalidation\">\n    <h2>How Browsers Cache Assets</h2>\n    <p>HTTP cache headers avoid redundant network round trips.</p>\n    <h3>Cache-Control Directives</h3>\n    <p>Use immutable hashed bundles for long-term static caching.</p>\n    <a href=\"/guides/caching\">Read the Caching Guide</a>\n  </article>\n</main>"
+      },
+      "tests": [
+        {
+          "description": "Article uses a single semantic h1 heading",
+          "expected": {
+            "type": "string",
+            "value": "Modern Browser Caching",
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": "article h1",
+            "type": "text"
+          }
+        },
+        {
+          "description": "Fixes the skipped heading level to h2",
+          "expected": {
+            "type": "string",
+            "value": "How Browsers Cache Assets",
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": "article h2",
+            "type": "text"
+          }
+        },
+        {
+          "description": "Removes the skipped h4 tag",
+          "expected": {
+            "type": "boolean",
+            "value": false,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": "article h4",
+            "type": "exist"
+          }
+        },
+        {
+          "description": "Provides descriptive alt text on the image",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "html",
+            "type": "regex",
+            "regex": "<img\\s+[^>]*alt=[\"'][^\"']{15,}[\"']"
+          }
+        },
+        {
+          "description": "Uses descriptive link text instead of Click here",
+          "expected": {
+            "type": "string",
+            "value": "Read the Caching Guide",
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": "article a",
+            "type": "text"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why should you avoid jumping directly from <h1> to <h4> just because <h4> looks smaller?",
+          "options": [
+            "HTML5 syntax forbids more than two heading tags per page",
+            "Heading tags communicate document hierarchy to crawlers and screen readers; visual font size belongs in CSS",
+            "Search engines penalize any page that uses CSS font-size",
+            "Browsers cannot apply color styles to <h2> elements"
+          ],
+          "correctIndex": 1,
+          "explanation": "Headings define the semantic outline of the document. Always pick heading levels by structure (h1 → h2 → h3) and control visual size with CSS."
+        }
+      ]
+    },
+    "seo_json_ld_structured_data": {
+      "id": "seo_json_ld_structured_data",
+      "sectionId": "seo_and_metadata",
+      "chapterIndex": 2,
+      "chapterTitle": "Crawlable Structure & JSON-LD",
+      "title": "Structured Data with JSON-LD",
+      "diagramId": "seo_crawler_pipeline",
+      "body": "<h1>Structured Data with JSON-LD</h1><p><strong>JSON-LD</strong> (JavaScript Object Notation for Linked Data) embeds machine-readable schema.org metadata inside a <code>&lt;script type=\"application/ld+json\"&gt;</code> block. Because its MIME type is JSON (not executable JavaScript), browsers ignore it while search engines use it to generate rich results (article dates, author cards, FAQ accordions, product ratings, and breadcrumbs).</p><pre><code class=\"language-html\">&lt;script type=\"application/ld+json\"&gt;\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Article\",\n  \"headline\": \"Understanding TLS 1.3\",\n  \"author\": { \"@type\": \"Person\", \"name\": \"Hayder Muhib\" },\n  \"datePublished\": \"2026-12-01\"\n}\n&lt;/script&gt;</code></pre>",
+      "task": "<p>Add a valid <code>&lt;script type=\"application/ld+json\"&gt;</code> block inside <code>&lt;head&gt;</code> describing a <code>schema.org</code> <code>Article</code> with:</p><ol><li><code>\"@context\": \"https://schema.org\"</code></li><li><code>\"@type\": \"Article\"</code></li><li><code>\"headline\": \"HTML5 Semantic SEO Guide\"</code></li><li><code>\"datePublished\": \"2026-12-14\"</code></li></ol>",
+      "hints": [
+        "<p>Place <code>&lt;script type=\"application/ld+json\"&gt;{ ... }&lt;/script&gt;</code> inside <code>&lt;head&gt;</code>.</p>",
+        "<p>Remember that JSON requires double quotes around every key and string value, with no trailing comma after the last property.</p>"
+      ],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <title>HTML5 Semantic SEO Guide</title>\n    <!-- Add JSON-LD structured data here -->\n  </head>\n  <body>\n    <article>\n      <h1>HTML5 Semantic SEO Guide</h1>\n      <p>Structured data helps search engines understand page entities unambiguously.</p>\n    </article>\n  </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <title>HTML5 Semantic SEO Guide</title>\n    <script type=\"application/ld+json\">\n    {\n      \"@context\": \"https://schema.org\",\n      \"@type\": \"Article\",\n      \"headline\": \"HTML5 Semantic SEO Guide\",\n      \"datePublished\": \"2026-12-14\"\n    }\n    </script>\n  </head>\n  <body>\n    <article>\n      <h1>HTML5 Semantic SEO Guide</h1>\n      <p>Structured data helps search engines understand page entities unambiguously.</p>\n    </article>\n  </body>\n</html>"
+      },
+      "tests": [
+        {
+          "description": "Includes a script element with type application/ld+json",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": "script[type=\"application/ld+json\"]",
+            "type": "exist"
+          }
+        },
+        {
+          "description": "JSON-LD declares schema.org context and Article type",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "html",
+            "type": "regex",
+            "regex": "\"@context\"\\s*:\\s*\"https://schema\\.org\"[\\s\\S]*\"@type\"\\s*:\\s*\"Article\""
+          }
+        },
+        {
+          "description": "JSON-LD defines headline and datePublished fields",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "html",
+            "type": "regex",
+            "regex": "\"headline\"\\s*:\\s*\"HTML5 Semantic SEO Guide\"[\\s\\S]*\"datePublished\"\\s*:\\s*\"2026-12-14\""
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Does the browser execute code inside <script type=\"application/ld+json\"> as JavaScript?",
+          "options": [
+            "Yes, it executes immediately before DOMContentLoaded",
+            "No, because application/ld+json is a data block MIME type; browsers leave it inert for crawlers and parsers to read",
+            "Yes, but only when loaded over HTTP/2",
+            "No, browsers delete the tag from the DOM on parse"
+          ],
+          "correctIndex": 1,
+          "explanation": "Browsers only execute script blocks with JavaScript MIME types (or modules). application/ld+json remains safely in the DOM as structured JSON metadata."
+        }
+      ]
+    },
+    "proj_seo_article_launch_audit": {
+      "id": "proj_seo_article_launch_audit",
+      "sectionId": "seo_and_metadata",
+      "chapterIndex": 2,
+      "chapterTitle": "Crawlable Structure & JSON-LD",
+      "title": "Proj: SEO-Ready Article Launch Head",
+      "diagramId": "seo_crawler_pipeline",
+      "body": "<h1>Project: SEO-Ready Article Launch Head</h1><p>Combine every SEO building block into a complete, launch-ready HTML document: language declaration, descriptive title and meta description, Open Graph preview tags, canonical link, valid JSON-LD structured data, and semantic article markup.</p><pre><code class=\"language-html\">&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"&gt;\n  &lt;head&gt;\n    &lt;meta charset=\"UTF-8\"&gt;\n    &lt;title&gt;Guide Title&lt;/title&gt;\n    &lt;meta name=\"description\" content=\"Concise summary of the page topic.\"&gt;\n    &lt;link rel=\"canonical\" href=\"https://haydermuhib.me/guide\"&gt;\n    &lt;meta property=\"og:title\" content=\"Guide Title\"&gt;\n    &lt;meta property=\"og:image\" content=\"https://haydermuhib.me/cards/guide.png\"&gt;\n    &lt;script type=\"application/ld+json\"&gt;\n      { \"@context\": \"https://schema.org\", \"@type\": \"Article\", \"headline\": \"Guide Title\" }\n    &lt;/script&gt;\n  &lt;/head&gt;\n&lt;/html&gt;</code></pre>",
+      "task": "<p>Complete the launch-ready article page so it passes every SEO audit check:</p><ol><li>Set <code>lang=\"en\"</code> on <code>&lt;html&gt;</code> and <code>&lt;title&gt;Full-Stack Web Roadmap&lt;/title&gt;</code>.</li><li>Add <code>&lt;meta name=\"description\"&gt;</code> (at least 30 characters).</li><li>Add <code>&lt;link rel=\"canonical\" href=\"https://haydermuhib.me/roadmap\"&gt;</code>.</li><li>Add <code>og:title</code> and <code>og:image</code> (starting with <code>https://</code>).</li><li>Add a <code>&lt;script type=\"application/ld+json\"&gt;</code> block with <code>\"@type\": \"Article\"</code>.</li><li>Keep one <code>&lt;h1&gt;</code> inside <code>&lt;main&gt;&lt;article&gt;</code> and ensure the hero <code>&lt;img&gt;</code> has descriptive <code>alt</code> text.</li></ol>",
+      "hints": [
+        "<p>Checklist inside <code>&lt;head&gt;</code>: <code>&lt;title&gt;</code>, <code>meta[name=\"description\"]</code>, <code>link[rel=\"canonical\"]</code>, <code>meta[property=\"og:title\"]</code>, <code>meta[property=\"og:image\"]</code>, and <code>script[type=\"application/ld+json\"]</code>.</p>",
+        "<p>Checklist inside <code>&lt;body&gt;</code>: wrap the article in <code>&lt;main&gt;&lt;article&gt;</code> with one <code>&lt;h1&gt;</code> and a descriptive <code>alt</code> attribute on <code>&lt;img&gt;</code>.</p>"
+      ],
+      "starterCodes": {
+        "html": "<!DOCTYPE html>\n<html>\n  <head>\n    <meta charset=\"UTF-8\">\n    <title>Draft</title>\n  </head>\n  <body>\n    <main>\n      <article>\n        <h1>Full-Stack Web Roadmap</h1>\n        <img src=\"/icons/logo.svg\">\n        <p>A complete offline path from HTML fundamentals to backend security.</p>\n      </article>\n    </main>\n  </body>\n</html>"
+      },
+      "solutionCodes": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Full-Stack Web Roadmap</title>\n    <meta name=\"description\" content=\"Explore a practical offline full-stack roadmap covering HTML, CSS, JavaScript, DevTools, and security.\">\n    <link rel=\"canonical\" href=\"https://haydermuhib.me/roadmap\">\n    <meta property=\"og:title\" content=\"Full-Stack Web Roadmap\">\n    <meta property=\"og:image\" content=\"https://haydermuhib.me/cards/roadmap.png\">\n    <script type=\"application/ld+json\">\n    {\n      \"@context\": \"https://schema.org\",\n      \"@type\": \"Article\",\n      \"headline\": \"Full-Stack Web Roadmap\"\n    }\n    </script>\n  </head>\n  <body>\n    <main>\n      <article>\n        <h1>Full-Stack Web Roadmap</h1>\n        <img src=\"/icons/logo.svg\" alt=\"WebLove full-stack engineering roadmap emblem\">\n        <p>A complete offline path from HTML fundamentals to backend security.</p>\n      </article>\n    </main>\n  </body>\n</html>"
+      },
+      "tests": [
+        {
+          "description": "Sets lang=\"en\" on html root",
+          "expected": {
+            "type": "string",
+            "value": "en",
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "byValue": "html",
+            "type": "attr",
+            "attr": "lang"
+          }
+        },
+        {
+          "description": "Sets title to Full-Stack Web Roadmap",
+          "expected": {
+            "type": "string",
+            "value": "Full-Stack Web Roadmap",
+            "inverse": false
+          },
+          "properties": {
+            "by": "tag",
+            "byValue": "title",
+            "type": "text"
+          }
+        },
+        {
+          "description": "Includes canonical link to https://haydermuhib.me/roadmap",
+          "expected": {
+            "type": "string",
+            "value": "https://haydermuhib.me/roadmap",
+            "inverse": false
+          },
+          "properties": {
+            "by": "selector",
+            "byValue": "link[rel=\"canonical\"]",
+            "type": "attr",
+            "attr": "href"
+          }
+        },
+        {
+          "description": "Includes meta description, og:title, and HTTPS og:image",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "html",
+            "type": "regex",
+            "regex": "name=[\"']description[\"'][\\s\\S]*property=[\"']og:title[\"'][\\s\\S]*property=[\"']og:image[\"']\\s+content=[\"']https://"
+          }
+        },
+        {
+          "description": "Embeds Article JSON-LD structured data",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "html",
+            "type": "regex",
+            "regex": "type=[\"']application/ld\\+json[\"'][\\s\\S]*\"@type\"\\s*:\\s*\"Article\""
+          }
+        },
+        {
+          "description": "Provides descriptive alt text on the article image",
+          "expected": {
+            "type": "boolean",
+            "value": true,
+            "inverse": false
+          },
+          "properties": {
+            "by": "html",
+            "type": "regex",
+            "regex": "<img\\s+[^>]*alt=[\"'][^\"']{10,}[\"']"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Which combination of HTML head metadata ensures a page renders cleanly in both search results and social chat link previews?",
+          "options": [
+            "Only <style> and <script> tags",
+            "<title>, <meta name=\"description\">, <link rel=\"canonical\">, og:* tags, and JSON-LD structured data",
+            "Inline onclick attributes on every paragraph",
+            "Multiple <h1> tags placed inside the <head> element"
+          ],
+          "correctIndex": 1,
+          "explanation": "Titles, meta descriptions, canonical links, Open Graph tags, and JSON-LD work together to inform both search crawlers and social link unfurlers."
+        }
+      ]
+    }
+  }
+}

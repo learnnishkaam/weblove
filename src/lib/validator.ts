@@ -37,6 +37,13 @@ import { checkAndCompileTypeScript } from './validator/tsCompiler';
 import { validateHtmlSyntax, validateCssSyntax } from './validator/htmlSyntax';
 import { compileTailwindCss } from './validator/tailwindRuntime';
 import { compileSvelteComponent, validateSvelteSyntax } from './validator/svelteRuntime';
+import {
+  executeSql,
+  validateSqlSyntax,
+  getSqlDiagnostics,
+  stripSqlComments
+} from './validator/sqlEngine';
+import { executeCurl, createOfflineContainerState } from '../features/curl-sandbox';
 
 export type { TestResult, EvaluationOutcome };
 
@@ -52,7 +59,11 @@ export {
   resolveElement,
   createInp,
   compileSvelteComponent,
-  validateSvelteSyntax
+  validateSvelteSyntax,
+  executeSql,
+  validateSqlSyntax,
+  getSqlDiagnostics,
+  stripSqlComments
 };
 
 function failAllTests(tests: LessonTest[], logs: string[], error: string): EvaluationOutcome {
@@ -83,6 +94,7 @@ export async function evaluateCode(
   let jsExecutionError: string | null = null;
 
   const isSvelteCompileLesson = tests.some((t) => t.properties?.type === 'svelte_compile');
+  const isSqlLesson = tests.some((t) => t.properties?.type === 'sql_exec');
 
   if (!isSvelteCompileLesson && html && html.trim()) {
     const htmlErr = validateHtmlSyntax(html);
@@ -195,7 +207,7 @@ export async function evaluateCode(
 
   try {
   // Execute JavaScript with custom console interception
-  if (effectiveJs && effectiveJs.trim()) {
+  if (!isSqlLesson && effectiveJs && effectiveJs.trim()) {
     try {
       const cleanJs = protectLoops(stripTypeScriptTypes(effectiveJs));
 
@@ -471,8 +483,219 @@ export async function evaluateCode(
           continue;
         }
 
+        // 1c. Live Offline HTTP/2 curl Execution Verification Test
+        if (props.type === 'curl_exec') {
+          let cmd = (effectiveJs || '').trim();
+
+          if (props.commandCode) {
+            try {
+              const cleanJs = protectLoops(stripTypeScriptTypes(effectiveJs || ''));
+              const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
+
+              const runner = new AsyncFunction('__ln_inp', '__ln_input', '__ln_require', `
+                ${buildSandboxBindings(cleanJs, false)}
+                ${cleanJs}
+                return (${props.commandCode});
+              `);
+
+              const evaluated = await runner([], [], createMockRequire([]));
+
+              cmd = String(evaluated ?? '').trim();
+            } catch (e: any) {
+              results.push({
+                index: i,
+                description: desc,
+                passed: false,
+                expected: expected.value ?? true,
+                received: e?.message || 'Command evaluation failed',
+                error: e?.message || 'Command evaluation failed',
+              });
+              continue;
+            }
+          }
+
+          if (!cmd) {
+            results.push({
+              index: i,
+              description: desc,
+              passed: false,
+              expected: expected.value ?? 'curl command',
+              received: '(empty command)',
+              error: 'No curl command was returned to execute.',
+            });
+            continue;
+          }
+
+          const curlRes = executeCurl(cmd, {}, createOfflineContainerState());
+          const hop = curlRes.finalHop;
+          const failures: string[] = [];
+
+          if (props.expectedExitCode !== undefined && curlRes.exitCode !== props.expectedExitCode) {
+            failures.push(`exit code ${props.expectedExitCode} (got ${curlRes.exitCode})`);
+          }
+
+          if (props.expectedStatus !== undefined && (!hop || hop.status !== props.expectedStatus)) {
+            failures.push(`HTTP ${props.expectedStatus} (got ${hop ? hop.status : 'no response'})`);
+          }
+
+          if (props.expectedMethod !== undefined) {
+            const actualMethod = (hop?.method || curlRes.parsed.method || '').toUpperCase();
+
+            if (actualMethod !== props.expectedMethod.toUpperCase()) {
+              failures.push(`method ${props.expectedMethod.toUpperCase()} (got ${actualMethod || 'none'})`);
+            }
+          }
+
+          if (props.expectedPath !== undefined && (!hop || hop.path !== props.expectedPath)) {
+            failures.push(`path ${props.expectedPath} (got ${hop?.path || 'none'})`);
+          }
+
+          if (props.expectedHops !== undefined && curlRes.hops.length !== props.expectedHops) {
+            failures.push(`${props.expectedHops} hops (got ${curlRes.hops.length})`);
+          }
+
+          if (props.stdoutIncludes && props.stdoutIncludes.length > 0) {
+            for (const needle of props.stdoutIncludes) {
+              if (!curlRes.stdout.includes(needle)) {
+                failures.push(`stdout containing "${needle}"`);
+              }
+            }
+          }
+
+          if (props.stderrIncludes && props.stderrIncludes.length > 0) {
+            for (const needle of props.stderrIncludes) {
+              if (!curlRes.stderr.includes(needle)) {
+                failures.push(`stderr containing "${needle}"`);
+              }
+            }
+          }
+
+          if (props.requestHeaderKey) {
+            const targetKey = props.requestHeaderKey.toLowerCase();
+
+            const headerEntry = Object.entries(hop?.requestHeaders || {}).find(
+              ([k]) => k.toLowerCase() === targetKey
+            );
+
+            if (!headerEntry) {
+              failures.push(`request header "${props.requestHeaderKey}"`);
+            } else if (
+              props.requestHeaderIncludes &&
+              !headerEntry[1].toLowerCase().includes(props.requestHeaderIncludes.toLowerCase())
+            ) {
+              failures.push(
+                `header "${props.requestHeaderKey}" containing "${props.requestHeaderIncludes}" (got "${headerEntry[1]}")`
+              );
+            }
+          }
+
+          if (failures.length === 0 && props.expectedExitCode === undefined && !curlRes.ok) {
+            failures.push(curlRes.stderr || `exit code ${curlRes.exitCode}`);
+          }
+
+          let passed = failures.length === 0;
+
+          if (expected.inverse) passed = !passed;
+
+          const summary = hop
+            ? `${cmd} -> HTTP ${hop.status} ${hop.statusText}`
+            : `${cmd} -> ${curlRes.stderr || 'failed'}`;
+
+          results.push({
+            index: i,
+            description: desc,
+            passed,
+            expected: expected.value ?? true,
+            received: summary,
+            error: passed ? undefined : `curl check failed: expected ${failures.join(', ')}. Got: ${summary}`,
+          });
+          continue;
+        }
+
+        // 1d. Live Offline Relational SQL Execution Verification Test
+        if (props.type === 'sql_exec') {
+          const rawSql = (js || '').trim();
+          const strippedSql = stripSqlComments(rawSql).trim();
+          const failures: string[] = [];
+
+          if (!strippedSql) {
+            results.push({
+              index: i,
+              description: desc,
+              passed: false,
+              expected: expected.value ?? 'Valid SQL query',
+              received: '(empty SQL)',
+              error: 'Write a SQL query in the SQL editor first.',
+            });
+            continue;
+          }
+
+          if (props.forbidSelectStar && /\bSELECT\s+\*/i.test(strippedSql)) {
+            failures.push('explicit column projection (do not use SELECT *)');
+          }
+
+          if (props.requireParam && !/(\$1|\?)/.test(strippedSql)) {
+            failures.push('a parameter placeholder ($1 or ?)');
+          }
+
+          const sqlRes = props.sqlSeed
+            ? executeSql(rawSql, props.sqlSeed, props.sqlParams || [])
+            : { ok: false, columns: [], rows: [], plan: '', error: 'Missing SQL seed dataset' };
+
+          if (!sqlRes.ok) {
+            failures.push(sqlRes.error || 'SQL execution failed');
+          } else {
+            if (props.expectedColumns && JSON.stringify(sqlRes.columns) !== JSON.stringify(props.expectedColumns)) {
+              failures.push(
+                `columns ${JSON.stringify(props.expectedColumns)} (got ${JSON.stringify(sqlRes.columns)})`
+              );
+            }
+
+            if (props.expectedRowCount !== undefined && sqlRes.rows.length !== props.expectedRowCount) {
+              failures.push(`${props.expectedRowCount} rows (got ${sqlRes.rows.length})`);
+            }
+
+            if (props.expectedRows !== undefined && JSON.stringify(sqlRes.rows) !== JSON.stringify(props.expectedRows)) {
+              failures.push(
+                `rows ${JSON.stringify(props.expectedRows)} (got ${JSON.stringify(sqlRes.rows)})`
+              );
+            }
+
+            const planText = sqlRes.plan || '';
+
+            if (props.expectedPlanContains && !planText.includes(props.expectedPlanContains)) {
+              failures.push(`query plan containing "${props.expectedPlanContains}" (got "${planText}")`);
+            }
+          }
+
+          let passed = failures.length === 0;
+
+          if (expected.inverse) passed = !passed;
+
+          const receivedDisplay = sqlRes.ok
+            ? (props.expectedPlanContains ? sqlRes.plan : JSON.stringify(sqlRes.rows))
+            : (sqlRes.error || 'SQL Error');
+
+          results.push({
+            index: i,
+            description: desc,
+            passed,
+            expected: expected.value ?? (props.expectedRows || props.expectedPlanContains || true),
+            received: receivedDisplay,
+            error: passed ? undefined : `SQL check failed: expected ${failures.join('; ')}`,
+          });
+          continue;
+        }
+
         // 2. Console Output / Program Execution Test
-        const isOutputTest = !props.code && !props.action && props.type !== 'regex' && props.type !== 'svelte_compile' && (!props.by || (props.by === 'selector' && !props.byValue));
+        const isOutputTest =
+          !props.code &&
+          !props.action &&
+          props.type !== 'regex' &&
+          props.type !== 'svelte_compile' &&
+          props.type !== 'curl_exec' &&
+          props.type !== 'sql_exec' &&
+          (!props.by || (props.by === 'selector' && !props.byValue));
 
         if (isOutputTest) {
           const rawExpected = expected.type === 'base64'

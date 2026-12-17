@@ -1,0 +1,983 @@
+{
+  "id": "curl_http_cli_mastery",
+  "title": "curl & HTTP Command-Line Mastery",
+  "description": "Diagnose HTTP responses, server latency, authenticated sessions, and APIs with curl.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Core curl Requests, Headers, Forms & Payloads",
+      "lessonCount": 5,
+      "lessonIds": [
+        "curl_get_headers_and_head",
+        "curl_verbose_wire_debugging",
+        "curl_post_json_payloads",
+        "curl_put_patch_delete_mutations",
+        "curl_forms_uploads_and_streaming"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Diagnosing Every Website & Server Response",
+      "lessonCount": 3,
+      "lessonIds": [
+        "curl_diagnosing_every_http_response",
+        "curl_server_health_and_timing_probes",
+        "curl_redirects_status_and_fail_fast"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Authenticated Sessions, Cookies, CORS & Automation",
+      "lessonCount": 6,
+      "lessonIds": [
+        "curl_auth_bearer_and_basic",
+        "curl_cookie_jar_sessions",
+        "curl_authenticated_session_lifecycle",
+        "curl_session_refresh_and_logout_revocation",
+        "curl_debugging_cors_preflights",
+        "proj_curl_api_smoke_test_suite"
+      ]
+    }
+  ],
+  "lessons": {
+    "curl_get_headers_and_head": {
+      "id": "curl_get_headers_and_head",
+      "sectionId": "curl_http_cli_mastery",
+      "chapterIndex": 1,
+      "chapterTitle": "Core curl Requests, Headers, Forms & Payloads",
+      "title": "First curl Requests: GET, -i Headers & -I (HEAD)",
+      "diagramId": "curl_request_lifecycle",
+      "body": "<h1>First <code>curl</code> Requests: <code>GET</code>, <code>-i</code> &amp; <code>-I</code></h1><p><code>curl</code> is every full-stack engineer's Swiss Army knife for testing HTTP endpoints directly from the terminal: try it live right now in the <strong><code>curl</code></strong> tab on the right!</p><ul><li><code>curl https://api.haydermuhib.me/health</code>: sends a <code>GET</code> request and prints only the response body.</li><li><code>curl -i &lt;url&gt;</code> (<code>--include</code>): includes the HTTP status line and response headers above the body.</li><li><code>curl -I &lt;url&gt;</code> (<code>--head</code>): sends an HTTP <code>HEAD</code> request to inspect headers (like <code>Content-Type</code>, <code>ETag</code>, <code>Cache-Control</code>) without downloading the body.</li></ul><pre><code class=\"language-bash\">curl https://api.haydermuhib.me/health\ncurl -i https://api.haydermuhib.me/health\ncurl -I https://api.haydermuhib.me/health</code></pre>",
+      "task": "<p>Implement <code>buildInspectCommand(url, mode)</code>:</p><ol><li>When <code>mode === 'body'</code>, return <code>`curl ${url}`</code>.</li><li>When <code>mode === 'include'</code>, return <code>`curl -i ${url}`</code>.</li><li>When <code>mode === 'head'</code>, return <code>`curl -I ${url}`</code>.</li></ol>",
+      "hints": [
+        "<p>Remember that lowercase <code>-i</code> includes headers + body on a <code>GET</code>, while uppercase <code>-I</code> switches the HTTP method to <code>HEAD</code>.</p>",
+        "<p>Return the exact formatted string for each of the three modes.</p>"
+      ],
+      "starterCodes": {
+        "js": "function buildInspectCommand(url, mode) {\n  // Return the curl command for 'body', 'include', or 'head'\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function buildInspectCommand(url, mode) {\n  if (mode === 'include') return `curl -i ${url}`;\n  if (mode === 'head') return `curl -I ${url}`;\n  return `curl ${url}`;\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Executes plain GET against /health and receives 200 OK body",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "type": "curl_exec",
+            "commandCode": "buildInspectCommand('https://api.haydermuhib.me/health', 'body')",
+            "expectedStatus": 200,
+            "expectedMethod": "GET",
+            "expectedPath": "/health",
+            "stdoutIncludes": [
+              "weblove-api"
+            ]
+          }
+        },
+        {
+          "description": "Executes -i GET against /users and prints response headers plus JSON body",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "type": "curl_exec",
+            "commandCode": "buildInspectCommand('https://api.haydermuhib.me/users', 'include')",
+            "expectedStatus": 200,
+            "expectedMethod": "GET",
+            "expectedPath": "/users",
+            "stdoutIncludes": [
+              "HTTP/2 200 OK",
+              "Amina"
+            ]
+          }
+        },
+        {
+          "description": "Executes -I HEAD request against /website and inspects HTML headers only",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "type": "curl_exec",
+            "commandCode": "buildInspectCommand('https://api.haydermuhib.me/website', 'head')",
+            "expectedStatus": 200,
+            "expectedMethod": "HEAD",
+            "expectedPath": "/website",
+            "stdoutIncludes": [
+              "HTTP/2 200 OK",
+              "content-type: text/html"
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What is the difference between curl -i and curl -I?",
+          "options": [
+            "They are identical aliases",
+            "-i sends GET and prints response headers plus body; -I sends an HTTP HEAD request and fetches headers only without the body",
+            "-i disables HTTPS while -I enables it",
+            "-I sends a POST request with JSON"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lowercase -i (--include) adds headers to a normal GET output; uppercase -I (--head) uses the HTTP HEAD method so no response body is transferred."
+        }
+      ]
+    },
+    "curl_verbose_wire_debugging": {
+      "id": "curl_verbose_wire_debugging",
+      "sectionId": "curl_http_cli_mastery",
+      "chapterIndex": 1,
+      "chapterTitle": "Core curl Requests, Headers, Forms & Payloads",
+      "title": "Verbose Wire Debugging with curl -v",
+      "diagramId": "curl_request_lifecycle",
+      "body": "<h1>Verbose Wire Debugging with <code>curl -v</code></h1><p>Adding <code>-v</code> (<code>--verbose</code>) turns <code>curl</code> into a protocol X-ray written to <code>stderr</code>. Every line prefix has an exact meaning:</p><ul><li><code>*</code>: Connection, DNS, and TLS 1.3 handshake info (<code>* TLSv1.3 (IN), TLS handshake...</code>)</li><li><code>&gt;</code>: Outgoing HTTP request line &amp; headers sent by <code>curl</code></li><li><code>&lt;</code>: Incoming HTTP status line &amp; response headers returned by the server</li></ul><p>Open the <strong><code>curl</code></strong> tab and click <strong>Verbose -v</strong>, then click <strong>Trace in Flow</strong> to see it in action!</p><pre><code class=\"language-text\">* TLSv1.3 (IN), TLS handshake, Finished\n&gt; GET /users HTTP/2\n&gt; Host: api.haydermuhib.me\n&lt; HTTP/2 200 OK\n&lt; content-type: application/json</code></pre>",
+      "task": "<p>Write <code>parseVerboseTrace(traceText)</code> that splits a <code>curl -v</code> trace into lines and returns <code>{ infoLines, requestHeaders, responseStatus, responseHeaders }</code>:</p><ol><li>Lines starting with <code>'* '</code> go into <code>infoLines</code> (trimmed of <code>'* '</code>).</li><li>Lines starting with <code>'&gt; '</code> containing <code>':'</code> go into <code>requestHeaders</code> (key/value object).</li><li>The first line starting with <code>'&lt; HTTP/'</code> sets <code>responseStatus</code> as a number (e.g. <code>200</code> or <code>404</code>).</li><li>Other lines starting with <code>'&lt; '</code> containing <code>':'</code> go into <code>responseHeaders</code> (lowercased header key).</li></ol>",
+      "hints": [
+        "<p>Split lines with <code>traceText.split('\\n')</code> and inspect prefixes <code>'* '</code>, <code>'&gt; '</code>, and <code>'&lt; '</code>.</p>",
+        "<p>For the status line like <code>&lt; HTTP/2 201 Created</code>, extract the second whitespace-separated token after <code>&lt; </code> using <code>Number(line.slice(2).split(' ')[1])</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function parseVerboseTrace(traceText) {\n  // Parse *, >, and < lines from curl -v output\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function parseVerboseTrace(traceText) {\n  const infoLines = [];\n  const requestHeaders = {};\n  const responseHeaders = {};\n  let responseStatus = null;\n  for (const rawLine of traceText.split('\\n')) {\n    const line = rawLine.trim();\n    if (line.startsWith('* ')) {\n      infoLines.push(line.slice(2));\n    } else if (line.startsWith('> ')) {\n      const body = line.slice(2);\n      const idx = body.indexOf(':');\n      if (idx > 0) {\n        requestHeaders[body.slice(0, idx).trim()] = body.slice(idx + 1).trim();\n      }\n    } else if (line.startsWith('< HTTP/')) {\n      const parts = line.slice(2).split(' ');\n      responseStatus = Number(parts[1]);\n    } else if (line.startsWith('< ')) {\n      const body = line.slice(2);\n      const idx = body.indexOf(':');\n      if (idx > 0) {\n        responseHeaders[body.slice(0, idx).trim().toLowerCase()] = body.slice(idx + 1).trim();\n      }\n    }\n  }\n  return { infoLines, requestHeaders, responseStatus, responseHeaders };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Extracts TLS info (*), outgoing request headers (>), and HTTP status from verbose trace",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { const sample = '* TLSv1.3 handshake ok\\n> GET /users HTTP/2\\n> Host: api.haydermuhib.me\\n> Accept: application/json\\n< HTTP/2 200 OK\\n< ETag: \"v1\"\\n< Content-Type: application/json'; const r = parseVerboseTrace(sample); return r.infoLines.length === 1 && r.requestHeaders.Host === 'api.haydermuhib.me' && r.responseStatus === 200; })()"
+          }
+        },
+        {
+          "description": "Lowercases incoming response header keys and parses non-200 status codes",
+          "expected": {
+            "type": "string",
+            "value": "404|\"v2\"|application/json",
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const sample = '* Connected\\n> GET /missing HTTP/2\\n< HTTP/2 404 Not Found\\n< ETag: \"v2\"\\n< Content-Type: application/json'; const r = parseVerboseTrace(sample); return `${r.responseStatus}|${r.responseHeaders.etag}|${r.responseHeaders['content-type']}`; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "In curl -v output, what do lines prefixed with '>' represent?",
+          "options": [
+            "Response headers sent back by the server",
+            "Outgoing HTTP request line and headers sent by curl to the server",
+            "Errors thrown by the local shell",
+            "Cached files stored in /tmp"
+          ],
+          "correctIndex": 1,
+          "explanation": "In curl -v, '*' marks connection/TLS info, '>' marks outgoing request headers, and '<' marks incoming response status and headers."
+        }
+      ]
+    },
+    "curl_post_json_payloads": {
+      "id": "curl_post_json_payloads",
+      "sectionId": "curl_http_cli_mastery",
+      "chapterIndex": 1,
+      "chapterTitle": "Core curl Requests, Headers, Forms & Payloads",
+      "title": "Sending JSON with -X POST, -H & -d",
+      "diagramId": "curl_request_lifecycle",
+      "body": "<h1>Sending JSON with <code>-X POST</code>, <code>-H</code> &amp; <code>-d</code></h1><p>A classic beginner pitfall with <code>curl -d</code> is forgetting the <code>Content-Type: application/json</code> header. By default, <code>-d</code> sends <code>Content-Type: application/x-www-form-urlencoded</code>, causing many JSON APIs to reject or misparse your body!</p><pre><code class=\"language-bash\">curl -i -X POST https://api.haydermuhib.me/tasks \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"title\":\"Ship curl lab\",\"priority\":1}'</code></pre><p>Wrap JSON payloads in single quotes <code>'...'</code> in Bash/Zsh so double quotes inside JSON stay untouched.</p>",
+      "task": "<p>Implement <code>buildJsonPostCurl(url, payloadObj)</code> returning a <code>curl</code> command that:</p><ol><li>Includes <code>-i -X POST</code> and the target <code>url</code>.</li><li>Sets <code>-H 'Content-Type: application/json'</code>.</li><li>Serializes <code>payloadObj</code> with <code>JSON.stringify(payloadObj)</code> inside <code>-d '...'</code>.</li></ol>",
+      "hints": [
+        "<p>Serialize the object with <code>const json = JSON.stringify(payloadObj);</code>.</p>",
+        "<p>Return <code>`curl -i -X POST ${url} -H 'Content-Type: application/json' -d '${json}'`</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function buildJsonPostCurl(url, payloadObj) {\n  // Build a curl POST command with JSON Content-Type and serialized body\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function buildJsonPostCurl(url, payloadObj) {\n  const json = JSON.stringify(payloadObj);\n  return `curl -i -X POST ${url} -H 'Content-Type: application/json' -d '${json}'`;\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Executes POST /tasks with Content-Type: application/json and creates task (201 Created)",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "type": "curl_exec",
+            "commandCode": "buildJsonPostCurl('https://api.haydermuhib.me/tasks', { title: 'Ship', done: false })",
+            "expectedStatus": 201,
+            "expectedMethod": "POST",
+            "expectedPath": "/tasks",
+            "requestHeaderKey": "content-type",
+            "requestHeaderIncludes": "application/json",
+            "stdoutIncludes": [
+              "HTTP/2 201 Created",
+              "\"title\": \"Ship\"",
+              "\"created\": true"
+            ]
+          }
+        },
+        {
+          "description": "Serializes arbitrary JSON payloads dynamically on POST /tasks",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "type": "curl_exec",
+            "commandCode": "buildJsonPostCurl('https://api.haydermuhib.me/tasks', { title: 'Audit', done: true })",
+            "expectedStatus": 201,
+            "expectedMethod": "POST",
+            "expectedPath": "/tasks",
+            "requestHeaderKey": "content-type",
+            "requestHeaderIncludes": "application/json",
+            "stdoutIncludes": [
+              "\"title\": \"Audit\"",
+              "\"done\": true"
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "If you run curl -d '{\"title\":\"Hi\"}' https://api.haydermuhib.me/tasks WITHOUT a -H Content-Type header, what Content-Type does curl send by default?",
+          "options": [
+            "application/json",
+            "application/x-www-form-urlencoded",
+            "text/html",
+            "multipart/form-data"
+          ],
+          "correctIndex": 1,
+          "explanation": "curl -d defaults to application/x-www-form-urlencoded. Always pass -H 'Content-Type: application/json' (or --json in curl 7.82+) when sending JSON."
+        }
+      ]
+    },
+    "curl_put_patch_delete_mutations": {
+      "id": "curl_put_patch_delete_mutations",
+      "sectionId": "curl_http_cli_mastery",
+      "chapterIndex": 1,
+      "chapterTitle": "Core curl Requests, Headers, Forms & Payloads",
+      "title": "REST Mutations: PUT, PATCH & DELETE with curl",
+      "diagramId": "curl_request_lifecycle",
+      "body": "<h1>REST Mutations: <code>PUT</code>, <code>PATCH</code> &amp; <code>DELETE</code></h1><p>Use <code>-X</code> (<code>--request</code>) to test full CRUD lifecycles against REST APIs:</p><ul><li><code>PUT /tasks/101</code>: replaces the full resource representation (idempotent).</li><li><code>PATCH /tasks/101</code>: applies a partial update (for example, <code>{\"done\":true}</code>).</li><li><code>DELETE /tasks/101</code>: removes the resource (typically returning <code>204 No Content</code> with no body).</li></ul><pre><code class=\"language-bash\">curl -i -X PATCH https://api.haydermuhib.me/tasks/101 \\\n  -H 'Content-Type: application/json' -d '{\"done\":true}'\ncurl -i -X DELETE https://api.haydermuhib.me/tasks/101</code></pre>",
+      "task": "<p>Write <code>buildCrudCurl(baseUrl, action, id, data)</code>:</p><ol><li><code>action === 'replace'</code> → <code>PUT</code> to <code>${baseUrl}/${id}</code> with JSON <code>Content-Type</code> and <code>-d '${JSON.stringify(data)}'</code>.</li><li><code>action === 'patch'</code> → <code>PATCH</code> to <code>${baseUrl}/${id}</code> with JSON <code>Content-Type</code> and <code>-d '${JSON.stringify(data)}'</code>.</li><li><code>action === 'delete'</code> → <code>curl -i -X DELETE ${baseUrl}/${id}</code> (no <code>-d</code> body).</li></ol>",
+      "hints": [
+        "<p>For <code>'delete'</code>, omit both <code>-H 'Content-Type: ...'</code> and <code>-d</code>.</p>",
+        "<p>For <code>'replace'</code> use <code>-X PUT</code> and for <code>'patch'</code> use <code>-X PATCH</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function buildCrudCurl(baseUrl, action, id, data) {\n  // Build PUT, PATCH, or DELETE curl commands\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function buildCrudCurl(baseUrl, action, id, data) {\n  const target = `${baseUrl}/${id}`;\n  if (action === 'delete') {\n    return `curl -i -X DELETE ${target}`;\n  }\n  const method = action === 'replace' ? 'PUT' : 'PATCH';\n  return `curl -i -X ${method} ${target} -H 'Content-Type: application/json' -d '${JSON.stringify(data)}'`;\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Executes PUT /tasks/101 replacement with JSON Content-Type and receives 200 OK",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "type": "curl_exec",
+            "commandCode": "buildCrudCurl('https://api.haydermuhib.me/tasks', 'replace', 101, { title: 'New', done: true })",
+            "expectedStatus": 200,
+            "expectedMethod": "PUT",
+            "expectedPath": "/tasks/101",
+            "requestHeaderKey": "content-type",
+            "requestHeaderIncludes": "application/json",
+            "stdoutIncludes": [
+              "\"title\": \"New\"",
+              "\"updated\": true"
+            ]
+          }
+        },
+        {
+          "description": "Executes PATCH /tasks/102 partial update and receives 200 OK",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "type": "curl_exec",
+            "commandCode": "buildCrudCurl('https://api.haydermuhib.me/tasks', 'patch', 102, { done: true })",
+            "expectedStatus": 200,
+            "expectedMethod": "PATCH",
+            "expectedPath": "/tasks/102",
+            "requestHeaderKey": "content-type",
+            "requestHeaderIncludes": "application/json",
+            "stdoutIncludes": [
+              "\"done\": true",
+              "\"method\": \"PATCH\""
+            ]
+          }
+        },
+        {
+          "description": "Executes DELETE /tasks/101 and receives 204 No Content",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "type": "curl_exec",
+            "commandCode": "buildCrudCurl('https://api.haydermuhib.me/tasks', 'delete', 101)",
+            "expectedStatus": 204,
+            "expectedMethod": "DELETE",
+            "expectedPath": "/tasks/101",
+            "stdoutIncludes": [
+              "HTTP/2 204 No Content"
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why does a successful DELETE request often return HTTP 204 No Content with nothing printed by plain curl?",
+          "options": [
+            "Because curl crashed before reading the response",
+            "Because 204 intentionally carries no response body; pass -i to confirm the 204 status line",
+            "Because DELETE requests only work over FTP",
+            "Because 204 means the resource was not found"
+          ],
+          "correctIndex": 1,
+          "explanation": "204 No Content has an empty body by specification. Using curl -i (or -w '%{http_code}') confirms the deletion succeeded."
+        }
+      ]
+    },
+    "curl_forms_uploads_and_streaming": {
+      "id": "curl_forms_uploads_and_streaming",
+      "sectionId": "curl_http_cli_mastery",
+      "chapterIndex": 1,
+      "chapterTitle": "Core curl Requests, Headers, Forms & Payloads",
+      "title": "File Uploads (-F), Form Data & Live Streams (-N)",
+      "diagramId": "curl_request_lifecycle",
+      "body": "<h1>File Uploads (<code>-F</code>), Form Data &amp; Live Streams (<code>-N</code>)</h1><p>Not every web endpoint speaks plain JSON. Real full-stack APIs also accept file uploads, URL-encoded query/form fields, resumable downloads, and real-time Server-Sent Events (SSE):</p><ul><li><code>-F \"avatar=@photo.png\"</code> (<code>--form</code>): Sends <code>multipart/form-data</code> with binary files (the <code>@</code> prefix tells <code>curl</code> to read the file from disk).</li><li><code>--data-urlencode \"q=hello world\"</code>: Safely percent-encodes spaces &amp; special characters.</li><li><code>-O</code> / <code>-C -</code>: Downloads a file with its remote name and resumes interrupted transfers.</li><li><code>-N</code> (<code>--no-buffer</code>): Disables output buffering so streaming AI/SSE responses print token-by-token live instead of waiting until the connection closes!</li></ul><pre><code class=\"language-bash\">curl -i -F 'file=@report.pdf' https://api.haydermuhib.me/upload\ncurl -N -H 'Accept: text/event-stream' https://api.haydermuhib.me/events</code></pre>",
+      "task": "<p>Write <code>buildTransferCurl(options)</code> where <code>options</code> has <code>{ kind, url, fieldName, filePath, query }</code>:</p><ol><li><code>kind === 'upload'</code> → return <code>`curl -i -F '${fieldName}=@${filePath}' ${url}`</code>.</li><li><code>kind === 'stream'</code> → return <code>`curl -N -H 'Accept: text/event-stream' ${url}`</code>.</li><li><code>kind === 'download_resume'</code> → return <code>`curl -fSL -C - -O ${url}`</code>.</li><li><code>kind === 'search_form'</code> → return <code>`curl -G --data-urlencode 'q=${query}' ${url}`</code>.</li></ol>",
+      "hints": [
+        "<p>Use <code>switch (options.kind)</code> to return the exact command for each of the four transfer types.</p>",
+        "<p>Notice <code>-G</code> sends <code>--data-urlencode</code> parameters as a <code>GET</code> query string instead of a <code>POST</code> body.</p>"
+      ],
+      "starterCodes": {
+        "js": "function buildTransferCurl(options) {\n  // Build upload (-F), stream (-N), download_resume (-C - -O), or search_form (-G) commands\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function buildTransferCurl(options) {\n  switch (options.kind) {\n    case 'upload':\n      return `curl -i -F '${options.fieldName}=@${options.filePath}' ${options.url}`;\n    case 'stream':\n      return `curl -N -H 'Accept: text/event-stream' ${options.url}`;\n    case 'download_resume':\n      return `curl -fSL -C - -O ${options.url}`;\n    case 'search_form':\n      return `curl -G --data-urlencode 'q=${options.query}' ${options.url}`;\n    default:\n      return `curl -i ${options.url}`;\n  }\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Builds multipart upload (-F) and unbuffered SSE stream (-N) commands",
+          "expected": {
+            "type": "string",
+            "value": "curl -i -F 'file=@report.pdf' https://api.haydermuhib.me/upload|curl -N -H 'Accept: text/event-stream' https://api.haydermuhib.me/events",
+            "inverse": false
+          },
+          "properties": {
+            "code": "`${buildTransferCurl({ kind: 'upload', url: 'https://api.haydermuhib.me/upload', fieldName: 'file', filePath: 'report.pdf' })}|${buildTransferCurl({ kind: 'stream', url: 'https://api.haydermuhib.me/events' })}`"
+          }
+        },
+        {
+          "description": "Builds resumable download (-C - -O) and GET urlencoded query (-G) commands",
+          "expected": {
+            "type": "string",
+            "value": "curl -fSL -C - -O https://api.haydermuhib.me/bundle.tar.gz|curl -G --data-urlencode 'q=http headers' https://api.haydermuhib.me/search",
+            "inverse": false
+          },
+          "properties": {
+            "code": "`${buildTransferCurl({ kind: 'download_resume', url: 'https://api.haydermuhib.me/bundle.tar.gz' })}|${buildTransferCurl({ kind: 'search_form', url: 'https://api.haydermuhib.me/search', query: 'http headers' })}`"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why do you pass -N (--no-buffer) to curl when debugging a Server-Sent Events (SSE) or streaming LLM endpoint?",
+          "options": [
+            "It disables HTTPS encryption",
+            "It stops curl from buffering stdout so each streamed chunk prints immediately as the server sends it",
+            "It automatically compresses JSON into ZIP files",
+            "It skips DNS lookup"
+          ],
+          "correctIndex": 1,
+          "explanation": "By default curl buffers output blocks; -N flushes every incoming chunk immediately so you can watch live SSE events in real time."
+        }
+      ]
+    },
+    "curl_diagnosing_every_http_response": {
+      "id": "curl_diagnosing_every_http_response",
+      "sectionId": "curl_http_cli_mastery",
+      "chapterIndex": 2,
+      "chapterTitle": "Diagnosing Every Website & Server Response",
+      "title": "Diagnosing Every Website & API Response (2xx-5xx)",
+      "diagramId": "http_response_diagnostics",
+      "body": "<h1>Diagnosing Every Website &amp; API Response (2xx-5xx)</h1><p>When a website or API misbehaves, <code>curl -i</code> tells you the exact truth in two seconds: if you know how to read <strong>both</strong> the status code AND the response headers! Try running <strong>Website -I</strong>, <strong>502 Gateway</strong>, and <code>curl -i https://api.haydermuhib.me/rate-limit</code> in the <strong><code>curl</code></strong> tab:</p><ul><li><strong>2xx / 304:</strong> Success: <em>but check <code>Content-Type</code>!</em> If your JSON API returned <code>text/html</code>, a login redirect or reverse-proxy page intercepted your call.</li><li><strong>3xx (<code>301</code>/<code>302</code>/<code>307</code>/<code>308</code>):</strong> Check the <code>Location</code> header and re-run with <code>-L</code>.</li><li><strong>400 / 415 / 422:</strong> Client request bug (malformed JSON, missing <code>Content-Type: application/json</code>, or schema validation failure).</li><li><strong>401 vs 403 vs 429:</strong> <code>401</code> = missing/expired credentials (check <code>WWW-Authenticate</code>); <code>403</code> = authenticated, forbidden by role/WAF; <code>429</code> = rate limited (honor <code>Retry-After</code>).</li><li><strong>500 / 502 / 503 / 504:</strong> <code>500</code> = app crash (grab <code>X-Request-Id</code>); <code>502</code> = reverse proxy couldn't reach crashed upstream; <code>503</code> = overloaded/deploying; <code>504</code> = upstream timed out.</li></ul><pre><code class=\"language-http\">HTTP/2 502 Bad Gateway\ncontent-type: text/html; charset=utf-8\n\n&lt;h1&gt;502 Bad Gateway&lt;/h1&gt;</code></pre>",
+      "task": "<p>Write <code>diagnoseHttpResponse({ status, headers = {}, expectedFormat = 'json' })</code> (lowercased header keys) returning <code>{ category, issue, nextAction }</code>:</p><ol><li>Read <code>contentType = String(headers['content-type'] || '').toLowerCase()</code>.</li><li>If <code>status &gt;= 200 &amp;&amp; status &lt; 300</code>: if <code>expectedFormat === 'json' &amp;&amp; status !== 204 &amp;&amp; !contentType.includes('application/json')</code>, return <code>{ category: 'content_mismatch', issue: 'unexpected_non_json_body', nextAction: 'Inspect raw body; likely an HTML login redirect or proxy page' }</code>; else return <code>{ category: 'healthy', issue: 'ok', nextAction: 'Response matches expected contract' }</code>.</li><li>If <code>status === 304</code> → <code>{ category: 'cache_hit', issue: 'not_modified', nextAction: 'Reuse cached local representation (0-byte body)' }</code>.</li><li>If <code>status &gt;= 300 &amp;&amp; status &lt; 400</code> → <code>{ category: 'redirect', issue: 'redirect_not_followed', nextAction: headers.location ? `Follow Location with curl -L (${headers.location})` : 'Inspect Location header with curl -L' }</code>.</li><li>If <code>status === 401</code> → <code>{ category: 'auth_required', issue: 'unauthenticated_or_expired', nextAction: 'Re-login or refresh token; inspect WWW-Authenticate header' }</code>.</li><li>If <code>status === 403</code> → <code>{ category: 'forbidden', issue: 'insufficient_permissions', nextAction: 'Session is valid; verify user role, scopes, or WAF rules' }</code>.</li><li>If <code>status === 415</code> → <code>{ category: 'client_error', issue: 'unsupported_media_type', nextAction: \"Add -H 'Content-Type: application/json' header\" }</code>.</li><li>If <code>status === 429</code> → <code>{ category: 'rate_limited', issue: 'too_many_requests', nextAction: `Back off and retry after ${headers['retry-after'] || '60'}s` }</code>.</li><li>If <code>status &gt;= 400 &amp;&amp; status &lt; 500</code> → <code>{ category: 'client_error', issue: `http_${status}`, nextAction: 'Check URL path, HTTP method, and request JSON schema' }</code>.</li><li>If <code>status === 502 || status === 504</code> → <code>{ category: 'gateway_error', issue: status === 502 ? 'bad_gateway' : 'gateway_timeout', nextAction: 'Check upstream backend process health, port binding, and timeouts' }</code>.</li><li>Otherwise (<code>5xx</code>) → <code>{ category: 'server_error', issue: `http_${status}`, nextAction: headers['x-request-id'] ? `Inspect server logs for ${headers['x-request-id']}` : 'Inspect origin server logs and Retry-After header' }</code>.</li></ol>",
+      "hints": [
+        "<p>Check the <code>2xx</code> content-type mismatch carefully: skip the check when <code>status === 204</code> because <code>204 No Content</code> has no body.</p>",
+        "<p>Check <code>status === 304</code> before the general <code>3xx</code> redirect range so <code>304 Not Modified</code> is classified as <code>'cache_hit'</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function diagnoseHttpResponse({ status, headers = {}, expectedFormat = 'json' }) {\n  // Return { category, issue, nextAction } for any HTTP 2xx-5xx response\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function diagnoseHttpResponse({ status, headers = {}, expectedFormat = 'json' }) {\n  const h = headers || {};\n  const contentType = String(h['content-type'] || '').toLowerCase();\n  if (status >= 200 && status < 300) {\n    if (expectedFormat === 'json' && status !== 204 && !contentType.includes('application/json')) {\n      return {\n        category: 'content_mismatch',\n        issue: 'unexpected_non_json_body',\n        nextAction: 'Inspect raw body; likely an HTML login redirect or proxy page'\n      };\n    }\n    return { category: 'healthy', issue: 'ok', nextAction: 'Response matches expected contract' };\n  }\n  if (status === 304) {\n    return {\n      category: 'cache_hit',\n      issue: 'not_modified',\n      nextAction: 'Reuse cached local representation (0-byte body)'\n    };\n  }\n  if (status >= 300 && status < 400) {\n    return {\n      category: 'redirect',\n      issue: 'redirect_not_followed',\n      nextAction: h.location ? `Follow Location with curl -L (${h.location})` : 'Inspect Location header with curl -L'\n    };\n  }\n  if (status === 401) {\n    return {\n      category: 'auth_required',\n      issue: 'unauthenticated_or_expired',\n      nextAction: 'Re-login or refresh token; inspect WWW-Authenticate header'\n    };\n  }\n  if (status === 403) {\n    return {\n      category: 'forbidden',\n      issue: 'insufficient_permissions',\n      nextAction: 'Session is valid; verify user role, scopes, or WAF rules'\n    };\n  }\n  if (status === 415) {\n    return {\n      category: 'client_error',\n      issue: 'unsupported_media_type',\n      nextAction: \"Add -H 'Content-Type: application/json' header\"\n    };\n  }\n  if (status === 429) {\n    return {\n      category: 'rate_limited',\n      issue: 'too_many_requests',\n      nextAction: `Back off and retry after ${h['retry-after'] || '60'}s`\n    };\n  }\n  if (status >= 400 && status < 500) {\n    return {\n      category: 'client_error',\n      issue: `http_${status}`,\n      nextAction: 'Check URL path, HTTP method, and request JSON schema'\n    };\n  }\n  if (status === 502 || status === 504) {\n    return {\n      category: 'gateway_error',\n      issue: status === 502 ? 'bad_gateway' : 'gateway_timeout',\n      nextAction: 'Check upstream backend process health, port binding, and timeouts'\n    };\n  }\n  return {\n    category: 'server_error',\n    issue: `http_${status}`,\n    nextAction: h['x-request-id'] ? `Inspect server logs for ${h['x-request-id']}` : 'Inspect origin server logs and Retry-After header'\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Detects HTML returned when JSON was expected (200 content mismatch) and 304 cache hits",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const htmlTrap = diagnoseHttpResponse({ status: 200, headers: { 'content-type': 'text/html' }, expectedFormat: 'json' }); const ok204 = diagnoseHttpResponse({ status: 204, headers: {}, expectedFormat: 'json' }); const hit = diagnoseHttpResponse({ status: 304, headers: {} }); htmlTrap.category === 'content_mismatch' && ok204.category === 'healthy' && hit.category === 'cache_hit'"
+          }
+        },
+        {
+          "description": "Diagnoses 301 redirects, 401 vs 403, 415, 429 Retry-After, 502 gateway, and 500 X-Request-Id",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r301 = diagnoseHttpResponse({ status: 301, headers: { location: '/health' } }); const r401 = diagnoseHttpResponse({ status: 401, headers: {} }); const r403 = diagnoseHttpResponse({ status: 403, headers: {} }); const r415 = diagnoseHttpResponse({ status: 415, headers: {} }); const r429 = diagnoseHttpResponse({ status: 429, headers: { 'retry-after': '30' } }); const r502 = diagnoseHttpResponse({ status: 502, headers: { 'content-type': 'text/html' } }); const r500 = diagnoseHttpResponse({ status: 500, headers: { 'x-request-id': 'req_99' } }); r301.category === 'redirect' && r301.nextAction.includes('/health') && r401.category === 'auth_required' && r403.category === 'forbidden' && r415.issue === 'unsupported_media_type' && r429.nextAction.includes('30s') && r502.issue === 'bad_gateway' && r500.nextAction.includes('req_99')"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Your frontend threw 'SyntaxError: Unexpected token < in JSON at position 0' after calling fetch('/api/orders'). Running curl -i shows HTTP/2 502 Bad Gateway with Content-Type: text/html. What happened?",
+          "options": [
+            "JavaScript's JSON.parse() function is broken",
+            "The reverse proxy (Nginx/CDN) returned an HTML 502 Bad Gateway page because the upstream backend server crashed or was unreachable, and the frontend tried to parse that HTML as JSON",
+            "The user's CSS file had a syntax error",
+            "502 means the user typed the wrong password"
+          ],
+          "correctIndex": 1,
+          "explanation": "Always check response.ok and Content-Type before calling response.json(). Running curl -i immediately reveals proxy 502 HTML error pages."
+        }
+      ]
+    },
+    "curl_server_health_and_timing_probes": {
+      "id": "curl_server_health_and_timing_probes",
+      "sectionId": "curl_http_cli_mastery",
+      "chapterIndex": 2,
+      "chapterTitle": "Diagnosing Every Website & Server Response",
+      "title": "Server Status, Compression & Timing Probes (curl -w)",
+      "diagramId": "network_waterfall_lifecycle",
+      "body": "<h1>Server Status, Compression &amp; Timing Probes (<code>curl -w</code>)</h1><p>Need to check whether a slow website is caused by DNS, TLS, slow backend code (TTFB), or a massive download: right from your terminal? Combine <code>-sS -o /dev/null</code> with <code>-w</code> (<code>--write-out</code>)! Try clicking <strong>Timing -w</strong> in the <strong><code>curl</code></strong> tab:</p><pre><code class=\"language-bash\">curl -sS -o /dev/null \\\n  -w \"code=%{http_code} dns=%{time_namelookup}s tls=%{time_appconnect}s ttfb=%{time_starttransfer}s total=%{time_total}s\\n\" \\\n  https://api.haydermuhib.me/website</code></pre><p>Remember that <code>curl</code>'s timing variables are <strong>cumulative timestamps from 0</strong>:</p><ul><li><strong>DNS duration</strong> = <code>time_namelookup</code></li><li><strong>TCP + TLS handshake</strong> = <code>time_appconnect - time_namelookup</code></li><li><strong>Server processing (TTFB wait)</strong> = <code>time_starttransfer - time_appconnect</code></li><li><strong>Body transfer</strong> = <code>time_total - time_starttransfer</code></li></ul>",
+      "task": "<p>Write <code>breakdownCurlTimings(metrics)</code> taking cumulative seconds <code>{ time_namelookup, time_appconnect, time_starttransfer, time_total }</code> and returning millisecond phase durations <code>{ dnsMs, tlsAndTcpMs, serverWaitMs, downloadMs, slowestPhase }</code>:</p><ol><li><code>dnsMs = Math.round(time_namelookup * 1000)</code></li><li><code>tlsAndTcpMs = Math.round((time_appconnect - time_namelookup) * 1000)</code></li><li><code>serverWaitMs = Math.round((time_starttransfer - time_appconnect) * 1000)</code></li><li><code>downloadMs = Math.round((time_total - time_starttransfer) * 1000)</code></li><li><code>slowestPhase</code>: the key with the largest millisecond value among <code>'dns'</code>, <code>'tls_tcp'</code>, <code>'server_ttfb'</code>, and <code>'download'</code>.</li></ol>",
+      "hints": [
+        "<p>Subtract each previous cumulative timestamp before multiplying by <code>1000</code> and calling <code>Math.round()</code>.</p>",
+        "<p>Compare the four phase pairs <code>[['dns', dnsMs], ['tls_tcp', tlsAndTcpMs], ['server_ttfb', serverWaitMs], ['download', downloadMs]]</code> to find the maximum.</p>"
+      ],
+      "starterCodes": {
+        "js": "function breakdownCurlTimings(metrics) {\n  // Convert cumulative curl -w seconds into per-phase ms and slowestPhase\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function breakdownCurlTimings(metrics) {\n  const dnsMs = Math.round(metrics.time_namelookup * 1000);\n  const tlsAndTcpMs = Math.round((metrics.time_appconnect - metrics.time_namelookup) * 1000);\n  const serverWaitMs = Math.round((metrics.time_starttransfer - metrics.time_appconnect) * 1000);\n  const downloadMs = Math.round((metrics.time_total - metrics.time_starttransfer) * 1000);\n  const phases = [\n    ['dns', dnsMs],\n    ['tls_tcp', tlsAndTcpMs],\n    ['server_ttfb', serverWaitMs],\n    ['download', downloadMs]\n  ];\n  let slowestPhase = phases[0][0];\n  let maxMs = phases[0][1];\n  for (const [name, ms] of phases) {\n    if (ms > maxMs) {\n      maxMs = ms;\n      slowestPhase = name;\n    }\n  }\n  return { dnsMs, tlsAndTcpMs, serverWaitMs, downloadMs, slowestPhase };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Computes per-phase ms from cumulative curl -w timestamps and identifies slow server TTFB",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = breakdownCurlTimings({ time_namelookup: 0.012, time_appconnect: 0.048, time_starttransfer: 0.548, time_total: 0.568 }); r.dnsMs === 12 && r.tlsAndTcpMs === 36 && r.serverWaitMs === 500 && r.downloadMs === 20 && r.slowestPhase === 'server_ttfb'"
+          }
+        },
+        {
+          "description": "Identifies slow body download when total minus starttransfer dominates",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = breakdownCurlTimings({ time_namelookup: 0.01, time_appconnect: 0.03, time_starttransfer: 0.08, time_total: 0.68 }); r.downloadMs === 600 && r.slowestPhase === 'download'"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why does a curl latency check pass -o /dev/null alongside -w '%{time_starttransfer}'?",
+          "options": [
+            "It deletes the server's database",
+            "It discards the downloaded HTML/JSON body so stdout prints only your clean -w timing metrics",
+            "It forces HTTP 1.0 instead of HTTP/2",
+            "It bypasses TLS certificates"
+          ],
+          "correctIndex": 1,
+          "explanation": "-o /dev/null sinks the response body cleanly so your -w status and latency metrics are easy to read or parse in scripts."
+        }
+      ]
+    },
+    "curl_auth_bearer_and_basic": {
+      "id": "curl_auth_bearer_and_basic",
+      "sectionId": "curl_http_cli_mastery",
+      "chapterIndex": 3,
+      "chapterTitle": "Authenticated Sessions, Cookies, CORS & Automation",
+      "title": "Auth in curl: Bearer Tokens & Basic Auth (-u)",
+      "diagramId": "authenticated_session_flow",
+      "body": "<h1>Auth in <code>curl</code>: Bearer Tokens &amp; Basic Auth</h1><p>Protected APIs expect credentials in the <code>Authorization</code> header: never in the URL query string! Try hitting <code>https://api.haydermuhib.me/protected</code> in the <strong><code>curl</code></strong> tab both with and without auth:</p><ul><li><strong>Bearer / JWT:</strong> <code>curl -H \"Authorization: Bearer demo-token\" https://api.haydermuhib.me/protected</code></li><li><strong>HTTP Basic Auth:</strong> <code>curl -u admin:secret https://api.haydermuhib.me/protected</code> (curl Base64-encodes <code>admin:secret</code> into <code>Authorization: Basic YWRtaW46c2VjcmV0</code> automatically).</li></ul><pre><code class=\"language-bash\">curl -i -H 'Authorization: Bearer demo-token' https://api.haydermuhib.me/protected\ncurl -i -u 'admin:secret' https://api.haydermuhib.me/protected</code></pre>",
+      "task": "<p>Write <code>buildAuthCurl(url, auth)</code>:</p><ol><li>If <code>auth.type === 'bearer'</code>, return <code>`curl -i -H 'Authorization: Bearer ${auth.token}' ${url}`</code>.</li><li>If <code>auth.type === 'basic'</code>, return <code>`curl -i -u '${auth.username}:${auth.password}' ${url}`</code>.</li><li>Throw an Error if <code>url</code> does not start with <code>https://</code> (never send credentials over plaintext HTTP!).</li></ol>",
+      "hints": [
+        "<p>Guard <code>if (!String(url).startsWith('https://')) throw new Error('HTTPS required for auth');</code> first.</p>",
+        "<p>Format Bearer using <code>-H 'Authorization: Bearer ...'</code> and Basic using <code>-u 'user:pass'</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function buildAuthCurl(url, auth) {\n  // Enforce HTTPS and build Bearer or Basic curl command\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function buildAuthCurl(url, auth) {\n  if (!String(url).startsWith('https://')) {\n    throw new Error('HTTPS required for authenticated requests');\n  }\n  if (auth.type === 'bearer') {\n    return `curl -i -H 'Authorization: Bearer ${auth.token}' ${url}`;\n  }\n  if (auth.type === 'basic') {\n    return `curl -i -u '${auth.username}:${auth.password}' ${url}`;\n  }\n  throw new Error('Unsupported auth type');\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Authenticates against /protected with Bearer JWT and receives 200 OK",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "type": "curl_exec",
+            "commandCode": "buildAuthCurl('https://api.haydermuhib.me/protected', { type: 'bearer', token: 'demo-token' })",
+            "expectedStatus": 200,
+            "expectedMethod": "GET",
+            "expectedPath": "/protected",
+            "requestHeaderKey": "authorization",
+            "requestHeaderIncludes": "Bearer demo-token",
+            "stdoutIncludes": [
+              "\"access\": \"granted\"",
+              "Bearer JWT"
+            ]
+          }
+        },
+        {
+          "description": "Authenticates against /protected with HTTP Basic Auth (-u) and receives 200 OK",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "type": "curl_exec",
+            "commandCode": "buildAuthCurl('https://api.haydermuhib.me/protected', { type: 'basic', username: 'admin', password: 'secret' })",
+            "expectedStatus": 200,
+            "expectedMethod": "GET",
+            "expectedPath": "/protected",
+            "requestHeaderKey": "authorization",
+            "requestHeaderIncludes": "Basic ",
+            "stdoutIncludes": [
+              "\"access\": \"granted\"",
+              "HTTP Basic Auth"
+            ]
+          }
+        },
+        {
+          "description": "Refuses to emit credentialed curl commands for plaintext http:// URLs",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { try { buildAuthCurl('http://api.haydermuhib.me/protected', { type: 'bearer', token: 'x' }); return false; } catch (e) { return /https/i.test(e.message); } })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What does curl -u admin:secret send over the HTTP wire?",
+          "options": [
+            "An encrypted AES-256 cookie",
+            "An Authorization: Basic <base64(admin:secret)> header: which is why HTTPS is mandatory",
+            "A SHA-256 hash of the password inside a query parameter",
+            "A JSON body containing username and password"
+          ],
+          "correctIndex": 1,
+          "explanation": "HTTP Basic Auth uses Base64 encoding (trivially reversible), so it must only ever be sent over HTTPS/TLS."
+        }
+      ]
+    },
+    "curl_redirects_status_and_fail_fast": {
+      "id": "curl_redirects_status_and_fail_fast",
+      "sectionId": "curl_http_cli_mastery",
+      "chapterIndex": 2,
+      "chapterTitle": "Diagnosing Every Website & Server Response",
+      "title": "Redirects (-L), Status Codes (-w) & Fail-Fast (-f)",
+      "diagramId": "http_response_diagnostics",
+      "body": "<h1>Redirects (<code>-L</code>), Status Codes (<code>-w</code>) &amp; Fail-Fast (<code>-f</code>)</h1><p>Three essential flags separate casual <code>curl</code> use from production scripting:</p><ul><li><code>-L</code> (<code>--location</code>): Follows <code>301</code>/<code>302</code>/<code>307</code>/<code>308</code> <code>Location</code> redirects (without <code>-L</code>, <code>curl</code> stops at the <code>301</code>!).</li><li><code>-f</code> (<code>--fail</code>): Exits with non-zero code <code>22</code> on HTTP <code>4xx</code>/<code>5xx</code> errors instead of silently exiting <code>0</code>.</li><li><code>-sS</code>: Silences the progress meter (<code>-s</code>) while still printing errors (<code>-S</code>).</li><li><code>-w \"%{http_code}\"</code>: Prints the numeric HTTP status code cleanly for shell checks.</li></ul><pre><code class=\"language-bash\">curl -fsSL -w \"%{http_code}\\n\" https://api.haydermuhib.me/redirect</code></pre>",
+      "task": "<p>Write <code>evaluateCurlExit(statusCode, flags)</code> where <code>flags</code> is <code>{ followRedirects, failOnError }</code> and returns <code>{ exitCode, shouldRetryRedirect, statusClass }</code>:</p><ol><li><code>statusClass</code>: <code>'2xx'</code>, <code>'3xx'</code>, <code>'4xx'</code>, or <code>'5xx'</code> based on <code>Math.floor(statusCode / 100)</code>.</li><li><code>exitCode</code>: <code>22</code> if <code>flags.failOnError &amp;&amp; statusCode &gt;= 400</code>, else <code>0</code>.</li><li><code>shouldRetryRedirect</code>: <code>true</code> if <code>statusCode &gt;= 300 &amp;&amp; statusCode &lt; 400 &amp;&amp; !flags.followRedirects</code>, else <code>false</code>.</li></ol>",
+      "hints": [
+        "<p>Compute <code>const statusClass = `${Math.floor(statusCode / 100)}xx`;</code>.</p>",
+        "<p>Remember: without <code>-f</code> (<code>failOnError: false</code>), even a <code>500</code> returns <code>exitCode: 0</code> in curl!</p>"
+      ],
+      "starterCodes": {
+        "js": "function evaluateCurlExit(statusCode, flags) {\n  // Return { exitCode, shouldRetryRedirect, statusClass }\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function evaluateCurlExit(statusCode, flags) {\n  const statusClass = `${Math.floor(statusCode / 100)}xx`;\n  const exitCode = flags.failOnError && statusCode >= 400 ? 22 : 0;\n  const shouldRetryRedirect = statusCode >= 300 && statusCode < 400 && !flags.followRedirects;\n  return { exitCode, shouldRetryRedirect, statusClass };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Exits 22 on 4xx/5xx when failOnError (-f) is enabled and 0 otherwise",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const fail = evaluateCurlExit(404, { followRedirects: true, failOnError: true }); const silent = evaluateCurlExit(500, { followRedirects: true, failOnError: false }); fail.exitCode === 22 && fail.statusClass === '4xx' && silent.exitCode === 0 && silent.statusClass === '5xx'"
+          }
+        },
+        {
+          "description": "Flags unfollowed 301 redirects when -L is missing",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const stopped = evaluateCurlExit(301, { followRedirects: false, failOnError: true }); const followed = evaluateCurlExit(200, { followRedirects: true, failOnError: true }); stopped.shouldRetryRedirect === true && stopped.statusClass === '3xx' && followed.shouldRetryRedirect === false && followed.exitCode === 0"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why do shell installers and CI health checks write 'curl -fsSL https://...'?",
+          "options": [
+            "It slows down downloads to save CPU",
+            "-f fails fast on HTTP 4xx/5xx (exit 22), -sS hides progress noise while showing real errors, and -L follows redirects",
+            "-fsSL disables TLS certificate verification",
+            "-fsSL caches every response in localStorage"
+          ],
+          "correctIndex": 1,
+          "explanation": "Without -f, curl exits 0 on a 404 HTML error page (which could pipe garbage into a script!). -fsSL is the gold-standard automation flag combo."
+        }
+      ]
+    },
+    "curl_cookie_jar_sessions": {
+      "id": "curl_cookie_jar_sessions",
+      "sectionId": "curl_http_cli_mastery",
+      "chapterIndex": 3,
+      "chapterTitle": "Authenticated Sessions, Cookies, CORS & Automation",
+      "title": "Session Cookies from the CLI (-c & -b)",
+      "diagramId": "authenticated_session_flow",
+      "body": "<h1>Session Cookies from the CLI (<code>-c</code> &amp; <code>-b</code>)</h1><p>Unlike browsers, <code>curl</code> is stateless by default and drops <code>Set-Cookie</code> headers when a command finishes. To test cookie-based login flows from the terminal:</p><ol><li>Save incoming cookies on login with <code>-c cookies.txt</code> (<code>--cookie-jar</code>).</li><li>Send saved cookies on subsequent requests with <code>-b cookies.txt</code> (<code>--cookie</code>).</li></ol><p>Try running <strong>Login Cookie</strong> in the <strong><code>curl</code></strong> tab, then call <code>curl -i -b cookies.txt https://api.haydermuhib.me/protected</code>!</p><pre><code class=\"language-bash\">curl -i -X POST -c cookies.txt https://api.haydermuhib.me/auth/login\ncurl -i -b cookies.txt https://api.haydermuhib.me/protected</code></pre>",
+      "task": "<p>Write <code>extractSetCookiePair(setCookieHeader)</code> that parses a <code>Set-Cookie</code> response header (like <code>'session_id=wl_sess_9f82a1; Path=/; HttpOnly; Secure; SameSite=Strict'</code>) and returns <code>{ name, value, attributes }</code> where <code>attributes</code> is an array of lowercased flag/directive names (for example, <code>['path=/', 'httponly', 'secure', 'samesite=strict']</code>).</p>",
+      "hints": [
+        "<p>Split the header on <code>';'</code> and trim each segment.</p>",
+        "<p>Split the first segment on the first <code>'='</code> to get <code>name</code> and <code>value</code>; map the remaining segments to lowercase for <code>attributes</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function extractSetCookiePair(setCookieHeader) {\n  // Parse Set-Cookie header into { name, value, attributes }\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function extractSetCookiePair(setCookieHeader) {\n  const parts = String(setCookieHeader).split(';').map((p) => p.trim()).filter(Boolean);\n  const first = parts[0] || '';\n  const eqIdx = first.indexOf('=');\n  const name = eqIdx > 0 ? first.slice(0, eqIdx).trim() : '';\n  const value = eqIdx > 0 ? first.slice(eqIdx + 1).trim() : '';\n  const attributes = parts.slice(1).map((a) => a.toLowerCase());\n  return { name, value, attributes };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Extracts cookie name and value from Set-Cookie header",
+          "expected": {
+            "type": "string",
+            "value": "session_id=wl_sess_9f82a1",
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { const c = extractSetCookiePair('session_id=wl_sess_9f82a1; Path=/; HttpOnly; Secure; SameSite=Strict'); return `${c.name}=${c.value}`; })()"
+          }
+        },
+        {
+          "description": "Normalizes Set-Cookie attributes to lowercase across different cookies",
+          "expected": {
+            "type": "string",
+            "value": "path=/,httponly,secure,samesite=lax",
+            "inverse": false
+          },
+          "properties": {
+            "code": "extractSetCookiePair('auth_tok=abc123; Path=/; HttpOnly; Secure; SameSite=Lax').attributes.join(',')"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Which pair of curl flags lets you log in on one request and reuse the server's HttpOnly session cookie on the next request?",
+          "options": [
+            "-I to save and -v to send",
+            "-c cookies.txt (cookie jar) to save Set-Cookie headers, and -b cookies.txt to send them",
+            "-L to save and -f to send",
+            "-X COOKIE on both requests"
+          ],
+          "correctIndex": 1,
+          "explanation": "-c writes received cookies to a jar file, and -b reads that jar file and attaches the Cookie header on follow-up requests."
+        }
+      ]
+    },
+    "curl_authenticated_session_lifecycle": {
+      "id": "curl_authenticated_session_lifecycle",
+      "sectionId": "curl_http_cli_mastery",
+      "chapterIndex": 3,
+      "chapterTitle": "Authenticated Sessions, Cookies, CORS & Automation",
+      "title": "Authenticated Sessions End-to-End: Token ↔ Server Data Flow",
+      "diagramId": "authenticated_session_flow",
+      "body": "<h1>Authenticated Sessions End-to-End: Token ↔ Server Data Flow</h1><p>HTTP is <strong>stateless</strong>: after you log in, the server does <em>not</em> automatically remember your laptop on the next request. Instead, an authenticated session works as a two-step handshake followed by credentialed data requests: try this live right now in the <strong><code>curl</code></strong> tab using <strong>Login -c</strong> → <strong>Session /auth/me</strong> → <strong>403 Admin</strong>:</p><ol><li><strong>Login (<code>POST /auth/login</code>):</strong> You send credentials over HTTPS. The server verifies your password hash, creates a server-side session record (<code>wl_sess_9f82a1 → user#42</code>) or signs a short-lived Bearer JWT, and returns it via <code>Set-Cookie</code> (for browsers/cookie jars) or JSON <code>accessToken</code> (for APIs/mobile/CLI).</li><li><strong>Every Data Request (<code>GET /auth/me</code>, <code>POST /orders</code>):</strong> Your client attaches the session token in <code>Cookie: session_id=...</code> (<code>curl -b cookies.txt</code>) or <code>Authorization: Bearer &lt;token&gt;</code>.</li><li><strong>Server Resolution &amp; Scoping:</strong> Middleware looks up/verifies the token, hydrates <code>req.user = { id, role }</code>, and scopes queries strictly to that user. Missing/invalid token → <code>401 Unauthorized</code>; valid session with wrong role → <code>403 Forbidden</code>!</li></ol><pre><code class=\"language-bash\">curl -i -X POST -c cookies.txt https://api.haydermuhib.me/auth/login\ncurl -i -b cookies.txt https://api.haydermuhib.me/auth/me</code></pre>",
+      "task": "<p>Simulate a server's authenticated session router by implementing <code>handleAuthenticatedRequest(sessions, req)</code> where:</p><ul><li><code>sessions</code> is an object mapping valid token strings to <code>{ userId, role, revoked }</code>.</li><li><code>req</code> is <code>{ headers, requiredRole, dataByUser }</code> (lowercased header keys).</li></ul><ol><li>Extract a token either from <code>headers.authorization</code> (stripping a leading <code>'Bearer '</code>) OR from <code>headers.cookie</code> (extracting the value of <code>session_id=...</code> up to <code>';'</code>).</li><li>Look up <code>session = sessions[token]</code>. If no token, no session, or <code>session.revoked === true</code>, return <code>{ status: 401, error: 'unauthorized' }</code>.</li><li>If <code>req.requiredRole &amp;&amp; session.role !== req.requiredRole</code>, return <code>{ status: 403, error: 'forbidden', userId: session.userId }</code>.</li><li>Otherwise return <code>{ status: 200, userId: session.userId, data: req.dataByUser[session.userId] || [] }</code>.</li></ol>",
+      "hints": [
+        "<p>If <code>headers.authorization</code> starts with <code>'Bearer '</code>, slice off the first 7 characters and trim. Otherwise split <code>headers.cookie</code> on <code>';'</code> and look for a part starting with <code>'session_id='</code>.</p>",
+        "<p>Check authentication (<code>401</code>) BEFORE authorization/role (<code>403</code>), and only return <code>req.dataByUser[session.userId]</code> for the authenticated user.</p>"
+      ],
+      "starterCodes": {
+        "js": "function handleAuthenticatedRequest(sessions, req) {\n  // Resolve session token from Bearer or Cookie, check 401 vs 403, and return user-scoped data\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function handleAuthenticatedRequest(sessions, req) {\n  const headers = req.headers || {};\n  let token = '';\n  const auth = String(headers.authorization || '').trim();\n  if (auth.startsWith('Bearer ')) {\n    token = auth.slice(7).trim();\n  } else if (headers.cookie) {\n    const parts = String(headers.cookie).split(';').map((p) => p.trim());\n    const sidPart = parts.find((p) => p.startsWith('session_id='));\n    if (sidPart) {\n      token = sidPart.slice('session_id='.length).trim();\n    }\n  }\n  const session = token ? sessions[token] : undefined;\n  if (!session || session.revoked) {\n    return { status: 401, error: 'unauthorized' };\n  }\n  if (req.requiredRole && session.role !== req.requiredRole) {\n    return { status: 403, error: 'forbidden', userId: session.userId };\n  }\n  return {\n    status: 200,\n    userId: session.userId,\n    data: (req.dataByUser && req.dataByUser[session.userId]) || []\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Authenticates via Cookie or Bearer token and returns user-scoped data",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { const sessions = { wl_sess_1: { userId: 'u42', role: 'student', revoked: false }, tok_admin: { userId: 'u1', role: 'admin', revoked: false } }; const dataByUser = { u42: ['order_a'], u1: ['audit_1'] }; const byCookie = handleAuthenticatedRequest(sessions, { headers: { cookie: 'theme=light; session_id=wl_sess_1' }, dataByUser }); const byBearer = handleAuthenticatedRequest(sessions, { headers: { authorization: 'Bearer tok_admin' }, requiredRole: 'admin', dataByUser }); return byCookie.status === 200 && byCookie.userId === 'u42' && byCookie.data[0] === 'order_a' && byBearer.status === 200 && byBearer.data[0] === 'audit_1'; })()"
+          }
+        },
+        {
+          "description": "Returns 401 for missing/revoked sessions and 403 when authenticated with wrong role",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { const sessions = { wl_sess_1: { userId: 'u42', role: 'student', revoked: false }, old_sess: { userId: 'u42', role: 'student', revoked: true } }; const dataByUser = { u42: ['order_a'] }; const missing = handleAuthenticatedRequest(sessions, { headers: {}, dataByUser }); const revoked = handleAuthenticatedRequest(sessions, { headers: { cookie: 'session_id=old_sess' }, dataByUser }); const forbidden = handleAuthenticatedRequest(sessions, { headers: { cookie: 'session_id=wl_sess_1' }, requiredRole: 'admin', dataByUser }); return missing.status === 401 && revoked.status === 401 && forbidden.status === 403 && forbidden.userId === 'u42'; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why must your browser or curl send the session cookie or Bearer token on EVERY API request after logging in?",
+          "options": [
+            "Because HTTP is stateless: each request is independent, so the server needs the token on every call to verify who you are and scope your data",
+            "Because servers erase the database after every GET request",
+            "Because TLS only encrypts the first request",
+            "Because cookies expire after 1 millisecond"
+          ],
+          "correctIndex": 0,
+          "explanation": "HTTP has no built-in memory across requests. Attaching Cookie or Authorization headers lets the server resolve your session identity on each call."
+        }
+      ]
+    },
+    "curl_session_refresh_and_logout_revocation": {
+      "id": "curl_session_refresh_and_logout_revocation",
+      "sectionId": "curl_http_cli_mastery",
+      "chapterIndex": 3,
+      "chapterTitle": "Authenticated Sessions, Cookies, CORS & Automation",
+      "title": "Session Expiry, Token Refresh & Logout Revocation",
+      "diagramId": "authenticated_session_flow",
+      "body": "<h1>Session Expiry, Token Refresh &amp; Logout Revocation</h1><p>Production sessions use <strong>short-lived access tokens</strong> (e.g., 15 minutes) paired with a <strong>refresh token</strong> so a leaked access token expires quickly: and <strong>server-side revocation on logout</strong> so stolen sessions die immediately! Test this entire cycle right now in the <strong><code>curl</code></strong> tab using <strong>Expired 401</strong> → <strong>Refresh Token</strong> → <strong>Logout</strong>:</p><ol><li><strong>Expired Token (<code>401</code>):</strong> API replies with <code>401 Unauthorized</code> and <code>WWW-Authenticate: Bearer error=\"invalid_token\"</code>.</li><li><strong>Silent Rotation (<code>POST /auth/refresh</code>):</strong> Client exchanges its valid refresh token for a fresh access token, then retries the original data request automatically.</li><li><strong>Logout Revocation (<code>POST /auth/logout</code>):</strong> Server marks the session/refresh token revoked in storage AND clears the cookie with <code>Set-Cookie: session_id=; Max-Age=0</code>. Replaying the old token must fail with <code>401</code>!</li></ol><pre><code class=\"language-bash\">curl -i -X POST https://api.haydermuhib.me/auth/refresh \\\n  -H \"Content-Type: application/json\" -d '{\"refreshToken\":\"wl_ref_77b4\"}'\ncurl -i -X POST -b cookies.txt -c cookies.txt https://api.haydermuhib.me/auth/logout</code></pre>",
+      "task": "<p>Write <code>createSessionLifecycleManager()</code> returning an object with 4 methods managing an in-memory session store:</p><ol><li><code>login(userId, nowSec)</code> → creates and returns <code>{ accessToken, refreshToken, expiresAt: nowSec + 900 }</code> (make unique strings like <code>`acc_${userId}_${nowSec}`</code> and <code>`ref_${userId}_${nowSec}`</code>).</li><li><code>accessData(accessToken, nowSec)</code> → returns <code>{ status: 200, userId }</code> if the token exists, is not revoked, and <code>nowSec &lt; expiresAt</code>; returns <code>{ status: 401, reason: 'expired' }</code> if it exists and is not revoked but <code>nowSec &gt;= expiresAt</code>; else returns <code>{ status: 401, reason: 'invalid_or_revoked' }</code>.</li><li><code>refresh(refreshToken, nowSec)</code> → if the refresh token belongs to an active (non-revoked) session, issues a brand-new <code>accessToken</code> with <code>expiresAt = nowSec + 900</code> and returns <code>{ status: 200, accessToken, expiresAt }</code>; else returns <code>{ status: 401, reason: 'refresh_revoked' }</code>.</li><li><code>logout(refreshToken)</code> → revokes the session so both its current access token and refresh token are permanently rejected, and returns <code>{ status: 200, clearCookieHeader: 'session_id=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Strict' }</code>.</li></ol>",
+      "hints": [
+        "<p>Keep a <code>Map</code> of sessions keyed by <code>refreshToken</code>, and a <code>Map</code> of <code>accessToken -&gt; session</code> (or look up across stored sessions).</p>",
+        "<p>When <code>refresh()</code> rotates an access token, make sure the new access token is distinct from the old one (for example, append a counter like <code>_v2</code>) and invalidate or update the expiry cleanly.</p>"
+      ],
+      "starterCodes": {
+        "js": "function createSessionLifecycleManager() {\n  // Implement login, accessData, refresh, and logout\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function createSessionLifecycleManager() {\n  const byRefresh = new Map();\n  const byAccess = new Map();\n  let seq = 1;\n  return {\n    login(userId, nowSec) {\n      const n = seq++;\n      const accessToken = `acc_${userId}_${n}`;\n      const refreshToken = `ref_${userId}_${n}`;\n      const record = { userId, accessToken, refreshToken, expiresAt: nowSec + 900, revoked: false };\n      byRefresh.set(refreshToken, record);\n      byAccess.set(accessToken, record);\n      return { accessToken, refreshToken, expiresAt: record.expiresAt };\n    },\n    accessData(accessToken, nowSec) {\n      const record = byAccess.get(accessToken);\n      if (!record || record.revoked || record.accessToken !== accessToken) {\n        return { status: 401, reason: 'invalid_or_revoked' };\n      }\n      if (nowSec >= record.expiresAt) {\n        return { status: 401, reason: 'expired' };\n      }\n      return { status: 200, userId: record.userId };\n    },\n    refresh(refreshToken, nowSec) {\n      const record = byRefresh.get(refreshToken);\n      if (!record || record.revoked) {\n        return { status: 401, reason: 'refresh_revoked' };\n      }\n      const nextAccess = `acc_${record.userId}_${seq++}`;\n      record.accessToken = nextAccess;\n      record.expiresAt = nowSec + 900;\n      byAccess.set(nextAccess, record);\n      return { status: 200, accessToken: nextAccess, expiresAt: record.expiresAt };\n    },\n    logout(refreshToken) {\n      const record = byRefresh.get(refreshToken);\n      if (record) {\n        record.revoked = true;\n      }\n      return {\n        status: 200,\n        clearCookieHeader: 'session_id=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Strict'\n      };\n    }\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Allows data access before expiry, flags expired tokens (401), and rotates a working token on refresh",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { const mgr = createSessionLifecycleManager(); const s = mgr.login('u42', 1000); const ok = mgr.accessData(s.accessToken, 1200); const exp = mgr.accessData(s.accessToken, 1950); const ref = mgr.refresh(s.refreshToken, 1950); const ok2 = mgr.accessData(ref.accessToken, 2000); return ok.status === 200 && ok.userId === 'u42' && exp.status === 401 && exp.reason === 'expired' && ref.status === 200 && ref.accessToken !== s.accessToken && ok2.status === 200; })()"
+          }
+        },
+        {
+          "description": "Revokes both access and refresh tokens on logout and emits Max-Age=0 Set-Cookie",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { const mgr = createSessionLifecycleManager(); const s = mgr.login('u42', 1000); const out = mgr.logout(s.refreshToken); const replayAccess = mgr.accessData(s.accessToken, 1050); const replayRefresh = mgr.refresh(s.refreshToken, 1050); return out.status === 200 && out.clearCookieHeader.includes('Max-Age=0') && replayAccess.status === 401 && replayRefresh.status === 401; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why is deleting a cookie or token only in frontend JavaScript NOT a secure logout?",
+          "options": [
+            "Because if someone already copied the session cookie or refresh token, the server will keep accepting it unless the server explicitly revokes it on POST /auth/logout",
+            "Because browsers cannot delete JavaScript variables",
+            "Because POST requests cannot clear cookies",
+            "Because Max-Age=0 only works on HTTP/1.0"
+          ],
+          "correctIndex": 0,
+          "explanation": "True logout requires server-side session/refresh-token revocation plus Set-Cookie with Max-Age=0 so replaying the old credential immediately returns 401."
+        }
+      ]
+    },
+    "curl_debugging_cors_preflights": {
+      "id": "curl_debugging_cors_preflights",
+      "sectionId": "curl_http_cli_mastery",
+      "chapterIndex": 3,
+      "chapterTitle": "Authenticated Sessions, Cookies, CORS & Automation",
+      "title": "Debugging CORS Preflights with curl -X OPTIONS",
+      "diagramId": "cors_preflight_curl",
+      "body": "<h1>Debugging CORS Preflights with <code>curl -X OPTIONS</code></h1><p>Because browsers enforce CORS: and <code>curl</code> does not: <code>curl</code> is the cleanest tool to inspect whether your API actually responds with the required <code>Access-Control-Allow-*</code> headers:</p><pre><code class=\"language-bash\">curl -i -X OPTIONS https://api.haydermuhib.me/cors \\\n  -H \"Origin: https://haydermuhib.me\" \\\n  -H \"Access-Control-Request-Method: POST\" \\\n  -H \"Access-Control-Request-Headers: Content-Type, Authorization\"</code></pre><p>Test this exact command via the <strong>CORS OPTIONS</strong> preset in the <strong><code>curl</code></strong> tab!</p>",
+      "task": "<p>Write <code>validateCorsPreflightResponse(origin, reqMethod, responseHeaders)</code> (lowercased header keys) returning <code>{ allowed, reason }</code>:</p><ol><li>Read <code>allowOrigin = responseHeaders['access-control-allow-origin']</code> and <code>allowMethods = responseHeaders['access-control-allow-methods'] || ''</code>.</li><li>If <code>!allowOrigin || (allowOrigin !== '*' &amp;&amp; allowOrigin !== origin)</code>, return <code>{ allowed: false, reason: 'origin_not_allowed' }</code>.</li><li>If <code>!allowMethods.toUpperCase().split(',').map((m) =&gt; m.trim()).includes(reqMethod.toUpperCase())</code>, return <code>{ allowed: false, reason: 'method_not_allowed' }</code>.</li><li>Otherwise return <code>{ allowed: true, reason: 'ok' }</code>.</li></ol>",
+      "hints": [
+        "<p>Check <code>allowOrigin</code> matches either <code>'*'</code> or the exact <code>origin</code> string.</p>",
+        "<p>Split <code>allowMethods</code> on commas, trim whitespace, and compare uppercase method names.</p>"
+      ],
+      "starterCodes": {
+        "js": "function validateCorsPreflightResponse(origin, reqMethod, responseHeaders) {\n  // Verify Access-Control-Allow-Origin and Access-Control-Allow-Methods\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function validateCorsPreflightResponse(origin, reqMethod, responseHeaders) {\n  const allowOrigin = responseHeaders['access-control-allow-origin'];\n  const allowMethods = responseHeaders['access-control-allow-methods'] || '';\n  if (!allowOrigin || (allowOrigin !== '*' && allowOrigin !== origin)) {\n    return { allowed: false, reason: 'origin_not_allowed' };\n  }\n  const methods = allowMethods.toUpperCase().split(',').map((m) => m.trim());\n  if (!methods.includes(reqMethod.toUpperCase())) {\n    return { allowed: false, reason: 'method_not_allowed' };\n  }\n  return { allowed: true, reason: 'ok' };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Approves matching Origin and allowed HTTP method",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = validateCorsPreflightResponse('https://haydermuhib.me', 'POST', { 'access-control-allow-origin': 'https://haydermuhib.me', 'access-control-allow-methods': 'GET, POST, DELETE' }); r.allowed === true && r.reason === 'ok'"
+          }
+        },
+        {
+          "description": "Rejects mismatched Origin or disallowed HTTP methods",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const badOrigin = validateCorsPreflightResponse('https://other.dev', 'POST', { 'access-control-allow-origin': 'https://haydermuhib.me', 'access-control-allow-methods': 'POST' }); const badMethod = validateCorsPreflightResponse('https://haydermuhib.me', 'DELETE', { 'access-control-allow-origin': 'https://haydermuhib.me', 'access-control-allow-methods': 'GET, POST' }); badOrigin.reason === 'origin_not_allowed' && badMethod.reason === 'method_not_allowed'"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why does a curl request to an API often succeed with 200 OK even when the exact same request fails with a CORS error in Chrome?",
+          "options": [
+            "curl automatically adds Access-Control-Allow-Origin headers on the server",
+            "CORS is enforced by web browsers, not by curl: making curl ideal for inspecting the raw Access-Control-Allow-* headers returned by the server",
+            "Chrome blocks all HTTPS requests by default",
+            "curl skips HTTP headers completely"
+          ],
+          "correctIndex": 1,
+          "explanation": "CORS is a browser security boundary. Running curl -i -X OPTIONS lets you inspect the server's raw headers directly without browser blocking."
+        }
+      ]
+    },
+    "proj_curl_api_smoke_test_suite": {
+      "id": "proj_curl_api_smoke_test_suite",
+      "sectionId": "curl_http_cli_mastery",
+      "chapterIndex": 3,
+      "chapterTitle": "Authenticated Sessions, Cookies, CORS & Automation",
+      "title": "Proj: End-to-End API Smoke-Test Script with curl",
+      "diagramId": "curl_request_lifecycle",
+      "body": "<h1>Project: End-to-End API Smoke-Test Script</h1><p>Combine every <code>curl</code> workflow into a clean, fail-fast smoke test generator for an API deployment: health check (<code>-fsSL</code>), login with cookie jar (<code>-c</code>), authenticated read (<code>-b</code>), JSON creation (<code>-X POST</code>), and CORS preflight verification (<code>-X OPTIONS</code>).</p><pre><code class=\"language-bash\">curl -fsSL https://api.haydermuhib.me/health\ncurl -fsS -X POST -c cookies.txt https://api.haydermuhib.me/auth/login\ncurl -fsS -b cookies.txt https://api.haydermuhib.me/protected</code></pre>",
+      "task": "<p>Implement <code>buildApiSmokePlan(baseUrl, frontendOrigin)</code> returning an object with 4 ready-to-run curl commands:</p><ol><li><code>health</code>: <code>`curl -fsSL ${baseUrl}/health`</code></li><li><code>login</code>: <code>`curl -fsS -X POST -c cookies.txt ${baseUrl}/auth/login`</code></li><li><code>protectedCheck</code>: <code>`curl -fsS -b cookies.txt ${baseUrl}/protected`</code></li><li><code>corsPreflight</code>: <code>`curl -i -X OPTIONS -H 'Origin: ${frontendOrigin}' -H 'Access-Control-Request-Method: POST' ${baseUrl}/cors`</code></li></ol>",
+      "hints": [
+        "<p>Return an object literal with the four exact keys: <code>health</code>, <code>login</code>, <code>protectedCheck</code>, and <code>corsPreflight</code>.</p>",
+        "<p>Double-check the flags: <code>-fsSL</code> on health, <code>-c cookies.txt</code> on login, <code>-b cookies.txt</code> on protectedCheck, and <code>-X OPTIONS</code> with <code>Origin</code> on corsPreflight.</p>"
+      ],
+      "starterCodes": {
+        "js": "function buildApiSmokePlan(baseUrl, frontendOrigin) {\n  // Return { health, login, protectedCheck, corsPreflight }\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function buildApiSmokePlan(baseUrl, frontendOrigin) {\n  return {\n    health: `curl -fsSL ${baseUrl}/health`,\n    login: `curl -fsS -X POST -c cookies.txt ${baseUrl}/auth/login`,\n    protectedCheck: `curl -fsS -b cookies.txt ${baseUrl}/protected`,\n    corsPreflight: `curl -i -X OPTIONS -H 'Origin: ${frontendOrigin}' -H 'Access-Control-Request-Method: POST' ${baseUrl}/cors`\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Executes the smoke-test health check against /health and receives 200 OK",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "type": "curl_exec",
+            "commandCode": "buildApiSmokePlan('https://api.haydermuhib.me', 'https://haydermuhib.me').health",
+            "expectedStatus": 200,
+            "expectedMethod": "GET",
+            "expectedPath": "/health",
+            "stdoutIncludes": [
+              "weblove-api"
+            ]
+          }
+        },
+        {
+          "description": "Executes the login smoke test against POST /auth/login and receives authenticated JSON",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "type": "curl_exec",
+            "commandCode": "buildApiSmokePlan('https://api.haydermuhib.me', 'https://haydermuhib.me').login",
+            "expectedStatus": 200,
+            "expectedMethod": "POST",
+            "expectedPath": "/auth/login",
+            "stdoutIncludes": [
+              "\"authenticated\": true"
+            ]
+          }
+        },
+        {
+          "description": "Executes the CORS preflight OPTIONS check against /cors with Origin header (204 No Content)",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "type": "curl_exec",
+            "commandCode": "buildApiSmokePlan('https://api.haydermuhib.me', 'https://haydermuhib.me').corsPreflight",
+            "expectedStatus": 204,
+            "expectedMethod": "OPTIONS",
+            "expectedPath": "/cors",
+            "requestHeaderKey": "origin",
+            "requestHeaderIncludes": "https://haydermuhib.me",
+            "stdoutIncludes": [
+              "access-control-allow-origin: https://haydermuhib.me"
+            ]
+          }
+        },
+        {
+          "description": "Includes fail-fast (-f/-L) and cookie-jar (-c / -b cookies.txt) flags for automation",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { const p = buildApiSmokePlan('https://staging.haydermuhib.me', 'https://app.haydermuhib.me'); return p.health.includes('L') && p.health.includes('f') && p.login.includes('-c cookies.txt') && p.protectedCheck.includes('-b cookies.txt') && p.protectedCheck.includes('https://staging.haydermuhib.me/protected'); })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why is an automated curl smoke test script valuable right after deploying a full-stack app?",
+          "options": [
+            "It replaces all CSS styling",
+            "It verifies health endpoints, auth/cookie flows, and CORS headers in seconds from any terminal or CI runner",
+            "It automatically writes unit tests for Svelte components",
+            "It removes the need for HTTPS"
+          ],
+          "correctIndex": 1,
+          "explanation": "A small curl smoke suite catches broken routes, missing env vars, misconfigured cookies, and CORS regressions immediately after deployment."
+        }
+      ]
+    }
+  }
+}

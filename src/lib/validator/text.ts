@@ -120,10 +120,10 @@ export function stripTypeScriptTypes(code: string): string {
   );
 
   // 6. Remove return type annotations on functions
-  s = s.replace(/(\bfunction\b[^{()]*\([^)]*\)|\((?!\{)[^)]*\))\s*:\s*(?:\{[^}]*\}|[A-Za-z0-9_$<>[\]|&.,\s]+?)(?=\s*(?:\{|=>))/g, '$1');
+  s = s.replace(/(\bfunction\b[^{()]*\([^()]*\)|\((?!\{)[^()]*\))\s*:\s*(?:\{[^}]*\}|[A-Za-z0-9_$<>[\]|&.,\s]+?)(?=\s*(?:\{|=>))/g, '$1');
 
   // 7. Remove parameter type annotations (and optional `?` / rest `...`) in functions
-  s = s.replace(/(\bfunction\b[^(]*\([^)]*\)|\((?!\{)[^)]*\))(?=\s*(?:\{|=>))/g, (fnSig) => {
+  s = s.replace(/(\bfunction\b[^(]*\([^()]*\)|\((?!\{)[^()]*\))(?=\s*(?:\{|=>))/g, (fnSig) => {
     return fnSig.replace(/(\.\.\.)?([a-zA-Z0-9_$]+)\??\s*:\s*(?:\{[^}]*\}|\[[^\]]*\]|[^,)=[\]{}]+)(?:\[\])*/g, '$1$2');
   });
 

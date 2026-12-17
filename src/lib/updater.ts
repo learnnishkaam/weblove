@@ -1,8 +1,10 @@
 import { exportProgress } from './storage';
 
 export const CURRENT_WEB_VERSION = '0.2.0';
+
 export const RELEASES_LATEST_URL =
   'https://api.github.com/repos/learnnishkaam/weblove/releases/latest';
+
 export const RELEASES_PAGE_URL =
   'https://github.com/learnnishkaam/weblove/releases';
 
@@ -39,8 +41,10 @@ interface GitHubReleaseResponse {
   assets?: GitHubReleaseAsset[];
 }
 
+type TauriInvokeArgs = Record<string, string | number | boolean | null | { kind: string } | undefined>;
+
 interface TauriInternals {
-  invoke: <T = void>(cmd: string, args?: Record<string, unknown>) => Promise<T>;
+  invoke: <T = void>(cmd: string, args?: TauriInvokeArgs) => Promise<T>;
   transformCallback?: (callback: (payload: { payload?: Partial<UpdateProgress> }) => void, once?: boolean) => number;
 }
 
@@ -61,6 +65,7 @@ export function isTauriDesktop(): boolean {
 
 export async function isFlatpakDesktop(): Promise<boolean> {
   const internals = getTauriInternals();
+
   if (!internals) return false;
 
   try {
@@ -72,6 +77,7 @@ export async function isFlatpakDesktop(): Promise<boolean> {
 
 export async function openExternalUrl(url: string): Promise<boolean> {
   const internals = getTauriInternals();
+
   if (!internals) return false;
 
   try {
@@ -85,6 +91,7 @@ export async function openExternalUrl(url: string): Promise<boolean> {
 
 export async function openPreviewInBrowser(html: string): Promise<boolean> {
   const internals = getTauriInternals();
+
   if (!internals) return false;
 
   try {
@@ -98,6 +105,7 @@ export async function openPreviewInBrowser(html: string): Promise<boolean> {
 
 export async function getAppVersion(): Promise<string> {
   const internals = getTauriInternals();
+
   if (!internals) return CURRENT_WEB_VERSION;
 
   try {
@@ -116,6 +124,7 @@ export async function getAppVersion(): Promise<string> {
 export function parseStableSemver(raw: string): [number, number, number] | null {
   const cleaned = raw.trim().replace(/^v/i, '');
   const match = /^(\d+)\.(\d+)\.(\d+)$/.exec(cleaned);
+
   if (!match) return null;
 
   return [Number(match[1]), Number(match[2]), Number(match[3])];
@@ -123,10 +132,12 @@ export function parseStableSemver(raw: string): [number, number, number] | null 
 
 export function isNewerStableVersion(remote: string, current: string): boolean {
   const remoteParsed = parseStableSemver(remote);
+
   if (!remoteParsed) return false;
 
   const cleanedCurrent = current.trim().replace(/^v/i, '');
   const currentMatch = /^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?$/.exec(cleanedCurrent);
+
   if (!currentMatch) return false;
 
   const currentParts = [
@@ -137,6 +148,7 @@ export function isNewerStableVersion(remote: string, current: string): boolean {
 
   for (let i = 0; i < 3; i++) {
     if (remoteParsed[i] > currentParts[i]) return true;
+
     if (remoteParsed[i] < currentParts[i]) return false;
   }
 
@@ -163,15 +175,17 @@ export function findFlatpakAsset(
 
   return {
     url: match.browser_download_url,
-    size: typeof match.size === 'number' && match.size > 0 ? match.size : null
+    size: match.size !== undefined && Number.isFinite(match.size) && match.size > 0 ? match.size : null
   };
 }
 
 export function formatBytes(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
+
   if (bytes < 1024) return `${Math.round(bytes)} B`;
 
   const kb = bytes / 1024;
+
   if (kb < 1024) return `${kb.toFixed(1)} KB`;
 
   return `${(kb / 1024).toFixed(1)} MB`;
@@ -234,23 +248,25 @@ export async function listenToUpdateProgress(
   onProgress: (progress: UpdateProgress) => void
 ): Promise<() => void> {
   const internals = getTauriInternals();
-  if (!internals || typeof internals.transformCallback !== 'function') {
+
+  if (!internals?.transformCallback) {
     return () => {};
   }
 
   try {
     const handlerId = internals.transformCallback((event) => {
       const payload = event?.payload;
-      if (!payload || typeof payload.stage !== 'string') return;
+
+      if (!payload?.stage) return;
 
       onProgress({
         stage:
           payload.stage === 'installing' || payload.stage === 'restarting'
             ? payload.stage
             : 'downloading',
-        percent: typeof payload.percent === 'number' ? payload.percent : null,
-        downloaded: typeof payload.downloaded === 'number' ? payload.downloaded : 0,
-        total: typeof payload.total === 'number' ? payload.total : null
+        percent: payload.percent !== undefined && payload.percent !== null && Number.isFinite(payload.percent) ? payload.percent : null,
+        downloaded: payload.downloaded !== undefined && Number.isFinite(payload.downloaded) ? payload.downloaded : 0,
+        total: payload.total !== undefined && payload.total !== null && Number.isFinite(payload.total) ? payload.total : null
       });
     });
 
@@ -274,6 +290,7 @@ export async function listenToUpdateProgress(
  */
 export async function installAppUpdate(update: AppUpdateInfo): Promise<void> {
   const internals = getTauriInternals();
+
   if (!internals) return;
 
   if (!update.flatpakUrl) {

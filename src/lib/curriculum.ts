@@ -46,6 +46,27 @@ export interface LessonTest {
     source?: string;
     compiledPattern?: string;
     sourcePattern?: string;
+    commandCode?: string;
+    expectedStatus?: number;
+    expectedMethod?: string;
+    expectedPath?: string;
+    expectedExitCode?: number;
+    expectedHops?: number;
+    stdoutIncludes?: string[];
+    stderrIncludes?: string[];
+    requestHeaderKey?: string;
+    requestHeaderIncludes?: string;
+    sqlSeed?: {
+      tables: Record<string, Array<Record<string, string | number | boolean | null>>>;
+      indexes?: Record<string, string[][]>;
+    };
+    sqlParams?: Array<string | number | boolean | null>;
+    expectedColumns?: string[];
+    expectedRowCount?: number;
+    expectedRows?: Array<Record<string, string | number | boolean | null>>;
+    expectedPlanContains?: string;
+    forbidSelectStar?: boolean;
+    requireParam?: boolean;
   };
   description?: string;
 }
@@ -70,6 +91,7 @@ export interface Lesson {
   solutionCodes?: Record<string, string>;
   tests: LessonTest[];
   questions?: LessonQuestion[];
+  diagramId?: string;
 }
 
 export interface Track {
@@ -386,4 +408,21 @@ export async function getNextUnsolvedLessonInLevel(
   }
 
   return firstFallback;
+}
+
+export function filterSearchItems<T extends { searchText: string }>(
+  items: T[],
+  query: string,
+  emptyLimit = 30,
+  matchLimit = 50
+): T[] {
+  const q = query.trim().toLowerCase();
+
+  if (!q) return items.slice(0, emptyLimit);
+
+  const terms = q.split(/\s+/);
+
+  return items
+    .filter((item) => terms.every((t) => item.searchText.includes(t)))
+    .slice(0, matchLimit);
 }

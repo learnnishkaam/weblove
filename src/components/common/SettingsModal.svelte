@@ -93,6 +93,7 @@
       });
     }
   });
+
   let soundEnabled = $state(isSoundEnabled());
   let soundVolume = $state(Math.round(getSoundVolume() * 100));
   let backupStatus = $state<{ type: 'idle' | 'success' | 'error'; message: string }>({ type: 'idle', message: '' });
@@ -163,6 +164,7 @@
 
   function handleVolumeInput(e: Event) {
     const input = e.currentTarget;
+
     if (!(input instanceof HTMLInputElement)) return;
 
     const pct = Math.min(100, Math.max(0, Number(input.value) || 0));

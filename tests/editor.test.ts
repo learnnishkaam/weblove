@@ -11,12 +11,12 @@ import {
   wrapSelectionWithTag,
   wrapJsSelection,
   colorSwatchPlugin
-} from '../src/lib/editorEnhancements';
+} from '../src/features/studio/editor/editorEnhancements';
 import {
   JS_WEB_API_COMPLETIONS,
   CSS_MODERN_COMPLETIONS,
   HTML_TAILWIND_SVELTE_COMPLETIONS
-} from '../src/lib/editorCompletions';
+} from '../src/features/studio/editor/editorCompletions';
 import { formatCode } from '../src/lib/formatter';
 
 describe('CodeMirror Editor Enhancements, IntelliSense & Formatter', () => {
@@ -58,6 +58,7 @@ describe('CodeMirror Editor Enhancements, IntelliSense & Formatter', () => {
       const single = new EditorView({
         state: EditorState.create({ doc: 'user.name', selection: EditorSelection.range(0, 9) })
       });
+
       expect(wrapJsSelection(single)).toBe(true);
       expect(single.state.doc.toString()).toBe('console.log(user.name)');
       single.destroy();
@@ -65,6 +66,7 @@ describe('CodeMirror Editor Enhancements, IntelliSense & Formatter', () => {
       const multi = new EditorView({
         state: EditorState.create({ doc: 'const a = 1;\nfetchData();', selection: EditorSelection.range(0, 25) })
       });
+
       expect(wrapJsSelection(multi)).toBe(true);
       expect(multi.state.doc.toString()).toContain('try {');
       expect(multi.state.doc.toString()).toContain('catch (err)');
@@ -113,6 +115,13 @@ describe('CodeMirror Editor Enhancements, IntelliSense & Formatter', () => {
       expect(labels).toContain('$state');
       expect(labels).toContain('$derived');
       expect(labels).toContain('window.__TAURI_INTERNALS__.invoke');
+      expect(labels).toContain('console.table');
+      expect(labels).toContain('getContext');
+      expect(labels).toContain('dataTransfer.setData');
+      expect(labels).toContain('TextEncoder');
+      expect(labels).toContain('crypto.subtle.deriveKey');
+      expect(labels).toContain('new Response');
+      expect(labels).toContain('structuredClone');
     });
 
     it('includes CSS, Tailwind, Svelte template completions, and mounts HTML/CSS extensions cleanly', () => {
@@ -120,15 +129,23 @@ describe('CodeMirror Editor Enhancements, IntelliSense & Formatter', () => {
       const htmlLabels = HTML_TAILWIND_SVELTE_COMPLETIONS.map((c) => c.label);
 
       expect(cssLabels).toContain('display: grid');
+      expect(cssLabels).toContain('grid-template-columns: subgrid');
+      expect(cssLabels).toContain('@container');
+      expect(cssLabels).toContain(':has()');
+      expect(cssLabels).toContain('oklch()');
       expect(cssLabels).toContain('@keyframes');
       expect(cssLabels).toContain('@media (prefers-reduced-motion: reduce)');
       expect(htmlLabels).toContain('dark:bg-slate-900 dark:text-white');
       expect(htmlLabels).toContain('{#each }...{/each}');
+      expect(htmlLabels).toContain('{#snippet }...{/snippet}');
+      expect(htmlLabels).toContain('bind:value={}');
+      expect(htmlLabels).toContain('$state()');
 
       const htmlState = EditorState.create({
         doc: '<div',
         extensions: [html({ autoCloseTags: true, matchClosingTags: true })]
       });
+
       const cssState = EditorState.create({ doc: 'body { dis', extensions: [css()] });
 
       expect(htmlState.doc.toString()).toBe('<div');

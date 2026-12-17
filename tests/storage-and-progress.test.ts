@@ -129,6 +129,7 @@ describe('Progress Storage, Review Queue & Playground Persistence', () => {
       completed: ['new-lesson-added-in-v2', 123, ''],
       drafts: { 'track:new-lesson': { html: '<p>Draft</p>' } }
     });
+
     expect(importProgress(legacyBackup)).toBe(true);
     expect(getCompletedIds()).toContain('lesson_1');
     expect(getCompletedIds()).toContain('new-lesson-added-in-v2');

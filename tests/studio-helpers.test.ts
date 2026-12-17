@@ -3,10 +3,10 @@ import {
   extractDocumentTitle,
   normalizeConsoleLevel,
   clampEditorFontSize,
-  filterSearchItems,
   isTextInputTarget,
   resolveStudioShortcut
-} from '../src/lib/studioHelpers';
+} from '../src/features/studio/studioHelpers';
+import { filterSearchItems } from '../src/lib/curriculum';
 
 describe('Studio Helpers (Preview Title, Console, Search, Font Size & Keyboard Shortcuts)', () => {
   it('extracts and trims <title> from HTML documents and returns empty string otherwise', () => {

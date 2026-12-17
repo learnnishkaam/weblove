@@ -1,0 +1,721 @@
+{
+  "id": "browser_devtools_mastery",
+  "title": "Complete Browser DevTools Mastery",
+  "description": "Debug DOM, Network, sessions, security headers, Sources, and Performance in DevTools.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Elements, Styles & Console Diagnostics",
+      "lessonCount": 3,
+      "lessonIds": [
+        "devtools_elements_box_model",
+        "devtools_computed_specificity",
+        "devtools_console_power_api"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Network, Auth Sessions & Security Inspection",
+      "lessonCount": 5,
+      "lessonIds": [
+        "devtools_network_waterfall_triage",
+        "devtools_network_cors_and_copy_curl",
+        "devtools_live_session_and_auth_debugging",
+        "devtools_security_and_headers_audit",
+        "devtools_device_emulation_and_throttling"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Application, Sources & Runtime Profiling",
+      "lessonCount": 4,
+      "lessonIds": [
+        "devtools_application_storage_audit",
+        "devtools_sources_breakpoints_stack",
+        "devtools_performance_cls_and_memory",
+        "proj_devtools_production_bug_triage"
+      ]
+    }
+  ],
+  "lessons": {
+    "devtools_elements_box_model": {
+      "id": "devtools_elements_box_model",
+      "sectionId": "browser_devtools_mastery",
+      "chapterIndex": 1,
+      "chapterTitle": "Elements, Styles & Console Diagnostics",
+      "title": "Elements Panel: DOM & Box Model Debugging",
+      "diagramId": "devtools_debugging_workflow",
+      "body": "<h1>Elements Panel: DOM &amp; Box Model Debugging</h1><p>The <strong>Elements</strong> (or Inspector) panel is your live X-ray into the rendered DOM and CSS Box Model. Open the <strong>Elements</strong> tab in the WebLove DevTools drawer below the preview (or press <code>F12</code> / <code>Ctrl+Shift+I</code> in your browser) to inspect every node's dimensions.</p><p>When a card unexpectedly overflows its container, the culprit is almost always <code>box-sizing: content-box</code> (the default): padding and border get <em>added on top</em> of <code>width</code> instead of staying inside it:</p><ul><li><code>content-box</code> rendered width = <code>width + paddingLeft + paddingRight + borderLeft + borderRight</code></li><li><code>border-box</code> rendered width = <code>width</code> (padding &amp; border stay inside!)</li></ul><pre><code class=\"language-css\">/* border-box keeps padding and border inside width */\n.card {\n  box-sizing: border-box;\n  width: 220px;\n  padding: 16px;\n  border: 2px solid #0f172a;\n}</code></pre>",
+      "task": "<p>Implement <code>computeRenderedBoxWidth(box)</code> taking <code>{ width, paddingX, borderX, boxSizing }</code> (where <code>paddingX</code> is left+right padding combined and <code>borderX</code> is left+right border combined) and returning <code>{ renderedWidth, contentWidth }</code>:</p><ol><li>If <code>boxSizing === 'border-box'</code>, <code>renderedWidth = width</code> and <code>contentWidth = Math.max(0, width - paddingX - borderX)</code>.</li><li>Otherwise (<code>content-box</code>), <code>renderedWidth = width + paddingX + borderX</code> and <code>contentWidth = width</code>.</li></ol>",
+      "hints": [
+        "<p>Check <code>if (box.boxSizing === 'border-box')</code> first so <code>renderedWidth</code> equals <code>box.width</code>.</p>",
+        "<p>Under <code>content-box</code>, add <code>box.paddingX + box.borderX</code> to <code>box.width</code> for <code>renderedWidth</code>.</p>"
+      ],
+      "starterCodes": {
+        "html": "<div id=\"inspect-card\" class=\"card\">Open Elements below to inspect my Box Model</div>",
+        "css": ".card { box-sizing: border-box; width: 220px; padding: 16px; border: 2px solid #0f172a; border-radius: 10px; background: #fff; }",
+        "js": "function computeRenderedBoxWidth(box) {\n  // Return { renderedWidth, contentWidth }\n}\n"
+      },
+      "solutionCodes": {
+        "html": "<div id=\"inspect-card\" class=\"card\">Open Elements below to inspect my Box Model</div>",
+        "css": ".card { box-sizing: border-box; width: 220px; padding: 16px; border: 2px solid #0f172a; border-radius: 10px; background: #fff; }",
+        "js": "function computeRenderedBoxWidth(box) {\n  const { width, paddingX, borderX, boxSizing } = box;\n  if (boxSizing === 'border-box') {\n    return {\n      renderedWidth: width,\n      contentWidth: Math.max(0, width - paddingX - borderX)\n    };\n  }\n  return {\n    renderedWidth: width + paddingX + borderX,\n    contentWidth: width\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Calculates border-box renderedWidth equal to declared width",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = computeRenderedBoxWidth({ width: 220, paddingX: 32, borderX: 4, boxSizing: 'border-box' }); r.renderedWidth === 220 && r.contentWidth === 184"
+          }
+        },
+        {
+          "description": "Calculates content-box overflow width including padding and border",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = computeRenderedBoxWidth({ width: 220, paddingX: 32, borderX: 4, boxSizing: 'content-box' }); r.renderedWidth === 256 && r.contentWidth === 220"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "In Browser DevTools, what does the shortcut variable $0 refer to inside the Console?",
+          "options": [
+            "The first HTTP request in the Network panel",
+            "The DOM element currently selected in the Elements panel",
+            "The browser's root window object",
+            "The total page load time in milliseconds"
+          ],
+          "correctIndex": 1,
+          "explanation": "DevTools binds $0 to the currently selected DOM element in Elements ($1-$4 hold previous selections), letting you inspect properties or test methods right in Console."
+        }
+      ]
+    },
+    "devtools_computed_specificity": {
+      "id": "devtools_computed_specificity",
+      "sectionId": "browser_devtools_mastery",
+      "chapterIndex": 1,
+      "chapterTitle": "Elements, Styles & Console Diagnostics",
+      "title": "Computed Styles, Specificity & Forced States",
+      "diagramId": "devtools_debugging_workflow",
+      "body": "<h1>Computed Styles, Specificity &amp; Forced States</h1><p>When a CSS rule appears crossed out in DevTools, open the <strong>Computed</strong> tab to find which rule won and why. CSS specificity compares a 3-part tuple <code>[idCount, classOrAttrOrPseudoCount, tagCount]</code> (with <code>!important</code> and inline styles beating normal author rules).</p><p>To inspect hover/focus styles without moving your mouse away, use the <strong><code>:hov</code> (Toggle Element State)</strong> panel in Elements to force <code>:hover</code>, <code>:focus-visible</code>, or <code>:active</code>.</p><pre><code class=\"language-css\">/* Specificity tuple: [ids, classes, tags] */\n#nav a { color: #0ea5e9; }          /* [1, 0, 1] wins */\n.header .nav .link { color: #64748b; } /* [0, 3, 0] */</code></pre>",
+      "task": "<p>Write <code>compareCssRules(ruleA, ruleB)</code> where each rule has <code>{ selector, specificity: [ids, classes, tags], important?: boolean, order: number }</code>. Return the winning rule's <code>selector</code>:</p><ol><li>An <code>important: true</code> rule beats a non-important rule.</li><li>Otherwise compare <code>specificity[0]</code> (IDs), then <code>[1]</code> (classes), then <code>[2]</code> (tags).</li><li>If tied on both importance and specificity, the rule with the higher <code>order</code> (later in source) wins.</li></ol>",
+      "hints": [
+        "<p>Check <code>Boolean(ruleA.important) !== Boolean(ruleB.important)</code> first.</p>",
+        "<p>Loop index <code>i = 0..2</code> comparing <code>ruleA.specificity[i]</code> vs <code>ruleB.specificity[i]</code>, then fall back to <code>ruleA.order &gt;= ruleB.order</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function compareCssRules(ruleA, ruleB) {\n  // Return the winning selector string\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function compareCssRules(ruleA, ruleB) {\n  const impA = Boolean(ruleA.important);\n  const impB = Boolean(ruleB.important);\n  if (impA !== impB) {\n    return impA ? ruleA.selector : ruleB.selector;\n  }\n  for (let i = 0; i < 3; i++) {\n    if (ruleA.specificity[i] !== ruleB.specificity[i]) {\n      return ruleA.specificity[i] > ruleB.specificity[i] ? ruleA.selector : ruleB.selector;\n    }\n  }\n  return ruleA.order >= ruleB.order ? ruleA.selector : ruleB.selector;\n}\n"
+      },
+      "tests": [
+        {
+          "description": "ID selector beats multiple class selectors",
+          "expected": {
+            "type": "string",
+            "value": "#nav a",
+            "inverse": false
+          },
+          "properties": {
+            "code": "compareCssRules({ selector: '.header .nav .link', specificity: [0, 3, 0], order: 10 }, { selector: '#nav a', specificity: [1, 0, 1], order: 2 })"
+          }
+        },
+        {
+          "description": "Later source order breaks exact specificity ties",
+          "expected": {
+            "type": "string",
+            "value": ".btn-primary",
+            "inverse": false
+          },
+          "properties": {
+            "code": "compareCssRules({ selector: '.btn', specificity: [0, 1, 0], order: 1 }, { selector: '.btn-primary', specificity: [0, 1, 0], order: 5 })"
+          }
+        },
+        {
+          "description": "!important overrides higher specificity normal rules",
+          "expected": {
+            "type": "string",
+            "value": ".override",
+            "inverse": false
+          },
+          "properties": {
+            "code": "compareCssRules({ selector: '#hero .title', specificity: [1, 1, 0], order: 9 }, { selector: '.override', specificity: [0, 1, 0], important: true, order: 1 })"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "How do you inspect a dropdown button's :focus-visible outline in Browser DevTools without losing focus when clicking into DevTools?",
+          "options": [
+            "Reload the page in Incognito mode",
+            "Use the Elements panel's :hov (Force Element State) checkbox for :focus-visible",
+            "Delete the stylesheet from the Sources panel",
+            "Set display: none on the button"
+          ],
+          "correctIndex": 1,
+          "explanation": "Force Element State (:hov) locks pseudo-classes like :hover, :focus, :focus-visible, and :active onto a node while you inspect its computed CSS."
+        }
+      ]
+    },
+    "devtools_console_power_api": {
+      "id": "devtools_console_power_api",
+      "sectionId": "browser_devtools_mastery",
+      "chapterIndex": 1,
+      "chapterTitle": "Elements, Styles & Console Diagnostics",
+      "title": "Console API Beyond console.log",
+      "diagramId": "devtools_debugging_workflow",
+      "body": "<h1>Console API Beyond <code>console.log</code></h1><p>Senior engineers use structured Console APIs so debugging output stays scannable and self-documenting:</p><ul><li><code>console.table(rows)</code>: Renders arrays of objects as sortable columns.</li><li><code>console.groupCollapsed(label)</code> / <code>console.groupEnd()</code>: Groups noisy loop logs into neat collapsible sections.</li><li><code>console.time(label)</code> / <code>console.timeEnd(label)</code>: Measures elapsed execution time right in Console.</li><li><code>console.assert(condition, message)</code>: Logs an error <em>only</em> when an invariant is violated.</li><li><code>console.warn()</code> / <code>console.error()</code>: Color-codes and makes messages filterable by severity.</li></ul><pre><code class=\"language-js\">console.group(\"Sync Batch\");\nconsole.table([{ id: 1, ms: 40 }, { id: 2, ms: 180 }]);\nconsole.assert(items.length &gt; 0, \"Batch must not be empty\");\nconsole.groupEnd();</code></pre>",
+      "task": "<p>Write <code>reportBatchMetrics(logger, batchName, items)</code> using the passed <code>logger</code> (which implements <code>group</code>, <code>table</code>, <code>assert</code>, <code>warn</code>, <code>groupEnd</code>):</p><ol><li>Start a group with <code>logger.group(batchName)</code>.</li><li>Log <code>items</code> as a table with <code>logger.table(items)</code>.</li><li>Assert that <code>items.length &gt; 0</code> with <code>logger.assert(items.length &gt; 0, 'Batch must not be empty')</code>.</li><li>If any item has <code>item.ms &gt; 100</code>, call <code>logger.warn('Slow items detected')</code>.</li><li>Close the group with <code>logger.groupEnd()</code> and return the count of slow items (<code>item.ms &gt; 100</code>).</li></ol>",
+      "hints": [
+        "<p>Count slow items with <code>items.filter((i) => i.ms &gt; 100).length</code>.</p>",
+        "<p>Call <code>logger.group(batchName)</code> first and <code>logger.groupEnd()</code> before returning so groups are always balanced.</p>"
+      ],
+      "starterCodes": {
+        "js": "function reportBatchMetrics(logger, batchName, items) {\n  // Use group, table, assert, warn, and groupEnd\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function reportBatchMetrics(logger, batchName, items) {\n  logger.group(batchName);\n  logger.table(items);\n  logger.assert(items.length > 0, 'Batch must not be empty');\n  const slowCount = items.filter((item) => item.ms > 100).length;\n  if (slowCount > 0) {\n    logger.warn('Slow items detected');\n  }\n  logger.groupEnd();\n  return slowCount;\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Calls group, table, assert, warn, and groupEnd for batches containing slow items",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { const calls = []; const log = { group: (n) => calls.push(['group', n]), table: (d) => calls.push(['table', d.length]), assert: (ok, m) => calls.push(['assert', ok, m]), warn: (m) => calls.push(['warn', m]), groupEnd: () => calls.push(['groupEnd']) }; const slow = reportBatchMetrics(log, 'Sync', [{ id: 1, ms: 40 }, { id: 2, ms: 180 }]); return slow === 1 && calls[0][0] === 'group' && calls[1][0] === 'table' && calls[2][1] === true && calls.some(c => c[0] === 'warn') && calls[calls.length - 1][0] === 'groupEnd'; })()"
+          }
+        },
+        {
+          "description": "Does not warn when all items are fast and flags empty batches via assert",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { const calls = []; const log = { group: () => {}, table: () => {}, assert: (ok) => calls.push(['assert', ok]), warn: () => calls.push(['warn']), groupEnd: () => calls.push(['groupEnd']) }; const slow = reportBatchMetrics(log, 'Empty', []); return slow === 0 && calls[0][1] === false && !calls.some(c => c[0] === 'warn') && calls[calls.length - 1][0] === 'groupEnd'; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why is console.log(structuredClone(obj)) often more accurate than console.log(obj) when debugging mutating state in DevTools?",
+          "options": [
+            "DevTools lazily evaluates expanded object properties when you click the triangle, showing later mutations instead of the value at log time",
+            "console.log() refuses to print plain JavaScript objects",
+            "structuredClone() converts objects into CSS selectors",
+            "Lazy evaluation only happens for numbers and booleans"
+          ],
+          "correctIndex": 0,
+          "explanation": "Browser DevTools inspects live object references when you expand them later. Cloning (or using breakpoints) captures the exact state at that moment."
+        }
+      ]
+    },
+    "devtools_network_waterfall_triage": {
+      "id": "devtools_network_waterfall_triage",
+      "sectionId": "browser_devtools_mastery",
+      "chapterIndex": 2,
+      "chapterTitle": "Network, Auth Sessions & Security Inspection",
+      "title": "Network Panel: Timing Waterfall & Bottlenecks",
+      "diagramId": "network_waterfall_lifecycle",
+      "body": "<h1>Network Panel: Timing Waterfall &amp; Bottlenecks</h1><p>Clicking any request's <strong>Timing</strong> tab in DevTools reveals exactly where latency went:</p><ul><li><strong>DNS + TCP + TLS:</strong> Connection setup cost (paid once per origin with HTTP/2 keep-alive).</li><li><strong>Waiting for server response (TTFB: green bar):</strong> Backend computation, database queries, or cold starts before byte 1 arrives.</li><li><strong>Content Download (blue bar):</strong> Transferring the payload (high values indicate unoptimized images, huge JS bundles, or missing gzip/Brotli compression).</li></ul><pre><code class=\"language-text\">DNS: 10ms | TLS: 25ms | Waiting (TTFB): 620ms | Download: 15ms\nTotal: 670ms -&gt; Bottleneck: backend_ttfb</code></pre>",
+      "task": "<p>Write <code>diagnoseNetworkTiming(timing)</code> taking <code>{ dnsMs, tlsMs, ttfbMs, downloadMs, status }</code> and returning <code>{ totalMs, bottleneck, recommendation }</code>:</p><ol><li><code>totalMs = dnsMs + tlsMs + ttfbMs + downloadMs</code>.</li><li>If <code>status &gt;= 400</code>, set <code>bottleneck = 'http_error'</code> and <code>recommendation = 'Inspect response body and auth/route headers'</code>.</li><li>Else if <code>ttfbMs &gt;= downloadMs &amp;&amp; ttfbMs &gt;= (dnsMs + tlsMs)</code>, set <code>bottleneck = 'backend_ttfb'</code> and <code>recommendation = 'Profile server queries, caching, or cold starts'</code>.</li><li>Else if <code>downloadMs &gt; (dnsMs + tlsMs)</code>, set <code>bottleneck = 'payload_size'</code> and <code>recommendation = 'Enable compression, paginate, or shrink assets'</code>.</li><li>Else set <code>bottleneck = 'connection_setup'</code> and <code>recommendation = 'Reuse HTTP/2 connections or add preconnect'</code>.</li></ol>",
+      "hints": [
+        "<p>Sum all four millisecond fields for <code>totalMs</code>, then check <code>status &gt;= 400</code> before comparing phase durations.</p>",
+        "<p>Compare <code>ttfbMs</code>, <code>downloadMs</code>, and <code>dnsMs + tlsMs</code> to identify the dominant waterfall bar.</p>"
+      ],
+      "starterCodes": {
+        "js": "function diagnoseNetworkTiming(timing) {\n  // Return { totalMs, bottleneck, recommendation }\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function diagnoseNetworkTiming(timing) {\n  const { dnsMs, tlsMs, ttfbMs, downloadMs, status } = timing;\n  const totalMs = dnsMs + tlsMs + ttfbMs + downloadMs;\n  if (status >= 400) {\n    return {\n      totalMs,\n      bottleneck: 'http_error',\n      recommendation: 'Inspect response body and auth/route headers'\n    };\n  }\n  const connectMs = dnsMs + tlsMs;\n  if (ttfbMs >= downloadMs && ttfbMs >= connectMs) {\n    return {\n      totalMs,\n      bottleneck: 'backend_ttfb',\n      recommendation: 'Profile server queries, caching, or cold starts'\n    };\n  }\n  if (downloadMs > connectMs) {\n    return {\n      totalMs,\n      bottleneck: 'payload_size',\n      recommendation: 'Enable compression, paginate, or shrink assets'\n    };\n  }\n  return {\n    totalMs,\n    bottleneck: 'connection_setup',\n    recommendation: 'Reuse HTTP/2 connections or add preconnect'\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Identifies slow backend TTFB as primary bottleneck",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = diagnoseNetworkTiming({ dnsMs: 10, tlsMs: 25, ttfbMs: 620, downloadMs: 15, status: 200 }); r.totalMs === 670 && r.bottleneck === 'backend_ttfb'"
+          }
+        },
+        {
+          "description": "Identifies oversized payload downloads and HTTP errors accurately",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const p = diagnoseNetworkTiming({ dnsMs: 5, tlsMs: 10, ttfbMs: 40, downloadMs: 450, status: 200 }); const e = diagnoseNetworkTiming({ dnsMs: 5, tlsMs: 10, ttfbMs: 30, downloadMs: 5, status: 500 }); p.bottleneck === 'payload_size' && e.bottleneck === 'http_error'"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "In the Network panel Timing breakdown, what does a 900ms green 'Waiting for server response (TTFB)' bar alongside a 4ms blue 'Content Download' bar indicate?",
+          "options": [
+            "The user's monitor refresh rate is too low",
+            "The server took ~900ms to compute/query the response before sending the first byte, while the payload itself was tiny",
+            "The browser failed to parse CSS selectors",
+            "Brotli compression is disabled on images"
+          ],
+          "correctIndex": 1,
+          "explanation": "High TTFB points to server-side latency (slow DB queries, external API calls, cold starts, or network distance), whereas a huge blue Content Download bar indicates large payload transfer."
+        }
+      ]
+    },
+    "devtools_network_cors_and_copy_curl": {
+      "id": "devtools_network_cors_and_copy_curl",
+      "sectionId": "browser_devtools_mastery",
+      "chapterIndex": 2,
+      "chapterTitle": "Network, Auth Sessions & Security Inspection",
+      "title": "Network Debugging: 304 Caching & Copy as cURL",
+      "diagramId": "network_waterfall_lifecycle",
+      "body": "<h1>Network Debugging: 304 Caching &amp; Copy as cURL</h1><p>Two of the most useful DevTools Network workflows are:</p><ol><li><strong>Copy as cURL:</strong> Right-clicking any failing request in Network → <em>Copy → Copy as cURL</em> gives you a reproducible terminal command with the exact method, URL, headers, and payload so you can debug backend issues independently of browser UI state (try it in WebLove's own <strong>Network</strong> drawer below!).</li><li><strong>Conditional Caching (<code>ETag</code> / <code>304 Not Modified</code>):</strong> Checking <strong>Disable cache</strong> in DevTools forces fresh <code>200 OK</code> responses; leaving it unchecked lets you verify that repeat requests send <code>If-None-Match</code> and return fast <code>304</code> cache hits.</li></ol><pre><code class=\"language-bash\">curl -X POST 'https://api.haydermuhib.me/tasks' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"title\":\"Verify network request\"}'</code></pre>",
+      "task": "<p>Write <code>toCurlCommand(request)</code> taking <code>{ method = 'GET', url, headers = {}, body = null }</code> and returning a clean single-line <code>curl</code> command:</p><ol><li>Start with <code>curl</code>. If <code>method.toUpperCase() !== 'GET'</code>, include <code>-X METHOD</code>.</li><li>Include the quoted URL <code>'${url}'</code>.</li><li>For each <code>[key, value]</code> entry in <code>headers</code>, append <code>-H '${key}: ${value}'</code>.</li><li>If <code>body</code> is non-null and non-empty, append <code>-d '${body}'</code>.</li></ol>",
+      "hints": [
+        "<p>Push each token into an array (<code>parts.push(...)</code>) and return <code>parts.join(' ')</code>.</p>",
+        "<p>Omit <code>-X GET</code> when the method is <code>GET</code> (since <code>GET</code> is curl's default), and include <code>-X POST</code> / <code>-X DELETE</code> for other methods.</p>"
+      ],
+      "starterCodes": {
+        "js": "function toCurlCommand(request) {\n  // Build a Copy-as-cURL command string from { method, url, headers, body }\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function toCurlCommand(request) {\n  const method = (request.method || 'GET').toUpperCase();\n  const parts = ['curl'];\n  if (method !== 'GET') {\n    parts.push('-X', method);\n  }\n  parts.push(`'${request.url}'`);\n  for (const [key, value] of Object.entries(request.headers || {})) {\n    parts.push('-H', `'${key}: ${value}'`);\n  }\n  if (request.body) {\n    parts.push('-d', `'${request.body}'`);\n  }\n  return parts.join(' ');\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Generates clean curl GET command without redundant -X GET",
+          "expected": {
+            "type": "string",
+            "value": "curl 'https://api.haydermuhib.me/users' -H 'Accept: application/json'",
+            "inverse": false
+          },
+          "properties": {
+            "code": "toCurlCommand({ method: 'GET', url: 'https://api.haydermuhib.me/users', headers: { Accept: 'application/json' } })"
+          }
+        },
+        {
+          "description": "Generates POST command with method, headers, and JSON body",
+          "expected": {
+            "type": "string",
+            "value": "curl -X POST 'https://api.haydermuhib.me/tasks' -H 'Content-Type: application/json' -d '{\"title\":\"Test\"}'",
+            "inverse": false
+          },
+          "properties": {
+            "code": "toCurlCommand({ method: 'post', url: 'https://api.haydermuhib.me/tasks', headers: { 'Content-Type': 'application/json' }, body: '{\"title\":\"Test\"}' })"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why is 'Copy as cURL' from the DevTools Network panel so useful when reporting or debugging an API bug?",
+          "options": [
+            "It automatically rewrites the backend database schema",
+            "It exports the exact method, URL, headers, and payload so any engineer can reproduce the HTTP call in a terminal without the browser UI",
+            "It bypasses server-side authentication checks",
+            "It converts JSON responses into HTML tables"
+          ],
+          "correctIndex": 1,
+          "explanation": "Reproducing a failing request in curl immediately separates backend HTTP bugs from frontend UI or CORS issues."
+        }
+      ]
+    },
+    "devtools_live_session_and_auth_debugging": {
+      "id": "devtools_live_session_and_auth_debugging",
+      "sectionId": "browser_devtools_mastery",
+      "chapterIndex": 2,
+      "chapterTitle": "Network, Auth Sessions & Security Inspection",
+      "title": "Debugging Authenticated Browser Sessions in DevTools",
+      "diagramId": "authenticated_session_flow",
+      "body": "<h1>Debugging Authenticated Browser Sessions in DevTools</h1><p>One of the most common full-stack mysteries is: <em>\"Login returned 200 OK, so why does the next <code>GET /api/me</code> return 401 Unauthorized?\"</em></p><p>In Browser DevTools, trace the session token across two panels:</p><ol><li><strong>Network → Login Response Headers:</strong> Confirm the server actually sent <code>Set-Cookie</code> (or returned an <code>accessToken</code>) and check the yellow warning triangle next to <code>Set-Cookie</code> if the browser rejected it (e.g. <code>Secure</code> over <code>http://</code>, wrong <code>Domain</code>, or <code>SameSite=None</code> without <code>Secure</code>).</li><li><strong>Network → Data Request Headers:</strong> Inspect the follow-up <code>GET /api/me</code> call: did the browser attach <code>Cookie: session_id=...</code> or <code>Authorization: Bearer ...</code>? For cross-origin <code>fetch()</code>, cookies are <strong>not</strong> sent unless <code>credentials: 'include'</code> is set AND the server sends <code>Access-Control-Allow-Credentials: true</code> with an explicit <code>Access-Control-Allow-Origin</code> (never <code>*</code>).</li></ol><pre><code class=\"language-js\">// Cross-origin authenticated fetch requires credentials: \"include\"\nfetch(\"https://api.haydermuhib.me/auth/me\", {\n  credentials: \"include\"\n});</code></pre>",
+      "task": "<p>Write <code>diagnoseBrowserSessionBug(trace)</code> taking <code>{ loginSetCookie, isCrossOrigin, fetchCredentials, responseStatus, cookieAttached }</code> and returning <code>{ cause, fix }</code>:</p><ol><li>If <code>!trace.loginSetCookie</code>, return <code>{ cause: 'no_cookie_issued', fix: 'Verify POST /auth/login returns Set-Cookie header' }</code>.</li><li>Else if <code>trace.isCrossOrigin &amp;&amp; trace.fetchCredentials !== 'include'</code>, return <code>{ cause: 'missing_credentials_include', fix: \"Pass credentials: 'include' on cross-origin fetch()\" }</code>.</li><li>Else if <code>!trace.cookieAttached &amp;&amp; trace.responseStatus === 401</code>, return <code>{ cause: 'cookie_dropped_by_policy', fix: 'Check SameSite, Secure, Path, and Domain flags in DevTools Network' }</code>.</li><li>Else if <code>trace.responseStatus === 403</code>, return <code>{ cause: 'authenticated_but_forbidden', fix: 'Session is valid; check user role or resource ownership' }</code>.</li><li>Otherwise return <code>{ cause: 'session_healthy', fix: 'Authenticated session is communicating normally' }</code>.</li></ol>",
+      "hints": [
+        "<p>Evaluate the checks in exact order: <code>!loginSetCookie</code> → cross-origin <code>credentials</code> → dropped cookie on <code>401</code> → <code>403</code> authorization → healthy.</p>",
+        "<p>Notice the difference between <code>401</code> (missing/dropped/expired session token) and <code>403</code> (valid session, forbidden action).</p>"
+      ],
+      "starterCodes": {
+        "js": "function diagnoseBrowserSessionBug(trace) {\n  // Diagnose why a browser session failed across Network & Application panels\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function diagnoseBrowserSessionBug(trace) {\n  if (!trace.loginSetCookie) {\n    return { cause: 'no_cookie_issued', fix: 'Verify POST /auth/login returns Set-Cookie header' };\n  }\n  if (trace.isCrossOrigin && trace.fetchCredentials !== 'include') {\n    return { cause: 'missing_credentials_include', fix: \"Pass credentials: 'include' on cross-origin fetch()\" };\n  }\n  if (!trace.cookieAttached && trace.responseStatus === 401) {\n    return { cause: 'cookie_dropped_by_policy', fix: 'Check SameSite, Secure, Path, and Domain flags in DevTools Network' };\n  }\n  if (trace.responseStatus === 403) {\n    return { cause: 'authenticated_but_forbidden', fix: 'Session is valid; check user role or resource ownership' };\n  }\n  return { cause: 'session_healthy', fix: 'Authenticated session is communicating normally' };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Catches missing credentials: 'include' on cross-origin authenticated fetch",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = diagnoseBrowserSessionBug({ loginSetCookie: true, isCrossOrigin: true, fetchCredentials: 'same-origin', responseStatus: 401, cookieAttached: false }); r.cause === 'missing_credentials_include'"
+          }
+        },
+        {
+          "description": "Distinguishes cookie policy drop (401), RBAC denial (403), and healthy sessions (200)",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const dropped = diagnoseBrowserSessionBug({ loginSetCookie: true, isCrossOrigin: false, fetchCredentials: 'same-origin', responseStatus: 401, cookieAttached: false }); const forb = diagnoseBrowserSessionBug({ loginSetCookie: true, isCrossOrigin: false, fetchCredentials: 'same-origin', responseStatus: 403, cookieAttached: true }); const ok = diagnoseBrowserSessionBug({ loginSetCookie: true, isCrossOrigin: false, fetchCredentials: 'same-origin', responseStatus: 200, cookieAttached: true }); dropped.cause === 'cookie_dropped_by_policy' && forb.cause === 'authenticated_but_forbidden' && ok.cause === 'session_healthy'"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "In Chrome DevTools Network panel, your login returned Set-Cookie, yet the next cross-origin fetch('https://api.haydermuhib.me/me') did not send the Cookie header. What is the first thing to check?",
+          "options": [
+            "Whether the HTML document has a <meta name='author'> tag",
+            "Whether fetch() sets credentials: 'include' and the server allows Access-Control-Allow-Credentials: true with an explicit Origin",
+            "Whether CSS Grid is enabled on the body",
+            "Whether console.table() was called"
+          ],
+          "correctIndex": 1,
+          "explanation": "Cross-origin fetch() omits cookies by default unless credentials: 'include' is passed and the server explicitly allows credentials for that Origin."
+        }
+      ]
+    },
+    "devtools_security_and_headers_audit": {
+      "id": "devtools_security_and_headers_audit",
+      "sectionId": "browser_devtools_mastery",
+      "chapterIndex": 2,
+      "chapterTitle": "Network, Auth Sessions & Security Inspection",
+      "title": "Security Panel & Website Response Headers Audit",
+      "diagramId": "http_response_diagnostics",
+      "body": "<h1>Security Panel &amp; Website Response Headers Audit</h1><p>DevTools' <strong>Security</strong> panel + <strong>Network → Response Headers</strong> let you audit any website's transport and browser-hardening posture in seconds:</p><ul><li><strong>TLS / HTTPS:</strong> Valid certificate chain, TLS 1.3, and zero mixed-content HTTP subresources.</li><li><code>Strict-Transport-Security</code> (HSTS): Forces browsers to connect strictly over HTTPS.</li><li><code>Content-Security-Policy</code> (CSP): Restricts which scripts/origins can execute to stop XSS.</li><li><code>X-Content-Type-Options: nosniff</code>: Stops MIME-type sniffing attacks.</li><li><code>X-Frame-Options</code> (or CSP <code>frame-ancestors</code>): Blocks clickjacking embeds.</li></ul><pre><code class=\"language-http\">Strict-Transport-Security: max-age=31536000; includeSubDomains\nContent-Security-Policy: default-src 'self'; frame-ancestors 'none'\nX-Content-Type-Options: nosniff</code></pre>",
+      "task": "<p>Write <code>auditWebsiteSecurityHeaders(headers)</code> taking an object of lowercased response headers and returning <code>{ grade, missing }</code>:</p><ol><li>Check 4 required headers: <code>'strict-transport-security'</code>, <code>'content-security-policy'</code>, <code>'x-content-type-options'</code> (must equal <code>'nosniff'</code>), and <code>'x-frame-options'</code> (or CSP containing <code>'frame-ancestors'</code>).</li><li>Push each missing/invalid header name into <code>missing</code>.</li><li>Assign <code>grade</code>: <code>'A'</code> if <code>missing.length === 0</code>, <code>'B'</code> if <code>missing.length === 1</code>, <code>'C'</code> if <code>missing.length === 2</code>, else <code>'F'</code>.</li></ol>",
+      "hints": [
+        "<p>For <code>'x-content-type-options'</code>, check <code>String(headers['x-content-type-options'] || '').toLowerCase() !== 'nosniff'</code>.</p>",
+        "<p>For framing protection, accept either <code>Boolean(headers['x-frame-options'])</code> OR <code>String(headers['content-security-policy'] || '').toLowerCase().includes('frame-ancestors')</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function auditWebsiteSecurityHeaders(headers) {\n  // Return { grade, missing } after inspecting security response headers\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function auditWebsiteSecurityHeaders(headers) {\n  const h = headers || {};\n  const missing = [];\n  if (!h['strict-transport-security']) missing.push('strict-transport-security');\n  if (!h['content-security-policy']) missing.push('content-security-policy');\n  if (String(h['x-content-type-options'] || '').toLowerCase() !== 'nosniff') {\n    missing.push('x-content-type-options');\n  }\n  const csp = String(h['content-security-policy'] || '').toLowerCase();\n  if (!h['x-frame-options'] && !csp.includes('frame-ancestors')) {\n    missing.push('x-frame-options');\n  }\n  const grade = missing.length === 0 ? 'A' : missing.length === 1 ? 'B' : missing.length === 2 ? 'C' : 'F';\n  return { grade, missing };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Awards grade A when HSTS, CSP, nosniff, and clickjacking protection are present",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = auditWebsiteSecurityHeaders({ 'strict-transport-security': 'max-age=31536000', 'content-security-policy': \"default-src 'self'; frame-ancestors 'none'\", 'x-content-type-options': 'nosniff' }); r.grade === 'A' && r.missing.length === 0"
+          }
+        },
+        {
+          "description": "Flags missing headers accurately and degrades grade",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = auditWebsiteSecurityHeaders({ 'x-content-type-options': 'nosniff' }); r.grade === 'F' && r.missing.includes('strict-transport-security') && r.missing.includes('content-security-policy') && r.missing.includes('x-frame-options')"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What attack does the response header X-Content-Type-Options: nosniff prevent?",
+          "options": [
+            "SQL injection in database triggers",
+            "Browsers guessing/executing an uploaded text or image file as JavaScript or HTML (MIME sniffing)",
+            "DNS cache poisoning at the ISP",
+            "Slow CSS animations on mobile"
+          ],
+          "correctIndex": 1,
+          "explanation": "Setting X-Content-Type-Options: nosniff forces browsers to obey the declared Content-Type rather than sniffing bytes as executable script."
+        }
+      ]
+    },
+    "devtools_device_emulation_and_throttling": {
+      "id": "devtools_device_emulation_and_throttling",
+      "sectionId": "browser_devtools_mastery",
+      "chapterIndex": 2,
+      "chapterTitle": "Network, Auth Sessions & Security Inspection",
+      "title": "Device Emulation, Network Throttling & Offline Testing",
+      "diagramId": "devtools_debugging_workflow",
+      "body": "<h1>Device Emulation, Network Throttling &amp; Offline Testing</h1><p>Sites that feel instant on gigabit office Wi-Fi often break for real users on mobile networks. DevTools gives you three realism switches:</p><ul><li><strong>Device Toolbar (<code>Ctrl+Shift+M</code>):</strong> Tests mobile viewports, touch events, and Device Pixel Ratios (2x/3x).</li><li><strong>Network Throttling (<code>Slow 3G</code> / <code>Fast 3G</code> / <code>Offline</code>):</strong> Exposes missing loading spinners, race conditions when users double-click Submit, and unhandled offline errors.</li><li><strong>CPU Throttling (<code>4x</code> / <code>6x slowdown</code>):</strong> Simulates mid-tier phones so heavy JS bundles and expensive re-renders show up immediately.</li></ul><pre><code class=\"language-js\">// Slow 3G preset: 50 KB/s throughput, 400ms RTT\nconst estimatedMs = Math.round(400 + (payloadKb / 50) * 1000);</code></pre>",
+      "task": "<p>Write <code>estimateThrottledLoad(payloadKb, profile)</code> where <code>profile</code> is <code>'wifi'</code>, <code>'fast_3g'</code>, <code>'slow_3g'</code>, or <code>'offline'</code>:</p><ol><li>If <code>profile === 'offline'</code>, return <code>{ reachable: false, estimatedMs: -1, warning: 'offline_fallback_required' }</code>.</li><li>Use throughput &amp; RTT presets: <code>wifi</code> (<code>5000</code> KB/s, <code>20</code> ms RTT), <code>fast_3g</code> (<code>180</code> KB/s, <code>150</code> ms RTT), <code>slow_3g</code> (<code>50</code> KB/s, <code>400</code> ms RTT).</li><li>Compute <code>estimatedMs = Math.round(rttMs + (payloadKb / kbps) * 1000)</code>.</li><li>Set <code>warning</code> to <code>'oversized_payload'</code> if <code>estimatedMs &gt; 3000</code>, else <code>'ok'</code>. Return <code>{ reachable: true, estimatedMs, warning }</code>.</li></ol>",
+      "hints": [
+        "<p>Handle <code>'offline'</code> first before computing transfer time.</p>",
+        "<p>Formula: <code>Math.round(rttMs + (payloadKb / kbPerSec) * 1000)</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function estimateThrottledLoad(payloadKb, profile) {\n  // Estimate load time under wifi, fast_3g, slow_3g, or offline profiles\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function estimateThrottledLoad(payloadKb, profile) {\n  if (profile === 'offline') {\n    return { reachable: false, estimatedMs: -1, warning: 'offline_fallback_required' };\n  }\n  const presets = {\n    wifi: { kbPerSec: 5000, rttMs: 20 },\n    fast_3g: { kbPerSec: 180, rttMs: 150 },\n    slow_3g: { kbPerSec: 50, rttMs: 400 }\n  };\n  const p = presets[profile] || presets.wifi;\n  const estimatedMs = Math.round(p.rttMs + (payloadKb / p.kbPerSec) * 1000);\n  const warning = estimatedMs > 3000 ? 'oversized_payload' : 'ok';\n  return { reachable: true, estimatedMs, warning };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Flags oversized payloads under Slow 3G while passing on Wi-Fi",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const slow = estimateThrottledLoad(250, 'slow_3g'); const fast = estimateThrottledLoad(250, 'wifi'); slow.reachable === true && slow.estimatedMs === 5400 && slow.warning === 'oversized_payload' && fast.warning === 'ok'"
+          }
+        },
+        {
+          "description": "Detects offline simulation accurately",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const off = estimateThrottledLoad(100, 'offline'); off.reachable === false && off.warning === 'offline_fallback_required'"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why should you test checkout or form submissions with DevTools Network set to 'Slow 3G'?",
+          "options": [
+            "To increase your internet bill",
+            "To verify loading indicators appear, submit buttons prevent duplicate requests, and slow responses do not cause race conditions",
+            "Because Slow 3G disables HTML5 validation",
+            "Because cookies only work on 3G"
+          ],
+          "correctIndex": 1,
+          "explanation": "Throttling exposes real-world UI bugs: double submits, missing spinners, and stale out-of-order responses: that never show up on localhost."
+        }
+      ]
+    },
+    "devtools_application_storage_audit": {
+      "id": "devtools_application_storage_audit",
+      "sectionId": "browser_devtools_mastery",
+      "chapterIndex": 3,
+      "chapterTitle": "Application, Sources & Runtime Profiling",
+      "title": "Application Panel: Auditing Storage & Cookies",
+      "diagramId": "devtools_debugging_workflow",
+      "body": "<h1>Application Panel: Auditing Storage &amp; Cookies</h1><p>The <strong>Application</strong> (or Storage) panel lets you inspect, edit, and clear <code>localStorage</code>, <code>sessionStorage</code>, <code>Cookies</code>, <code>IndexedDB</code>, and <code>Service Workers</code>. When auditing cookies in DevTools, pay close attention to the <strong>HttpOnly</strong>, <strong>Secure</strong>, and <strong>SameSite</strong> columns: and verify that no auth tokens or secrets accidentally leaked into <code>localStorage</code>.</p><pre><code class=\"language-http\">Set-Cookie: session_id=wl_sess_9f82a1; Path=/; HttpOnly; Secure; SameSite=Strict</code></pre>",
+      "task": "<p>Write <code>auditBrowserStorage(snapshot)</code> taking <code>{ localStorageKeys, cookies }</code> (where each cookie is <code>{ name, httpOnly, secure, sameSite }</code>) and returning an array of warning strings:</p><ol><li>For each key in <code>localStorageKeys</code> containing <code>token</code>, <code>secret</code>, <code>jwt</code>, or <code>password</code> (case-insensitive), push <code>`sensitive_localstorage:${key}`</code>.</li><li>For each cookie whose name contains <code>session</code> or <code>auth</code> (case-insensitive): if <code>!c.httpOnly</code> push <code>`cookie_missing_httponly:${c.name}`</code>, if <code>!c.secure</code> push <code>`cookie_missing_secure:${c.name}`</code>, and if <code>c.sameSite !== 'Strict' &amp;&amp; c.sameSite !== 'Lax'</code> push <code>`cookie_weak_samesite:${c.name}`</code>.</li></ol>",
+      "hints": [
+        "<p>Check lowercase key names with <code>/(token|secret|jwt|password)/i.test(key)</code>.</p>",
+        "<p>Only apply the strict auth cookie checks to cookies whose name matches <code>/(session|auth)/i</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function auditBrowserStorage(snapshot) {\n  // Return array of storage & cookie security warnings\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function auditBrowserStorage(snapshot) {\n  const warnings = [];\n  for (const key of snapshot.localStorageKeys || []) {\n    if (/(token|secret|jwt|password)/i.test(key)) {\n      warnings.push(`sensitive_localstorage:${key}`);\n    }\n  }\n  for (const c of snapshot.cookies || []) {\n    if (!/(session|auth)/i.test(c.name)) continue;\n    if (!c.httpOnly) warnings.push(`cookie_missing_httponly:${c.name}`);\n    if (!c.secure) warnings.push(`cookie_missing_secure:${c.name}`);\n    if (c.sameSite !== 'Strict' && c.sameSite !== 'Lax') {\n      warnings.push(`cookie_weak_samesite:${c.name}`);\n    }\n  }\n  return warnings;\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Returns empty warnings for safe theme storage and hardened session cookies",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "auditBrowserStorage({ localStorageKeys: ['theme', 'sidebar_open'], cookies: [{ name: 'session_id', httpOnly: true, secure: true, sameSite: 'Strict' }] }).length === 0"
+          }
+        },
+        {
+          "description": "Flags sensitive localStorage keys and insecure auth cookie flags",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const w = auditBrowserStorage({ localStorageKeys: ['auth_jwt', 'theme'], cookies: [{ name: 'session_id', httpOnly: false, secure: false, sameSite: 'None' }] }); w.includes('sensitive_localstorage:auth_jwt') && w.includes('cookie_missing_httponly:session_id') && w.includes('cookie_missing_secure:session_id') && w.includes('cookie_weak_samesite:session_id')"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why can you see an HttpOnly session cookie inside the DevTools Application → Cookies table even though document.cookie in Console cannot read it?",
+          "options": [
+            "HttpOnly blocks JavaScript inside the page from reading the cookie, while DevTools inspects the browser's privileged cookie jar directly",
+            "HttpOnly only hides cookies on Safari",
+            "document.cookie is deprecated and always returns empty string",
+            "DevTools strips the HttpOnly flag automatically"
+          ],
+          "correctIndex": 0,
+          "explanation": "HttpOnly protects cookies from page JavaScript (including XSS payloads), while the developer's own DevTools UI can still inspect cookie attributes."
+        }
+      ]
+    },
+    "devtools_sources_breakpoints_stack": {
+      "id": "devtools_sources_breakpoints_stack",
+      "sectionId": "browser_devtools_mastery",
+      "chapterIndex": 3,
+      "chapterTitle": "Application, Sources & Runtime Profiling",
+      "title": "Sources Panel: Breakpoints & Call Stack",
+      "diagramId": "devtools_debugging_workflow",
+      "body": "<h1>Sources Panel: Breakpoints &amp; Call Stack</h1><p>When a bug happens only on the 47th iteration of a loop or inside nested callbacks, <strong>Sources</strong> beats printing logs:</p><ul><li><strong>Line Breakpoint:</strong> Pauses execution right before a line runs so you can inspect local &amp; closure scopes.</li><li><strong>Conditional Breakpoint:</strong> Right-click the line gutter → <em>Add conditional breakpoint</em> (e.g., <code>item.price &lt; 0</code>) so execution pauses only on the bad input.</li><li><strong>Logpoint:</strong> Prints an expression to Console without editing source files.</li><li><strong>Call Stack &amp; Step Controls:</strong> <em>Step Over</em> runs a function call as one step; <em>Step Into</em> enters the callee; <em>Step Out</em> finishes the current frame.</li></ul><pre><code class=\"language-js\">// Conditional breakpoint expression in Sources gutter:\nitem.price &lt; 0</code></pre>",
+      "task": "<p>Write <code>findFirstBreakpointHit(frames, predicate)</code> that simulates stepping through a loop of execution snapshots <code>frames</code> (each <code>{ line, vars }</code>) and returns the first frame where <code>predicate(frame.vars)</code> is truthy, along with its <code>stepIndex</code>: <code>{ hit: true, stepIndex, line, vars }</code>, or <code>{ hit: false, stepIndex: -1, line: 0, vars: {} }</code> if never hit.</p>",
+      "hints": [
+        "<p>Iterate over <code>frames</code> with a standard <code>for (let i = 0; i &lt; frames.length; i++)</code> loop.</p>",
+        "<p>Return immediately on the first index where <code>predicate(frames[i].vars)</code> evaluates truthy.</p>"
+      ],
+      "starterCodes": {
+        "js": "function findFirstBreakpointHit(frames, predicate) {\n  // Simulate a conditional breakpoint pausing on the first matching frame\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function findFirstBreakpointHit(frames, predicate) {\n  for (let i = 0; i < frames.length; i++) {\n    const frame = frames[i];\n    if (predicate(frame.vars)) {\n      return { hit: true, stepIndex: i, line: frame.line, vars: frame.vars };\n    }\n  }\n  return { hit: false, stepIndex: -1, line: 0, vars: {} };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Pauses on the exact loop iteration matching the conditional breakpoint",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { const frames = [{ line: 12, vars: { i: 0, total: 10 } }, { line: 12, vars: { i: 1, total: -5 } }, { line: 12, vars: { i: 2, total: -9 } }]; const pred = (v) => v.total < 0; const res = findFirstBreakpointHit(frames, pred); return res.hit === true && res.stepIndex === 1 && res.line === 12 && res.vars.total === -5; })()"
+          }
+        },
+        {
+          "description": "Returns hit: false when no frame triggers the condition",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { const frames = [{ line: 5, vars: { total: 10 } }]; const pred = (v) => v.total < 0; const res = findFirstBreakpointHit(frames, pred); return res.hit === false && res.stepIndex === -1 && res.line === 0; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "When should you use a Conditional Breakpoint instead of a regular line breakpoint in the Sources panel?",
+          "options": [
+            "When you want to permanently modify production code",
+            "When a bug only occurs for a specific state inside a busy loop or event handler (for example, item.id === 42)",
+            "When you want to inspect CSS margin widths",
+            "When you need to delete browser cookies"
+          ],
+          "correctIndex": 1,
+          "explanation": "Conditional breakpoints skip normal iterations automatically and pause only when your JavaScript condition evaluates truthy."
+        }
+      ]
+    },
+    "devtools_performance_cls_and_memory": {
+      "id": "devtools_performance_cls_and_memory",
+      "sectionId": "browser_devtools_mastery",
+      "chapterIndex": 3,
+      "chapterTitle": "Application, Sources & Runtime Profiling",
+      "title": "Performance & Memory: Long Tasks, CLS & Leaks",
+      "diagramId": "devtools_debugging_workflow",
+      "body": "<h1>Performance &amp; Memory Profiling</h1><p>The <strong>Performance</strong> panel records main-thread flame charts, layout shifts, and frame drops, while <strong>Memory</strong> captures Heap Snapshots to hunt down leaks:</p><ul><li><strong>Long Tasks:</strong> Any main-thread task over <strong>50ms</strong> blocks user input and degrades INP.</li><li><strong>CLS (Cumulative Layout Shift):</strong> Scores above <strong>0.1</strong> mean elements jumped unexpectedly (often images without explicit <code>width</code>/<code>height</code>).</li><li><strong>Memory Leaks:</strong> Compare two Heap Snapshots before and after opening/closing a modal: monotonically growing heap usage or detached DOM nodes indicate forgotten event listeners or timers.</li></ul><pre><code class=\"language-js\">// Flag main-thread Long Tasks (&gt;50ms) and monotonic heap growth\nconst longTasks = taskDurationsMs.filter((ms) =&gt; ms &gt; 50);</code></pre>",
+      "task": "<p>Write <code>analyzePerfTrace({ taskDurationsMs, clsScore, heapSamplesMb })</code> returning <code>{ longTaskCount, clsStatus, memoryLeakSuspected }</code>:</p><ol><li><code>longTaskCount</code>: count of tasks in <code>taskDurationsMs</code> strictly greater than <code>50</code>.</li><li><code>clsStatus</code>: <code>'good'</code> if <code>clsScore &lt;= 0.1</code>, <code>'needs_improvement'</code> if <code>clsScore &lt;= 0.25</code>, else <code>'poor'</code>.</li><li><code>memoryLeakSuspected</code>: <code>true</code> if <code>heapSamplesMb.length &gt;= 3</code> AND every sample is strictly greater than the previous sample AND the total growth (<code>last - first</code>) is at least <code>15</code> MB; otherwise <code>false</code>.</li></ol>",
+      "hints": [
+        "<p>Count long tasks using <code>taskDurationsMs.filter((ms) =&gt; ms &gt; 50).length</code>.</p>",
+        "<p>Check monotonic heap growth by confirming <code>heapSamplesMb[i] &gt; heapSamplesMb[i - 1]</code> for every index <code>1..length-1</code> and <code>heapSamplesMb.at(-1) - heapSamplesMb[0] &gt;= 15</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function analyzePerfTrace({ taskDurationsMs, clsScore, heapSamplesMb }) {\n  // Return { longTaskCount, clsStatus, memoryLeakSuspected }\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function analyzePerfTrace({ taskDurationsMs, clsScore, heapSamplesMb }) {\n  const longTaskCount = taskDurationsMs.filter((ms) => ms > 50).length;\n  const clsStatus = clsScore <= 0.1 ? 'good' : clsScore <= 0.25 ? 'needs_improvement' : 'poor';\n  let strictlyGrowing = heapSamplesMb.length >= 3;\n  for (let i = 1; i < heapSamplesMb.length; i++) {\n    if (heapSamplesMb[i] <= heapSamplesMb[i - 1]) {\n      strictlyGrowing = false;\n      break;\n    }\n  }\n  const growth = heapSamplesMb.length >= 2 ? heapSamplesMb[heapSamplesMb.length - 1] - heapSamplesMb[0] : 0;\n  const memoryLeakSuspected = strictlyGrowing && growth >= 15;\n  return { longTaskCount, clsStatus, memoryLeakSuspected };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Flags long tasks, poor CLS, and monotonic heap memory leaks",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = analyzePerfTrace({ taskDurationsMs: [12, 68, 120, 45], clsScore: 0.31, heapSamplesMb: [40, 52, 66] }); r.longTaskCount === 2 && r.clsStatus === 'poor' && r.memoryLeakSuspected === true"
+          }
+        },
+        {
+          "description": "Reports healthy metrics when tasks are short, CLS is low, and GC reclaims heap",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = analyzePerfTrace({ taskDurationsMs: [14, 32, 50], clsScore: 0.04, heapSamplesMb: [40, 58, 42] }); r.longTaskCount === 0 && r.clsStatus === 'good' && r.memoryLeakSuspected === false"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why does Chrome DevTools flag tasks longer than 50ms with a red corner triangle in the Performance flame chart?",
+          "options": [
+            "Because JavaScript throws a TimeoutError after 50ms",
+            "Because any main-thread task over 50ms delays clicks, typing, and painting, hurting responsiveness (INP)",
+            "Because HTTP requests always time out at 50ms",
+            "Because CSS animations stop working above 50ms"
+          ],
+          "correctIndex": 1,
+          "explanation": "The browser's main thread cannot handle user interactions or paint frames while blocked by a synchronous Long Task (>50ms)."
+        }
+      ]
+    },
+    "proj_devtools_production_bug_triage": {
+      "id": "proj_devtools_production_bug_triage",
+      "sectionId": "browser_devtools_mastery",
+      "chapterIndex": 3,
+      "chapterTitle": "Application, Sources & Runtime Profiling",
+      "title": "Proj: Production Bug Triage with Full DevTools",
+      "diagramId": "devtools_debugging_workflow",
+      "body": "<h1>Project: Production Bug Triage with Full DevTools</h1><p>Knowing <em>which</em> DevTools panel to open first cuts debugging time from hours to minutes. Build a triage router that maps real-world production bug symptoms to the exact DevTools panel, inspection target, and first action.</p><pre><code class=\"language-js\">// Route bug symptoms to the right panel first\n// box_overflow -&gt; Elements | api_401 -&gt; Network | state_mutation -&gt; Sources</code></pre>",
+      "task": "<p>Implement <code>planDevToolsTriage(bug)</code> taking <code>{ symptom }</code> and returning <code>{ panel, firstCheck }</code>:</p><ol><li><code>'css_override'</code> or <code>'box_overflow'</code> → <code>{ panel: 'Elements', firstCheck: 'Inspect Box Model and Computed tab' }</code></li><li><code>'api_401'</code> or <code>'slow_ttfb'</code> or <code>'cors_blocked'</code> → <code>{ panel: 'Network', firstCheck: 'Check status/headers, Timing waterfall, and Copy as cURL' }</code></li><li><code>'lost_session'</code> or <code>'stale_cache'</code> → <code>{ panel: 'Application', firstCheck: 'Inspect Cookies, localStorage, and Service Worker cache' }</code></li><li><code>'state_mutation'</code> or <code>'uncaught_exception'</code> → <code>{ panel: 'Sources', firstCheck: 'Set conditional breakpoint and inspect Call Stack' }</code></li><li><code>'janky_scroll'</code> or <code>'growing_ram'</code> → <code>{ panel: 'Performance', firstCheck: 'Record flame chart for Long Tasks or capture Heap Snapshots' }</code></li></ol>",
+      "hints": [
+        "<p>Group related symptoms cleanly using a <code>switch (bug.symptom)</code> statement with fall-through cases.</p>",
+        "<p>Ensure each returned object has exact <code>panel</code> names: <code>'Elements'</code>, <code>'Network'</code>, <code>'Application'</code>, <code>'Sources'</code>, or <code>'Performance'</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function planDevToolsTriage(bug) {\n  // Route symptom to { panel, firstCheck }\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function planDevToolsTriage(bug) {\n  switch (bug.symptom) {\n    case 'css_override':\n    case 'box_overflow':\n      return { panel: 'Elements', firstCheck: 'Inspect Box Model and Computed tab' };\n    case 'api_401':\n    case 'slow_ttfb':\n    case 'cors_blocked':\n      return { panel: 'Network', firstCheck: 'Check status/headers, Timing waterfall, and Copy as cURL' };\n    case 'lost_session':\n    case 'stale_cache':\n      return { panel: 'Application', firstCheck: 'Inspect Cookies, localStorage, and Service Worker cache' };\n    case 'state_mutation':\n    case 'uncaught_exception':\n      return { panel: 'Sources', firstCheck: 'Set conditional breakpoint and inspect Call Stack' };\n    case 'janky_scroll':\n    case 'growing_ram':\n      return { panel: 'Performance', firstCheck: 'Record flame chart for Long Tasks or capture Heap Snapshots' };\n    default:\n      return { panel: 'Console', firstCheck: 'Check runtime errors and warnings' };\n  }\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Routes layout, API, storage, JS state, and perf symptoms to the right DevTools panels",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "planDevToolsTriage({ symptom: 'box_overflow' }).panel === 'Elements' && planDevToolsTriage({ symptom: 'cors_blocked' }).panel === 'Network' && planDevToolsTriage({ symptom: 'lost_session' }).panel === 'Application' && planDevToolsTriage({ symptom: 'state_mutation' }).panel === 'Sources' && planDevToolsTriage({ symptom: 'growing_ram' }).panel === 'Performance'"
+          }
+        },
+        {
+          "description": "Includes actionable firstCheck guidance for each panel",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "/Copy as cURL/i.test(planDevToolsTriage({ symptom: 'api_401' }).firstCheck) && /breakpoint/i.test(planDevToolsTriage({ symptom: 'uncaught_exception' }).firstCheck)"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "A user clicks 'Save' and nothing happens on screen. What is the fastest two-step DevTools sequence?",
+          "options": [
+            "Reinstall the browser and reboot",
+            "Check Console for runtime exceptions and Network for the outgoing POST request's status code and response body",
+            "Inspect only the HTML <title> tag",
+            "Clear browser bookmarks"
+          ],
+          "correctIndex": 1,
+          "explanation": "Console immediately reveals client-side JS errors while Network shows whether the HTTP request fired, what payload was sent, and what status the server returned."
+        }
+      ]
+    }
+  }
+}

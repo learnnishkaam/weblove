@@ -13,17 +13,20 @@ function formatLocation(source: string, offset: number): string {
   const clamped = Math.max(0, Math.min(offset, source.length));
   let line = 1;
   let lastNewline = -1;
+
   for (let i = 0; i < clamped; i++) {
     if (source.charCodeAt(i) === 10) {
       line++;
       lastNewline = i;
     }
   }
+
   const col = clamped - lastNewline;
+
   return `Line ${line}, Col ${col}`;
 }
 
-const SVELTE_SYNTAX_RE = /\{#(if|each|await|key|snippet)\b|\{@(html|const|debug|render)\b|\b(?:on|bind|class|use|transition|in|out|animate):[a-zA-Z_-]+|\=\{[^}]*(?:=>|[()])|<svelte:[a-z]+/;
+const SVELTE_SYNTAX_RE = /\{#(if|each|await|key|snippet)\b|\{@(html|const|debug|render)\b|\b(?:on|bind|class|use|transition|in|out|animate):[a-zA-Z_-]+|=\{[^}]*(?:=>|[()])|<svelte:[a-z]+/;
 
 /**
  * Validates HTML syntax and document structure using the real `@lezer/html` AST parser:
@@ -49,6 +52,7 @@ export function validateHtmlSyntax(rawHtml: string): string | null {
       const loc = formatLocation(rawHtml, node.from);
       const snippet = rawHtml.slice(Math.max(0, node.from - 20), Math.min(rawHtml.length, node.to + 10)).trim();
       errorMsg = `HTML syntax error at ${loc} near "${snippet || '<'}" — make sure every tag is properly closed with '>'.`;
+
       return;
     }
 
@@ -56,6 +60,7 @@ export function validateHtmlSyntax(rawHtml: string): string | null {
       const loc = formatLocation(rawHtml, node.from);
       const snippet = rawHtml.slice(node.from, node.to).trim();
       errorMsg = `HTML syntax error at ${loc}: Unexpected closing tag "${snippet}".`;
+
       return;
     }
 
@@ -66,6 +71,7 @@ export function validateHtmlSyntax(rawHtml: string): string | null {
       const openTagNameNode = (openTag || selfClosing)?.getChild('TagName');
       const rawTagName = openTagNameNode ? rawHtml.slice(openTagNameNode.from, openTagNameNode.to) : '';
       const tagName = rawTagName.toLowerCase();
+
       const isSelfClosedComponent =
         openTag !== null &&
         rawTagName.length > 0 &&
@@ -85,13 +91,17 @@ export function validateHtmlSyntax(rawHtml: string): string | null {
         if (!closeTag) {
           const loc = formatLocation(rawHtml, openTag.from);
           errorMsg = `HTML syntax error at ${loc}: Unclosed <${tagName}> tag — add a matching </${tagName}> closing tag.`;
+
           return;
         }
+
         const closeTagNameNode = closeTag.getChild('TagName');
         const closeName = closeTagNameNode ? rawHtml.slice(closeTagNameNode.from, closeTagNameNode.to).toLowerCase() : '';
+
         if (closeName && closeName !== tagName) {
           const loc = formatLocation(rawHtml, closeTag.from);
           errorMsg = `HTML syntax error at ${loc}: Mismatched closing tag </${closeName}> for <${tagName}>.`;
+
           return;
         }
       }
@@ -101,18 +111,22 @@ export function validateHtmlSyntax(rawHtml: string): string | null {
 
       for (let child = node.firstChild; child; child = child.nextSibling) {
         checkNode(child, nextInsideBody, nextInsideHead);
+
         if (errorMsg) return;
       }
+
       return;
     }
 
     for (let child = node.firstChild; child; child = child.nextSibling) {
       checkNode(child, insideBody, insideHead);
+
       if (errorMsg) return;
     }
   };
 
   checkNode(tree.topNode, false, false);
+
   return errorMsg ?? (hasBody ? firstOutsideBodyErr : null);
 }
 
@@ -124,10 +138,12 @@ export function validateCssSyntax(rawCss: string): string | null {
 
   const tree = cssParser.parse(rawCss);
   const cursor = tree.cursor();
+
   do {
     if (cursor.type.isError) {
       const loc = formatLocation(rawCss, cursor.from);
       const snippet = rawCss.slice(Math.max(0, cursor.from - 20), Math.min(rawCss.length, cursor.to + 10)).trim();
+
       return `CSS syntax error at ${loc} near "${snippet || '{'}" — check for missing braces, colons, or semicolons.`;
     }
   } while (cursor.next());

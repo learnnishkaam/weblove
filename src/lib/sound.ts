@@ -113,6 +113,7 @@ function playSynthSound(effect: SoundEffect): void {
     gain.connect(sharedAudioCtx.destination);
 
     const vol = SOUND_VOLUMES[effect] * getSoundVolume();
+
     if (vol <= 0) return;
 
     if (effect === 'tick') {

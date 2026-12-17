@@ -12,9 +12,11 @@ import {
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 
+type MockInvokeArgs = Record<string, string | number | boolean | null | undefined>;
+
 interface MockTauriWindow extends Window {
   __TAURI_INTERNALS__?: {
-    invoke: (cmd: string, args?: Record<string, unknown>) => Promise<unknown>;
+    invoke: (cmd: string, args?: MockInvokeArgs) => Promise<string | boolean | number | null | void>;
   };
 }
 
@@ -71,7 +73,7 @@ describe('Release Workflow, Flatpak Bundle & Stable Desktop Updater', () => {
       // SAFETY: tauri.conf.json conforms to the Tauri 2 config schema.
       const conf = JSON.parse(confRaw) as {
         bundle: { active: boolean; targets: string[] };
-        plugins?: Record<string, unknown>;
+        plugins?: Record<string, Record<string, string | boolean | number>>;
       };
 
       expect(conf.bundle.active).toBe(false);

@@ -1,8 +1,7 @@
 <script lang="ts">
   import { Search, X, CheckCircle2, ArrowRight } from '@lucide/svelte';
-  import { getLevels, getTrack } from '../../lib/curriculum';
+  import { getLevels, getTrack, filterSearchItems } from '../../lib/curriculum';
   import { isCompleted } from '../../lib/storage';
-  import { filterSearchItems } from '../../lib/studioHelpers';
 
   interface LessonSearchModalProps {
     isOpen?: boolean;
@@ -31,6 +30,7 @@
   let allItems = $state<SearchItem[]>([]);
   let isLoading = $state(false);
   let hasLoaded = false;
+
   const totalLessonCount = getLevels().reduce(
     (sum, lvl) => sum + lvl.tracks.reduce((tSum, tr) => tSum + tr.lessonCount, 0),
     0

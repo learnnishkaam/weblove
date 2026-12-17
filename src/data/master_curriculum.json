@@ -1,7 +1,7 @@
 {
   "platform": "WebLove",
   "track": "Complete Modern Web & Native Desktop Engineering",
-  "levelsCount": 13,
+  "levelsCount": 17,
   "levels": [
     {
       "id": "level_1_html_craftsperson",
@@ -37,6 +37,13 @@
           "source": "curriculum/level_01_html/04_video_player.json",
           "lessonCount": 3,
           "testCount": 17
+        },
+        {
+          "id": "seo_and_metadata",
+          "title": "SEO Basics & Crawlable Metadata",
+          "source": "curriculum/level_01_html/05_seo_and_metadata.json",
+          "lessonCount": 6,
+          "testCount": 25
         }
       ]
     },
@@ -348,6 +355,13 @@
           "source": "curriculum/level_06_dom_interactive/10_accessibility_and_modern_apis.json",
           "lessonCount": 10,
           "testCount": 39
+        },
+        {
+          "id": "html5_browser_apis",
+          "title": "HTML5 Browser APIs: Canvas, Drag & Drop, Geolocation",
+          "source": "curriculum/level_06_dom_interactive/11_html5_browser_apis.json",
+          "lessonCount": 7,
+          "testCount": 17
         }
       ]
     },
@@ -443,8 +457,8 @@
           "id": "frontend_security",
           "title": "Frontend Security & Client-Side Cryptography",
           "source": "curriculum/level_09_security_crypto/01_security_and_web_crypto.json",
-          "lessonCount": 17,
-          "testCount": 43
+          "lessonCount": 23,
+          "testCount": 60
         }
       ]
     },
@@ -492,7 +506,7 @@
           "title": "Svelte 5: Modern Reactive UI Development",
           "source": "curriculum/level_12_svelte_reactive/01_svelte5_runes_and_motion.json",
           "lessonCount": 15,
-          "testCount": 31
+          "testCount": 35
         }
       ]
     },
@@ -516,6 +530,77 @@
           "source": "curriculum/level_13_tauri_desktop/02_production_engineering_workflow.json",
           "lessonCount": 8,
           "testCount": 32
+        }
+      ]
+    },
+    {
+      "id": "level_14_devtools_and_curl",
+      "folder": "level_14_devtools_http_curl",
+      "title": "Level 14: Browser DevTools, HTTP & curl",
+      "tagline": "Complete DevTools triage (Elements, Network, Sources, Perf) & curl HTTP CLI mastery",
+      "type": "core",
+      "tracks": [
+        {
+          "id": "browser_devtools_mastery",
+          "title": "Complete Browser DevTools Mastery",
+          "source": "curriculum/level_14_devtools_http_curl/01_browser_devtools_mastery.json",
+          "lessonCount": 12,
+          "testCount": 25
+        },
+        {
+          "id": "curl_http_cli_mastery",
+          "title": "curl & HTTP Command-Line Mastery",
+          "source": "curriculum/level_14_devtools_http_curl/02_curl_http_cli_mastery.json",
+          "lessonCount": 14,
+          "testCount": 33
+        }
+      ]
+    },
+    {
+      "id": "level_15_backend_apis",
+      "folder": "level_15_backend_apis",
+      "title": "Level 15: Backend HTTP & REST API Architecture",
+      "tagline": "Routing, middleware chains, schema validation, ETag caching, idempotency & error boundaries",
+      "type": "core",
+      "tracks": [
+        {
+          "id": "backend_rest_architecture",
+          "title": "Backend HTTP & REST API Architecture",
+          "source": "curriculum/level_15_backend_apis/01_http_and_rest_api_architecture.json",
+          "lessonCount": 8,
+          "testCount": 16
+        }
+      ]
+    },
+    {
+      "id": "level_16_sql_databases",
+      "folder": "level_16_sql_databases",
+      "title": "Level 16: Relational SQL & Injection Defense",
+      "tagline": "Primary/foreign keys, JOINs, indexes, ACID transactions & parameterized SQL injection prevention",
+      "type": "core",
+      "tracks": [
+        {
+          "id": "sql_and_injection_defense",
+          "title": "Relational Databases, SQL & Injection Defense",
+          "source": "curriculum/level_16_sql_databases/01_sql_and_injection_defense.json",
+          "lessonCount": 8,
+          "testCount": 16
+        }
+      ]
+    },
+    {
+      "id": "level_17_fullstack_security",
+      "folder": "level_17_fullstack_security",
+      "title": "Level 17: Full-Stack Auth, OAuth 2.0 & Server Security",
+      "tagline": "Salted password hashing, Authentication, RBAC/IDOR Authorization, OAuth 2.0 PKCE & Rate Limiting",
+      "type": "core",
+      "tracks": [
+        {
+          "id": "fullstack_server_security",
+          "title": "Full-Stack Auth, OAuth 2.0, RBAC & Rate Limiting",
+          "source": "curriculum/level_17_fullstack_security/01_auth_oauth_rbac_ratelimit.json",
+          "lessonCount": 8,
+          "testCount": 16
         }
       ]
     }

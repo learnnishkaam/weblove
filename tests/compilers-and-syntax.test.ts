@@ -6,8 +6,10 @@ import {
   checkAndCompileTypeScript,
   transpileTypeScript
 } from '../src/lib/validator/tsCompiler';
-import { evaluateCode, compileSvelteComponent, validateSvelteSyntax } from '../src/lib/validator';
-import { TS_TYPE_COMPLETIONS } from '../src/lib/editorCompletions';
+import { evaluateCode, compileSvelteComponent, validateSvelteSyntax, stripTypeScriptTypes } from '../src/lib/validator';
+import { getSvelteDiagnostics, isSvelteComponentSource, rewriteCompiledSvelteForSandbox } from '../src/lib/validator/svelteRuntime';
+import { buildPreviewDocument } from '../src/features/studio/preview/previewDocument';
+import { TS_TYPE_COMPLETIONS } from '../src/features/studio/editor/editorCompletions';
 
 describe('HTML, CSS, JavaScript, TypeScript & Svelte 5 Compilers', () => {
   describe('HTML & CSS Syntax Validation', () => {
@@ -67,10 +69,12 @@ describe('HTML, CSS, JavaScript, TypeScript & Svelte 5 Compilers', () => {
         interface User { id: number; name: string; }
         function greet(u: User): string { return "Hello " + u.name; }
       `;
+
       const validTypeAlias = `
         type Person = { id: number; name: string; };
         const greet = (p: Person): string => \`Hello \${p.name}\`;
       `;
+
       expect(getTypeScriptDiagnostics(validInterface)).toEqual([]);
       expect(checkAndCompileTypeScript(validInterface).passed).toBe(true);
       expect(checkAndCompileTypeScript(validTypeAlias).passed).toBe(true);
@@ -95,6 +99,7 @@ describe('HTML, CSS, JavaScript, TypeScript & Svelte 5 Compilers', () => {
         [{ description: 'runs', expected: { type: 'boolean', value: true }, properties: { code: 'true' } }],
         { language: 'ts' }
       );
+
       expect(evalInvalid[0].passed).toBe(false);
       expect(evalInvalid[0].error).toContain('TypeScript Error');
 
@@ -105,6 +110,7 @@ describe('HTML, CSS, JavaScript, TypeScript & Svelte 5 Compilers', () => {
         [{ description: 'greets', expected: { type: 'string', value: 'Hello Ada' }, properties: { code: 'greet({ id: 1, name: "Ada" })' } }],
         { language: 'ts' }
       );
+
       expect(evalValid[0].passed).toBe(true);
     });
 
@@ -115,6 +121,7 @@ describe('HTML, CSS, JavaScript, TypeScript & Svelte 5 Compilers', () => {
           return s.toLowerCase();
         }
       `;
+
       const jsOut = transpileTypeScript(tsCode);
       expect(jsOut).not.toContain(': Status');
 
@@ -125,6 +132,7 @@ describe('HTML, CSS, JavaScript, TypeScript & Svelte 5 Compilers', () => {
         [{ description: 'Evaluates compiled enum', expected: { type: 'string', value: 'active' }, properties: { code: 'describeStatus(Status.Active)' } }],
         { language: 'ts' }
       );
+
       expect(results[0].passed).toBe(true);
 
       const labels = TS_TYPE_COMPLETIONS.map((c) => c.label);
@@ -164,6 +172,7 @@ describe('HTML, CSS, JavaScript, TypeScript & Svelte 5 Compilers', () => {
           properties: { type: 'svelte_compile', source: 'html', sourcePattern: '\\$state\\s*\\(' }
         }
       ]);
+
       expect(evalPass[0].passed).toBe(true);
 
       const evalFail = await evaluateCode(brokenSfc, '', '', [
@@ -173,7 +182,92 @@ describe('HTML, CSS, JavaScript, TypeScript & Svelte 5 Compilers', () => {
           properties: { type: 'svelte_compile', source: 'html' }
         }
       ]);
+
       expect(evalFail[0].passed).toBe(false);
+    });
+
+    it('produces character-range Svelte 5 editor diagnostics and builds a live offline preview document', () => {
+      const validSfc = `<script>
+  import { fade } from 'svelte/transition';
+  let count = $state(0);
+  let doubled = $derived(count * 2);
+</script>
+<button type="button" onclick={() => (count += 1)}>Count: {count} ({doubled})</button>
+{#if count > 0}<p transition:fade>Active</p>{/if}`;
+
+      expect(isSvelteComponentSource(validSfc)).toBe(true);
+      expect(getSvelteDiagnostics(validSfc)).toEqual([]);
+
+      const brokenDiags = getSvelteDiagnostics('<script>\n  let count = $state(0;\n</script>');
+      expect(brokenDiags.length).toBe(1);
+      expect(brokenDiags[0].message).toContain('Line 2');
+      expect(brokenDiags[0].to).toBeGreaterThan(brokenDiags[0].from);
+
+      const compiled = compileSvelteComponent(validSfc, { css: 'injected' });
+      expect(compiled.passed).toBe(true);
+
+      const rewritten = rewriteCompiledSvelteForSandbox(compiled.jsCode);
+      expect(rewritten).toContain('window.__SVELTE_RT__.client');
+      expect(rewritten).toContain('window.__SVELTE_RT__.transition');
+      expect(rewritten).toContain('window.__SVELTE_RT__.svelte.mount');
+      expect(rewritten).not.toContain('export default');
+
+      const previewDoc = buildPreviewDocument({
+        html: validSfc,
+        css: '',
+        js: '',
+        language: 'js',
+        documentTitle: 'Svelte Counter',
+        isSvelte: true
+      });
+
+      expect(previewDoc).toContain('<div id="svelte-app"></div>');
+      expect(previewDoc).toContain('window.__SVELTE_RT__');
+      expect(previewDoc).not.toContain('let count = $state(0);');
+
+      const brokenPreview = buildPreviewDocument({
+        html: '<script>let x = $state(0;</script>',
+        css: '',
+        js: '',
+        language: 'js',
+        documentTitle: 'Broken Svelte',
+        isSvelte: true
+      });
+
+      expect(brokenPreview).toContain('Svelte 5 Compiler Diagnostic');
+    });
+
+    it('type-checks modern Web APIs in TS stdlib, preserves object-literal arrows in stripTypeScriptTypes, and renders script-only live stage', () => {
+      const modernTs = `
+        async function hashToken(raw: string): Promise<string> {
+          const bytes = new TextEncoder().encode(raw);
+          const digest = await crypto.subtle.digest('SHA-256', bytes);
+          const arr = new Uint8Array(digest);
+          console.table([{ bytes: arr.length }]);
+          const ac = new AbortController();
+          const res = new Response(JSON.stringify({ aborted: ac.signal.aborted }), { status: 200 });
+          return btoa(String(res.status));
+        }
+      `;
+
+      const tsCheck = checkAndCompileTypeScript(modernTs);
+      expect(tsCheck.diagnostics).toEqual([]);
+      expect(tsCheck.passed).toBe(true);
+
+      const objArrow = 'runSelectPipeline(rows, { whereFn: (r) => r.score >= 60, limit: 1 })';
+      expect(stripTypeScriptTypes(objArrow)).toBe(objArrow);
+
+      const scriptStage = buildPreviewDocument({
+        html: '',
+        css: '',
+        js: 'function matchRoute(pattern, rawPath) { return true; }\nconsole.log("ready");',
+        language: 'js',
+        documentTitle: 'REST Routing'
+      });
+
+      expect(scriptStage).toContain('Live Script Sandbox');
+      expect(scriptStage).toContain('matchRoute(pattern, rawPath)');
+      expect(scriptStage).toContain('id="live-console"');
     });
   });
 });

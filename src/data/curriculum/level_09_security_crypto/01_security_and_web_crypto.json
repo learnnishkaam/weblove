@@ -47,6 +47,19 @@
         "clickjacking_and_frame_options",
         "proj_xss_sanitizer_gateway"
       ]
+    },
+    {
+      "index": 5,
+      "title": "Chapter 5: JWT, HTTPS & Transport Security",
+      "lessonCount": 6,
+      "lessonIds": [
+        "jwt_anatomy_and_base64url",
+        "jwt_claims_and_expiry_checks",
+        "jwt_safe_token_handling",
+        "https_tls_handshake_and_secure_contexts",
+        "hsts_and_mixed_content_defense",
+        "proj_security_transport_and_token_auditor"
+      ]
     }
   ],
   "lessons": {
@@ -1123,6 +1136,387 @@
           ],
           "correctIndex": 0,
           "explanation": "Protocol-relative URLs like //evil.example resolve to https://evil.example on an HTTPS page, turning a relative-link allowlist into an open redirect or phishing vector."
+        }
+      ]
+    },
+    "jwt_anatomy_and_base64url": {
+      "id": "jwt_anatomy_and_base64url",
+      "sectionId": "frontend_security",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5: JWT, HTTPS & Transport Security",
+      "title": "JWT Anatomy & Base64URL Decoding",
+      "diagramId": "jwt_lifecycle",
+      "body": "<h1>JWT Anatomy &amp; Base64URL Decoding</h1><p>A <strong>JSON Web Token (JWT)</strong> consists of three dot-separated segments: <code>header.payload.signature</code>.</p><ul><li><strong>Header:</strong> Metadata such as signing algorithm (<code>alg</code>) and type (<code>typ: \"JWT\"</code>).</li><li><strong>Payload:</strong> JSON claims such as subject (<code>sub</code>), roles, issued-at (<code>iat</code>), and expiration (<code>exp</code>).</li><li><strong>Signature:</strong> Cryptographic MAC or asymmetric signature computed by the server over <code>header + \".\" + payload</code>.</li></ul><p>Crucially, the header and payload are encoded with <strong>Base64URL</strong> (<code>-</code> instead of <code>+</code>, <code>_</code> instead of <code>/</code>, without trailing <code>=</code> padding): <strong>NOT encrypted</strong>. Anyone on the client can decode and read every claim inside a JWT, so never place secrets or sensitive PII inside JWT payloads.</p><pre><code class=\"language-js\">function decodeBase64Url(segment) {\n  const base64 = segment.replace(/-/g, '+').replace(/_/g, '/');\n  const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), '=');\n  return JSON.parse(atob(padded));\n}</code></pre>",
+      "task": "<p>Implement <code>parseJwtStructure(token)</code> that:</p><ol><li>Validates that <code>token</code> is a string with exactly 3 non-empty dot-separated parts (otherwise throws <code>new Error('Invalid JWT format')</code>).</li><li>Decodes the Base64URL <code>header</code> and <code>payload</code> into parsed JavaScript objects.</li><li>Returns <code>{ header, payload, signature }</code> where <code>signature</code> is the raw third segment string.</li></ol>",
+      "hints": [
+        "<p>Split the token with <code>token.split('.')</code> and verify <code>parts.length === 3</code> and every segment is non-empty.</p>",
+        "<p>Convert Base64URL to standard Base64 by replacing <code>-</code> with <code>+</code> and <code>_</code> with <code>/</code>, adding <code>=</code> padding to a multiple of 4, then calling <code>JSON.parse(atob(padded))</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function parseJwtStructure(token) {\n  // Validate 3-part JWT format and decode Base64URL header & payload\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function parseJwtStructure(token) {\n  if (typeof token !== 'string') {\n    throw new Error('Invalid JWT format');\n  }\n  const parts = token.split('.');\n  if (parts.length !== 3 || parts.some((p) => !p)) {\n    throw new Error('Invalid JWT format');\n  }\n  const decodePart = (segment) => {\n    const base64 = segment.replace(/-/g, '+').replace(/_/g, '/');\n    const padLen = (4 - (base64.length % 4)) % 4;\n    const padded = base64 + '='.repeat(padLen);\n    return JSON.parse(atob(padded));\n  };\n  return {\n    header: decodePart(parts[0]),\n    payload: decodePart(parts[1]),\n    signature: parts[2]\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Decodes valid Base64URL JWT header, payload, and signature",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const tok = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyXzQyIiwicm9sZSI6ImVkaXRvciJ9.sig_abc-123'; const res = parseJwtStructure(tok); res.header.alg === 'HS256' && res.payload.sub === 'user_42' && res.payload.role === 'editor' && res.signature === 'sig_abc-123'"
+          }
+        },
+        {
+          "description": "Handles Base64URL characters (- and _) without = padding",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { const b64u = (o) => btoa(JSON.stringify(o)).split('+').join('-').split('/').join('_').replace(/=+$/, ''); const tok = `${b64u({ alg: 'RS256' })}.${b64u({ name: 'a>b?c' })}.sig99`; const res = parseJwtStructure(tok); return res.header.alg === 'RS256' && res.payload.name === 'a>b?c'; })()"
+          }
+        },
+        {
+          "description": "Throws Invalid JWT format on malformed tokens",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { let a = false; let b = false; try { parseJwtStructure('only.two'); } catch (e) { a = /Invalid JWT/i.test(e.message); } try { parseJwtStructure('a..c'); } catch (e) { b = /Invalid JWT/i.test(e.message); } return a && b; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why should you never store a user's database password or private API secret inside a standard signed JWT payload?",
+          "options": [
+            "JWT payloads are limited to 12 bytes",
+            "Signed JWTs (JWS) are Base64URL-encoded, not encrypted: anyone holding the token can decode and read the payload",
+            "Browsers strip JSON fields from JWT payloads during fetch()",
+            "Base64URL strips numbers and special characters from passwords"
+          ],
+          "correctIndex": 1,
+          "explanation": "A standard JWS signature proves integrity (no tampering) but provides zero confidentiality. Any client can Base64URL-decode the payload."
+        }
+      ]
+    },
+    "jwt_claims_and_expiry_checks": {
+      "id": "jwt_claims_and_expiry_checks",
+      "sectionId": "frontend_security",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5: JWT, HTTPS & Transport Security",
+      "title": "JWT Claims, Expiry (exp) & Client Pitfalls",
+      "diagramId": "jwt_lifecycle",
+      "body": "<h1>JWT Claims, Expiry &amp; Client Pitfalls</h1><p>JWT timestamps like <code>exp</code> (Expiration Time) and <code>nbf</code> (Not Before) are <strong>Unix timestamps in seconds</strong>, whereas JavaScript's <code>Date.now()</code> returns <strong>milliseconds</strong>: a classic bug that makes tokens look valid for thousands of years if you forget to divide by <code>1000</code>.</p><p>Frontends may read <code>exp</code> to proactively refresh sessions or redirect to login, <strong>but client-side checks are strictly UX</strong>. Only the server can cryptographically verify the signature and authorize protected requests.</p><pre><code class=\"language-js\">const nowSec = Math.floor(nowMs / 1000);\nconst isExpired = typeof payload.exp !== 'number' || nowSec >= payload.exp - skewSeconds;</code></pre>",
+      "task": "<p>Implement <code>evaluateJwtClaims(payload, nowMs, options = {})</code> where <code>options</code> accepts <code>{ expectedIssuer, clockSkewSec = 30 }</code>. Return <code>{ valid, reason }</code>:</p><ol><li>Convert <code>nowSec = Math.floor(nowMs / 1000)</code>.</li><li>If <code>typeof payload?.exp !== 'number'</code>, return <code>{ valid: false, reason: 'missing_exp' }</code>.</li><li>If <code>nowSec &gt;= payload.exp - clockSkewSec</code>, return <code>{ valid: false, reason: 'expired' }</code>.</li><li>If <code>typeof payload.nbf === 'number' &amp;&amp; nowSec + clockSkewSec &lt; payload.nbf</code>, return <code>{ valid: false, reason: 'not_yet_valid' }</code>.</li><li>If <code>options.expectedIssuer &amp;&amp; payload.iss !== options.expectedIssuer</code>, return <code>{ valid: false, reason: 'invalid_issuer' }</code>.</li><li>Otherwise return <code>{ valid: true, reason: 'ok' }</code>.</li></ol>",
+      "hints": [
+        "<p>Remember to divide <code>nowMs</code> by <code>1000</code> (using <code>Math.floor(nowMs / 1000)</code>) before comparing against <code>payload.exp</code> and <code>payload.nbf</code>.</p>",
+        "<p>Default <code>clockSkewSec</code> to <code>30</code> via destructuring: <code>const { expectedIssuer, clockSkewSec = 30 } = options;</code></p>"
+      ],
+      "starterCodes": {
+        "js": "function evaluateJwtClaims(payload, nowMs, options = {}) {\n  // Check exp, nbf, and expectedIssuer using seconds (not ms)\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function evaluateJwtClaims(payload, nowMs, options = {}) {\n  const { expectedIssuer, clockSkewSec = 30 } = options;\n  const nowSec = Math.floor(nowMs / 1000);\n  if (!payload || typeof payload.exp !== 'number') {\n    return { valid: false, reason: 'missing_exp' };\n  }\n  if (nowSec >= payload.exp - clockSkewSec) {\n    return { valid: false, reason: 'expired' };\n  }\n  if (typeof payload.nbf === 'number' && nowSec + clockSkewSec < payload.nbf) {\n    return { valid: false, reason: 'not_yet_valid' };\n  }\n  if (expectedIssuer && payload.iss !== expectedIssuer) {\n    return { valid: false, reason: 'invalid_issuer' };\n  }\n  return { valid: true, reason: 'ok' };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Accepts valid unexpired claims matching expected issuer",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = evaluateJwtClaims({ sub: 'u1', iss: 'https://auth.haydermuhib.me', exp: 2000, nbf: 1000 }, 1500 * 1000, { expectedIssuer: 'https://auth.haydermuhib.me' }); r.valid === true && r.reason === 'ok'"
+          }
+        },
+        {
+          "description": "Flags expired tokens and missing exp claims",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const expired = evaluateJwtClaims({ exp: 1510 }, 1500 * 1000, { clockSkewSec: 30 }); const missing = evaluateJwtClaims({ sub: 'u1' }, 1500 * 1000); expired.valid === false && expired.reason === 'expired' && missing.valid === false && missing.reason === 'missing_exp'"
+          }
+        },
+        {
+          "description": "Rejects not-yet-valid (nbf) tokens and mismatched issuers",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const early = evaluateJwtClaims({ exp: 3000, nbf: 2000 }, 1500 * 1000); const badIss = evaluateJwtClaims({ exp: 3000, iss: 'https://evil.test' }, 1500 * 1000, { expectedIssuer: 'https://auth.haydermuhib.me' }); early.reason === 'not_yet_valid' && badIss.reason === 'invalid_issuer'"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "A frontend checks payload.role === 'admin' from a decoded JWT to show an Admin Panel button. Can the backend skip checking the token signature and role?",
+          "options": [
+            "Yes, because the browser already checked the role before sending the request",
+            "No: an attacker can forge any payload or call the API directly with curl, so the server must always verify signature and authorization",
+            "Yes, as long as the page runs over HTTPS",
+            "Only if the JWT uses Base64URL padding"
+          ],
+          "correctIndex": 1,
+          "explanation": "Client-side JWT decoding is strictly for UI convenience. Anyone can modify a JWT payload in DevTools or send raw HTTP requests, so the server must verify the cryptographic signature and permissions on every protected request."
+        }
+      ]
+    },
+    "jwt_safe_token_handling": {
+      "id": "jwt_safe_token_handling",
+      "sectionId": "frontend_security",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5: JWT, HTTPS & Transport Security",
+      "title": "Safe JWT Transport & Algorithm Allowlists",
+      "diagramId": "jwt_lifecycle",
+      "body": "<h1>Safe JWT Transport &amp; Algorithm Allowlists</h1><p>Two classic JWT vulnerabilities happen around <strong>how tokens are stored/sent</strong> and <strong>how headers are trusted</strong>:</p><ul><li><strong>Storage &amp; transport:</strong> Never put tokens in URL query strings (<code>?token=...</code> leaks into server logs, browser history, and <code>Referer</code> headers) and avoid persisting long-lived tokens in <code>localStorage</code> where any XSS script can steal them. Prefer <code>HttpOnly; Secure; SameSite</code> cookies, or short-lived in-memory tokens sent in <code>Authorization: Bearer &lt;jwt&gt;</code> over HTTPS.</li><li><strong>Algorithm confusion (<code>alg: \"none\"</code>):</strong> Always check the JWT header against an explicit allowlist of algorithms (such as <code>['RS256', 'ES256', 'HS256']</code>) and immediately reject <code>alg: \"none\"</code>.</li></ul><pre><code class=\"language-js\">const ALLOWED_ALGS = ['HS256', 'RS256', 'ES256'];\nif (!ALLOWED_ALGS.includes(header.alg)) {\n  throw new Error('Rejected disallowed JWT algorithm');\n}</code></pre>",
+      "task": "<p>Write <code>auditJwtClientConfig(config)</code> taking <code>{ storage, transport, headerAlg, protocol }</code> and returning <code>{ safe, issues }</code> where <code>issues</code> is an array of warning strings:</p><ol><li>If <code>storage === 'localStorage' || storage === 'sessionStorage'</code>, push <code>'avoid_web_storage'</code>.</li><li>If <code>transport === 'query_param'</code>, push <code>'never_put_jwt_in_url'</code>.</li><li>If <code>!['HS256', 'RS256', 'ES256'].includes(headerAlg)</code>, push <code>'disallowed_algorithm'</code>.</li><li>If <code>protocol !== 'https:'</code>, push <code>'require_https'</code>.</li><li>Return <code>{ safe: issues.length === 0, issues }</code>.</li></ol>",
+      "hints": [
+        "<p>Initialize <code>const issues = [];</code> and check each of the four conditions independently.</p>",
+        "<p>Reject <code>'none'</code>, <code>'HS1'</code>, or missing algorithms by checking <code>!['HS256', 'RS256', 'ES256'].includes(config.headerAlg)</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function auditJwtClientConfig(config) {\n  // Audit storage, transport, headerAlg allowlist, and HTTPS protocol\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function auditJwtClientConfig(config) {\n  const issues = [];\n  const allowedAlgs = ['HS256', 'RS256', 'ES256'];\n  if (config.storage === 'localStorage' || config.storage === 'sessionStorage') {\n    issues.push('avoid_web_storage');\n  }\n  if (config.transport === 'query_param') {\n    issues.push('never_put_jwt_in_url');\n  }\n  if (!allowedAlgs.includes(config.headerAlg)) {\n    issues.push('disallowed_algorithm');\n  }\n  if (config.protocol !== 'https:') {\n    issues.push('require_https');\n  }\n  return { safe: issues.length === 0, issues };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Passes a hardened HttpOnly cookie + HTTPS + RS256 configuration",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = auditJwtClientConfig({ storage: 'httponly_cookie', transport: 'cookie', headerAlg: 'RS256', protocol: 'https:' }); r.safe === true && r.issues.length === 0"
+          }
+        },
+        {
+          "description": "Flags localStorage, query_param transport, alg=none, and plain http",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = auditJwtClientConfig({ storage: 'localStorage', transport: 'query_param', headerAlg: 'none', protocol: 'http:' }); r.safe === false && r.issues.includes('avoid_web_storage') && r.issues.includes('never_put_jwt_in_url') && r.issues.includes('disallowed_algorithm') && r.issues.includes('require_https')"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why is passing a JWT as a URL query parameter (GET /api/profile?token=eyJ...) dangerous even over HTTPS?",
+          "options": [
+            "Query parameters are stripped by TLS 1.3",
+            "URLs leak into browser history, proxy/server access logs, analytics beacons, and Referer headers",
+            "Fetch refuses to send query strings longer than 10 characters",
+            "HTTPS only encrypts the hostname, not the path"
+          ],
+          "correctIndex": 1,
+          "explanation": "Even though TLS encrypts URLs in transit, full URLs routinely end up saved in plaintext inside browser history, reverse-proxy logs, crash reports, and Referer headers."
+        }
+      ]
+    },
+    "https_tls_handshake_and_secure_contexts": {
+      "id": "https_tls_handshake_and_secure_contexts",
+      "sectionId": "frontend_security",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5: JWT, HTTPS & Transport Security",
+      "title": "HTTPS, TLS 1.3 Handshake & Secure Contexts",
+      "diagramId": "https_tls_handshake",
+      "body": "<h1>HTTPS, TLS 1.3 &amp; Secure Contexts</h1><p><strong>HTTPS</strong> wraps HTTP inside <strong>TLS (Transport Layer Security)</strong>, delivering three guarantees before any request payload leaves the browser:</p><ol><li><strong>Confidentiality:</strong> Ephemeral symmetric encryption (such as AES-256-GCM) hides paths, cookies, headers, and bodies from Wi-Fi/ISP eavesdroppers.</li><li><strong>Integrity:</strong> Authenticated encryption detects any tampered byte in transit.</li><li><strong>Authenticity:</strong> An X.509 certificate signed by a trusted Certificate Authority proves you are talking to the real domain, not an impersonator.</li></ol><p>Because plaintext HTTP allows on-path attackers to inject malicious scripts, modern browsers gate sensitive APIs (<strong>Web Crypto <code>crypto.subtle</code></strong>, <strong>Service Workers</strong>, <strong>Geolocation</strong>, <strong>Clipboard</strong>) behind <code>window.isSecureContext</code>: which is only <code>true</code> on <code>https:</code> origins and local loopback (<code>localhost</code> / <code>127.0.0.1</code>).</p><pre><code class=\"language-js\">const url = new URL(originUrl);\nconst isSecure = url.protocol === 'https:' || url.hostname === 'localhost' || url.hostname === '127.0.0.1';</code></pre>",
+      "task": "<p>Write <code>checkSecureContextSupport(originUrl)</code> that parses <code>originUrl</code> with <code>new URL(originUrl)</code> and returns <code>{ secure, webCryptoAvailable, serviceWorkersAvailable, reason }</code>:</p><ol><li>A URL is a secure context if <code>url.protocol === 'https:'</code> OR <code>url.hostname === 'localhost'</code> OR <code>url.hostname === '127.0.0.1'</code>.</li><li>Set <code>webCryptoAvailable</code> and <code>serviceWorkersAvailable</code> equal to <code>secure</code>.</li><li>Set <code>reason</code> to <code>'https_tls'</code> for <code>https:</code>, <code>'loopback_dev'</code> for localhost/127.0.0.1 over <code>http:</code>, or <code>'insecure_http'</code> otherwise.</li></ol>",
+      "hints": [
+        "<p>Use <code>const url = new URL(originUrl);</code> to extract <code>url.protocol</code> and <code>url.hostname</code> reliably.</p>",
+        "<p>Check <code>url.protocol === 'https:'</code> first so <code>https://localhost</code> gets reason <code>'https_tls'</code>, then check loopback hostnames over <code>http:</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function checkSecureContextSupport(originUrl) {\n  // Determine if the origin qualifies as a browser Secure Context\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function checkSecureContextSupport(originUrl) {\n  const url = new URL(originUrl);\n  const isHttps = url.protocol === 'https:';\n  const isLoopback = url.protocol === 'http:' && (url.hostname === 'localhost' || url.hostname === '127.0.0.1');\n  const secure = isHttps || isLoopback;\n  const reason = isHttps ? 'https_tls' : isLoopback ? 'loopback_dev' : 'insecure_http';\n  return {\n    secure,\n    webCryptoAvailable: secure,\n    serviceWorkersAvailable: secure,\n    reason\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Marks https:// origins as secure contexts with Web Crypto and Service Workers enabled",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = checkSecureContextSupport('https://haydermuhib.me/vault'); r.secure === true && r.webCryptoAvailable === true && r.serviceWorkersAvailable === true && r.reason === 'https_tls'"
+          }
+        },
+        {
+          "description": "Allows localhost and 127.0.0.1 for local development",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const a = checkSecureContextSupport('http://localhost:5173'); const b = checkSecureContextSupport('http://127.0.0.1:8080'); a.secure === true && a.reason === 'loopback_dev' && b.secure === true && b.reason === 'loopback_dev'"
+          }
+        },
+        {
+          "description": "Marks remote http:// origins as insecure contexts",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = checkSecureContextSupport('http://example.com/app'); r.secure === false && r.webCryptoAvailable === false && r.serviceWorkersAvailable === false && r.reason === 'insecure_http'"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why do browsers disable crypto.subtle (Web Crypto API) and Service Worker registration on remote http:// pages?",
+          "options": [
+            "HTTP does not support JavaScript async/await syntax",
+            "On plaintext HTTP, a network attacker could tamper with your JS or register a malicious Service Worker that persists permanently",
+            "Service Workers only work with IPv6 addresses",
+            "TLS certificates are stored inside localStorage"
+          ],
+          "correctIndex": 1,
+          "explanation": "Without HTTPS integrity, an on-path attacker could modify your JavaScript in transit to steal keys or install a persistent hijacked Service Worker."
+        }
+      ]
+    },
+    "hsts_and_mixed_content_defense": {
+      "id": "hsts_and_mixed_content_defense",
+      "sectionId": "frontend_security",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5: JWT, HTTPS & Transport Security",
+      "title": "HSTS Headers & Mixed Content Defense",
+      "diagramId": "https_tls_handshake",
+      "body": "<h1>HSTS Headers &amp; Mixed Content Defense</h1><p>Even when a server supports HTTPS, two transport gaps remain unless explicitly hardened:</p><ul><li><strong>Protocol downgrade (SSL stripping):</strong> If a user types <code>haydermuhib.me</code>, the first request may try <code>http://</code>. Sending <code>Strict-Transport-Security: max-age=31536000; includeSubDomains; preload</code> (<strong>HSTS</strong>) instructs browsers to automatically rewrite future <code>http://</code> requests to <code>https://</code> locally before touching the network.</li><li><strong>Mixed content:</strong> Loading <code>http://</code> scripts, stylesheets, or <code>fetch()</code> endpoints from an <code>https://</code> page breaks transport integrity. Browsers block active mixed content (scripts, iframes, fetch), and you should upgrade all subresource URLs to <code>https://</code> (or same-origin relative paths).</li></ul><pre><code class=\"language-http\">Strict-Transport-Security: max-age=31536000; includeSubDomains; preload</code></pre>",
+      "task": "<p>Write two helpers:</p><ol><li><code>buildHstsHeader(maxAgeSeconds, { includeSubDomains = true, preload = false } = {})</code>: throws an Error if <code>maxAgeSeconds &lt; 31536000</code> when <code>preload</code> is <code>true</code> (or if <code>maxAgeSeconds &lt;= 0</code>); returns the formatted <code>Strict-Transport-Security</code> header value (for example, <code>max-age=31536000; includeSubDomains; preload</code>).</li><li><code>findMixedContentUrls(pageOrigin, resourceUrls)</code>: when <code>pageOrigin</code> starts with <code>https://</code>, returns an array of every URL in <code>resourceUrls</code> that starts with <code>http://</code> (case-insensitive); otherwise returns <code>[]</code>.</li></ol>",
+      "hints": [
+        "<p>Start an array with <code>[`max-age=${maxAgeSeconds}`]</code>, push <code>'includeSubDomains'</code> if enabled, push <code>'preload'</code> if enabled, and join with <code>'; '</code>.</p>",
+        "<p>For <code>findMixedContentUrls</code>, return <code>[]</code> unless <code>pageOrigin.toLowerCase().startsWith('https://')</code>, then filter with <code>String(u).trim().toLowerCase().startsWith('http://')</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function buildHstsHeader(maxAgeSeconds, options = {}) {\n  // Build Strict-Transport-Security header value\n}\n\nfunction findMixedContentUrls(pageOrigin, resourceUrls) {\n  // Detect http:// resources loaded on an https:// page\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function buildHstsHeader(maxAgeSeconds, options = {}) {\n  const { includeSubDomains = true, preload = false } = options;\n  if (typeof maxAgeSeconds !== 'number' || maxAgeSeconds <= 0) {\n    throw new Error('HSTS max-age must be positive');\n  }\n  if (preload && (maxAgeSeconds < 31536000 || !includeSubDomains)) {\n    throw new Error('HSTS preload requires max-age >= 31536000 and includeSubDomains');\n  }\n  const parts = [`max-age=${maxAgeSeconds}`];\n  if (includeSubDomains) parts.push('includeSubDomains');\n  if (preload) parts.push('preload');\n  return parts.join('; ');\n}\n\nfunction findMixedContentUrls(pageOrigin, resourceUrls) {\n  if (!String(pageOrigin).toLowerCase().startsWith('https://')) {\n    return [];\n  }\n  return resourceUrls.filter((u) => String(u).trim().toLowerCase().startsWith('http://'));\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Builds valid HSTS header with includeSubDomains and preload",
+          "expected": {
+            "type": "string",
+            "value": "max-age=31536000; includeSubDomains; preload",
+            "inverse": false
+          },
+          "properties": {
+            "code": "buildHstsHeader(31536000, { includeSubDomains: true, preload: true })"
+          }
+        },
+        {
+          "description": "Rejects invalid preload max-age below 1 year",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { try { buildHstsHeader(3600, { includeSubDomains: true, preload: true }); return false; } catch (e) { return /preload|31536000/i.test(e.message); } })()"
+          }
+        },
+        {
+          "description": "Detects http:// mixed content on https:// pages while allowing https:// and relative URLs",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const bad = findMixedContentUrls('https://haydermuhib.me', ['https://cdn.test/a.js', '/app.css', 'http://insecure.test/widget.js', 'HTTP://legacy.test/logo.png']); bad.length === 2 && bad[0] === 'http://insecure.test/widget.js' && findMixedContentUrls('http://localhost:5173', ['http://a.test']).length === 0"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "How does the Strict-Transport-Security (HSTS) header stop SSL-stripping downgrade attacks on repeat visits?",
+          "options": [
+            "It compresses HTML responses with Brotli",
+            "The browser caches the HSTS policy and internally rewrites http:// requests to https:// before sending any plaintext packet over the network",
+            "It disables cookies on all subdomains",
+            "It hides the server's IP address from DNS resolvers"
+          ],
+          "correctIndex": 1,
+          "explanation": "Once cached (or preloaded), HSTS prevents the browser from ever making an initial plaintext HTTP request that an attacker could intercept."
+        }
+      ]
+    },
+    "proj_security_transport_and_token_auditor": {
+      "id": "proj_security_transport_and_token_auditor",
+      "sectionId": "frontend_security",
+      "chapterIndex": 5,
+      "chapterTitle": "Chapter 5: JWT, HTTPS & Transport Security",
+      "title": "Proj: Transport & JWT Security Auditor",
+      "diagramId": "https_tls_handshake",
+      "body": "<h1>Project: Transport &amp; JWT Security Auditor</h1><p>Bring together everything from Chapter 5: HTTPS secure-context validation, HSTS header checks, mixed-content detection, and JWT Base64URL structure/claim inspection: into a reusable client security audit helper.</p><pre><code class=\"language-js\">// Check HTTPS origin, HSTS max-age, http:// subresources, and JWT exp/alg\nconst isHttps = pageOrigin.startsWith('https://');\nconst hasHsts = /max-age=\\d+/i.test(hstsHeader);</code></pre>",
+      "task": "<p>Implement <code>auditClientSecurity({ pageOrigin, hstsHeader, resourceUrls, token, nowMs })</code> returning <code>{ passed, findings }</code>:</p><ol><li>If <code>pageOrigin</code> is not <code>https://</code>, push <code>'origin_not_https'</code>.</li><li>If <code>!hstsHeader || !/max-age=\\d+/.test(hstsHeader)</code>, push <code>'missing_hsts'</code>.</li><li>If any URL in <code>resourceUrls</code> starts with <code>http://</code> (case-insensitive) on an <code>https://</code> origin, push <code>'mixed_content'</code>.</li><li>Parse <code>token</code> (3-part Base64URL JWT). If malformed, push <code>'invalid_jwt'</code>. Otherwise check <code>header.alg === 'none'</code> → push <code>'alg_none'</code>, and check <code>typeof payload.exp !== 'number' || Math.floor(nowMs / 1000) &gt;= payload.exp</code> → push <code>'token_expired'</code>.</li><li>Return <code>{ passed: findings.length === 0, findings }</code>.</li></ol>",
+      "hints": [
+        "<p>Wrap JWT Base64URL decoding inside a <code>try { ... } catch { findings.push('invalid_jwt'); }</code> block so malformed tokens never crash the audit.</p>",
+        "<p>Remember to convert Base64URL (<code>-</code> → <code>+</code>, <code>_</code> → <code>/</code>, pad with <code>=</code>) before calling <code>atob()</code> and compare <code>Math.floor(nowMs / 1000)</code> against <code>payload.exp</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function auditClientSecurity({ pageOrigin, hstsHeader, resourceUrls, token, nowMs }) {\n  // Return { passed, findings }\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function auditClientSecurity({ pageOrigin, hstsHeader, resourceUrls, token, nowMs }) {\n  const findings = [];\n  const isHttps = String(pageOrigin || '').toLowerCase().startsWith('https://');\n  if (!isHttps) {\n    findings.push('origin_not_https');\n  }\n  if (!hstsHeader || !/max-age=\\d+/i.test(hstsHeader)) {\n    findings.push('missing_hsts');\n  }\n  if (isHttps && Array.isArray(resourceUrls) && resourceUrls.some((u) => String(u).trim().toLowerCase().startsWith('http://'))) {\n    findings.push('mixed_content');\n  }\n  try {\n    const parts = String(token || '').split('.');\n    if (parts.length !== 3 || parts.some((p) => !p)) throw new Error('bad');\n    const decode = (s) => {\n      const b = s.replace(/-/g, '+').replace(/_/g, '/');\n      return JSON.parse(atob(b + '='.repeat((4 - (b.length % 4)) % 4)));\n    };\n    const header = decode(parts[0]);\n    const payload = decode(parts[1]);\n    if (String(header.alg || '').toLowerCase() === 'none') {\n      findings.push('alg_none');\n    }\n    if (typeof payload.exp !== 'number' || Math.floor(nowMs / 1000) >= payload.exp) {\n      findings.push('token_expired');\n    }\n  } catch {\n    findings.push('invalid_jwt');\n  }\n  return { passed: findings.length === 0, findings };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Passes a hardened HTTPS page with HSTS, clean resources, and valid unexpired JWT",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { const b64u = (o) => btoa(JSON.stringify(o)).split('+').join('-').split('/').join('_').replace(/=+$/, ''); const tok = `${b64u({ alg: 'RS256', typ: 'JWT' })}.${b64u({ sub: 'u1', exp: 5000 })}.sig`; const r = auditClientSecurity({ pageOrigin: 'https://haydermuhib.me', hstsHeader: 'max-age=31536000; includeSubDomains', resourceUrls: ['https://cdn.haydermuhib.me/app.js', '/styles.css'], token: tok, nowMs: 2000 * 1000 }); return r.passed === true && r.findings.length === 0; })()"
+          }
+        },
+        {
+          "description": "Detects mixed content, missing HSTS, alg=none, and expired JWT",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "(() => { const b64u = (o) => btoa(JSON.stringify(o)).split('+').join('-').split('/').join('_').replace(/=+$/, ''); const tok = `${b64u({ alg: 'none' })}.${b64u({ sub: 'u1', exp: 1000 })}.sig`; const r = auditClientSecurity({ pageOrigin: 'https://haydermuhib.me', hstsHeader: '', resourceUrls: ['http://legacy.test/a.js'], token: tok, nowMs: 2000 * 1000 }); return r.passed === false && r.findings.includes('missing_hsts') && r.findings.includes('mixed_content') && r.findings.includes('alg_none') && r.findings.includes('token_expired'); })()"
+          }
+        },
+        {
+          "description": "Flags insecure http:// origins and malformed JWT strings",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = auditClientSecurity({ pageOrigin: 'http://insecure.test', hstsHeader: 'max-age=31536000', resourceUrls: [], token: 'not-a-jwt', nowMs: 1000 }); r.passed === false && r.findings.includes('origin_not_https') && r.findings.includes('invalid_jwt')"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Which security layer protects a JWT from being read by an eavesdropper on public Wi-Fi?",
+          "options": [
+            "Base64URL encoding of the JWT payload",
+            "HTTPS / TLS transport encryption between the browser and server",
+            "Setting the JWT's typ header to JWT",
+            "Storing the JWT in sessionStorage"
+          ],
+          "correctIndex": 1,
+          "explanation": "Base64URL is trivially reversible and provides no secrecy; HTTPS/TLS is what encrypts tokens, cookies, and headers in transit."
         }
       ]
     }

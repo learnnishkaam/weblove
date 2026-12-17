@@ -1,0 +1,471 @@
+{
+  "id": "backend_rest_architecture",
+  "title": "Backend HTTP & REST API Architecture",
+  "description": "Design REST APIs with routing, middleware, validation, caching, and idempotency.",
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Routing, Middleware & Input Validation",
+      "lessonCount": 4,
+      "lessonIds": [
+        "backend_rest_routing_and_params",
+        "backend_middleware_pipeline",
+        "backend_request_validation_and_422",
+        "backend_centralized_error_handling"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Production API Contracts & Resilience",
+      "lessonCount": 4,
+      "lessonIds": [
+        "backend_pagination_and_filtering",
+        "backend_http_caching_and_etag",
+        "backend_idempotency_keys",
+        "proj_backend_mini_rest_router"
+      ]
+    }
+  ],
+  "lessons": {
+    "backend_rest_routing_and_params": {
+      "id": "backend_rest_routing_and_params",
+      "sectionId": "backend_rest_architecture",
+      "chapterIndex": 1,
+      "chapterTitle": "Routing, Middleware & Input Validation",
+      "title": "REST Routing, Path Params & Query Strings",
+      "diagramId": "backend_request_pipeline",
+      "body": "<h1>REST Routing, Path Params &amp; Query Strings</h1><p>Every backend web framework (Express, Fastify, Hono, Axum) matches incoming requests by <strong>HTTP method + URL path pattern</strong> (such as <code>GET /users/:userId/posts/:postId</code>) and extracts dynamic path parameters alongside query strings (<code>?page=2&amp;limit=20</code>).</p><p>Splitting pattern and pathname on <code>'/'</code> lets you match static segments literally and capture <code>:param</code> segments into a decoded <code>params</code> object.</p><pre><code class=\"language-js\">const [pathname, qs = ''] = rawPath.split('?');\nconst query = Object.fromEntries(new URLSearchParams(qs).entries());\n// Pattern /users/:id matches /users/42?tab=posts</code></pre>",
+      "task": "<p>Write <code>matchRoute(pattern, rawPath)</code> that strips any query string from <code>rawPath</code>, parses query params into <code>query</code>, and matches path segments against <code>pattern</code>:</p><ol><li>Return <code>{ matched: true, params, query }</code> if the segment counts match and every static segment matches exactly (capturing <code>:name</code> segments into <code>params</code> with <code>decodeURIComponent</code>).</li><li>Otherwise return <code>{ matched: false, params: {}, query }</code>.</li></ol>",
+      "hints": [
+        "<p>Split <code>rawPath</code> on <code>'?'</code> to separate pathname and query string, then use <code>new URLSearchParams(qs)</code> to build <code>query</code>.</p>",
+        "<p>Split both pattern and pathname on <code>'/'</code> (filtering empty strings) and compare segment by segment.</p>"
+      ],
+      "starterCodes": {
+        "js": "function matchRoute(pattern, rawPath) {\n  // Match :param segments and parse query string into { matched, params, query }\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function matchRoute(pattern, rawPath) {\n  const [pathname, qs = ''] = String(rawPath).split('?');\n  const query = Object.fromEntries(new URLSearchParams(qs).entries());\n  const patSegs = pattern.split('/').filter(Boolean);\n  const pathSegs = pathname.split('/').filter(Boolean);\n  if (patSegs.length !== pathSegs.length) {\n    return { matched: false, params: {}, query };\n  }\n  const params = {};\n  for (let i = 0; i < patSegs.length; i++) {\n    if (patSegs[i].startsWith(':')) {\n      params[patSegs[i].slice(1)] = decodeURIComponent(pathSegs[i]);\n    } else if (patSegs[i] !== pathSegs[i]) {\n      return { matched: false, params: {}, query };\n    }\n  }\n  return { matched: true, params, query };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Extracts dynamic path parameters and query string entries",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = matchRoute('/users/:userId/posts/:postId', '/users/42/posts/hello%20world?page=2&sort=asc'); r.matched === true && r.params.userId === '42' && r.params.postId === 'hello world' && r.query.page === '2' && r.query.sort === 'asc'"
+          }
+        },
+        {
+          "description": "Returns matched: false when static segments or length mismatch",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "matchRoute('/users/:id', '/orders/42').matched === false && matchRoute('/users/:id', '/users/42/extra').matched === false"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "In REST API design, when should a parameter live in the URL path (/users/42) versus the query string (?role=admin&page=2)?",
+          "options": [
+            "Use path parameters to identify a specific resource, and query parameters for filtering, sorting, and pagination",
+            "Put passwords in path parameters and IDs in headers",
+            "Query strings can only hold numbers",
+            "Path parameters are encrypted automatically while query strings are not"
+          ],
+          "correctIndex": 0,
+          "explanation": "Path segments identify hierarchical resources (/users/42), whereas query parameters refine collections (filter, sort, pagination)."
+        }
+      ]
+    },
+    "backend_middleware_pipeline": {
+      "id": "backend_middleware_pipeline",
+      "sectionId": "backend_rest_architecture",
+      "chapterIndex": 1,
+      "chapterTitle": "Routing, Middleware & Input Validation",
+      "title": "Composable Middleware Pipelines (req, res, next)",
+      "diagramId": "backend_request_pipeline",
+      "body": "<h1>Composable Middleware Pipelines</h1><p>Modern servers process cross-cutting concerns (request IDs, logging, CORS, rate limiting, authentication, validation) via a <strong>middleware chain</strong>. Each middleware receives <code>(ctx, next)</code>: it can inspect/enrich <code>ctx</code>, short-circuit by setting a response without calling <code>next()</code>, or <code>await next()</code> to run downstream handlers and inspect the response on the way back out (the \"onion\" model).</p><pre><code class=\"language-js\">async function authMiddleware(ctx, next) {\n  if (!ctx.token) { ctx.status = 401; return; }\n  await next(); // runs downstream handler\n}</code></pre>",
+      "task": "<p>Write an async function <code>runMiddlewarePipeline(middlewares, ctx)</code> that executes an array of async middleware functions <code>(ctx, next) =&gt; ...</code> in order:</p><ol><li>Calling <code>await next()</code> invokes the next middleware in the array.</li><li>If a middleware does not call <code>next()</code>, remaining middlewares do not run (short-circuit).</li><li>Return the final <code>ctx</code> after the pipeline resolves.</li></ol>",
+      "hints": [
+        "<p>Write an inner recursive helper <code>async function dispatch(index)</code> that exits when <code>index &gt;= middlewares.length</code>.</p>",
+        "<p>Inside <code>dispatch(i)</code>, call <code>await middlewares[i](ctx, () =&gt; dispatch(i + 1))</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "async function runMiddlewarePipeline(middlewares, ctx) {\n  // Execute middlewares in onion order via dispatch(index)\n}\n"
+      },
+      "solutionCodes": {
+        "js": "async function runMiddlewarePipeline(middlewares, ctx) {\n  async function dispatch(index) {\n    if (index >= middlewares.length) return;\n    const fn = middlewares[index];\n    await fn(ctx, () => dispatch(index + 1));\n  }\n  await dispatch(0);\n  return ctx;\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Runs middleware before and after next() in onion order",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "await (async () => { const trace = []; const ctx = { trace }; await runMiddlewarePipeline([async (c, next) => { c.trace.push('a:in'); await next(); c.trace.push('a:out'); }, async (c, next) => { c.trace.push('b:in'); await next(); c.trace.push('b:out'); }], ctx); return JSON.stringify(trace) === JSON.stringify(['a:in', 'b:in', 'b:out', 'a:out']); })()"
+          }
+        },
+        {
+          "description": "Short-circuits downstream middlewares when next() is not called",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "await (async () => { const ctx = { status: 0, ranHandler: false }; await runMiddlewarePipeline([async (c) => { c.status = 401; }, async (c) => { c.ranHandler = true; }], ctx); return ctx.status === 401 && ctx.ranHandler === false; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why does an auth middleware omit calling next() when a request has an invalid session token?",
+          "options": [
+            "To short-circuit the pipeline immediately with 401 Unauthorized so protected route handlers never execute",
+            "Because async functions cannot call next() more than once",
+            "To skip sending an HTTP response entirely",
+            "So the database runs first and checks the password"
+          ],
+          "correctIndex": 0,
+          "explanation": "Omitting next() stops downstream route handlers from running, guaranteeing unauthenticated requests never touch business logic or databases."
+        }
+      ]
+    },
+    "backend_request_validation_and_422": {
+      "id": "backend_request_validation_and_422",
+      "sectionId": "backend_rest_architecture",
+      "chapterIndex": 1,
+      "chapterTitle": "Routing, Middleware & Input Validation",
+      "title": "Server-Side Input Validation & 422 Errors",
+      "diagramId": "backend_request_pipeline",
+      "body": "<h1>Server-Side Input Validation &amp; <code>422</code> Errors</h1><p>Client-side form validation improves UX, but <strong>never provides security</strong>: anyone can bypass your UI with <code>curl</code> and send missing fields, negative prices, or extra unexpected properties (mass assignment!).</p><p>Always validate every incoming payload at the server boundary, strip unknown fields (explicit allowlist), and return structured field-level <code>422 Unprocessable Entity</code> errors.</p><pre><code class=\"language-js\">// Pick only allowlisted fields to prevent mass assignment\nconst safeDto = { name: body.name.trim(), priceCents: body.priceCents, category: body.category };</code></pre>",
+      "task": "<p>Write <code>validateCreateProduct(body)</code> returning <code>{ ok: true, data }</code> or <code>{ ok: false, status: 422, errors }</code>:</p><ol><li><code>name</code> must be a non-empty trimmed string between 2 and 80 chars (else add error <code>'name'</code>).</li><li><code>priceCents</code> must be a finite integer <code>&gt;= 0</code> (else add error <code>'priceCents'</code>).</li><li><code>category</code> must be one of <code>['books', 'electronics', 'clothing']</code> (else add error <code>'category'</code>).</li><li>When valid, return ONLY the allowlisted fields <code>{ name: body.name.trim(), priceCents: body.priceCents, category: body.category }</code> (stripping any extra keys like <code>isAdmin</code> or <code>discountOverride</code>).</li></ol>",
+      "hints": [
+        "<p>Use <code>Number.isInteger(body?.priceCents) &amp;&amp; body.priceCents &gt;= 0</code> to reject floats, NaN, strings, and negative numbers.</p>",
+        "<p>Construct a fresh <code>data</code> object with only <code>name</code>, <code>priceCents</code>, and <code>category</code> so extra fields cannot leak into database inserts.</p>"
+      ],
+      "starterCodes": {
+        "js": "function validateCreateProduct(body) {\n  // Validate fields and strip unknown properties (mass-assignment defense)\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function validateCreateProduct(body) {\n  const errors = [];\n  const allowedCategories = ['books', 'electronics', 'clothing'];\n  const name = typeof body?.name === 'string' ? body.name.trim() : '';\n  if (name.length < 2 || name.length > 80) {\n    errors.push('name');\n  }\n  if (!Number.isInteger(body?.priceCents) || body.priceCents < 0) {\n    errors.push('priceCents');\n  }\n  if (!allowedCategories.includes(body?.category)) {\n    errors.push('category');\n  }\n  if (errors.length > 0) {\n    return { ok: false, status: 422, errors };\n  }\n  return {\n    ok: true,\n    data: {\n      name,\n      priceCents: body.priceCents,\n      category: body.category\n    }\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Accepts valid input and strips unexpected mass-assignment properties",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = validateCreateProduct({ name: '  USB-C Hub  ', priceCents: 2999, category: 'electronics', isAdmin: true }); r.ok === true && r.data.name === 'USB-C Hub' && r.data.priceCents === 2999 && !('isAdmin' in r.data)"
+          }
+        },
+        {
+          "description": "Returns 422 with failing field names for invalid inputs",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = validateCreateProduct({ name: 'A', priceCents: -5, category: 'other' }); r.ok === false && r.status === 422 && r.errors.includes('name') && r.errors.includes('priceCents') && r.errors.includes('category')"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What is a 'mass assignment' vulnerability on a backend POST/PATCH endpoint?",
+          "options": [
+            "Sending more than 100 JSON objects in an array",
+            "Passing raw req.body directly to a database insert/update so attackers can inject unintended fields like role: 'admin' or verified: true",
+            "Using too many CSS classes on a form button",
+            "Running two SQL queries in parallel"
+          ],
+          "correctIndex": 1,
+          "explanation": "Always build an explicit allowlisted DTO from validated input fields instead of spreading raw req.body into database operations."
+        }
+      ]
+    },
+    "backend_centralized_error_handling": {
+      "id": "backend_centralized_error_handling",
+      "sectionId": "backend_rest_architecture",
+      "chapterIndex": 1,
+      "chapterTitle": "Routing, Middleware & Input Validation",
+      "title": "Centralized Error Boundaries & Safe Error JSON",
+      "diagramId": "backend_request_pipeline",
+      "body": "<h1>Centralized Error Boundaries &amp; Safe Error JSON</h1><p>Returning raw exception messages or stack traces (like <code>SQLITE_ERROR: no such column in /srv/app/db.js:88</code>) leaks internal architecture to attackers. Production APIs separate:</p><ul><li><strong>Operational / Client Errors (<code>4xx</code>):</strong> Known domain errors marked with <code>expose: true</code> and an HTTP <code>status</code> (e.g., <code>404 Not Found</code>, <code>409 Conflict</code>) whose message is safe to show clients.</li><li><strong>Unexpected Internal Errors (<code>500</code>):</strong> Logged server-side with a <code>requestId</code>, while the client receives only a generic <code>'Internal server error'</code> + <code>requestId</code>.</li></ul><pre><code class=\"language-js\">// Expose operational 4xx messages; mask unexpected 500 crashes\nif (err?.expose &amp;&amp; err.status &gt;= 400 &amp;&amp; err.status &lt; 500) {\n  return { status: err.status, body: { error: err.code, message: err.message, requestId } };\n}</code></pre>",
+      "task": "<p>Write <code>formatPublicError(err, requestId)</code> returning <code>{ status, body }</code>:</p><ol><li>If <code>err?.expose === true &amp;&amp; typeof err?.status === 'number' &amp;&amp; err.status &gt;= 400 &amp;&amp; err.status &lt; 500</code>, return <code>{ status: err.status, body: { error: err.code || 'client_error', message: err.message, requestId } }</code>.</li><li>For all other errors (including raw <code>Error</code> or <code>5xx</code> crashes), return <code>{ status: 500, body: { error: 'internal_error', message: 'Internal server error', requestId } }</code> without leaking <code>err.stack</code> or internal messages.</li></ol>",
+      "hints": [
+        "<p>Check <code>err?.expose === true</code> and verify <code>err.status</code> is in the <code>400..499</code> range before exposing <code>err.message</code>.</p>",
+        "<p>Never include <code>stack</code> or internal DB details in the returned <code>body</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function formatPublicError(err, requestId) {\n  // Return { status, body } without leaking internal stack traces\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function formatPublicError(err, requestId) {\n  if (err?.expose === true && typeof err?.status === 'number' && err.status >= 400 && err.status < 500) {\n    return {\n      status: err.status,\n      body: {\n        error: err.code || 'client_error',\n        message: err.message,\n        requestId\n      }\n    };\n  }\n  return {\n    status: 500,\n    body: {\n      error: 'internal_error',\n      message: 'Internal server error',\n      requestId\n    }\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Exposes safe 4xx operational errors with requestId",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = formatPublicError({ expose: true, status: 404, code: 'not_found', message: 'Task not found' }, 'req_12'); r.status === 404 && r.body.error === 'not_found' && r.body.message === 'Task not found' && r.body.requestId === 'req_12'"
+          }
+        },
+        {
+          "description": "Masks unexpected 500 errors and hides internal DB/stack details",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = formatPublicError(new Error('PG connection refused at 10.0.0.5:5432'), 'req_99'); r.status === 500 && r.body.message === 'Internal server error' && !JSON.stringify(r.body).includes('5432') && r.body.requestId === 'req_99'"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why should a 500 JSON error include a requestId while omitting the internal stack trace?",
+          "options": [
+            "So support/engineers can correlate the user's bug report with private server logs without revealing internal file paths, SQL tables, or library versions to attackers",
+            "Because HTTP/2 forbids error messages longer than 20 bytes",
+            "So browsers can retry the request automatically",
+            "Because JSON.stringify() throws on stack traces"
+          ],
+          "correctIndex": 0,
+          "explanation": "A correlation requestId gives engineers instant lookup in private logs while keeping internal infrastructure details hidden from public responses."
+        }
+      ]
+    },
+    "backend_pagination_and_filtering": {
+      "id": "backend_pagination_and_filtering",
+      "sectionId": "backend_rest_architecture",
+      "chapterIndex": 2,
+      "chapterTitle": "Production API Contracts & Resilience",
+      "title": "Pagination, Limit Caps & Safe Sorting",
+      "body": "<h1>Pagination, Limit Caps &amp; Safe Sorting</h1><p>Returning an entire unbounded database table on <code>GET /items</code> is an instant denial-of-service vector once the table grows to 100,000 rows. Production list endpoints always:</p><ul><li>Clamp <code>limit</code> to a safe maximum (e.g., default <code>20</code>, max <code>100</code>) and <code>page &gt;= 1</code>.</li><li>Return pagination metadata (<code>total</code>, <code>page</code>, <code>limit</code>, <code>totalPages</code>, <code>hasNext</code>).</li><li>Validate <code>sortBy</code> against an explicit allowlist of columns.</li></ul><pre><code class=\"language-js\">const safeLimit = Math.min(maxLimit, Math.max(1, Math.floor(Number(limit) || 10)));\nconst start = (safePage - 1) * safeLimit;\nconst pageItems = items.slice(start, start + safeLimit);</code></pre>",
+      "task": "<p>Implement <code>paginateCollection(items, { page = 1, limit = 10, maxLimit = 50 } = {})</code>:</p><ol><li>Normalize <code>safePage = Math.max(1, Math.floor(Number(page) || 1))</code>.</li><li>Clamp <code>safeLimit = Math.min(maxLimit, Math.max(1, Math.floor(Number(limit) || 10)))</code>.</li><li>Slice the page window and return <code>{ data, meta: { page: safePage, limit: safeLimit, total, totalPages, hasNext } }</code> where <code>totalPages = Math.max(1, Math.ceil(total / safeLimit))</code> and <code>hasNext = safePage &lt; totalPages</code>.</li></ol>",
+      "hints": [
+        "<p>Compute <code>start = (safePage - 1) * safeLimit</code> and <code>data = items.slice(start, start + safeLimit)</code>.</p>",
+        "<p>Clamp <code>safeLimit</code> between <code>1</code> and <code>maxLimit</code> so callers cannot request <code>limit=999999</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function paginateCollection(items, options = {}) {\n  // Clamp page/limit and return { data, meta }\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function paginateCollection(items, options = {}) {\n  const { page = 1, limit = 10, maxLimit = 50 } = options;\n  const safePage = Math.max(1, Math.floor(Number(page) || 1));\n  const safeLimit = Math.min(maxLimit, Math.max(1, Math.floor(Number(limit) || 10)));\n  const total = items.length;\n  const totalPages = Math.max(1, Math.ceil(total / safeLimit));\n  const start = (safePage - 1) * safeLimit;\n  const data = items.slice(start, start + safeLimit);\n  return {\n    data,\n    meta: {\n      page: safePage,\n      limit: safeLimit,\n      total,\n      totalPages,\n      hasNext: safePage < totalPages\n    }\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Slices requested page accurately and computes pagination metadata",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const items = [1, 2, 3, 4, 5, 6, 7]; const r = paginateCollection(items, { page: 2, limit: 3 }); JSON.stringify(r.data) === '[4,5,6]' && r.meta.total === 7 && r.meta.totalPages === 3 && r.meta.hasNext === true"
+          }
+        },
+        {
+          "description": "Clamps abusive limit values to maxLimit and invalid pages to 1",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const items = Array.from({ length: 60 }, (_, i) => i); const r = paginateCollection(items, { page: -3, limit: 9999, maxLimit: 25 }); r.meta.page === 1 && r.meta.limit === 25 && r.data.length === 25 && r.meta.hasNext === true"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why should list APIs enforce a server-side maxLimit (such as 50 or 100) even if the frontend only asks for 20 items?",
+          "options": [
+            "A malicious or buggy client can pass ?limit=1000000 directly via curl and exhaust server RAM and database I/O",
+            "JSON arrays cannot exceed 100 elements",
+            "Browsers refuse to parse responses larger than 50 items",
+            "Pagination headers require limit to be a prime number"
+          ],
+          "correctIndex": 0,
+          "explanation": "Never trust client-supplied page sizes: enforcing a strict server maxLimit prevents accidental or deliberate memory exhaustion."
+        }
+      ]
+    },
+    "backend_http_caching_and_etag": {
+      "id": "backend_http_caching_and_etag",
+      "sectionId": "backend_rest_architecture",
+      "chapterIndex": 2,
+      "chapterTitle": "Production API Contracts & Resilience",
+      "title": "Server ETag Generation & 304 Conditional GET",
+      "diagramId": "network_waterfall_lifecycle",
+      "body": "<h1>Server <code>ETag</code> &amp; <code>304 Not Modified</code></h1><p>An <strong>ETag</strong> (Entity Tag) is a version fingerprint of a response body (e.g., <code>\"v1-4a9f\"</code>). When a client later re-requests the resource with <code>If-None-Match: \"v1-4a9f\"</code>, your server compares the current ETag:</p><ul><li><strong>Match:</strong> Return <code>304 Not Modified</code> with an empty body (saves bandwidth and JSON parsing!).</li><li><strong>Mismatch:</strong> Return <code>200 OK</code> with the fresh body and updated <code>ETag</code> header.</li></ul><pre><code class=\"language-http\">&gt; GET /users HTTP/2\n&gt; If-None-Match: \"v1-4a9f\"\n&lt; HTTP/2 304 Not Modified\n&lt; ETag: \"v1-4a9f\"</code></pre>",
+      "task": "<p>Write <code>handleConditionalGet(payload, versionHash, ifNoneMatchHeader)</code>:</p><ol><li>Build a quoted ETag string <code>const etag = `\"${versionHash}\"`</code>.</li><li>If <code>ifNoneMatchHeader &amp;&amp; ifNoneMatchHeader.trim() === etag</code>, return <code>{ status: 304, headers: { ETag: etag, 'Cache-Control': 'public, max-age=60' }, body: '' }</code>.</li><li>Otherwise return <code>{ status: 200, headers: { ETag: etag, 'Cache-Control': 'public, max-age=60' }, body: JSON.stringify(payload) }</code>.</li></ol>",
+      "hints": [
+        "<p>HTTP ETags are wrapped in double quotes: <code>`\"${versionHash}\"`</code>.</p>",
+        "<p>On <code>304</code>, return an empty string <code>''</code> for <code>body</code> while still sending the matching <code>ETag</code> header.</p>"
+      ],
+      "starterCodes": {
+        "js": "function handleConditionalGet(payload, versionHash, ifNoneMatchHeader) {\n  // Compare If-None-Match with quoted ETag and return 304 or 200\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function handleConditionalGet(payload, versionHash, ifNoneMatchHeader) {\n  const etag = `\"${versionHash}\"`;\n  const headers = { ETag: etag, 'Cache-Control': 'public, max-age=60' };\n  if (ifNoneMatchHeader && ifNoneMatchHeader.trim() === etag) {\n    return { status: 304, headers, body: '' };\n  }\n  return { status: 200, headers, body: JSON.stringify(payload) };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Returns 304 Not Modified with empty body when If-None-Match matches ETag",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = handleConditionalGet({ ok: true }, 'abc123', '\"abc123\"'); r.status === 304 && r.body === '' && r.headers.ETag === '\"abc123\"'"
+          }
+        },
+        {
+          "description": "Returns 200 OK with serialized JSON when ETag differs or header is absent",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const r = handleConditionalGet({ v: 2 }, 'def456', '\"abc123\"'); r.status === 200 && r.body === '{\"v\":2}' && r.headers.ETag === '\"def456\"'"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Which request header does a browser or curl send to revalidate a cached ETag?",
+          "options": [
+            "If-None-Match",
+            "Content-Security-Policy",
+            "X-Powered-By",
+            "Origin"
+          ],
+          "correctIndex": 0,
+          "explanation": "Clients send If-None-Match containing the previously received ETag so the server can respond 304 Not Modified when the resource has not changed."
+        }
+      ]
+    },
+    "backend_idempotency_keys": {
+      "id": "backend_idempotency_keys",
+      "sectionId": "backend_rest_architecture",
+      "chapterIndex": 2,
+      "chapterTitle": "Production API Contracts & Resilience",
+      "title": "Idempotency Keys for Safe POST Retries",
+      "body": "<h1>Idempotency Keys for Safe <code>POST</code> Retries</h1><p>Mobile networks drop right after a server processes a payment <code>POST /charges</code>: the client never gets the response and retries! Without an <strong><code>Idempotency-Key</code></strong> header, the user gets charged twice.</p><p>With idempotency caching, the server stores the original response keyed by <code>Idempotency-Key</code> and replays that exact response on retries instead of executing the charge a second time.</p><pre><code class=\"language-http\">POST /charges HTTP/2\nIdempotency-Key: pay_01J9XK2M\nContent-Type: application/json</code></pre>",
+      "task": "<p>Write <code>createIdempotentExecutor()</code> returning <code>{ execute(key, actionFn) }</code>:</p><ol><li>If <code>!key</code>, invoke <code>actionFn()</code> directly and return <code>{ replayed: false, result }</code>.</li><li>If <code>key</code> was already executed before, do NOT call <code>actionFn()</code> again: return <code>{ replayed: true, result: cachedResult }</code>.</li><li>Otherwise call <code>actionFn()</code>, cache its return value under <code>key</code>, and return <code>{ replayed: false, result }</code>.</li></ol>",
+      "hints": [
+        "<p>Store completed keys in a closure <code>const cache = new Map();</code>.</p>",
+        "<p>Check <code>if (cache.has(key)) return { replayed: true, result: cache.get(key) };</code> before invoking <code>actionFn()</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function createIdempotentExecutor() {\n  // Cache results by Idempotency-Key so retried POSTs execute once\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function createIdempotentExecutor() {\n  const cache = new Map();\n  return {\n    execute(key, actionFn) {\n      if (!key) {\n        return { replayed: false, result: actionFn() };\n      }\n      if (cache.has(key)) {\n        return { replayed: true, result: cache.get(key) };\n      }\n      const result = actionFn();\n      cache.set(key, result);\n      return { replayed: false, result };\n    }\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Executes action once per Idempotency-Key and replays cached result on retry",
+          "expected": {
+            "type": "string",
+            "value": "calls=1|first=false|retry=true|id=1",
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { let charges = 0; const exec = createIdempotentExecutor(); const first = exec.execute('idem-1', () => ({ chargeId: ++charges })); const retry = exec.execute('idem-1', () => ({ chargeId: ++charges })); return `calls=${charges}|first=${first.replayed}|retry=${retry.replayed}|id=${retry.result.chargeId}`; })()"
+          }
+        },
+        {
+          "description": "Runs distinct keys independently and executes unkeyed calls directly",
+          "expected": {
+            "type": "string",
+            "value": "calls=3|second=2|unkeyed=3|replayed=false",
+            "inverse": false
+          },
+          "properties": {
+            "code": "(() => { let n = 0; const exec = createIdempotentExecutor(); exec.execute('k1', () => ++n); const second = exec.execute('k2', () => ++n); const unkeyed = exec.execute('', () => ++n); return `calls=${n}|second=${second.result}|unkeyed=${unkeyed.result}|replayed=${unkeyed.replayed}`; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why do payment and order-creation POST endpoints accept an Idempotency-Key header?",
+          "options": [
+            "To encrypt credit card numbers with Base64",
+            "So retrying a timed-out POST request replays the original outcome instead of creating duplicate charges or orders",
+            "To allow GET requests to delete database rows",
+            "To disable CORS preflights"
+          ],
+          "correctIndex": 1,
+          "explanation": "POST is not naturally idempotent. Storing results by Idempotency-Key makes network retries safe."
+        }
+      ]
+    },
+    "proj_backend_mini_rest_router": {
+      "id": "proj_backend_mini_rest_router",
+      "sectionId": "backend_rest_architecture",
+      "chapterIndex": 2,
+      "chapterTitle": "Production API Contracts & Resilience",
+      "title": "Proj: Mini REST Router with Middleware & Error Boundary",
+      "diagramId": "backend_request_pipeline",
+      "body": "<h1>Project: Mini REST Router with Middleware &amp; Error Boundary</h1><p>Bring routing, middleware, and centralized error handling together into a working in-memory backend router: the exact architecture powering modern Node/TypeScript API servers.</p><pre><code class=\"language-js\">const app = createMiniRouter();\napp.use(async (req, next) =&gt; { req.requestId = 'req_1'; return await next(); });\napp.add('GET', '/ping', () =&gt; ({ status: 200, body: { ok: true } }));</code></pre>",
+      "task": "<p>Implement <code>createMiniRouter()</code> returning <code>{ use(mw), add(method, path, handler), handle(req) }</code>:</p><ol><li><code>use(mw)</code> registers a global middleware <code>(req, next) =&gt; ...</code>.</li><li><code>add(method, path, handler)</code> registers a route for exact <code>method.toUpperCase()</code> and <code>path</code>.</li><li><code>async handle(req)</code> runs all global middlewares in order before invoking the matching route handler (or returning <code>{ status: 404, body: { error: 'not_found' } }</code> if no route matches).</li><li>Wrap execution in <code>try/catch</code>: if an error has <code>err.expose === true &amp;&amp; err.status</code>, return <code>{ status: err.status, body: { error: err.message } }</code>; otherwise return <code>{ status: 500, body: { error: 'Internal server error' } }</code>.</li></ol>",
+      "hints": [
+        "<p>In <code>handle(req)</code>, chain global middlewares via a recursive <code>dispatch(idx)</code> whose terminal step finds and invokes the matching route handler.</p>",
+        "<p>Wrap <code>await dispatch(0)</code> in a <code>try/catch</code> so both middleware errors and handler errors are caught by the central boundary.</p>"
+      ],
+      "starterCodes": {
+        "js": "function createMiniRouter() {\n  // Return { use, add, handle }\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function createMiniRouter() {\n  const middlewares = [];\n  const routes = [];\n  return {\n    use(mw) {\n      middlewares.push(mw);\n    },\n    add(method, path, handler) {\n      routes.push({ method: method.toUpperCase(), path, handler });\n    },\n    async handle(req) {\n      const dispatch = async (idx) => {\n        if (idx < middlewares.length) {\n          return await middlewares[idx](req, () => dispatch(idx + 1));\n        }\n        const method = String(req.method || 'GET').toUpperCase();\n        const route = routes.find((r) => r.method === method && r.path === req.path);\n        if (!route) {\n          return { status: 404, body: { error: 'not_found' } };\n        }\n        return await route.handler(req);\n      };\n      try {\n        return await dispatch(0);\n      } catch (err) {\n        if (err?.expose === true && typeof err?.status === 'number') {\n          return { status: err.status, body: { error: err.message } };\n        }\n        return { status: 500, body: { error: 'Internal server error' } };\n      }\n    }\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Runs middleware and dispatches matched routes and 404s cleanly",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "await (async () => { const app = createMiniRouter(); app.use(async (req, next) => { req.tagged = true; return await next(); }); app.add('GET', '/ping', (req) => ({ status: 200, body: { ok: req.tagged } })); const ok = await app.handle({ method: 'get', path: '/ping' }); const miss = await app.handle({ method: 'GET', path: '/nope' }); return ok.status === 200 && ok.body.ok === true && miss.status === 404; })()"
+          }
+        },
+        {
+          "description": "Central error boundary exposes 4xx operational errors and masks 500 crashes",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "await (async () => { const app = createMiniRouter(); app.add('POST', '/bad', () => { const e = new Error('Invalid email'); e.expose = true; e.status = 422; throw e; }); app.add('GET', '/boom', () => { throw new Error('secret db creds'); }); const e422 = await app.handle({ method: 'POST', path: '/bad' }); const e500 = await app.handle({ method: 'GET', path: '/boom' }); return e422.status === 422 && e422.body.error === 'Invalid email' && e500.status === 500 && e500.body.error === 'Internal server error'; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "In a well-layered backend router, where should unexpected exceptions from route handlers be formatted into HTTP JSON responses?",
+          "options": [
+            "Inside a single centralized error boundary wrapping the pipeline",
+            "By letting the Node process crash on every 400 error",
+            "Inside browser CSS media queries",
+            "By returning HTTP 200 OK with the stack trace inside a cookie"
+          ],
+          "correctIndex": 0,
+          "explanation": "A central error boundary guarantees consistent JSON error shapes and prevents accidental stack-trace leaks across all endpoints."
+        }
+      ]
+    }
+  }
+}

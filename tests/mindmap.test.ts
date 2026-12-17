@@ -8,8 +8,8 @@ import {
   handleMindMapKeyZoom,
   handleMindMapWheelZoom,
   listenToNativeZoom
-} from '../src/lib/mindMap';
-import { getMindMapForLevel } from '../src/data/mindMaps';
+} from '../src/features/mindmap/mindMap';
+import { getMindMapForLevel } from '../src/features/mindmap/data';
 
 describe('MindMap Coverage & Zoom Isolation', () => {
   it('uses scoped @markmap/* 1.x packages and parses all 13 level mind maps without dropped raw HTML', () => {
@@ -26,7 +26,7 @@ describe('MindMap Coverage & Zoom Isolation', () => {
 
     const checkedIds = new Set<string>();
 
-    for (let lvl = 1; lvl <= 13; lvl++) {
+    for (let lvl = 1; lvl <= 17; lvl++) {
       const map = getMindMapForLevel(lvl);
       expect(map, `Expected MindMapConfig for level ${lvl}`).not.toBeNull();
       expect(map!.categories.length).toBeGreaterThan(0);
@@ -61,6 +61,16 @@ describe('MindMap Coverage & Zoom Isolation', () => {
         }
       }
     }
+  });
+
+  it('routes Level 17 Full-Stack Security to the Full-Stack Backend MindMap rather than Level 9 Systems', () => {
+    const l17ByNumberAndTitle = getMindMapForLevel(17, 'Level 17: Full-Stack Auth, OAuth 2.0 & Server Security');
+    const l17ByTitleOnly = getMindMapForLevel(undefined, 'Level 17: Full-Stack Auth, OAuth 2.0 & Server Security');
+    const l9ByNumberAndTitle = getMindMapForLevel(9, 'Level 9: Frontend Security & In-RAM Cryptography');
+
+    expect(l17ByNumberAndTitle?.id).toBe('fullstack_backend');
+    expect(l17ByTitleOnly?.id).toBe('fullstack_backend');
+    expect(l9ByNumberAndTitle?.id).toBe('systems');
   });
 
   it('ignores non-ctrl/non-meta wheel events so normal scroll/pan works', () => {
@@ -127,16 +137,26 @@ describe('MindMap Coverage & Zoom Isolation', () => {
   });
 
   it('subscribes to Tauri native-zoom events and forwards valid scale factors', async () => {
+    interface MockTauriZoomWindow extends Window {
+      __TAURI_INTERNALS__?: {
+        invoke: typeof invoke;
+        transformCallback: typeof transformCallback;
+      };
+    }
+
     const callbacks: Array<(event: { payload?: number }) => void> = [];
     const invoke = vi.fn().mockResolvedValue(42);
+
     const transformCallback = vi.fn((cb: (event: { payload?: number }) => void) => {
       callbacks.push(cb);
 
       return 7;
     });
 
-    const prevInternals = (window as unknown as Record<string, unknown>).__TAURI_INTERNALS__;
-    (window as unknown as Record<string, unknown>).__TAURI_INTERNALS__ = { invoke, transformCallback };
+    // SAFETY: MockTauriZoomWindow extends Window with optional Tauri desktop IPC internals.
+    const tauriWindow = window as MockTauriZoomWindow;
+    const prevInternals = tauriWindow.__TAURI_INTERNALS__;
+    tauriWindow.__TAURI_INTERNALS__ = { invoke, transformCallback };
 
     try {
       const onZoom = vi.fn();
@@ -159,7 +179,7 @@ describe('MindMap Coverage & Zoom Isolation', () => {
         eventId: 42
       });
     } finally {
-      (window as unknown as Record<string, unknown>).__TAURI_INTERNALS__ = prevInternals;
+      tauriWindow.__TAURI_INTERNALS__ = prevInternals;
     }
   });
 });

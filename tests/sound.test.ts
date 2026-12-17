@@ -119,6 +119,7 @@ describe('Sound effects module & bundled CC0 assets', () => {
     const audioSpy = vi.spyOn(globalThis, 'Audio');
 
     // SAFETY: Extend jsdom window with Tauri internals invoke for Linux native audio test.
+    // SAFETY: MockDesktopWindow extends Window for testing Tauri desktop IPC in jsdom.
     (window as MockDesktopWindow).__TAURI_INTERNALS__ = { invoke: invokeSpy };
     Object.defineProperty(navigator, 'userAgent', {
       value: 'Mozilla/5.0 (X11; Linux x86_64)',
@@ -171,6 +172,7 @@ describe('Sound effects module & bundled CC0 assets', () => {
       }
     }
 
+    // SAFETY: MockDesktopWindow extends Window for testing Tauri desktop IPC in jsdom.
     (window as MockDesktopWindow).__TAURI_INTERNALS__ = { invoke: invokeSpy };
     Object.defineProperty(navigator, 'userAgent', {
       value: 'Mozilla/5.0 (X11; Linux x86_64)',

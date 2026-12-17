@@ -10,13 +10,16 @@ function formatLocation(source: string, offset: number): string {
   const clamped = Math.max(0, Math.min(offset, source.length));
   let line = 1;
   let lastNewline = -1;
+
   for (let i = 0; i < clamped; i++) {
     if (source.charCodeAt(i) === 10) {
       line++;
       lastNewline = i;
     }
   }
+
   const col = clamped - lastNewline;
+
   return `Line ${line}, Col ${col}`;
 }
 
@@ -52,5 +55,6 @@ export function getJsDiagnostics(rawJs: string): JsDiagnostic[] {
  */
 export function validateJsSyntax(rawJs: string): string | null {
   const diagnostics = getJsDiagnostics(rawJs);
+
   return diagnostics.length > 0 ? diagnostics[0].message : null;
 }
