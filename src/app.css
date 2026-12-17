@@ -728,51 +728,51 @@
 @keyframes uiFadeSlideDown {
   from {
     opacity: 0;
-    transform: translateY(-14px);
+    transform: translate3d(0, -8px, 0);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 @keyframes uiFadeSlideUp {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translate3d(0, 8px, 0);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 @keyframes uiFadeSlideLeft {
   from {
     opacity: 0;
-    transform: translateX(18px);
+    transform: translate3d(10px, 0, 0);
   }
   to {
     opacity: 1;
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 @keyframes uiPopIn {
   from {
     opacity: 0;
-    transform: scale(0.92) translateY(12px);
+    transform: translate3d(0, 6px, 0) scale(0.95);
   }
   to {
     opacity: 1;
-    transform: scale(1) translateY(0);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
 @keyframes uiBadgePop {
   from {
     opacity: 0;
-    transform: scale(0.5);
+    transform: scale(0.75);
   }
   to {
     opacity: 1;
@@ -783,11 +783,11 @@
 @keyframes uiNodePop {
   from {
     opacity: 0;
-    transform: scale(0.35);
+    transform: translate3d(0, 6px, 0) scale(0.88);
   }
   to {
     opacity: 1;
-    transform: scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
@@ -801,63 +801,59 @@
 }
 
 .shortcuts-modal-panel {
-  animation: uiPopIn 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation: uiPopIn 0.2s cubic-bezier(0.22, 1.15, 0.36, 1) both;
 }
 
 .dashboard-hero {
-  animation: uiFadeSlideDown 0.38s ease-out both;
+  animation: uiFadeSlideDown 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .dashboard-level-card {
-  animation: uiPopIn 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation: uiPopIn 0.22s cubic-bezier(0.22, 1.12, 0.36, 1) both;
 }
 
 .track-hero-card {
-  animation: uiFadeSlideDown 0.38s ease-out both;
+  animation: uiFadeSlideDown 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .track-sidebar-card {
-  animation: uiFadeSlideLeft 0.38s ease-out both;
+  animation: uiFadeSlideLeft 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .track-chapter-box {
-  animation: uiFadeSlideUp 0.35s ease-out both;
+  animation: uiFadeSlideUp 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .studio-pane {
-  animation: uiFadeSlideUp 0.35s ease-out both;
+  animation: uiFadeSlideUp 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .completed-badge {
-  animation: uiBadgePop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation: uiBadgePop 0.28s cubic-bezier(0.22, 1.2, 0.36, 1) both;
 }
 
 .explorer-top-bar {
-  animation: uiFadeSlideDown 0.38s ease-out both;
+  animation: uiFadeSlideDown 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .explorer-stat-pill {
-  animation: uiPopIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-}
-
-.snake-canvas-box {
-  animation: uiFadeIn 0.4s ease-out both;
+  animation: uiPopIn 0.2s cubic-bezier(0.22, 1.12, 0.36, 1) both;
 }
 
 .snake-svg-track {
-  animation: uiFadeIn 0.55s ease-out both;
+  animation: uiFadeIn 0.24s ease-out both;
 }
 
 .level-node-wrapper {
-  animation: uiNodePop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation: uiNodePop 0.24s cubic-bezier(0.22, 1.18, 0.36, 1) both;
 }
 
 .level-node-wrapper button {
-  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.18s cubic-bezier(0.22, 1.18, 0.36, 1), filter 0.15s ease;
 }
 
 .level-node-wrapper button:hover {
-  transform: translateY(-4px) scale(1.12);
+  transform: translateY(-4px) scale(1.08);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -871,7 +867,6 @@
   .completed-badge,
   .explorer-top-bar,
   .explorer-stat-pill,
-  .snake-canvas-box,
   .snake-svg-track,
   .level-node-wrapper {
     animation: none !important;

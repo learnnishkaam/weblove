@@ -24,10 +24,13 @@
 
   type ViewState = 'explorer' | 'levels' | 'tracks' | 'studio' | 'playground';
 
+  type StudioOriginView = 'explorer' | 'levels' | 'tracks' | 'playground';
+
   const savedHomeMode: HomeViewMode = getHomeViewMode();
 
   let homeViewMode = $state<HomeViewMode>(savedHomeMode);
   let currentView: ViewState = $state(savedHomeMode);
+  let studioReturnView: StudioOriginView = $state(savedHomeMode);
   let activeLevelId: string = $state('level_1_html_craftsperson');
   let activeTrackId: string = $state('');
   let activeLessonId: string = $state('');
@@ -82,6 +85,23 @@
     progressVersion++;
   }
 
+  const tracksBackLabel = $derived(
+    homeViewMode === 'levels' ? 'Back to Level Cards' : 'Back to Roadmap'
+  );
+
+  const studioBackLabel = $derived.by(() => {
+    switch (studioReturnView) {
+      case 'tracks':
+        return 'Back to Track Overview';
+      case 'levels':
+        return 'Back to Level Cards';
+      case 'playground':
+        return 'Back to Playground';
+      default:
+        return 'Back to Roadmap';
+    }
+  });
+
   function handleSelectLevel(levelId: string) {
     activeLevelId = levelId;
     activeTrackId = '';
@@ -89,6 +109,10 @@
   }
 
   function handleSelectLesson(trackId: string, lessonId: string) {
+    if (currentView !== 'studio') {
+      studioReturnView = currentView;
+    }
+
     activeTrackId = trackId;
     activeLessonId = lessonId;
     const loc = getTrackLocation(trackId);
@@ -101,19 +125,31 @@
   }
 
   function handleBackFromTracks() {
-    currentView = 'explorer';
+    currentView = homeViewMode;
     refreshCompleted();
   }
 
-  function handleBackFromStudio() {
-    if (activeTrackId) {
-      const loc = getTrackLocation(activeTrackId);
+  function syncActiveLevelFromTrack() {
+    if (!activeTrackId) return;
 
-      if (loc?.levelId) {
-        activeLevelId = loc.levelId;
-      }
+    const loc = getTrackLocation(activeTrackId);
+
+    if (loc?.levelId) {
+      activeLevelId = loc.levelId;
+    }
+  }
+
+  function handleBackFromStudio() {
+    if (studioReturnView === 'tracks') {
+      syncActiveLevelFromTrack();
     }
 
+    currentView = studioReturnView;
+    refreshCompleted();
+  }
+
+  function handleOpenTrackOverviewFromStudio() {
+    syncActiveLevelFromTrack();
     currentView = 'tracks';
     refreshCompleted();
   }
@@ -317,44 +353,47 @@
 
   <!-- Active View Body -->
   <div class="flex-1 min-h-0 overflow-hidden">
-    {#key progressVersion}
-      {#if currentView === 'explorer'}
-        <CurriculumExplorer
-          onSelectLevel={handleSelectLevel}
-          onSelectLesson={handleSelectLesson}
-        />
-      {:else if currentView === 'levels'}
-        <div class="h-full overflow-y-auto scrollbar-themed">
-          <LevelsDashboard onSelectLevel={handleSelectLevel} onSelectLesson={handleSelectLesson} />
-        </div>
-      {:else if currentView === 'tracks'}
-        <LevelTracksView
-          levelId={activeLevelId}
-          currentTrackId={activeTrackId}
-          onBack={handleBackFromTracks}
-          onSelectLesson={handleSelectLesson}
-        />
-      {:else if currentView === 'playground'}
-        {#await import('./features/playground/PlaygroundView.svelte') then { default: PlaygroundView }}
-          <PlaygroundView />
-        {/await}
-      {:else if currentView === 'studio'}
-        <StudioLayout
-          trackId={activeTrackId}
-          lessonId={activeLessonId}
-          onBack={handleBackFromStudio}
-          onOpenSettings={() => (isSettingsOpen = true)}
-          onNavigateLesson={(tId: string, lId: string) => {
-            activeTrackId = tId;
-            activeLessonId = lId;
-            const loc = getTrackLocation(tId);
-            if (loc?.levelId) {
-              activeLevelId = loc.levelId;
-            }
-          }}
-        />
-      {/if}
-    {/key}
+    {#if currentView === 'explorer'}
+      <CurriculumExplorer
+        {progressVersion}
+        onSelectLevel={handleSelectLevel}
+        onSelectLesson={handleSelectLesson}
+      />
+    {:else if currentView === 'levels'}
+      <div class="h-full overflow-y-auto scrollbar-themed">
+        <LevelsDashboard onSelectLevel={handleSelectLevel} onSelectLesson={handleSelectLesson} />
+      </div>
+    {:else if currentView === 'tracks'}
+      <LevelTracksView
+        levelId={activeLevelId}
+        currentTrackId={activeTrackId}
+        {progressVersion}
+        backLabel={tracksBackLabel}
+        onBack={handleBackFromTracks}
+        onSelectLesson={handleSelectLesson}
+      />
+    {:else if currentView === 'playground'}
+      {#await import('./features/playground/PlaygroundView.svelte') then { default: PlaygroundView }}
+        <PlaygroundView />
+      {/await}
+    {:else if currentView === 'studio'}
+      <StudioLayout
+        trackId={activeTrackId}
+        lessonId={activeLessonId}
+        backTitle={studioBackLabel}
+        onBack={handleBackFromStudio}
+        onOpenTrackOverview={handleOpenTrackOverviewFromStudio}
+        onOpenSettings={() => (isSettingsOpen = true)}
+        onNavigateLesson={(tId: string, lId: string) => {
+          activeTrackId = tId;
+          activeLessonId = lId;
+          const loc = getTrackLocation(tId);
+          if (loc?.levelId) {
+            activeLevelId = loc.levelId;
+          }
+        }}
+      />
+    {/if}
   </div>
 
   <!-- Curriculum & Exercise Inspector (lazy-loaded on demand) -->

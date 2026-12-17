@@ -69,7 +69,9 @@
   interface StudioProps {
     trackId: string;
     lessonId: string;
+    backTitle?: string;
     onBack?: () => void;
+    onOpenTrackOverview?: () => void;
     onNavigateLesson?: (trackId: string, lessonId: string) => void;
     onOpenSettings?: () => void;
   }
@@ -77,7 +79,9 @@
   let {
     trackId,
     lessonId,
+    backTitle = 'Back to Track Overview',
     onBack = () => {},
+    onOpenTrackOverview,
     onNavigateLesson = (_trackId: string, _lessonId: string) => {},
     onOpenSettings = () => {}
   }: StudioProps = $props();
@@ -566,7 +570,9 @@
     containerRequestCount={container.requestCount}
     activeDiagram={lessonDiagram}
     {mindMap}
+    {backTitle}
     {onBack}
+    {onOpenTrackOverview}
     onActivateContainer={() => focusContainerLab()}
     onOpenFlow={openLessonFlow}
     onOpenMindMap={() => (isMindMapOpen = true)}

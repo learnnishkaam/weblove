@@ -109,6 +109,11 @@ export interface Track {
 
 // Map of all curriculum files in Vite/Vitest
 const curriculumModules = import.meta.glob<{ default: any }>('../data/curriculum/**/*.json');
+const trackCache = new Map<string, Track>();
+
+export function getCachedTrack(trackId: string): Track | undefined {
+  return trackCache.get(trackId);
+}
 
 export function getLevels(): Level[] {
   // SAFETY: masterCurriculum JSON data schema is verified at build time
@@ -153,6 +158,10 @@ export function getTrackLocation(trackId: string): TrackLocationInfo | undefined
 }
 
 export async function getTrack(trackId: string): Promise<Track | undefined> {
+  const cached = trackCache.get(trackId);
+
+  if (cached) return cached;
+
   const levels = getLevels();
   let trackMeta: TrackMetadata | undefined;
 
@@ -182,13 +191,17 @@ export async function getTrack(trackId: string): Promise<Track | undefined> {
   // Normalize lessons into array
   const lessonsList = normalizeTrackLessons<Lesson>(rawTrack);
 
-  return {
+  const normalized: Track = {
     id: rawTrack.id || trackMeta.id,
     title: rawTrack.title || trackMeta.title,
     description: rawTrack.description || '',
     chapters: rawTrack.chapters || [],
     lessons: lessonsList,
   };
+
+  trackCache.set(trackId, normalized);
+
+  return normalized;
 }
 
 export async function getLesson(trackId: string, lessonId: string): Promise<Lesson | undefined> {

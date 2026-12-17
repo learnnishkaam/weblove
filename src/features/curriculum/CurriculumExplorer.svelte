@@ -13,11 +13,13 @@
   import { SNAKE_LEVELS, type SnakeLevelItem } from './snake_levels';
 
   interface CurriculumExplorerProps {
+    progressVersion?: number;
     onSelectLevel?: (levelId: string) => void;
     onSelectLesson?: (trackId: string, lessonId: string) => void;
   }
 
   let {
+    progressVersion = 0,
     onSelectLevel = (_levelId: string) => {},
     onSelectLesson = (_trackId: string, _lessonId: string) => {}
   }: CurriculumExplorerProps = $props();
@@ -39,6 +41,7 @@
   let snakeSegments = $state<SnakeSegment[]>([]);
 
   const levelProgressMap = $derived.by(() => {
+    void progressVersion;
     const map: Record<string, ReturnType<typeof getLevelCompletion>> = {};
 
     for (const lvl of SNAKE_LEVELS) {
@@ -56,37 +59,65 @@
     })?.levelNumber ?? 1
   );
 
+  function measureNodeCenterInCanvas(btn: HTMLElement, container: HTMLElement) {
+    let x = btn.offsetWidth / 2;
+    let y = btn.offsetHeight / 2;
+    let el: HTMLElement | null = btn;
+
+    while (el && el !== container) {
+      x += el.offsetLeft;
+      y += el.offsetTop;
+      el = el.offsetParent instanceof HTMLElement ? el.offsetParent : null;
+    }
+
+    if (el === container) {
+      return { x, y };
+    }
+
+    const box = container.getBoundingClientRect();
+    const r = btn.getBoundingClientRect();
+
+    return {
+      x: r.left - box.left + r.width / 2,
+      y: r.top - box.top + r.height / 2
+    };
+  }
+
   function updateSnakePath() {
     if (!canvasEl) return;
 
-    const box = canvasEl.getBoundingClientRect();
+    const width = canvasEl.clientWidth;
+    const height = canvasEl.clientHeight;
 
-    if (box.width <= 0 || box.height <= 0) return;
+    if (width <= 0 || height <= 0) return;
 
-    canvasBox = { width: box.width, height: box.height };
+    canvasBox = { width, height };
 
     const pts: Array<{ x: number; y: number; row: number; lvl: SnakeLevelItem }> = [];
+    const buttons = canvasEl.querySelectorAll<HTMLElement>('[data-level-num]');
 
-    for (let num = 1; num <= SNAKE_LEVELS.length; num++) {
-      const btn = canvasEl.querySelector(`[data-level-num="${num}"]`);
-
-      if (!(btn instanceof HTMLElement)) continue;
-
-      const r = btn.getBoundingClientRect();
+    for (const btn of buttons) {
+      const num = Number(btn.dataset.levelNum);
       const lvl = SNAKE_LEVELS[num - 1];
 
+      if (!lvl) continue;
+
+      const center = measureNodeCenterInCanvas(btn, canvasEl);
+
       pts.push({
-        x: r.left - box.left + r.width / 2,
-        y: r.top - box.top + r.height / 2,
-        row: lvl?.row ?? 0,
+        x: center.x,
+        y: center.y,
+        row: lvl.row ?? 0,
         lvl
       });
     }
 
+    pts.sort((a, b) => a.lvl.levelNumber - b.lvl.levelNumber);
+
     if (pts.length < 2) return;
 
     let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
-    const turnOffset = Math.min(82, Math.max(46, box.width * 0.065));
+    const turnOffset = Math.min(82, Math.max(46, width * 0.065));
     const segs: SnakeSegment[] = [];
 
     for (let i = 1; i < pts.length; i++) {
@@ -123,15 +154,22 @@
   onMount(() => {
     if (!canvasEl) return;
 
-    const raf = requestAnimationFrame(updateSnakePath);
-    const settleTimer = setTimeout(updateSnakePath, 140);
-    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updateSnakePath) : null;
+    // Measure untransformed layout boxes immediately so the SVG path lands on frame 1 without snapping.
+    updateSnakePath();
+
+    let resizeRaf = 0;
+
+    const ro = typeof ResizeObserver !== 'undefined'
+      ? new ResizeObserver(() => {
+          cancelAnimationFrame(resizeRaf);
+          resizeRaf = requestAnimationFrame(updateSnakePath);
+        })
+      : null;
 
     ro?.observe(canvasEl);
 
     return () => {
-      cancelAnimationFrame(raf);
-      clearTimeout(settleTimer);
+      cancelAnimationFrame(resizeRaf);
       ro?.disconnect();
     };
   });
@@ -300,8 +338,8 @@
               type="button"
               data-level-num={lvl.levelNumber}
               onclick={() => handleOpenLevel(lvl)}
-              class="level-circle-btn w-12 h-12 sm:w-[60px] sm:h-[60px] md:w-[68px] md:h-[68px] rounded-full flex items-center justify-center transition-all duration-150 hover:-translate-y-1 hover:brightness-105 active:translate-y-1 cursor-pointer relative overflow-visible will-change-transform"
-              style={`background-color: ${lvl.color}; color: ${lvl.textColor}; border: 2px solid ${lvl.borderColor}; box-shadow: 0 4px 0 ${lvl.borderColor}, 0 10px 18px -6px rgba(15, 23, 42, 0.28);`}
+              class="level-circle-btn w-12 h-12 sm:w-[60px] sm:h-[60px] md:w-[68px] md:h-[68px] rounded-full flex items-center justify-center hover:brightness-105 active:translate-y-1 cursor-pointer relative overflow-visible"
+              style={`background-color: ${lvl.color}; color: ${lvl.textColor}; border: 2px solid ${lvl.borderColor}; box-shadow: 0 4px 0 ${lvl.borderColor}, 0 8px 14px -6px rgba(15, 23, 42, 0.24);`}
               title={`${lvl.title} (${progress.completed}/${progress.total} completed)`}
             >
               <!-- Soft Curved Specular Lighting & Inner Rim -->
@@ -311,7 +349,7 @@
               ></span>
               <span class="absolute inset-[3px] rounded-full border border-white/30 pointer-events-none"></span>
 
-              <IconComp size={22} strokeWidth={2.4} class="relative z-10 -mt-0.5 drop-shadow-[0_1px_1px_rgba(0,0,0,0.18)]" />
+              <IconComp size={22} strokeWidth={2.4} class="relative z-10 -mt-0.5" />
 
               <!-- Crisp Level Pill on Bottom Rim -->
               <span
@@ -333,7 +371,7 @@
           </div>
 
           <!-- Label Below -->
-          <div class="mt-2.5 text-center max-w-[155px] bg-surface/90 backdrop-blur-[2px] px-2 py-0.5 rounded-lg">
+          <div class="mt-2.5 text-center max-w-[155px] bg-surface/95 px-2 py-0.5 rounded-lg">
             <div class="text-[11px] sm:text-xs font-black text-ink leading-tight truncate">
               {lvl.shortTitle}
             </div>

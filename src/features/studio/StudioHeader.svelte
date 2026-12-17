@@ -18,7 +18,9 @@
     containerRequestCount: number;
     activeDiagram?: FlowDiagram;
     mindMap?: MindMapConfig | null;
+    backTitle?: string;
     onBack: () => void;
+    onOpenTrackOverview?: () => void;
     onActivateContainer: () => void;
     onOpenFlow: () => void;
     onOpenMindMap: () => void;
@@ -37,7 +39,9 @@
     containerRequestCount,
     activeDiagram,
     mindMap,
+    backTitle = 'Back to Track Overview',
     onBack,
+    onOpenTrackOverview,
     onActivateContainer,
     onOpenFlow,
     onOpenMindMap,
@@ -55,7 +59,8 @@
       data-sound="tick"
       onclick={onBack}
       class="w-8 h-8 rounded-xl bg-white border-2 border-b-4 border-slate-200 hover:border-slate-300 flex items-center justify-center cursor-pointer transition-colors active:translate-y-[2px] active:border-b-2 shrink-0 text-ink"
-      title="Back to Track Overview"
+      title={backTitle}
+      aria-label={backTitle}
     >
       <ArrowLeft size={16} />
     </button>
@@ -84,7 +89,19 @@
         </span>
       {/if}
 
-      <span class="font-bold text-slate-500 uppercase truncate hidden sm:inline">{trackTitle}</span>
+      {#if onOpenTrackOverview}
+        <button
+          type="button"
+          data-sound="tick"
+          onclick={onOpenTrackOverview}
+          class="font-bold text-slate-500 hover:text-ink hover:underline underline-offset-2 uppercase truncate hidden sm:inline cursor-pointer transition-colors"
+          title="View Track Overview"
+        >
+          {trackTitle}
+        </button>
+      {:else}
+        <span class="font-bold text-slate-500 uppercase truncate hidden sm:inline">{trackTitle}</span>
+      {/if}
       <span class="text-slate-300 hidden sm:inline">/</span>
       <span class="font-extrabold text-ink truncate text-sm">{lessonTitle}</span>
     </div>

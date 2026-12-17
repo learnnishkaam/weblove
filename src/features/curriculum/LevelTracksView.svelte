@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { getLevel, getTrack, getLessonProjectInfo, isConceptualReadingLesson, type Lesson, type Track } from '../../lib/curriculum';
+  import { getLevel, getTrack, getCachedTrack, getLessonProjectInfo, isConceptualReadingLesson, type Lesson, type Track } from '../../lib/curriculum';
   import { isCompleted, isAssisted } from '../../lib/storage';
   import { getLevelCompetencies, SNAKE_LEVELS } from './snake_levels';
   import {
@@ -17,6 +17,8 @@
   interface LevelTracksProps {
     levelId: string;
     currentTrackId?: string;
+    progressVersion?: number;
+    backLabel?: string;
     onBack?: () => void;
     onSelectLesson?: (trackId: string, lessonId: string) => void;
   }
@@ -24,6 +26,8 @@
   let {
     levelId,
     currentTrackId = '',
+    progressVersion = 0,
+    backLabel = 'Back to Roadmap',
     onBack = () => {},
     onSelectLesson = (_trackId: string, _lessonId: string) => {}
   }: LevelTracksProps = $props();
@@ -34,6 +38,7 @@
   let competencies = $derived(getLevelCompetencies(snakeMeta?.levelNumber));
 
   let reviewLessonsInLevel = $derived.by(() => {
+    void progressVersion;
     const items: { trackId: string; lessonId: string; title: string }[] = [];
 
     if (!level) return items;
@@ -53,10 +58,30 @@
     return items.slice(0, 6);
   });
 
-  let tracksData: Record<string, Track> = $state({});
+  let asyncTracksData: Record<string, Track> = $state({});
   let isMindMapOpen = $state(false);
   const mindMap = $derived(getMindMapForLevel(snakeMeta?.levelNumber, level?.folder));
-  let loadingTracks = $state(true);
+
+  const tracksData = $derived.by(() => {
+    const merged: Record<string, Track> = {};
+
+    if (!level) return merged;
+
+    for (const t of level.tracks) {
+      const resolved = asyncTracksData[t.id] ?? getCachedTrack(t.id);
+
+      if (resolved) {
+        merged[t.id] = resolved;
+      }
+    }
+
+    return merged;
+  });
+
+  const loadingTracks = $derived(
+    Boolean(level && level.tracks.some((t) => !tracksData[t.id]))
+  );
+
   let selectedTrackId = $state<string | 'all'>('all');
   let showProjectsOnly = $state(false);
   let prevTrackId = $state<string | null>(null);
@@ -75,23 +100,24 @@
 
   async function loadTracks() {
     if (!level) return;
-    loadingTracks = true;
+
+    const missingTracks = level.tracks.filter((t) => !getCachedTrack(t.id));
+
+    if (missingTracks.length === 0) return;
 
     await Promise.all(
-      level.tracks.map(async (t) => {
+      missingTracks.map(async (t) => {
         try {
           const loaded = await getTrack(t.id);
 
           if (loaded) {
-            tracksData[t.id] = loaded;
+            asyncTracksData[t.id] = loaded;
           }
         } catch (e) {
           console.error('Failed to load track:', t.id, e);
         }
       })
     );
-
-    loadingTracks = false;
   }
 
   $effect(() => {
@@ -110,6 +136,7 @@
   });
 
   let completedLessonsInLevel = $derived.by(() => {
+    void progressVersion;
     let count = 0;
 
     if (!level) return 0;
@@ -135,6 +162,8 @@
 
   // Find the next incomplete lesson to start or continue immediately
   let nextLesson = $derived.by(() => {
+    void progressVersion;
+
     if (!level) return null;
 
     for (const t of level.tracks) {
@@ -159,6 +188,7 @@
   });
 
   function getTrackCompletedCount(trackId: string): number {
+    void progressVersion;
     const full = tracksData[trackId];
 
     if (!full) return 0;
@@ -168,8 +198,8 @@
 </script>
 
 {#snippet lessonGridCard(lesson: Lesson, lIdx: number, trackId: string, fullTrack: Track, roundedClass: string)}
-  {@const completed = isCompleted(lesson.id, trackId)}
-  {@const assisted = isAssisted(lesson.id, trackId)}
+  {@const completed = progressVersion >= 0 && isCompleted(lesson.id, trackId)}
+  {@const assisted = progressVersion >= 0 && isAssisted(lesson.id, trackId)}
   {@const projInfo = getLessonProjectInfo(lesson, fullTrack)}
 
   <!-- svelte-ignore a11y_click_events_have_key_events -->
@@ -238,7 +268,7 @@
       class="btn-lingo-neutral text-xs py-1.5 px-3 flex items-center gap-2 cursor-pointer shadow-xs"
     >
       <ArrowLeft size={15} />
-      <span>Back to Roadmap</span>
+      <span>{backLabel}</span>
     </button>
 
     <div class="flex items-center gap-3">
@@ -427,8 +457,8 @@
                               <!-- Connected Series Project Stepper -->
                               <div class="relative pl-5 space-y-2.5 before:content-[''] before:absolute before:left-[13px] before:top-4 before:bottom-4 before:w-0.5 before:bg-slate-200">
                                 {#each chapterLessons as lesson, lIdx (lesson.id)}
-                                  {@const completed = isCompleted(lesson.id, trackMeta.id)}
-                                  {@const assisted = isAssisted(lesson.id, trackMeta.id)}
+                                  {@const completed = progressVersion >= 0 && isCompleted(lesson.id, trackMeta.id)}
+                                  {@const assisted = progressVersion >= 0 && isAssisted(lesson.id, trackMeta.id)}
                                   {@const projInfo = getLessonProjectInfo(lesson, fullTrack)}
 
                                   <!-- svelte-ignore a11y_click_events_have_key_events -->

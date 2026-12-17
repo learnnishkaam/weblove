@@ -154,9 +154,10 @@ export interface LevelCompletionProgress {
   percent: number;
 }
 
+const LEVEL_LESSON_INDEX = new Map<string, readonly string[]>(Object.entries(levelLessonMap));
+
 export function getLevelCompletion(levelId: string, fallbackTotal = 0): LevelCompletionProgress {
-  const entry = Object.entries(levelLessonMap).find(([k]) => k === levelId);
-  const ids = entry ? entry[1] : [];
+  const ids = LEVEL_LESSON_INDEX.get(levelId) ?? [];
   const total = ids.length || fallbackTotal;
 
   if (total === 0) {
