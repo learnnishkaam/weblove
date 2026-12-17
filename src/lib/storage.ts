@@ -16,9 +16,12 @@ export interface CurrentLessonCoordinates {
   lessonId: string;
 }
 
+export type PlaygroundMode = 'web' | 'svelte' | 'sql';
+
 export interface PlaygroundProject {
   id: string;
   title: string;
+  mode: PlaygroundMode;
   html: string;
   css: string;
   js: string;
@@ -83,6 +86,28 @@ function toLessonKey(lessonId: string, trackId?: string): string {
   return lessonId;
 }
 
+function normalizePlaygroundMode(raw?: string): PlaygroundMode {
+  if (raw === 'svelte' || raw === 'sql') return raw;
+
+  return 'web';
+}
+
+function normalizePlaygroundList(items: PlaygroundProject[]): PlaygroundProject[] {
+  return items.flatMap((item) => {
+    if (!item || !item.id || !item.title) return [];
+
+    return [{
+      id: String(item.id),
+      title: String(item.title),
+      mode: normalizePlaygroundMode(item.mode),
+      html: item.html ?? '',
+      css: item.css ?? '',
+      js: item.js ?? '',
+      updatedAt: item.updatedAt || new Date().toISOString()
+    }];
+  });
+}
+
 function loadState(): void {
   if (!hasStorage()) return;
 
@@ -109,7 +134,7 @@ function loadState(): void {
       const parsed = JSON.parse(playground);
 
       if (Array.isArray(parsed)) {
-        inMemoryPlayground = parsed;
+        inMemoryPlayground = normalizePlaygroundList(parsed);
       }
     }
 
@@ -302,11 +327,14 @@ export function savePlaygroundProject(project: PlaygroundProject): void {
 
 export function createPlaygroundProject(
   title = 'Untitled Project',
-  initial?: { html?: string; css?: string; js?: string }
+  initial?: { mode?: PlaygroundMode; html?: string; css?: string; js?: string }
 ): PlaygroundProject {
+  const mode: PlaygroundMode = initial?.mode ?? 'web';
+
   const project: PlaygroundProject = {
     id: `pg-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
     title: title.trim() || 'Untitled Project',
+    mode,
     html: initial?.html ?? '<main class="card">\n  <h1>Hello Playground</h1>\n  <p>Build anything offline.</p>\n</main>\n',
     css: initial?.css ?? 'body {\n  font-family: system-ui, sans-serif;\n  padding: 2rem;\n}\n\n.card {\n  padding: 1.5rem;\n  border: 2px solid #e2e8f0;\n  border-radius: 12px;\n}\n',
     js: initial?.js ?? 'console.log("Playground ready");\n',
@@ -336,21 +364,6 @@ interface ProgressImportPayload {
 
 function normalizeStringList(items: string[]): string[] {
   return items.filter((item) => item.length > 0 && item.trim().length > 0);
-}
-
-function normalizePlaygroundList(items: PlaygroundProject[]): PlaygroundProject[] {
-  return items.flatMap((item) => {
-    if (!item || !item.id || !item.title) return [];
-
-    return [{
-      id: String(item.id),
-      title: String(item.title),
-      html: item.html ?? '',
-      css: item.css ?? '',
-      js: item.js ?? '',
-      updatedAt: item.updatedAt || new Date().toISOString()
-    }];
-  });
 }
 
 export function exportProgress(): string {

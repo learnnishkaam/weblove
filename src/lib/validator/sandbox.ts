@@ -267,6 +267,22 @@ export function executeInlineScripts(
   return firstError;
 }
 
+export async function runAsyncSandboxedCode(cleanJs: string, fnBody: string): Promise<any> {
+  const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
+
+  const runner = new AsyncFunction(
+    '__ln_inp',
+    '__ln_input',
+    '__ln_require',
+    `
+      ${buildSandboxBindings(cleanJs, false)}
+      ${fnBody}
+    `
+  );
+
+  return runner([], [], createMockRequire([]));
+}
+
 export function bindJsdomInlineClickHandlers(container: HTMLElement): void {
   if (typeof navigator === 'undefined' || !navigator.userAgent?.includes('jsdom')) return;
   container.querySelectorAll('[onclick]').forEach((el) => {

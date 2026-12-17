@@ -8,9 +8,10 @@
   <description>
     <p>
       WebLove pairs interactive lessons with an embedded CodeMirror 6 workspace,
-      sandboxed live preview, client-side test runner, and a 13-level curriculum
-      covering HTML, CSS, Tailwind, JavaScript, TypeScript, security, IndexedDB,
-      performance, Svelte 5, and Tauri 2.
+      sandboxed live preview, offline HTTP/curl and SQL engines, pan/zoom flow
+      visualizer, mind maps, and a 17-level full-stack curriculum covering HTML,
+      CSS, Tailwind, JavaScript, TypeScript, security, IndexedDB, performance,
+      Svelte 5, Tauri 2, DevTools, curl, Backend REST APIs, SQL, and Server Security.
     </p>
   </description>
   <launchable type="desktop-id">com.weblove.studio.desktop</launchable>
@@ -18,6 +19,7 @@
   <url type="bugtracker">https://github.com/learnnishkaam/weblove/issues</url>
   <url type="vcs-browser">https://github.com/learnnishkaam/weblove</url>
   <releases>
+    <release version="0.2.1" date="2026-12-17" />
     <release version="0.2.0" date="2026-12-14" />
   </releases>
   <content_rating type="oars-1.1" />

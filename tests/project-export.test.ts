@@ -4,6 +4,9 @@ import {
   buildProjectFiles,
   createZipArchive
 } from '../src/features/playground/projectExport';
+import { buildPlaygroundExportFiles } from '../src/features/playground/playgroundModes';
+import { PLAYGROUND_SQL_PARAMS, PLAYGROUND_SQL_SEED } from '../src/features/playground/playgroundSeed';
+import { compileSvelteComponent, executeSql } from '../src/lib/validator';
 import { createPlaygroundProject, resetAllProgress } from '../src/lib/storage';
 
 describe('Playground Multi-File Export & Starter Templates', () => {
@@ -72,5 +75,43 @@ describe('Playground Multi-File Export & Starter Templates', () => {
     expect(created.html).toBe(counterTpl?.html);
     expect(created.css).toBe(counterTpl?.css);
     expect(created.js).toBe(counterTpl?.js);
+  });
+
+  it('compiles all Svelte 5 templates cleanly and exports App.svelte ZIP files', () => {
+    const svelteTemplates = PLAYGROUND_TEMPLATES.filter((t) => t.mode === 'svelte');
+
+    expect(svelteTemplates.length).toBeGreaterThanOrEqual(2);
+
+    for (const tpl of svelteTemplates) {
+      const compiled = compileSvelteComponent(tpl.html);
+
+      expect(compiled.passed, `Svelte template ${tpl.id} failed: ${compiled.error}`).toBe(true);
+
+      const proj = createPlaygroundProject(tpl.label, tpl);
+      const files = buildPlaygroundExportFiles(proj);
+
+      expect(proj.mode).toBe('svelte');
+      expect(files['App.svelte']).toBe(tpl.html);
+    }
+  });
+
+  it('executes all SQL Sandbox templates against PLAYGROUND_SQL_SEED and exports query.sql + schema.json', () => {
+    const sqlTemplates = PLAYGROUND_TEMPLATES.filter((t) => t.mode === 'sql');
+
+    expect(sqlTemplates.length).toBeGreaterThanOrEqual(3);
+
+    for (const tpl of sqlTemplates) {
+      const res = executeSql(tpl.js, PLAYGROUND_SQL_SEED, PLAYGROUND_SQL_PARAMS);
+
+      expect(res.ok, `SQL template ${tpl.id} failed: ${res.error}`).toBe(true);
+      expect(res.rows.length).toBeGreaterThan(0);
+
+      const proj = createPlaygroundProject(tpl.label, tpl);
+      const files = buildPlaygroundExportFiles(proj);
+
+      expect(proj.mode).toBe('sql');
+      expect(files['query.sql']).toBe(tpl.js);
+      expect(files['schema.json']).toContain('"users"');
+    }
   });
 });

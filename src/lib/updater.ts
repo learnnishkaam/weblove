@@ -1,6 +1,6 @@
 import { exportProgress } from './storage';
 
-export const CURRENT_WEB_VERSION = '0.2.0';
+export const CURRENT_WEB_VERSION = '0.2.1';
 
 export const RELEASES_LATEST_URL =
   'https://api.github.com/repos/learnnishkaam/weblove/releases/latest';

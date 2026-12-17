@@ -567,8 +567,8 @@
           "id": "backend_rest_architecture",
           "title": "Backend HTTP & REST API Architecture",
           "source": "curriculum/level_15_backend_apis/01_http_and_rest_api_architecture.json",
-          "lessonCount": 8,
-          "testCount": 16
+          "lessonCount": 16,
+          "testCount": 32
         }
       ]
     },
@@ -583,8 +583,8 @@
           "id": "sql_and_injection_defense",
           "title": "Relational Databases, SQL & Injection Defense",
           "source": "curriculum/level_16_sql_databases/01_sql_and_injection_defense.json",
-          "lessonCount": 9,
-          "testCount": 18
+          "lessonCount": 12,
+          "testCount": 24
         }
       ]
     },
@@ -599,8 +599,8 @@
           "id": "fullstack_server_security",
           "title": "Full-Stack Auth, OAuth 2.0, RBAC & Rate Limiting",
           "source": "curriculum/level_17_fullstack_security/01_auth_oauth_rbac_ratelimit.json",
-          "lessonCount": 8,
-          "testCount": 16
+          "lessonCount": 12,
+          "testCount": 25
         }
       ]
     }

@@ -367,9 +367,30 @@ function buildSqlPreviewDocument(
 
     const planHtml = res.plan ? `<span class="plan-badge">${escapeHtml(res.plan)}</span>` : '';
 
+    const isWriteStmt =
+      res.statementType === 'INSERT' ||
+      res.statementType === 'UPDATE' ||
+      res.statementType === 'DELETE';
+
+    const stmtBadge =
+      isWriteStmt && res.statementType
+        ? `<span class="stmt-badge">${escapeHtml(res.statementType)} · ${res.affectedRows} affected</span>`
+        : '';
+
+    const paramsHtml =
+      sqlParams && sqlParams.length > 0
+        ? `<div class="params-row">${sqlParams
+            .map((val, idx) => `<span class="param-chip">$${idx + 1} = ${escapeHtml(JSON.stringify(val))}</span>`)
+            .join('')}</div>`
+        : '';
+
     bodyHtml = `
+      ${paramsHtml}
       <div class="meta-row">
-        <span class="row-count">${res.rows.length} row${res.rows.length === 1 ? '' : 's'}</span>
+        <div class="meta-left">
+          <span class="row-count">${res.rows.length} row${res.rows.length === 1 ? '' : 's'}</span>
+          ${stmtBadge}
+        </div>
         ${planHtml}
       </div>
       <div class="table-wrap">
@@ -396,7 +417,11 @@ function buildSqlPreviewDocument(
     .dot { width: 8px; height: 8px; border-radius: 999px; background: #38bdf8; display: inline-block; }
     .schema { font-size: 10.5px; color: #94a3b8; }
     .meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .meta-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .row-count { font-size: 11px; font-weight: 700; color: #34d399; }
+    .stmt-badge { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: #172554; border: 1px solid #1d4ed8; color: #bfdbfe; }
+    .params-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .param-chip { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: #14221a; border: 1px solid #065f46; color: #6ee7b7; }
     .plan-badge { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: #111827; border: 1px solid #1e3a8a; color: #7dd3fc; }
     .table-wrap { overflow-x: auto; border: 1px solid #1e232c; border-radius: 8px; background: #0d1015; }
     table { width: 100%; border-collapse: collapse; text-align: left; }
@@ -495,7 +520,7 @@ export function buildPreviewDocument({
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   ${originHref}
-  ${documentTitle ? `<title>${documentTitle}</title>` : ''}
+  ${documentTitle ? `<title>${escapeHtml(documentTitle)}</title>` : ''}
   ${baseStyles}
   ${userStyles}
   ${instrumentationShim}

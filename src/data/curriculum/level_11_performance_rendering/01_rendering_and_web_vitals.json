@@ -5,7 +5,7 @@
   "chapters": [
     {
       "index": 1,
-      "title": "Chapter 1",
+      "title": "Critical Rendering Path & Reflows",
       "lessonCount": 1,
       "lessonIds": [
         "layout_thrashing_and_forced_reflows"
@@ -13,7 +13,7 @@
     },
     {
       "index": 2,
-      "title": "Chapter 2",
+      "title": "Event Optimization, Web Vitals & Virtualization",
       "lessonCount": 9,
       "lessonIds": [
         "debounce_and_throttle",
@@ -33,7 +33,7 @@
       "id": "layout_thrashing_and_forced_reflows",
       "sectionId": "rendering_performance",
       "chapterIndex": 1,
-      "chapterTitle": "The Critical Rendering Path",
+      "chapterTitle": "Critical Rendering Path & Reflows",
       "title": "Layout thrashing and forced synchronous reflows",
       "body": "<h2>Layout Thrashing &amp; Forced Synchronous Reflows</h2>\n<p>Reading a layout property like <code>el.offsetWidth</code> immediately after writing <code>el.style.width</code> inside a loop forces the browser to recalculate layout synchronously on every iteration.</p>\n<h3>Read Batching Pattern</h3>\n<p>Batch all DOM reads first, then perform all DOM writes together:</p>\n<pre><code class=\"language-js\">// Good: read all widths first, then write\nconst widths = elements.map((el) => el.offsetWidth);\nelements.forEach((el, i) => {\n  el.style.width = `${widths[i] + increment}px`;\n});</code></pre>",
       "task": "<p>Implement <code>batchResizeElements(elements, increment)</code> by reading all <code>offsetWidth</code> values into an array first, then updating each element's <code>style.width</code> in a second loop.</p>",
@@ -101,7 +101,7 @@
       "id": "debounce_and_throttle",
       "sectionId": "rendering_performance",
       "chapterIndex": 2,
-      "chapterTitle": "Event Optimization & Core Web Vitals",
+      "chapterTitle": "Event Optimization, Web Vitals & Virtualization",
       "title": "Debouncing & Throttling Events",
       "body": "<h2>Debouncing &amp; Throttling Events</h2>\n<p><strong>Debouncing</strong> delays execution until <code>delay</code> ms pass without another call (using <code>clearTimeout</code> + <code>setTimeout</code>). <strong>Throttling</strong> executes immediately and ignores subsequent calls until <code>limit</code> ms elapse:</p>\n<pre><code class=\"language-js\">function debounce(fn, delay) {\n  let timer;\n  return (...args) => {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn(...args), delay);\n  };\n}\n\nfunction throttle(fn, limit) {\n  let waiting = false;\n  return (...args) => {\n    if (waiting) return;\n    fn(...args);\n    waiting = true;\n    setTimeout(() => { waiting = false; }, limit);\n  };\n}</code></pre>",
       "task": "<p>Write <code>debounce(fn, delay)</code> and <code>throttle(fn, limit)</code> to control high-frequency event handlers.</p>",
@@ -169,7 +169,7 @@
       "id": "core_web_vitals_lcp_cls_inp",
       "sectionId": "rendering_performance",
       "chapterIndex": 2,
-      "chapterTitle": "Event Optimization & Core Web Vitals",
+      "chapterTitle": "Event Optimization, Web Vitals & Virtualization",
       "title": "Core Web Vitals: LCP, CLS, and INP",
       "body": "<h2>Core Web Vitals: LCP, CLS, and INP</h2>\n<p>Google measures user experience with three Core Web Vitals:</p>\n<ol>\n  <li><strong>LCP (Largest Contentful Paint):</strong> Loading speed. Good threshold: <code>&lt;= 2500</code> ms.</li>\n  <li><strong>CLS (Cumulative Layout Shift):</strong> Visual stability. Good threshold: <code>&lt;= 0.1</code>.</li>\n  <li><strong>INP (Interaction to Next Paint):</strong> Input responsiveness. Good threshold: <code>&lt;= 200</code> ms.</li>\n</ol>\n<pre><code class=\"language-js\">function isGoodVitalsScore(metric, value) {\n  if (metric === \"lcp\") return value &lt;= 2500;\n  if (metric === \"cls\") return value &lt;= 0.1;\n  if (metric === \"inp\") return value &lt;= 200;\n  return false;\n}</code></pre>",
       "task": "<p>Write <code>isGoodVitalsScore(metricName, value)</code> returning <code>true</code> if <code>value</code> meets the Good threshold (LCP <code>&lt;= 2500</code> ms, CLS <code>&lt;= 0.1</code>, INP <code>&lt;= 200</code> ms) and <code>false</code> otherwise.</p>",
@@ -294,7 +294,7 @@
       ],
       "sectionId": "rendering_performance",
       "chapterIndex": 2,
-      "chapterTitle": "Event Optimization & Core Web Vitals",
+      "chapterTitle": "Event Optimization, Web Vitals & Virtualization",
       "questions": [
         {
           "prompt": "Why should smooth DOM or canvas animations use requestAnimationFrame instead of setInterval(step, 16)?",
@@ -339,7 +339,7 @@
       ],
       "sectionId": "rendering_performance",
       "chapterIndex": 2,
-      "chapterTitle": "Event Optimization & Core Web Vitals",
+      "chapterTitle": "Event Optimization, Web Vitals & Virtualization",
       "questions": [
         {
           "prompt": "Why is IntersectionObserver preferred over a window scroll listener calling getBoundingClientRect() to lazy-load below-the-fold images?",
@@ -383,7 +383,7 @@
       ],
       "sectionId": "rendering_performance",
       "chapterIndex": 2,
-      "chapterTitle": "Event Optimization & Core Web Vitals",
+      "chapterTitle": "Event Optimization, Web Vitals & Virtualization",
       "questions": [
         {
           "prompt": "Spot the bug: in memoize(fn), why must you check 'if (cache.has(x))' instead of 'if (cache.get(x))' before returning a cached value?",
@@ -438,7 +438,7 @@
       ],
       "sectionId": "rendering_performance",
       "chapterIndex": 2,
-      "chapterTitle": "Event Optimization & Core Web Vitals",
+      "chapterTitle": "Event Optimization, Web Vitals & Virtualization",
       "questions": [
         {
           "prompt": "With scrollTop = 125, viewportHeight = 200, rowHeight = 50, and totalItems = 1000, what does getVisibleRange return?",
@@ -457,7 +457,7 @@
       "id": "web_workers_off_main_thread",
       "sectionId": "rendering_performance",
       "chapterIndex": 2,
-      "chapterTitle": "Chapter 2",
+      "chapterTitle": "Event Optimization, Web Vitals & Virtualization",
       "title": "Offloading Work with Web Workers",
       "body": "<h2>Offloading Work with Web Workers</h2>\n<p>Web Workers run CPU-heavy tasks on a background thread and communicate via structured messages passed to <code>worker.postMessage({ type, payload, timestamp })</code>:</p>\n<pre><code class=\"language-js\">function createWorkerMessage(type, payload) {\n  return { type, payload, timestamp: Date.now() };\n}</code></pre>",
       "task": "<p>Write <code>createWorkerMessage(type, payload)</code> returning <code>{ type, payload, timestamp }</code> for structured Worker communication.</p>",
@@ -512,7 +512,7 @@
       "id": "resource_hints_and_code_splitting",
       "sectionId": "rendering_performance",
       "chapterIndex": 2,
-      "chapterTitle": "Chapter 2",
+      "chapterTitle": "Event Optimization, Web Vitals & Virtualization",
       "title": "Resource Hints & Lazy Code Splitting",
       "body": "<h2>Resource Hints &amp; Lazy Code Splitting</h2>\n<p>Use <code>&lt;link rel=\"preload\" href=\"...\" as=\"...\"&gt;</code> in HTML to fetch critical assets early, and dynamic <code>import(\"./chart.js\")</code> in JS to split non-critical code:</p>\n<pre><code class=\"language-html\">&lt;link rel=\"preload\" href=\"/app.css\" as=\"style\"&gt;</code></pre>\n<pre><code class=\"language-js\">const mod = await import(\"./heavyChart.js\");</code></pre>",
       "task": "<p>Write <code>buildPreloadLink(href, asType)</code> returning <code>&lt;link rel=\"preload\" href=\"...\" as=\"...\" /&gt;</code>.</p>",
@@ -566,7 +566,7 @@
       "id": "proj_virtual_search_feed",
       "sectionId": "rendering_performance",
       "chapterIndex": 2,
-      "chapterTitle": "Chapter 2",
+      "chapterTitle": "Event Optimization, Web Vitals & Virtualization",
       "title": "Proj: Virtualized Search Feed",
       "body": "<h2>Virtualized Search Feed</h2>\n<p>Slice only the visible window of items based on <code>scrollTop</code>, <code>rowHeight</code>, and <code>viewportHeight</code> so large feeds keep a constant number of DOM nodes. Compute <code>start = Math.max(0, Math.floor(scrollTop / rowHeight))</code> and <code>end = Math.min(items.length, Math.ceil((scrollTop + viewportHeight) / rowHeight))</code> so partially scrolled rows at the top and bottom are included:</p>\n<pre><code class=\"language-js\">function getVisibleSlice(items, scrollTop, rowHeight, viewportHeight) {\n  const start = Math.max(0, Math.floor(scrollTop / rowHeight));\n  const end = Math.min(items.length, Math.ceil((scrollTop + viewportHeight) / rowHeight));\n  return items.slice(start, end);\n}</code></pre>",
       "task": "<p>Write <code>getVisibleSlice(items, scrollTop, rowHeight, viewportHeight)</code> returning <code>items.slice(start, end)</code> where <code>start = Math.max(0, Math.floor(scrollTop / rowHeight))</code> and <code>end = Math.min(items.length, Math.ceil((scrollTop + viewportHeight) / rowHeight))</code>.</p>",

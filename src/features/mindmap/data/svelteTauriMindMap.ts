@@ -178,7 +178,7 @@ export const SVELTE_TAURI_MIND_MAP_CONFIG: MindMapConfig = {
           summary: 'Automate verification before every release so broken code never ships to users.',
           details: [
             { name: 'Quality Pipeline', values: 'oxlint -> svelte-check -> vitest -> vite build', note: 'Zero warnings/errors required before packaging' },
-            { name: 'SemVer (MAJOR.MINOR.PATCH)', values: 'v0.2.0', note: 'Bump PATCH for fixes, MINOR for features, MAJOR for breaking changes' },
+            { name: 'SemVer (MAJOR.MINOR.PATCH)', values: 'v0.2.1', note: 'Bump PATCH for fixes, MINOR for features, MAJOR for breaking changes' },
             { name: 'Web + Flatpak Co-Build', values: 'npm run flatpak:build', note: 'Verify dist/ Web bundle alongside Linux GNOME Flatpak .flatpak artifact' }
           ],
           example: 'npm run lint && npx svelte-check --threshold warning && npm test && npm run flatpak:build'

@@ -4,7 +4,7 @@ import { evaluateCode } from '../src/lib/validator';
 import { checkAndCompileTypeScript } from '../src/lib/validator/tsCompiler';
 
 describe('Full Curriculum Verification & Pedagogy Invariants', () => {
-  it('verifies schema, pedagogy completeness, offline hygiene, and passing solutions across all 1,269 lessons', async () => {
+  it('verifies schema, pedagogy completeness, offline hygiene, and passing solutions across all 1,284 lessons', async () => {
     const levels = getLevels();
     expect(levels.length).toBe(17);
 
@@ -117,7 +117,7 @@ describe('Full Curriculum Verification & Pedagogy Invariants', () => {
 
     expect(solutionFailures).toEqual([]);
     expect(totalTracks).toBe(64);
-    expect(totalLessons).toBe(1269);
+    expect(totalLessons).toBe(1284);
     expect(totalTests).toBeGreaterThan(6700);
     expect(readingLessonsCount).toBe(0);
     expect(undescribedTests).toBe(0);

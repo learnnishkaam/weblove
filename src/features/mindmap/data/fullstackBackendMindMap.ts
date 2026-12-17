@@ -59,6 +59,38 @@ export const FULLSTACK_BACKEND_MIND_MAP_CONFIG: MindMapConfig = {
             { name: 'Central Error Boundary', values: 'redact stack traces', note: 'Log full error + X-Request-Id privately; return clean public JSON error' }
           ],
           example: 'router.use(requestId, rateLimit, authenticate, validateBody(schema), errorBoundary);'
+        },
+        {
+          key: 'Server Config, CORS & Structured Logs',
+          label: 'Fail-Fast .env, Origin Allowlists & Redaction',
+          summary: 'Validate required secrets at boot, enforce explicit CORS allowlists, and emit redacted JSON logs.',
+          details: [
+            { name: 'Fail-Fast Env Config', values: 'PORT, DATABASE_URL, JWT_SECRET', note: 'Throw immediately on boot if required env vars are missing or secrets are too short' },
+            { name: 'Server CORS Middleware', values: 'Allow-Origin + Vary: Origin', note: 'Never echo arbitrary Origins with Access-Control-Allow-Credentials: true; answer OPTIONS with 204' },
+            { name: 'Structured JSON Logs', values: 'requestId + redacted headers', note: 'Always mask Authorization, Cookie, and password keys before writing log lines' }
+          ],
+          example: 'Access-Control-Allow-Origin: https://haydermuhib.me\nVary: Origin\nAccess-Control-Allow-Credentials: true'
+        },
+        {
+          key: 'Webhooks (HMAC) & Server-Sent Events',
+          label: 'Signed Push Ingestion & Real-Time HTTP Streams',
+          summary: 'Verify third-party webhooks with HMAC + timestamp windows and stream live server events via SSE.',
+          details: [
+            { name: 'HMAC Webhook Verification', values: 'timestamp + rawBody', note: 'Reject timestamps outside 5-minute window and compare HMAC digests in constant time' },
+            { name: 'Server-Sent Events (SSE)', values: 'Content-Type: text/event-stream', note: 'Send id:, event:, and data: lines terminated by a blank line; EventSource auto-resumes with Last-Event-ID' }
+          ],
+          example: 'id: evt_42\nevent: task.updated\ndata: {"id":101,"done":true}\n\n'
+        },
+        {
+          key: 'Frontend API Client Patterns',
+          label: '422 Field Errors, 401 Refresh Queue & Rollback',
+          summary: 'Connect frontend UI cleanly to REST endpoints with timeouts, single-flight token refresh, and optimistic rollback.',
+          details: [
+            { name: 'Typed fetch() Wrapper', values: 'AbortSignal.timeout + 422 map', note: 'Normalize network errors and map 422 validation errors straight to form field messages' },
+            { name: 'Single-Flight 401 Refresh', values: '1 shared refresh promise', note: 'Deduplicate concurrent 401 responses so only one /auth/refresh call fires before replaying requests' },
+            { name: 'Optimistic UI + Rollback', values: 'snapshot before PATCH', note: 'Update local state immediately for snappy UX and restore the pre-mutation snapshot on 5xx/409 failure' }
+          ],
+          example: 'const prev = [...tasks];\nsetTasks(applyPatch(prev));\ntry { await apiPatch(id, patch); } catch { setTasks(prev); }'
         }
       ]
     },

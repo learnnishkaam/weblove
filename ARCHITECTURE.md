@@ -1,121 +1,118 @@
-# WebLove architecture
+# WebLove architecture (v0.2.1)
 
-**Audience:** Contributors and maintainers
-**Scope:** Frontend Svelte 5 app, client-side compilers and validator, curriculum loader, and Tauri 2 desktop shell
+**Scope:** Feature-colocated Svelte 5 frontend, offline compilers/SQL/curl runtimes, curriculum loader, and Tauri 2 desktop shell
 
 ---
 
 ## Agenda
 
 1. High-level system flow
-2. Frontend views, helpers, and state
-3. Curriculum loading and inspection
-4. Code execution and validation pipeline
-5. Desktop shell and Flatpak stable updater
+2. Feature-colocated views and state
+3. Curriculum loading, caching, and inspection
+4. Code execution, SQL engine, and validation pipeline
+5. Desktop shell, loopback video bridge, and Flatpak updater
 
 ---
 
 ## 1. High-level system flow
 
-WebLove runs completely client-side. The browser and Tauri desktop builds share the same Svelte 5 frontend, while Tauri adds a frameless native window, native audio fallback, and Rust update commands.
+WebLove runs completely client-side with zero required backend server. The browser and Tauri desktop builds share the same Svelte 5 frontend, while Tauri adds a frameless native window, a `127.0.0.1` loopback HTTP bridge (for external preview opening and inline YouTube embeds without Error 153), and native Flatpak update commands.
 
-```
+```text
 ┌──────────────────┐     ┌──────────────────┐     ┌──────────────────┐
 │   App.svelte     │────▶│  StudioLayout    │────▶│ CodeMirrorEditor │
-│  (View Router)   │     │ (Workspace UI)   │     │ (HTML/CSS/JS/TS) │
-└────────┬─────────┘     └────────┬─────────┘     └────────┬─────────┘
-         │                        │                        │
-         ▼                        ▼                        ▼
-┌──────────────────┐     ┌──────────────────┐     ┌──────────────────┐
-│  curriculum.ts   │     │  BrowserPreview  │     │   validator.ts   │
-│ (Lazy JSON load) │     │ (Yours / Target) │     │ (Sandbox + Comp) │
-└──────────────────┘     └──────────────────┘     └──────────────────┘
+│ (Origin-Aware    │     │ (Workspace UI)   │     │ (HTML/CSS/JS/TS/ │
+│  View Router)    │     └────────┬─────────┘     │  Svelte 5 / SQL) │
+└────────┬─────────┘              │               └────────┬─────────┘
+         │                        ▼                        ▼
+         │               ┌──────────────────┐     ┌──────────────────┐
+         ▼               │  BrowserPreview  │     │   validator.ts   │
+┌──────────────────┐     │ (Yours / Target/ │     │ (AST / TS / SQL/ │
+│  curriculum.ts   │     │  curl Container) │     │  Svelte / curl)  │
+│ (Lazy + Cached)  │     └──────────────────┘     └──────────────────┘
+└──────────────────┘
 ```
 
 ---
 
-## 2. Frontend views, helpers, and state
+## 2. Feature-colocated views and state
 
-`src/App.svelte` coordinates five views using Svelte 5 `$state` variables (`currentView`, `activeLevelId`, `activeTrackId`, `activeLessonId`):
+`src/App.svelte` coordinates five views using Svelte 5 `$state` runes (`currentView`, `studioReturnView`, `activeLevelId`, `activeTrackId`, `activeLessonId`). Entering Studio records `studioReturnView` so the Back button returns to the view the user actually came from (`Roadmap`, `Level Cards`, `Track Overview`, or `Playground`), while the clickable track breadcrumb in `StudioHeader.svelte` provides one-click access to the Track Overview at any time.
 
-| View | Component | Responsibility |
+| View | Feature Component | Responsibility |
 | :--- | :--- | :--- |
-| `explorer` | `CurriculumExplorer.svelte` | 13-level tactile snake roadmap with per-level completion halos |
-| `levels` | `LevelsDashboard.svelte` | Compact 13-level card grid |
-| `tracks` | `LevelTracksView.svelte` | Tracks, lesson lists, dynamic level competencies, Mind Map trigger, and spaced-repetition Review Queue |
-| `playground` | `PlaygroundView.svelte` | Multi-file HTML/CSS/JS scratchpad with starter templates and ZIP export (`src/lib/projectExport.ts`) |
-| `studio` | `StudioLayout.svelte` | Lesson theory, Quick Check formative quizzes, progressive hints, multi-tab CodeMirror editor, live preview, and test panel |
+| `explorer` | `src/features/curriculum/CurriculumExplorer.svelte` | 17-level tactile snake roadmap with transform-invariant SVG path layout and per-level completion halos |
+| `levels` | `src/features/curriculum/LevelsDashboard.svelte` | Dynamic 17-level / 64-track card grid derived from `getLevels()` |
+| `tracks` | `src/features/curriculum/LevelTracksView.svelte` | Track/chapter explorer, connected multi-step project timelines, Mind Map trigger, and spaced-repetition Review Queue |
+| `playground` | `src/features/playground/PlaygroundView.svelte` | Multi-mode scratchpad driven by `playgroundModes.ts` (**Web**, **Svelte 5**, and **SQL Sandbox**) with starter templates and ZIP export |
+| `studio` | `src/features/studio/StudioLayout.svelte` | Lesson theory + inline video embeds, Quick Check quizzes, progressive hints, CodeMirror 6 tabs, live preview + DevTools drawer, offline `curl` container, Flow Visualizer, and test runner |
 
-Global modals and shared modules:
-- `SettingsModal.svelte`: Home layout switcher, sound controls, keyboard shortcuts reference, v3 JSON progress backup/import, desktop update checks, and the **Curriculum Inspector** launcher (closes Settings and opens the lazy-loaded inspector).
-- `LessonSearchModal.svelte`: Instant multi-term search across all 1,199 lessons, tracks, and levels (`Ctrl+K`).
-- `MindMapModal.svelte`: Interactive zoom-isolated Markmap reference covering all 13 levels (`src/data/mindMaps.ts` and `src/data/advancedMindMaps.ts`).
-- `src/lib/studioHelpers.ts`: Pure UI helpers shared across studio components (`extractDocumentTitle`, `normalizeConsoleLevel`, `clampEditorFontSize`, `filterSearchItems`, `isTextInputTarget`, `resolveStudioShortcut`).
-- `src/lib/storage.ts`: Track-scoped (`${trackId}:${lessonId}`) and `QuotaExceededError`-safe `localStorage` persistence for completed lessons, assisted review queue (`markAssisted`, `clearAssisted`, `getReviewQueue`), per-lesson drafts, multi-lesson project carry-over, playground projects, and v3 JSON backup export/import.
+Supporting feature directories and global modals:
+- `src/components/common/`: `SettingsModal.svelte` (home view mode, audio, shortcuts, v3 JSON progress backup/import, updates, Curriculum Inspector trigger), `LessonSearchModal.svelte` (`Ctrl+K` instant search across all 1,284 lessons), and `WindowControls.svelte`.
+- `src/features/flow-visualizer/`: Pan/zoom step-through Flow Visualizer with 29 static diagrams (`diagrams/`) plus live `curlToFlowDiagram()` tracing.
+- `src/features/mindmap/`: Searchable Markmap modal (`MindMapModal.svelte`, `mindMap.ts`) with 8 dedicated reference map modules (`data/`).
+- `src/features/curl-sandbox/`: Offline HTTP/2 `curl` parser, executor, stateful container DB (`api.haydermuhib.me`), 21 playbooks, and Flow Visualizer bridge.
+- `src/lib/storage.ts`: Track-scoped (`${trackId}:${lessonId}`) and `QuotaExceededError`-safe `localStorage` persistence with O(1) `Map`-indexed level progress, normalized `PlaygroundProject` modes, per-lesson drafts, multi-lesson project carry-over, and v3 JSON backup export/import.
 
 ---
 
-## 3. Curriculum loading and inspection
+## 3. Curriculum loading, caching, and inspection
 
-`src/data/master_curriculum.json` holds the top-level manifest for all **13 levels, 57 tracks, 1,199 lessons, and 6,589 tests**. `src/lib/curriculum.ts` uses `import.meta.glob('../data/curriculum/**/*.json')` so individual track JSON files are bundled as lazy chunks and loaded only when a user opens a track.
+`src/data/master_curriculum.json` indexes all **17 levels, 64 tracks, 1,284 lessons, and 6,791 tests**. `src/lib/curriculum.ts` uses `import.meta.glob('../data/curriculum/**/*.json')` to bundle each track as a lazy chunk and caches normalized tracks in an in-memory `trackCache` (`getCachedTrack()`) so returning from Studio to Tracks renders on frame 0 without loading flashes.
 
 <details>
-<summary><b>Normalization, mapping, and inspection utilities</b></summary>
+<summary><b>Normalization, mapping, and verification utilities</b></summary>
 
-- `src/lib/curriculumCore.ts`: `normalizeTrackLessons` converts either array-based or object-map `lessons` into an ordered array using `chapters[].lessonIds`, and `extractSvgAssets` scans lesson bodies for SVG asset paths.
-- `src/data/level_lesson_map.json` and `src/data/snake_levels.ts`: Keep track-scoped lesson IDs per level and dynamically merge live track, lesson, and test counts from `master_curriculum.json`.
-- `src/lib/curriculumInspector.ts` and `src/components/dev/CurriculumDevInspector.svelte`: Built-in inspection panel (opened from Settings or `Ctrl+Shift+D`) for auditing track integrity, SVG health, hint distribution, and solution coverage.
-- `tests/`: 13 domain-organized Vitest suites covering curriculum loading, all 1,199 reference solutions, anti-cheat checks, compilers, validator engine, storage, editor enhancements, studio helpers, mind maps, media rendering, sound, and release workflow checks.
+- `src/lib/curriculumCore.ts`: `normalizeTrackLessons` converts array or object-map `lessons` into an ordered array using `chapters[].lessonIds`, and `extractSvgAssets` scans lesson bodies for SVG asset paths.
+- `src/data/level_lesson_map.json` and `src/features/curriculum/snake_levels.ts`: Maintain track-scoped lesson IDs per level and merge live counts from `master_curriculum.json`.
+- `src/features/curriculum/curriculumInspector.ts` and `CurriculumDevInspector.svelte`: Built-in inspection modal (`Ctrl+Shift+D`) for auditing track integrity, SVG health, hints, and solution coverage.
+- `tests/`: 16 domain-organized Vitest suites (109 tests) verifying curriculum loading, all 1,284 reference solutions, anti-cheat checks, AST/TS/Svelte/SQL/curl evaluators, storage, Playground templates/exports, Mind Maps, Flow diagrams, media rendering, sound, and release version synchronization.
 
 </details>
 
 ---
 
-## 4. Code execution and validation pipeline
+## 4. Code execution, SQL engine, and validation pipeline
 
-When a user runs tests in the studio, `evaluateCode` in `src/lib/validator.ts` validates syntax, compiles TypeScript/Tailwind/Svelte 5 offline, and executes assertions in an isolated sandbox:
+When a user runs tests in the studio, `evaluateCode` in `src/lib/validator.ts` dispatches across co-located language compilers and test runners inside `src/lib/validator/`:
 
+```text
+User JS/TS     ──▶ tsCompiler (virtual lib) ──▶ protectLoops ──▶ sandbox.ts (runAsyncSandboxedCode)
+User HTML/SFC  ──▶ htmlSyntax (@lezer/html) / svelteRuntime / domResolver ──┐
+User CSS       ──▶ htmlSyntax (@lezer/css)  / tailwindRuntime / cssPropTest ┼──▶ TestResult[]
+User curl      ──▶ curlExecTest ──▶ curl-sandbox (offline HTTP/2 container) │
+User SQL       ──▶ sqlExecTest  ──▶ validator/sql/ (SELECT/EXPLAIN/DML) ────┘
 ```
-User JS/TS     ──▶ tsCompiler (virtual lib) ──▶ protectLoops ──▶ sandboxed Function / AsyncFunction
-                                                                        │
-User HTML/SFC  ──▶ htmlSyntax / svelteRuntime / DOMParser / domResolver ┼──▶ TestResult[]
-                                                                        │
-User CSS       ──▶ cssSyntax / tailwindRuntime (v4) / css.ts ───────────┘
-```
 
-`BrowserPreview.svelte` renders both the user's code and the optional **Target** visual preview inside a sandboxed `srcdoc` iframe (without `allow-same-origin`), injecting a `<base>` tag for local assets, transpiling TypeScript, compiling Tailwind CSS v4 offline, shimming isolated in-memory `localStorage`/`sessionStorage`, and forwarding console output via `postMessage`.
+`BrowserPreview.svelte` renders **Yours**, **Target**, and **Offline Container** previews inside a sandboxed `srcdoc` iframe (without `allow-same-origin`), hashing `lessonKey`, `sqlSeed`, and `sqlParams` alongside source code to prevent stale cache hits, transpiling TypeScript, compiling Tailwind CSS v4 and Svelte 5 offline, rendering SQL result tables with `affectedRows` and `EXPLAIN` plans, and forwarding console/DOM/network/storage telemetry to `DevToolsDrawer.svelte`.
 
 <details>
-<summary><b>Validator and compiler modules in src/lib/validator/</b></summary>
+<summary><b>Co-located validator modules in src/lib/validator/</b></summary>
 
 | Module | Role |
 | :--- | :--- |
-| `loopProtector.ts` | Inserts iteration guards across `for`, `for await`, `while`, `do`, and brace-less single-statement loops |
-| `validator/tsCompiler.ts` | Type-checks and compiles TypeScript with a bundled ES2022/DOM/Node virtual `.d.ts` lib (`strictNullChecks: true`, `esModuleInterop: true`) and exports `transpileTypeScript()` for live preview |
-| `validator/svelteRuntime.ts` | Compiles Svelte 5 rune components in-browser using `svelte/compiler` for `svelte_compile` assertions |
-| `validator/tailwindRuntime.ts` | Offline Tailwind CSS v4 compiler supporting utilities, `@theme` tokens, arbitrary values, and responsive/dark/pseudo/ARIA variants |
-| `validator/htmlSyntax.ts` | Validates HTML5, Svelte template blocks, and CSS syntax before evaluation |
-| `validator/jsSyntax.ts` | Validates JavaScript syntax and produces CodeMirror diagnostic ranges |
-| `validator/sandbox.ts` | Snapshots and restores exported globals on `globalThis`/`window`, executes inline `<script>` tags, and provides isolated `exports`/`module`/`require`/`console` bindings |
-| `validator/text.ts` | Strips comments and TypeScript annotations and normalizes console output |
-| `validator/domResolver.ts` | Resolves DOM elements by tag, class, id, CSS selector, or sandbox-scoped XPath |
-| `validator/css.ts` | Extracts and normalizes CSS rules, named colors, transforms, shadows, and computed property values |
-| `validator/inpMock.ts` | Simulates `inp` / `input` values for stdin-driven JS and TS exercises |
-| `validator/types.ts` | Defines `TestResult` and `EvaluationOutcome` |
+| `validator.ts` | Orchestrates syntax gating, DOM setup, and assertion dispatch (< 1,000 lines) |
+| `validator/sql/` | Decomposed offline SQL engine: `types.ts`, canonical `lexSql()` `scanner.ts`, `evaluator.ts`, `selectExecutor.ts` (`JOIN`/`GROUP BY`/`EXPLAIN`), `dmlExecutor.ts` (`INSERT ... RETURNING`, `UPDATE`, `DELETE`), re-exported via `sqlEngine.ts` |
+| `validator/tsCompiler.ts` | Offline TypeScript type-checker and transpiler with bundled ES2022/DOM/Node virtual `.d.ts` lib (`strictNullChecks: true`) |
+| `validator/svelteRuntime.ts` | Compiles Svelte 5 rune components in-browser using `svelte/compiler` |
+| `validator/tailwindRuntime.ts` | Offline Tailwind CSS v4 compiler supporting utilities, `@theme` tokens, arbitrary values, and responsive/pseudo/ARIA variants |
+| `validator/htmlSyntax.ts` & `jsSyntax.ts` | Real `@lezer/html`, `@lezer/css`, and JS AST diagnostics with exact line/column locations |
+| `validator/sandbox.ts` & `loopProtector.ts` | Isolated global snapshots, inline script runner, `runAsyncSandboxedCode`, and runaway-loop guards |
+| `validator/cssPropTest.ts`, `svelteCompileTest.ts`, `curlExecTest.ts`, `sqlExecTest.ts` | Dedicated assertion evaluators keeping `validator.ts` modular |
+| `validator/domResolver.ts`, `css.ts`, `text.ts`, `inpMock.ts`, `types.ts` | DOM/XPath resolution, CSS normalization, comment/type stripping, stdin mocking, and result contracts |
 
 </details>
 
 ---
 
-## 5. Desktop shell and Flatpak stable updater
+## 5. Desktop shell, loopback video bridge, and Flatpak updater
 
-In Tauri (`src-tauri/tauri.conf.json`), `"decorations": false` disables native OS window frames so `src/components/common/WindowControls.svelte` renders custom themed window controls.
+In Tauri (`src-tauri/tauri.conf.json`), `"decorations": false` disables OS window frames so `WindowControls.svelte` renders custom themed controls.
 
-`src/lib/updater.ts` checks only the latest stable GitHub Release (`releases/latest`) when `__TAURI_INTERNALS__` is present:
-
-1. Ignores drafts, prereleases, and non-stable tags (any tag with a `-beta` / `-rc` suffix).
-2. When a newer stable `WebLove-x86_64.flatpak` bundle exists, shows the bottom-right notification and displays an amber indicator dot on Settings (which stays visible if the user chooses **Later** and clears immediately when installation starts).
-3. Invokes `install_flatpak_update` in `src-tauri/src/lib.rs`, streaming live download/install/restart progress events (`update-progress`) to both the bottom-right notification and **Settings → Updates** while keeping `localStorage` user progress intact.
+`src-tauri/src/lib.rs` provides three native capabilities with zero extra crate bloat:
+1. **Shared `127.0.0.1` loopback HTTP bridge (`ensure_local_bridge_server`):** Serves `/` for opening live previews in the external browser (`open_preview_in_browser`) and `/yt/<video_id>` (strictly validated 6-20 chars `[A-Za-z0-9_-]`) with `Referrer-Policy: strict-origin-when-cross-origin` so YouTube lesson videos play inline inside WebKitGTK without Error 153 (`get_embed_bridge_origin`).
+2. **External URL opening (`open_external_url`):** Routes external `https://` links (GitHub, Buy Me a Coffee, Learn DuckDB, YouTube button) cleanly to the host browser on Linux/Flatpak.
+3. **Stable-only Flatpak updater (`install_flatpak_update`):** `src/lib/updater.ts` queries `releases/latest`, ignores drafts/prereleases, streams live `update-progress` events (download, install, restart) while preserving user progress, and shows an indicator dot in Settings until installed.
 
 ---
 
@@ -123,8 +120,9 @@ In Tauri (`src-tauri/tauri.conf.json`), `"decorations": false` disables native O
 
 | Task | Command |
 | :--- | :--- |
-| Run all 13 Vitest domain suites | `npm test` |
-| Type-check Svelte and TS | `npx svelte-check` |
-| Build web bundle | `npm run build` |
-| Build web + Tauri binary + Linux Flatpak | `npm run flatpak:build` |
+| Run `oxlint` (117 rules) | `npm run lint` |
+| Type-check Svelte and TS | `npx svelte-check --threshold warning` |
+| Run all 16 Vitest suites (109 tests) | `npm test` |
+| Build web bundle (`dist/`) | `npm run build` |
+| Build web + Tauri release + Linux Flatpak (`4.5 MB`) | `npm run flatpak:build` |
 | Test local Flatpak in isolated sandbox | `npm run flatpak:test` |

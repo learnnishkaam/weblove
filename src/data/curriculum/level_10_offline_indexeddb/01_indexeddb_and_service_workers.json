@@ -5,7 +5,7 @@
   "chapters": [
     {
       "index": 1,
-      "title": "Chapter 1",
+      "title": "IndexedDB Schemas, CRUD & Indexes",
       "lessonCount": 3,
       "lessonIds": [
         "opening_indexeddb_and_schema_upgrades",
@@ -15,7 +15,7 @@
     },
     {
       "index": 2,
-      "title": "Chapter 2",
+      "title": "Service Workers, Cache Strategies & Sync Queues",
       "lessonCount": 7,
       "lessonIds": [
         "service_worker_lifecycle",
@@ -33,7 +33,7 @@
       "id": "opening_indexeddb_and_schema_upgrades",
       "sectionId": "offline_first",
       "chapterIndex": 1,
-      "chapterTitle": "IndexedDB Deep Dive",
+      "chapterTitle": "IndexedDB Schemas, CRUD & Indexes",
       "title": "Opening IndexedDB and schema upgrades",
       "body": "<h1>Why IndexedDB over localStorage?</h1>\n<p><code>localStorage</code> works for small key-value pairs, but it breaks down for offline-capable apps because:</p>\n<ol><li>It is synchronous and runs on the main UI thread. Reading or writing large values freezes clicks and animations.</li><li>Most browsers cap <code>localStorage</code> at 5MB.</li><li>It stores only strings, so Blobs, Files, ArrayBuffers, and nested objects require repeated <code>JSON.parse</code> and <code>JSON.stringify</code> calls.</li></ol>\n<h3>What IndexedDB provides</h3>\n<ul><li>Asynchronous operations that do not block the UI thread.</li><li>Large storage quotas (hundreds of megabytes or gigabytes, depending on disk space).</li><li>Native storage for <code>Blob</code>, <code>File</code>, <code>ArrayBuffer</code>, Dates, and nested objects.</li><li>ACID transactions that protect data integrity if the app closes mid-write.</li></ul>\n<h1>Opening IndexedDB and schema upgrades</h1>\n<p>IndexedDB is a transactional object database built into the browser.</p>\n<p>Call <code>indexedDB.open(dbName, version)</code> to open a database. Schema changes (creating or deleting object stores) can run only inside the <code>onupgradeneeded</code> event handler:</p>\n<pre><code class=\"language-js\">const request = indexedDB.open(&#x27;AppDatabase&#x27;, 1);\n\nrequest.onupgradeneeded = (event) =&gt; {\n  const db = event.target.result;\n  if (!db.objectStoreNames.contains(&#x27;notes&#x27;)) {\n    db.createObjectStore(&#x27;notes&#x27;, { keyPath: &#x27;id&#x27;, autoIncrement: true });\n  }\n};</code></pre>\n<p>Wrap <code>indexedDB.open()</code> in a <code>new Promise</code>, resolving with <code>req.result</code> inside <code>req.onsuccess</code> and rejecting with <code>req.error</code> inside <code>req.onerror</code>:</p>\n<pre><code class=\"language-js\">function openDb(name, version) {\n  return new Promise((resolve, reject) => {\n    const req = indexedDB.open(name, version);\n    req.onsuccess = () => resolve(req.result);\n    req.onerror = () => reject(req.error);\n  });\n}</code></pre>",
       "task": "<p>Implement <code>openAppDatabase(dbName, version)</code> to return a Promise that resolves with the opened <code>IDBDatabase</code> instance on <code>onsuccess</code> and rejects with <code>req.error</code> on <code>onerror</code>.</p>",
@@ -100,7 +100,7 @@
       "id": "indexeddb_transactions_and_crud",
       "sectionId": "offline_first",
       "chapterIndex": 1,
-      "chapterTitle": "IndexedDB Deep Dive",
+      "chapterTitle": "IndexedDB Schemas, CRUD & Indexes",
       "title": "Transactions and CRUD operations",
       "body": "<h1>Transactions and CRUD operations</h1>\n<p>Every read or write in IndexedDB runs inside a <strong>transaction</strong>:</p>\n<pre><code class=\"language-js\">// 1. Start a transaction on the &#x27;notes&#x27; store\nconst tx = db.transaction(&#x27;notes&#x27;, &#x27;readwrite&#x27;);\nconst store = tx.objectStore(&#x27;notes&#x27;);\n\n// 2. Add an item\nstore.add({ title: &#x27;My Note&#x27;, content: &#x27;Offline works!&#x27; });\n\n// 3. Wait for transaction completion\ntx.oncomplete = () =&gt; console.log(&#x27;Saved successfully!&#x27;);</code></pre>\n<p>Capture the <code>IDBRequest</code> returned by <code>store.add(item)</code> and wrap it in a <code>Promise</code> using <code>req.onsuccess = () => resolve(req.result)</code> and <code>req.onerror = () => reject(req.error)</code>:</p>\n<pre><code class=\"language-js\">function addItem(db, storeName, item) {\n  return new Promise((resolve, reject) => {\n    const tx = db.transaction(storeName, \"readwrite\");\n    const req = tx.objectStore(storeName).add(item);\n    req.onsuccess = () => resolve(req.result);\n    req.onerror = () => reject(req.error);\n  });\n}</code></pre>",
       "task": "<p>Write <code>addRecord(db, storeName, item)</code> that opens a <code>readwrite</code> transaction on <code>storeName</code>, adds <code>item</code>, resolves with the generated record key on <code>onsuccess</code>, and rejects on <code>onerror</code>.</p>",
@@ -168,7 +168,7 @@
       "id": "indexeddb_indexes_and_cursor_queries",
       "sectionId": "offline_first",
       "chapterIndex": 1,
-      "chapterTitle": "IndexedDB Deep Dive",
+      "chapterTitle": "IndexedDB Schemas, CRUD & Indexes",
       "title": "Indexes and fast querying",
       "body": "<h1>Indexes and fast querying</h1>\n<p>By default, IndexedDB looks up records by their primary <code>keyPath</code>. To query by another field (such as <code>tag</code> on notes or <code>email</code> on users), create an <strong>index</strong>:</p>\n<pre><code class=\"language-js\">store.createIndex(&#x27;tag_idx&#x27;, &#x27;tag&#x27;, { unique: false });\n\n// Querying by index:\nconst index = store.index(&#x27;tag_idx&#x27;);\nconst request = index.getAll(&#x27;work&#x27;);</code></pre>\n<p>Open a <code>\"readonly\"</code> transaction, grab the index via <code>store.index(indexName)</code>, and wrap <code>index.getAll(value)</code> in a <code>Promise</code>:</p>\n<pre><code class=\"language-js\">function queryByIndex(db, storeName, indexName, value) {\n  return new Promise((resolve, reject) => {\n    const tx = db.transaction(storeName, \"readonly\");\n    const req = tx.objectStore(storeName).index(indexName).getAll(value);\n    req.onsuccess = () => resolve(req.result);\n    req.onerror = () => reject(req.error);\n  });\n}</code></pre>",
       "task": "<p>Implement <code>queryByIndex(db, storeName, indexName, value)</code> opening a <code>readonly</code> transaction and returning a Promise that resolves with all matching records from <code>index.getAll(value)</code> (or rejects on <code>onerror</code>).</p>",
@@ -224,7 +224,7 @@
       "id": "service_worker_lifecycle",
       "sectionId": "offline_first",
       "chapterIndex": 2,
-      "chapterTitle": "Service Workers & Caching Strategies",
+      "chapterTitle": "Service Workers, Cache Strategies & Sync Queues",
       "title": "The Service Worker lifecycle",
       "body": "<h1>The Service Worker lifecycle</h1>\n<p>A <strong>Service Worker</strong> is a background script that sits between your web app and the network and can intercept outgoing HTTP requests.</p>\n<h3>Lifecycle stages</h3>\n<ol><li>Registration: <code>navigator.serviceWorker.register('/sw.js')</code>.</li><li>Install: pre-cache CSS, JS, and HTML shells with <code>event.waitUntil(caches.open('v1')...)</code>.</li><li>Activate: delete outdated cache versions.</li><li>Fetch: intercept outgoing requests and respond from the cache or the network.</li></ol>\n<p>Always feature-detect <code>\"serviceWorker\" in navigator</code> before calling <code>navigator.serviceWorker.register(scriptUrl)</code>, and reject when unsupported:</p>\n<pre><code class=\"language-js\">function registerServiceWorker(scriptUrl) {\n  if (!(\"serviceWorker\" in navigator)) {\n    return Promise.reject(new Error(\"Service workers not supported\"));\n  }\n  return navigator.serviceWorker.register(scriptUrl);\n}</code></pre>",
       "task": "<p>Write <code>registerServiceWorker(swPath)</code> that checks <code>'serviceWorker' in navigator</code>, registers the service worker and returns its Promise when supported, or returns a rejected Promise when unsupported.</p>",
@@ -280,7 +280,7 @@
       "id": "the_cache_storage_api",
       "sectionId": "offline_first",
       "chapterIndex": 2,
-      "chapterTitle": "Service Workers & Caching Strategies",
+      "chapterTitle": "Service Workers, Cache Strategies & Sync Queues",
       "title": "The Cache Storage API",
       "body": "<h1>The Cache Storage API</h1>\n<p>Inside Service Workers, <code>caches</code> exposes the <strong>Cache Storage API</strong>, which stores request/response pairs:</p>\n<pre><code class=\"language-js\">// Open or create cache bucket\nconst cache = await caches.open(&#x27;static-v1&#x27;);\n\n// Cache an array of asset URLs\nawait cache.addAll([\n  &#x27;/&#x27;,\n  &#x27;/styles.css&#x27;,\n  &#x27;/app.js&#x27;,\n  &#x27;/logo.svg&#x27;\n]);</code></pre>\n<p>Both <code>caches.open(name)</code> and <code>cache.addAll(urls)</code> return Promises, and <code>addAll</code> fetches and stores every URL atomically (failing if any request fails).</p>",
       "task": "<p>Implement <code>cacheCoreAssets(cacheName, assetUrls)</code> that opens <code>cacheName</code> via <code>caches.open()</code>, awaits <code>cache.addAll(assetUrls)</code>, and returns <code>true</code>.</p>",
@@ -336,7 +336,7 @@
       "id": "cache_versioning_and_cleanup",
       "sectionId": "offline_first",
       "chapterIndex": 2,
-      "chapterTitle": "Chapter 2",
+      "chapterTitle": "Service Workers, Cache Strategies & Sync Queues",
       "title": "Cache Versioning & Cleanup",
       "body": "<h2>Cache Versioning &amp; Cleanup</h2>\n<p>During Service Worker <code>activate</code>, compare <code>await caches.keys()</code> against your current cache name and delete outdated caches with <code>caches.delete(key)</code>:</p>\n<pre><code class=\"language-js\">function getStaleCaches(existingKeys, activeKey) {\n  return existingKeys.filter((k) => k !== activeKey);\n}</code></pre>",
       "task": "<p>Write <code>getStaleCaches(existingKeys, activeKey)</code> that returns an array of cache names in <code>existingKeys</code> that are not equal to <code>activeKey</code>.</p>",
@@ -402,7 +402,7 @@
       "id": "offline_caching_strategies_cookbook",
       "sectionId": "offline_first",
       "chapterIndex": 2,
-      "chapterTitle": "Service Workers & Caching Strategies",
+      "chapterTitle": "Service Workers, Cache Strategies & Sync Queues",
       "title": "Offline caching strategies",
       "body": "<h1>Offline caching strategies</h1>\n<p>Different resources need different caching strategies:</p>\n<ol><li>Cache First (static assets): check the cache first; if missing, fetch from the network.</li><li>Network First (live data): fetch from the network; if offline or the request fails, fall back to the cached copy.</li><li>Stale While Revalidate (fast UI with background refresh): return the cached response immediately, then fetch an updated copy in the background and update the cache.</li></ol>\n<p>In a <strong>Cache First</strong> strategy, check <code>await cache.match(request)</code> first. On a miss, fetch from the network and store <code>fresh.clone()</code> with <code>await cache.put(request, fresh.clone())</code> because a <code>Response</code> body stream can only be read once:</p>\n<pre><code class=\"language-js\">async function cacheFirstStrategy(cache, request) {\n  const cached = await cache.match(request);\n  if (cached) return cached;\n  const fresh = await fetch(request);\n  await cache.put(request, fresh.clone());\n  return fresh;\n}</code></pre>",
       "task": "<p>Implement <code>cacheFirstStrategy(cache, request)</code> to check <code>cache.match(request)</code> first; if missing, fetch from the network, store <code>response.clone()</code> with <code>await cache.put(request, response.clone())</code>, and return the response.</p>",
@@ -505,7 +505,7 @@
       ],
       "sectionId": "offline_first",
       "chapterIndex": 2,
-      "chapterTitle": "Service Workers & Caching Strategies",
+      "chapterTitle": "Service Workers, Cache Strategies & Sync Queues",
       "questions": [
         {
           "prompt": "Why does createNetworkTracker(onChange) store handleOnline and handleOffline in variables instead of passing inline arrow functions to addEventListener and removeEventListener?",
@@ -559,7 +559,7 @@
       ],
       "sectionId": "offline_first",
       "chapterIndex": 2,
-      "chapterTitle": "Service Workers & Caching Strategies",
+      "chapterTitle": "Service Workers, Cache Strategies & Sync Queues",
       "questions": [
         {
           "prompt": "Why does flushQueue(queue, sendFn) await sendFn(item) sequentially inside a for...of loop instead of using Promise.all(queue.map(sendFn))?",
@@ -579,7 +579,7 @@
       "id": "proj_offline_notes_sync",
       "sectionId": "offline_first",
       "chapterIndex": 2,
-      "chapterTitle": "Chapter 2",
+      "chapterTitle": "Service Workers, Cache Strategies & Sync Queues",
       "title": "Proj: Offline Notes & Sync Queue",
       "body": "<h2>Offline Notes &amp; Sync Queue</h2>\n<p>Maintain a private in-memory queue array with <code>enqueue(action)</code>, <code>pendingCount()</code>, and an async <code>flush(sendFn)</code> method that replays items in FIFO order, clears the queue, and returns the flushed count:</p>\n<pre><code class=\"language-js\">const q = createSyncQueue();\nq.enqueue({ type: \"save\", id: 1 });\nawait q.flush(sendToServer);</code></pre>",
       "task": "<p>Write <code>createSyncQueue()</code> returning <code>{ enqueue(action), pendingCount(), flush(sendFn) }</code>. <code>flush(sendFn)</code> runs <code>await sendFn(item)</code> on each queued item in FIFO order, clears the queue, and returns the count of flushed items.</p>",

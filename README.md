@@ -4,16 +4,17 @@
   <h1>WebLove</h1>
 
   <p>
-    Offline-first learning platform for modern web and desktop engineering.<br />
-    Runs in the browser and as a native Tauri 2 desktop app with an embedded CodeMirror 6 editor, sandboxed live preview, DevTools drawer, offline `curl` lab, pan/zoom Flow Visualizer, and a 17-level full-stack curriculum.
+    Offline-first learning studio for modern full-stack web and native desktop engineering.<br />
+    Runs in the browser and as a native Tauri 2 desktop app (4.5 MB Linux Flatpak) with CodeMirror 6, sandboxed live preview, DevTools drawer, offline <code>curl</code> HTTP container, offline SQL read/write engine, 29 pan/zoom Flow Diagrams, 8 searchable Mind Maps, and a 17-level curriculum.
   </p>
 
   <p>
+    <img src="https://img.shields.io/badge/Version-0.2.1-0F172A?style=flat-square" alt="Version 0.2.1" />
     <img src="https://img.shields.io/badge/Svelte-5-FF3E00?style=flat-square&logo=svelte&logoColor=white" alt="Svelte 5" />
     <img src="https://img.shields.io/badge/Tauri-2-24C8D8?style=flat-square&logo=tauri&logoColor=white" alt="Tauri 2" />
     <img src="https://img.shields.io/badge/Vite-5-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite 5" />
-    <img src="https://img.shields.io/badge/Lessons-1%2C260-10B981?style=flat-square" alt="1,260 Lessons" />
-    <img src="https://img.shields.io/badge/Tests-6%2C719-0284C7?style=flat-square" alt="6,719 Tests" />
+    <img src="https://img.shields.io/badge/Lessons-1%2C284-10B981?style=flat-square" alt="1,284 Lessons" />
+    <img src="https://img.shields.io/badge/Tests-6%2C791-0284C7?style=flat-square" alt="6,791 Tests" />
     <img src="https://img.shields.io/badge/License-GPLv3-blue?style=flat-square" alt="License: GPLv3" />
   </p>
 
@@ -40,17 +41,18 @@
 
 ## Overview
 
-WebLove pairs short interactive lessons with an offline studio. You write HTML, CSS, JavaScript, TypeScript, and Svelte 5 in one workspace, compare your output against a target preview in a sandboxed iframe, and run automated assertions with zero backend server.
+WebLove pairs short interactive lessons with an offline engineering workspace. You write HTML, CSS, JavaScript, TypeScript, Svelte 5, `curl`, and SQL in one studio, inspect live previews and query plans, trace HTTP requests across an offline container, and run automated assertions with zero backend server.
 
 | Component | Purpose |
 | :--- | :--- |
-| Curriculum | 17 levels, 64 tracks, 1,260 interactive lessons, 6,719 automated tests, and 494+ formative Quick Check quizzes covering HTML5 & SEO, CSS Grid & Modern CSS, Tailwind CSS v4, JavaScript, WCAG 2.2 Accessibility & HTML5 Browser APIs, TypeScript, OOP, Testing/TDD, Frontend Security, JWT & HTTPS/TLS, IndexedDB & Service Workers, Performance, Svelte 5, Tauri 2, Complete Browser DevTools, `curl` HTTP CLI, Backend REST Architecture, Relational SQL & Injection Defense, and Full-Stack Auth, OAuth 2.0 PKCE, RBAC & Rate Limiting |
-| Editor | CodeMirror 6 tabs for HTML, CSS, JS, and TS with IntelliSense completions, live TypeScript/JS diagnostics, auto-closing tags, selection wrapping, inline CSS color swatches, and code formatting |
-| Live preview, DevTools & `curl` lab | Sandboxed `iframe` with **Yours / Target / Flow / curl** modes, a 4-tab Studio **DevTools Drawer** (`Console`, `Elements` Box Model, `Network` with Copy as `curl`, `Storage`), pan/zoom step-through **Flow Visualizer** with live `curl` request tracing, offline Tailwind CSS v4 runtime, and TypeScript transpilation |
-| Test runner & compilers | Client-side evaluator in `src/lib/validator.ts` with DOM, computed CSS, XPath, console, and interaction checks, plus real in-browser TypeScript (`strictNullChecks`) and Svelte 5 (`svelte/compiler`) compilation and infinite-loop protection |
-| Learning tools | Progressive hints on every lesson, interactive Quick Check quizzes, a spaced-repetition **Review Queue** for assisted lessons, interactive **Mind Maps** for all 13 levels, quick lesson search (`Ctrl+K`), and a multi-file **Playground** with starter templates and ZIP export |
-| Storage | Track-scoped `localStorage` persistence for completed lessons, drafts, multi-lesson projects, and playground saves, with v3 JSON backup export/import |
-| Desktop shell | Frameless Tauri 2 window with custom `WindowControls`, Linux Flatpak (`com.weblove.studio`), and in-app updates |
+| Curriculum | 17 levels, 64 tracks, 1,284 interactive lessons, 6,791 automated tests, and 518 Quick Check quizzes covering HTML5 & SEO, CSS Grid & Animations, Tailwind CSS v4, JavaScript, WCAG 2.2 Accessibility & Browser APIs, TypeScript, OOP & TDD, Client Security/JWT/TLS, IndexedDB & Service Workers, Performance, Svelte 5, Tauri 2 & Release Tooling, Browser DevTools, `curl` HTTP CLI, Backend REST Architecture & Fetch Integration, Relational SQL Read/Write CRUD & Injection Defense, and Full-Stack Auth/OAuth2/RBAC/Rate-Limiting + 4-Step Full-Stack Capstone |
+| Editor | CodeMirror 6 tabs for HTML, CSS, JS, TS, Svelte 5, and SQL with IntelliSense completions, live AST/TypeScript/Svelte/SQL diagnostics, auto-closing tags, selection wrapping, inline CSS color swatches, and code formatting |
+| Live preview, DevTools & `curl` lab | Sandboxed `iframe` with **Yours / Target / Offline Container** views, a 4-tab **DevTools Drawer** (`Console`, `Elements`, `Network` with Copy as `curl`, `Storage`), 21 interactive `curl` playbooks, 29 pan/zoom **Flow Diagrams** with live `curl` wire tracing, offline Tailwind CSS v4 runtime, offline Svelte 5 preview, and offline SQL result table / `EXPLAIN` plan viewer |
+| Test runner & compilers | Client-side evaluator in `src/lib/validator.ts` + co-located modules under `src/lib/validator/` (`sql/`, `tsCompiler`, `svelteRuntime`, `tailwindRuntime`, `curlExecTest`, `sqlExecTest`, `cssPropTest`, `svelteCompileTest`) with infinite-loop protection |
+| Learning tools | Progressive hints on every lesson, Quick Check quizzes, spaced-repetition **Review Queue**, 8 searchable reference **Mind Maps** covering all 17 levels, quick lesson search (`Ctrl+K`), and a multi-mode **Playground** (**Web**, **Svelte 5**, and **SQL Sandbox**) with starter templates and ZIP export |
+| Companion SQL app | Level 16 and the SQL Playground link directly to [Learn DuckDB](https://learnnishkaam.github.io/learn-duckdb/) (with an inline tour video) for deep DuckDB-Wasm SQL practice, dialect-filtered cheat sheets, query visualization, and local CSV/Parquet uploads |
+| Storage | Track-scoped `localStorage` persistence for completed lessons, drafts, multi-lesson projects, and playground scratchpads, with v3 JSON backup export/import |
+| Desktop shell | Frameless Tauri 2 window with custom `WindowControls`, loopback HTTP embed bridge for inline lesson videos, Linux Flatpak (`com.weblove.studio`, 4.5 MB), and in-app stable updates |
 
 ---
 
@@ -60,9 +62,9 @@ WebLove pairs short interactive lessons with an offline studio. You write HTML, 
 | :--- | :--- |
 | UI framework | [Svelte 5](https://svelte.dev/) (Runes reactivity + bundled `svelte/compiler`) |
 | Build tool | [Vite 5](https://vitejs.dev/) |
-| Code editor | [CodeMirror 6](https://codemirror.net/) |
+| Code editor | [CodeMirror 6](https://codemirror.net/) + `@lezer/html` & `@lezer/css` AST parsers |
 | Styling | [Tailwind CSS](https://tailwindcss.com/) (plus offline Tailwind v4 runtime for lessons) and [Lucide Svelte](https://lucide.dev/) |
-| Language & type checks | [TypeScript 5](https://www.typescriptlang.org/) (bundled virtual-lib compiler for TS lessons) and `svelte-check` |
+| Language & lint checks | [TypeScript 5](https://www.typescriptlang.org/) (bundled virtual-lib compiler for TS lessons), `svelte-check`, and `oxlint` |
 | Testing | [Vitest](https://vitest.dev/), `jsdom`, and `playwright-core` (Chromium audit) |
 | Desktop runtime | [Tauri 2](https://v2.tauri.app/) (Rust) |
 
@@ -127,14 +129,17 @@ npm run desktop:dev
 </details>
 
 <details>
-<summary><b>Tests, type-checking, and builds</b></summary>
+<summary><b>Tests, linting, type-checking, and builds</b></summary>
 
 ```bash
-# Run all 13 Vitest domain suites (including all 1,199 reference solutions)
-npm test
+# Run oxlint across all source and test files
+npm run lint
 
 # Run Svelte and TypeScript diagnostics
-npx svelte-check
+npx svelte-check --threshold warning
+
+# Run all 16 Vitest domain suites (including all 1,284 reference solutions and anti-cheat checks)
+npm test
 
 # Build the web app into dist/
 npm run build
@@ -173,9 +178,8 @@ npm run flatpak:test
 
 | Document | Contents |
 | :--- | :--- |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Application views, state flow, validation pipeline, and Tauri updater design |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | Setup, code quality checks, and pull request workflow |
-| [docs/CURRICULUM_STRUCTURE.md](docs/CURRICULUM_STRUCTURE.md) | Track layout, JSON lesson schema, and test assertion formats |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Feature-colocated layout, state flow, validation/SQL/curl pipelines, and Tauri desktop shell |
+| [docs/CURRICULUM_STRUCTURE.md](docs/CURRICULUM_STRUCTURE.md) | 17-level track layout, JSON lesson schema, and test assertion formats |
 
 ---
 
@@ -184,35 +188,33 @@ npm run flatpak:test
 ```text
 ├── src/
 │   ├── components/
-│   │   ├── common/          # Settings, Search, Mind Map modals, and WindowControls
-│   │   ├── dev/             # CurriculumDevInspector (SVG, hints, and solution coverage)
-│   │   ├── editor/          # CodeMirror 6 wrapper, diagnostics, and keymaps
-│   │   ├── explorer/        # 13-level snake roadmap view
-│   │   ├── levels/          # Level dashboards, track lists, and Review Queue
-│   │   ├── playground/      # Multi-file scratchpad with templates and ZIP export
-│   │   └── studio/          # Studio layout, Yours/Target preview, Quick Check, and test panel
+│   │   └── common/            # SettingsModal, LessonSearchModal, WindowControls
+│   ├── features/
+│   │   ├── curl-sandbox/      # Offline HTTP/2 container, curl parser/executor, 21 playbooks, flow tracer
+│   │   ├── curriculum/        # 17-level snake roadmap, Level Cards, Track Explorer, Dev Inspector
+│   │   ├── flow-visualizer/   # Pan/zoom step-through Flow Visualizer and 29 diagram modules
+│   │   ├── mindmap/           # Searchable Markmap modal and 8 reference mind map modules
+│   │   ├── playground/        # Web, Svelte 5, and SQL Playground modes, templates, and ZIP export
+│   │   └── studio/            # Studio workspace, CodeMirror 6 editor, BrowserPreview, DevTools drawer
 │   ├── data/
-│   │   ├── curriculum/      # 13 level folders containing 57 JSON tracks (1,199 lessons)
-│   │   ├── advancedMindMaps.ts
+│   │   ├── curriculum/        # 17 level folders containing 64 JSON tracks (1,284 lessons)
 │   │   ├── level_lesson_map.json
-│   │   ├── master_curriculum.json
-│   │   ├── mindMaps.ts
-│   │   └── snake_levels.ts
+│   │   └── master_curriculum.json
 │   ├── lib/
-│   │   ├── validator/       # CSS, DOM, sandbox, TS compiler, Svelte 5 compiler, Tailwind v4 runtime
-│   │   ├── curriculum.ts    # Lazy track loader and project/level lookup helpers
-│   │   ├── curriculumInspector.ts # Curriculum profiler and SVG/solution health checks
-│   │   ├── loopProtector.ts # Runaway-loop protection for student JS/TS execution
-│   │   ├── projectExport.ts # Playground starter templates and ZIP archive builder
-│   │   ├── storage.ts       # Track-scoped progress, review queue, drafts, and v3 backups
-│   │   ├── studioHelpers.ts # Pure UI helpers for preview titles, console, search, and shortcuts
-│   │   ├── updater.ts       # Tauri stable and beta update client
-│   │   └── validator.ts     # Client-side code evaluator
-│   ├── App.svelte           # Top-level view coordinator and navbar
-│   └── app.css              # Global styles and themed scrollbars
-├── src-tauri/               # Tauri 2 Rust backend, config, and desktop icons
-├── flatpak/                 # Linux Flatpak manifest and desktop metadata
-├── tests/                   # 13 domain-organized Vitest suites
+│   │   ├── validator/         # sql/ engine, tsCompiler, svelteRuntime, tailwindRuntime, AST/test runners
+│   │   ├── curriculum.ts      # Lazy track loader, cache, and project/level lookup helpers
+│   │   ├── curriculumCore.ts  # Lesson normalization and SVG asset extraction
+│   │   ├── formatter.ts       # Offline HTML/CSS/JS formatter
+│   │   ├── loopProtector.ts   # Runaway-loop protection for student JS/TS execution
+│   │   ├── sound.ts           # Tactile Web Audio feedback
+│   │   ├── storage.ts         # Track-scoped progress, review queue, drafts, and v3 backups
+│   │   ├── updater.ts         # Tauri stable Flatpak updater and loopback embed bridge client
+│   │   └── validator.ts       # Client-side code evaluator orchestrator
+│   ├── App.svelte             # Top-level view router, history-aware navigation, and global header
+│   └── app.css                # Global styles, tactile theme, and GPU-composited transitions
+├── src-tauri/                 # Tauri 2 Rust backend, loopback bridge, updater, and config
+├── flatpak/                   # Linux Flatpak manifest, metainfo, and build/test scripts
+├── tests/                     # 16 domain-organized Vitest suites (109 tests)
 └── package.json
 ```
 

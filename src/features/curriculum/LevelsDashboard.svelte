@@ -26,6 +26,8 @@
   }
 
   const levels: Level[] = getLevels();
+  const totalLevels = levels.length;
+  const totalTracks = levels.reduce((sum, lvl) => sum + lvl.tracks.length, 0);
 
   function getTechStyle(folder: string) {
     if (folder.includes('html')) return {
@@ -153,19 +155,19 @@
         Client-Side Learning Studio
       </div>
       <h1 class="text-3xl sm:text-4xl font-black font-display tracking-tight text-ink">
-        Modern Web & Native Desktop Engineering
+        Modern Full-Stack Web &amp; Native Desktop Engineering
       </h1>
       <p class="text-ink-muted text-sm sm:text-base mt-2 max-w-2xl font-medium">
-        13 comprehensive levels from zero-framework HTML craft to Svelte 5 runes and Tauri 2 desktop apps. Zero server lag, instant in-browser test validation, and 100% offline persistence.
+        {totalLevels} structured levels from semantic HTML5 and CSS to Svelte 5, Tauri 2, DevTools/curl, Backend REST APIs, SQL, and Server Security. Zero server lag, instant in-browser test validation, and 100% offline persistence.
       </p>
     </div>
     <div class="shrink-0 flex sm:flex-col gap-3">
       <div class="border-2 border-b-4 border-slate-200 rounded-2xl px-5 py-3 bg-white text-center shadow-xs">
-        <div class="text-2xl font-black font-mono text-ink">13</div>
+        <div class="text-2xl font-black font-mono text-ink">{totalLevels}</div>
         <div class="text-[11px] font-bold text-ink-muted uppercase">Levels</div>
       </div>
       <div class="border-2 border-b-4 border-slate-200 rounded-2xl px-5 py-3 bg-white text-center shadow-xs">
-        <div class="text-2xl font-black font-mono text-ink">53</div>
+        <div class="text-2xl font-black font-mono text-ink">{totalTracks}</div>
         <div class="text-[11px] font-bold text-ink-muted uppercase">Tracks</div>
       </div>
     </div>

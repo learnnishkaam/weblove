@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it, afterEach, vi } from 'vitest';
 import {
+  CURRENT_WEB_VERSION,
   checkForAppUpdate,
   findFlatpakAsset,
   formatBytes,
@@ -109,6 +110,21 @@ describe('Release Workflow, Flatpak Bundle & Stable Desktop Updater', () => {
       expect(installSh).not.toContain('-setup.exe');
       expect(lessonTemplate).toContain('labels: ["curriculum"]');
     });
+
+    it('keeps release version synchronized across package.json, Tauri, Cargo, updater, and Flatpak metainfo', () => {
+      // SAFETY: package.json conforms to npm package manifest schema with a string version field.
+      const pkg = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'package.json'), 'utf8')) as { version: string };
+      // SAFETY: tauri.conf.json conforms to Tauri 2 config schema with a string version field.
+      const tauriConf = JSON.parse(fs.readFileSync(tauriConfPath, 'utf8')) as { version: string };
+      const cargoToml = fs.readFileSync(cargoTomlPath, 'utf8');
+      const metainfo = fs.readFileSync(path.join(ROOT_DIR, 'flatpak', 'com.weblove.studio.metainfo.xml'), 'utf8');
+
+      expect(pkg.version).toBe('0.2.1');
+      expect(tauriConf.version).toBe(pkg.version);
+      expect(CURRENT_WEB_VERSION).toBe(pkg.version);
+      expect(cargoToml).toContain(`version = "${pkg.version}"`);
+      expect(metainfo).toContain(`<release version="${pkg.version}"`);
+    });
   });
 
   describe('Stable-Only Flatpak Updater Logic', () => {
@@ -135,7 +151,7 @@ describe('Release Workflow, Flatpak Bundle & Stable Desktop Updater', () => {
       const asset = findFlatpakAsset([
         {
           name: 'WebLove-x86_64.flatpak.asc',
-          browser_download_url: 'https://github.com/learnnishkaam/weblove/releases/download/v0.2.0/WebLove-x86_64.flatpak.asc',
+          browser_download_url: 'https://github.com/learnnishkaam/weblove/releases/download/v0.2.1/WebLove-x86_64.flatpak.asc',
           size: 800
         },
         {
@@ -145,13 +161,13 @@ describe('Release Workflow, Flatpak Bundle & Stable Desktop Updater', () => {
         },
         {
           name: 'WebLove-x86_64.flatpak',
-          browser_download_url: 'https://github.com/learnnishkaam/weblove/releases/download/v0.2.0/WebLove-x86_64.flatpak',
+          browser_download_url: 'https://github.com/learnnishkaam/weblove/releases/download/v0.2.1/WebLove-x86_64.flatpak',
           size: 32500000
         }
       ]);
 
       expect(asset).toEqual({
-        url: 'https://github.com/learnnishkaam/weblove/releases/download/v0.2.0/WebLove-x86_64.flatpak',
+        url: 'https://github.com/learnnishkaam/weblove/releases/download/v0.2.1/WebLove-x86_64.flatpak',
         size: 32500000
       });
     });
@@ -162,17 +178,17 @@ describe('Release Workflow, Flatpak Bundle & Stable Desktop Updater', () => {
         vi.fn(async () =>
           new Response(
             JSON.stringify({
-              tag_name: 'v0.2.0',
-              name: 'WebLove v0.2.0',
+              tag_name: 'v0.2.1',
+              name: 'WebLove v0.2.1',
               body: 'Stable release notes',
-              html_url: 'https://github.com/learnnishkaam/weblove/releases/tag/v0.2.0',
+              html_url: 'https://github.com/learnnishkaam/weblove/releases/tag/v0.2.1',
               draft: false,
               prerelease: false,
               assets: [
                 {
                   name: 'WebLove-x86_64.flatpak',
                   browser_download_url:
-                    'https://github.com/learnnishkaam/weblove/releases/download/v0.2.0/WebLove-x86_64.flatpak',
+                    'https://github.com/learnnishkaam/weblove/releases/download/v0.2.1/WebLove-x86_64.flatpak',
                   size: 34000000
                 }
               ]
@@ -183,7 +199,7 @@ describe('Release Workflow, Flatpak Bundle & Stable Desktop Updater', () => {
       );
 
       const invoke = vi.fn(async (cmd: string) => {
-        if (cmd === 'get_app_version') return '0.1.1';
+        if (cmd === 'get_app_version') return '0.2.0';
 
         return null;
       });
@@ -195,12 +211,12 @@ describe('Release Workflow, Flatpak Bundle & Stable Desktop Updater', () => {
 
       expect(res).toEqual({
         available: true,
-        currentVersion: '0.1.1',
-        version: '0.2.0',
+        currentVersion: '0.2.0',
+        version: '0.2.1',
         body: 'Stable release notes',
-        releaseUrl: 'https://github.com/learnnishkaam/weblove/releases/tag/v0.2.0',
+        releaseUrl: 'https://github.com/learnnishkaam/weblove/releases/tag/v0.2.1',
         flatpakUrl:
-          'https://github.com/learnnishkaam/weblove/releases/download/v0.2.0/WebLove-x86_64.flatpak',
+          'https://github.com/learnnishkaam/weblove/releases/download/v0.2.1/WebLove-x86_64.flatpak',
         flatpakSize: 34000000
       });
 
@@ -217,7 +233,7 @@ describe('Release Workflow, Flatpak Bundle & Stable Desktop Updater', () => {
         vi.fn(async () =>
           new Response(
             JSON.stringify({
-              tag_name: 'v0.2.0-beta.1',
+              tag_name: 'v0.2.1-beta.1',
               draft: false,
               prerelease: true,
               assets: [

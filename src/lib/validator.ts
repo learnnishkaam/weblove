@@ -4,10 +4,7 @@ import type { TestResult, EvaluationOutcome } from './validator/types';
 import {
   normalizeCssValue,
   extractCssProperty,
-  stripCssComments,
-  resolveCssVars,
-  transformToMatrix,
-  normalizeBoxShadow
+  stripCssComments
 } from './validator/css';
 import {
   stripTypeScriptTypes,
@@ -30,6 +27,7 @@ import {
   snapshotGlobals,
   restoreGlobals,
   executeInlineScripts,
+  runAsyncSandboxedCode,
   bindJsdomInlineClickHandlers,
   type SavedGlobalEntry
 } from './validator/sandbox';
@@ -43,7 +41,10 @@ import {
   getSqlDiagnostics,
   stripSqlComments
 } from './validator/sqlEngine';
-import { executeCurl, createOfflineContainerState } from '../features/curl-sandbox';
+import { evaluateCurlExecTest } from './validator/curlExecTest';
+import { evaluateSqlExecTest } from './validator/sqlExecTest';
+import { evaluateCssPropTest } from './validator/cssPropTest';
+import { evaluateSvelteCompileTest } from './validator/svelteCompileTest';
 
 export type { TestResult, EvaluationOutcome };
 
@@ -385,14 +386,7 @@ export async function evaluateCode(
               `;
             }
 
-            const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
-            const runner = new AsyncFunction('__ln_inp', '__ln_input', '__ln_require', `
-              ${buildSandboxBindings(cleanJs, false)}
-              ${fnBody}
-            `);
-
-            jsResult = await runner([], [], createMockRequire([]));
+            jsResult = await runAsyncSandboxedCode(cleanJs, fnBody);
           } catch (e: any) {
             results.push({
               index: i,
@@ -442,248 +436,44 @@ export async function evaluateCode(
 
         // 1b. Real Svelte 5 Compiler Verification Test
         if (props.type === 'svelte_compile') {
-          const source = props.source === 'js'
-            ? (effectiveJs || '')
-            : (html && html.trim() ? html : (effectiveJs || ''));
-
-          const compiled = compileSvelteComponent(source);
-
-          let passed = compiled.passed;
-          let errorMsg = compiled.error || undefined;
-
-          if (passed && props.compiledPattern) {
-            const re = new RegExp(String(props.compiledPattern), 'm');
-
-            if (!re.test(compiled.jsCode)) {
-              passed = false;
-              errorMsg = `Compiled Svelte output did not match required pattern: ${String(props.compiledPattern)}`;
-            }
-          }
-
-          if (passed && props.sourcePattern) {
-            const strippedSource = stripHtmlComments(source).replace(/\/\/[^\n]*/g, '').replace(/\/\*[\s\S]*?\*\//g, '');
-            const re = new RegExp(String(props.sourcePattern), 'm');
-
-            if (!re.test(strippedSource)) {
-              passed = false;
-              errorMsg = `Svelte component source is missing required syntax: ${String(props.sourcePattern)}`;
-            }
-          }
-
-          if (expected.inverse) passed = !passed;
-
-          results.push({
-            index: i,
-            description: desc,
-            passed,
-            expected: expected.value ?? true,
-            received: passed ? 'Compiled cleanly with Svelte 5' : (errorMsg || 'Compilation failed'),
-            error: passed ? undefined : errorMsg,
-          });
+          results.push(
+            evaluateSvelteCompileTest({
+              index: i,
+              description: desc,
+              html,
+              effectiveJs,
+              props,
+              expected
+            })
+          );
           continue;
         }
 
         // 1c. Live Offline HTTP/2 curl Execution Verification Test
         if (props.type === 'curl_exec') {
-          let cmd = (effectiveJs || '').trim();
-
-          if (props.commandCode) {
-            try {
-              const cleanJs = protectLoops(stripTypeScriptTypes(effectiveJs || ''));
-              const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
-              const runner = new AsyncFunction('__ln_inp', '__ln_input', '__ln_require', `
-                ${buildSandboxBindings(cleanJs, false)}
-                ${cleanJs}
-                return (${props.commandCode});
-              `);
-
-              const evaluated = await runner([], [], createMockRequire([]));
-
-              cmd = String(evaluated ?? '').trim();
-            } catch (e: any) {
-              results.push({
-                index: i,
-                description: desc,
-                passed: false,
-                expected: expected.value ?? true,
-                received: e?.message || 'Command evaluation failed',
-                error: e?.message || 'Command evaluation failed',
-              });
-              continue;
-            }
-          }
-
-          if (!cmd) {
-            results.push({
+          results.push(
+            await evaluateCurlExecTest({
               index: i,
               description: desc,
-              passed: false,
-              expected: expected.value ?? 'curl command',
-              received: '(empty command)',
-              error: 'No curl command was returned to execute.',
-            });
-            continue;
-          }
-
-          const curlRes = executeCurl(cmd, {}, createOfflineContainerState());
-          const hop = curlRes.finalHop;
-          const failures: string[] = [];
-
-          if (props.expectedExitCode !== undefined && curlRes.exitCode !== props.expectedExitCode) {
-            failures.push(`exit code ${props.expectedExitCode} (got ${curlRes.exitCode})`);
-          }
-
-          if (props.expectedStatus !== undefined && (!hop || hop.status !== props.expectedStatus)) {
-            failures.push(`HTTP ${props.expectedStatus} (got ${hop ? hop.status : 'no response'})`);
-          }
-
-          if (props.expectedMethod !== undefined) {
-            const actualMethod = (hop?.method || curlRes.parsed.method || '').toUpperCase();
-
-            if (actualMethod !== props.expectedMethod.toUpperCase()) {
-              failures.push(`method ${props.expectedMethod.toUpperCase()} (got ${actualMethod || 'none'})`);
-            }
-          }
-
-          if (props.expectedPath !== undefined && (!hop || hop.path !== props.expectedPath)) {
-            failures.push(`path ${props.expectedPath} (got ${hop?.path || 'none'})`);
-          }
-
-          if (props.expectedHops !== undefined && curlRes.hops.length !== props.expectedHops) {
-            failures.push(`${props.expectedHops} hops (got ${curlRes.hops.length})`);
-          }
-
-          if (props.stdoutIncludes && props.stdoutIncludes.length > 0) {
-            for (const needle of props.stdoutIncludes) {
-              if (!curlRes.stdout.includes(needle)) {
-                failures.push(`stdout containing "${needle}"`);
-              }
-            }
-          }
-
-          if (props.stderrIncludes && props.stderrIncludes.length > 0) {
-            for (const needle of props.stderrIncludes) {
-              if (!curlRes.stderr.includes(needle)) {
-                failures.push(`stderr containing "${needle}"`);
-              }
-            }
-          }
-
-          if (props.requestHeaderKey) {
-            const targetKey = props.requestHeaderKey.toLowerCase();
-
-            const headerEntry = Object.entries(hop?.requestHeaders || {}).find(
-              ([k]) => k.toLowerCase() === targetKey
-            );
-
-            if (!headerEntry) {
-              failures.push(`request header "${props.requestHeaderKey}"`);
-            } else if (
-              props.requestHeaderIncludes &&
-              !headerEntry[1].toLowerCase().includes(props.requestHeaderIncludes.toLowerCase())
-            ) {
-              failures.push(
-                `header "${props.requestHeaderKey}" containing "${props.requestHeaderIncludes}" (got "${headerEntry[1]}")`
-              );
-            }
-          }
-
-          if (failures.length === 0 && props.expectedExitCode === undefined && !curlRes.ok) {
-            failures.push(curlRes.stderr || `exit code ${curlRes.exitCode}`);
-          }
-
-          let passed = failures.length === 0;
-
-          if (expected.inverse) passed = !passed;
-
-          const summary = hop
-            ? `${cmd} -> HTTP ${hop.status} ${hop.statusText}`
-            : `${cmd} -> ${curlRes.stderr || 'failed'}`;
-
-          results.push({
-            index: i,
-            description: desc,
-            passed,
-            expected: expected.value ?? true,
-            received: summary,
-            error: passed ? undefined : `curl check failed: expected ${failures.join(', ')}. Got: ${summary}`,
-          });
+              effectiveJs,
+              props,
+              expected
+            })
+          );
           continue;
         }
 
         // 1d. Live Offline Relational SQL Execution Verification Test
         if (props.type === 'sql_exec') {
-          const rawSql = (js || '').trim();
-          const strippedSql = stripSqlComments(rawSql).trim();
-          const failures: string[] = [];
-
-          if (!strippedSql) {
-            results.push({
+          results.push(
+            evaluateSqlExecTest({
               index: i,
               description: desc,
-              passed: false,
-              expected: expected.value ?? 'Valid SQL query',
-              received: '(empty SQL)',
-              error: 'Write a SQL query in the SQL editor first.',
-            });
-            continue;
-          }
-
-          if (props.forbidSelectStar && /\bSELECT\s+\*/i.test(strippedSql)) {
-            failures.push('explicit column projection (do not use SELECT *)');
-          }
-
-          if (props.requireParam && !/(\$1|\?)/.test(strippedSql)) {
-            failures.push('a parameter placeholder ($1 or ?)');
-          }
-
-          const sqlRes = props.sqlSeed
-            ? executeSql(rawSql, props.sqlSeed, props.sqlParams || [])
-            : { ok: false, columns: [], rows: [], plan: '', error: 'Missing SQL seed dataset' };
-
-          if (!sqlRes.ok) {
-            failures.push(sqlRes.error || 'SQL execution failed');
-          } else {
-            if (props.expectedColumns && JSON.stringify(sqlRes.columns) !== JSON.stringify(props.expectedColumns)) {
-              failures.push(
-                `columns ${JSON.stringify(props.expectedColumns)} (got ${JSON.stringify(sqlRes.columns)})`
-              );
-            }
-
-            if (props.expectedRowCount !== undefined && sqlRes.rows.length !== props.expectedRowCount) {
-              failures.push(`${props.expectedRowCount} rows (got ${sqlRes.rows.length})`);
-            }
-
-            if (props.expectedRows !== undefined && JSON.stringify(sqlRes.rows) !== JSON.stringify(props.expectedRows)) {
-              failures.push(
-                `rows ${JSON.stringify(props.expectedRows)} (got ${JSON.stringify(sqlRes.rows)})`
-              );
-            }
-
-            const planText = sqlRes.plan || '';
-
-            if (props.expectedPlanContains && !planText.includes(props.expectedPlanContains)) {
-              failures.push(`query plan containing "${props.expectedPlanContains}" (got "${planText}")`);
-            }
-          }
-
-          let passed = failures.length === 0;
-
-          if (expected.inverse) passed = !passed;
-
-          const receivedDisplay = sqlRes.ok
-            ? (props.expectedPlanContains ? sqlRes.plan : JSON.stringify(sqlRes.rows))
-            : (sqlRes.error || 'SQL Error');
-
-          results.push({
-            index: i,
-            description: desc,
-            passed,
-            expected: expected.value ?? (props.expectedRows || props.expectedPlanContains || true),
-            received: receivedDisplay,
-            error: passed ? undefined : `SQL check failed: expected ${failures.join('; ')}`,
-          });
+              sqlSource: js || '',
+              props,
+              expected
+            })
+          );
           continue;
         }
 
@@ -1132,158 +922,21 @@ export async function evaluateCode(
         }
 
         if (testType === 'css_prop') {
-          const propName = props.property || props.attr || props.attribute || '';
-          let compStyle = '';
-
-          if (typeof window !== 'undefined' && window.getComputedStyle && element) {
-            try {
-              compStyle = window.getComputedStyle(element).getPropertyValue(propName);
-            } catch {}
-          }
-
-          // SAFETY: DOM elements created inside our test container are HTMLElement instances
-          const inlineStyle = (element as HTMLElement)?.style?.getPropertyValue?.(propName) || '';
-          let actualStyle = inlineStyle || compStyle;
-
-          // Check declared CSS property first if computed style is empty, default transparent/canvastext, or shorthand
-          const fullCss = (effectiveCss || '') + '\n' + (html.match(/<style[^>]*>([\s\S]*?)<\/style>/gi)?.map(s => s.replace(/<\/?style[^>]*>/gi, '')).join('\n') || '');
-          const isAutoLayoutProp = /^(margin|padding|width|height|min-width|max-width|min-height|max-height|top|right|bottom|left|inset|overflow|flex|align-self|justify-self|z-index|grid-auto)/i.test(propName);
-
-          if (
-            !inlineStyle &&
-            (activePseudoState ||
-              activeViewportWidth !== null ||
-              !actualStyle ||
-              actualStyle === 'rgba(0, 0, 0, 0)' ||
-              actualStyle === 'canvastext' ||
-              propName.startsWith('border') ||
-              propName === 'box-shadow' ||
-              propName === 'transform' ||
-              String(expected.value ?? '').includes('var(') ||
-              String(expected.value ?? '').trim().endsWith('%') ||
-              String(expected.value ?? '').trim() === 'inherit' ||
-              (isAutoLayoutProp && /\bauto\b/i.test(String(expected.value ?? ''))))
-          ) {
-            const cssSelector = byValue === '//body'
-              ? 'body'
-              : by === 'xpath' && activePseudoState && element
-                ? (element.id ? `#${element.id}` : element.classList[0] ? `.${element.classList[0]}` : element.tagName.toLowerCase())
-                : byValue;
-
-            const declaredVal = extractCssProperty(cssSelector, propName, fullCss, activePseudoState, activeViewportWidth);
-
-            if (declaredVal && (declaredVal !== 'auto' || /\bauto\b/i.test(String(expected.value ?? '')))) {
-              actualStyle = declaredVal;
-            }
-          }
-
-          if (!String(expected.value ?? '').includes('var(')) {
-            actualStyle = resolveCssVars(actualStyle, fullCss);
-          }
-
-          // Headless / JSDOM default browser styling fallbacks for unstyled elements
-          if (!actualStyle) {
-            if (propName === 'font-size') actualStyle = '16px';
-
-            if (propName === 'color' || (propName.includes('border') && propName.includes('color'))) {
-              actualStyle = 'rgb(0, 0, 0)';
-            }
-
-            if (propName === 'transform') actualStyle = 'none';
-          }
-
-          let passed = false;
-
-          if (expected.value === null) {
-            passed = expected.inverse ? actualStyle === '' : actualStyle !== '';
-          } else {
-            const rawExpected = String(expected.value ?? '');
-            const cleanExpected = normalizeCssValue(rawExpected);
-            let cleanActual = normalizeCssValue(actualStyle);
-
-            if (propName === 'box-shadow') {
-              const normExpShadow = normalizeBoxShadow(rawExpected);
-              const normActShadow = normalizeBoxShadow(actualStyle);
-
-              passed = normActShadow === normExpShadow;
-            } else if (propName === 'transform') {
-              const mat = transformToMatrix(actualStyle);
-              const normMat = mat ? normalizeCssValue(mat) : cleanActual;
-              const roundNums = (v: string) => v.replace(/-?\d+\.\d+/g, (n) => String(Number(parseFloat(n).toFixed(4))));
-
-              passed =
-                cleanActual === cleanExpected ||
-                normMat === cleanExpected ||
-                roundNums(normMat).replace(/\s+/g, '') === roundNums(cleanExpected).replace(/\s+/g, '');
-            } else {
-              // Convert relative units when comparing against a px expectation in JSDOM
-              if (cleanExpected.endsWith('px') && /^(?:[\d.]+)(?:em|rem|%|vw|vh|vmin|vmax)$/.test(cleanActual)) {
-                const num = parseFloat(cleanActual);
-
-                const pxVal = cleanActual.endsWith('vw')
-                  ? num * 12.8
-                  : cleanActual.endsWith('vh') || cleanActual.endsWith('vmin')
-                    ? num * 7.2
-                    : cleanActual.endsWith('vmax')
-                      ? num * 12.8
-                      : cleanActual.endsWith('%')
-                        ? (num / 100) * 16
-                        : num * 16;
-
-                cleanActual = `${Number(pxVal.toFixed(2))}px`;
-              }
-
-              if (propName === 'transition') {
-                cleanActual = cleanActual.replace(/\s+ease(?=,|$)/g, '');
-              }
-
-              let cmpExpected = cleanExpected;
-
-              if (propName === 'animation') {
-                const stripAnimDefaults = (v: string) => {
-                  if (/^none(?:\s+(?:0s|ease|1|normal|none|running))*$/i.test(v.trim())) {
-                    return '';
-                  }
-
-                  return v.replace(/\b(?:0s|normal|none|running|ease)\b/g, '').replace(/\s+/g, ' ').trim();
-                };
-
-                cleanActual = stripAnimDefaults(cleanActual);
-                cmpExpected = stripAnimDefaults(cmpExpected);
-              }
-
-              if (propName === 'font-family') {
-                cleanActual = cleanActual.replace(/['"]/g, '');
-                cmpExpected = cmpExpected.replace(/['"]/g, '');
-              }
-
-              if (cmpExpected.includes('0px')) {
-                cleanActual = cleanActual.replace(/(^|\s)0(?=\s|$)/g, '$10px');
-              }
-
-              const escapedCmp = cmpExpected.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
-              const tokenBoundaryMatch =
-                cmpExpected.length > 0 &&
-                new RegExp(`(?:^|[\\s,])${escapedCmp}(?:$|[\\s,])`).test(cleanActual);
-
-              passed =
-                cleanActual === cmpExpected ||
-                cleanActual.replace(/\s+/g, '') === cmpExpected.replace(/\s+/g, '') ||
-                tokenBoundaryMatch;
-            }
-
-            if (expected.inverse) passed = !passed;
-          }
-
-          results.push({
-            index: i,
-            description: desc,
-            passed,
-            expected: expected.value,
-            received: actualStyle,
-            error: passed ? undefined : `Expected '${propName}' to be ${JSON.stringify(expected.value)}, but got ${JSON.stringify(actualStyle)}`,
-          });
+          results.push(
+            evaluateCssPropTest({
+              index: i,
+              description: desc,
+              element,
+              by,
+              byValue,
+              html,
+              effectiveCss,
+              activePseudoState,
+              activeViewportWidth,
+              props,
+              expected
+            })
+          );
           continue;
         }
 

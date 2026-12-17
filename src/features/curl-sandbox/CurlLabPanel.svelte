@@ -29,6 +29,8 @@
     onActivity
   }: Props = $props();
 
+  const TOTAL_PLAYBOOKS = PLAYBOOK_GROUPS.reduce((sum, group) => sum + group.entries.length, 0);
+
   let commandInput = $state('');
   let activeView = $state<MainView>('output');
   let outputTab = $state<OutputSubTab>('body');
@@ -132,6 +134,10 @@
     switch (method) {
       case 'POST':
         return 'text-emerald-400';
+      case 'PATCH':
+        return 'text-violet-400';
+      case 'DELETE':
+        return 'text-rose-400';
       case 'HEAD':
         return 'text-sky-400';
       case 'OPTIONS':
@@ -394,7 +400,7 @@
             onclick={() => (activeView = 'playbooks')}
             class="text-emerald-400 hover:text-emerald-300 font-semibold cursor-pointer shrink-0 ml-2"
           >
-            All 15 playbooks →
+            All {TOTAL_PLAYBOOKS} playbooks →
           </button>
         </div>
 

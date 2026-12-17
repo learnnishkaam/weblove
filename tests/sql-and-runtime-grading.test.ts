@@ -244,4 +244,98 @@ describe('Offline Relational SQL Engine & Runtime Grading (Phase 3)', () => {
     expect(failRes[0].passed).toBe(false);
     expect(failRes[0].error).toContain('application/json');
   });
+
+  it('executes parameterized INSERT ... RETURNING, UPDATE, and DELETE with affectedRows and live write preview', async () => {
+    const seed = {
+      tables: {
+        tasks: [
+          { id: 1, title: 'Schema', done: 1 },
+          { id: 2, title: 'Index', done: 0 }
+        ]
+      }
+    };
+
+    const insRes = executeSql(
+      'INSERT INTO tasks (title, done) VALUES ($1, $2) RETURNING id, title, done;',
+      seed,
+      ["Ship 'safe' SQL", 0]
+    );
+
+    expect(insRes.ok).toBe(true);
+    expect(insRes.statementType).toBe('INSERT');
+    expect(insRes.affectedRows).toBe(1);
+    expect(insRes.columns).toEqual(['id', 'title', 'done']);
+    expect(insRes.rows).toEqual([{ id: 3, title: "Ship 'safe' SQL", done: 0 }]);
+
+    const insertPreview = buildPreviewDocument({
+      html: '',
+      css: '',
+      js: 'INSERT INTO tasks (title, done) VALUES ($1, $2) RETURNING id, title, done;',
+      language: 'js',
+      documentTitle: 'SQL Write Preview',
+      sqlSeed: seed,
+      sqlParams: ['Deploy', 1]
+    });
+
+    expect(insertPreview).toContain('INSERT · 1 affected');
+    expect(insertPreview).toContain('$1 = &quot;Deploy&quot;');
+    expect(insertPreview).toContain('Deploy');
+
+    const updateTests = [
+      {
+        description: 'Requires scoped WHERE so only 1 row is affected',
+        expected: { type: 'boolean', value: true },
+        properties: {
+          type: 'sql_exec',
+          requireParam: true,
+          expectedStatementType: 'UPDATE' as const,
+          expectedAffectedRows: 1,
+          sqlSeed: seed,
+          sqlParams: [1, 2],
+          expectedRows: [
+            { id: 1, title: 'Schema', done: 1 },
+            { id: 2, title: 'Index', done: 1 }
+          ]
+        }
+      }
+    ];
+
+    const unsafeUpdate = await evaluateCode('', '', 'UPDATE tasks SET done = $1;', updateTests);
+
+    expect(unsafeUpdate[0].passed).toBe(false);
+    expect(unsafeUpdate[0].error).toContain('1 affected rows (got 2)');
+
+    const safeUpdate = await evaluateCode('', '', 'UPDATE tasks SET done = $1 WHERE id = $2;', updateTests);
+
+    expect(safeUpdate[0].passed).toBe(true);
+
+    const delRes = executeSql('DELETE FROM tasks WHERE id = $1;', seed, [1]);
+
+    expect(delRes.ok).toBe(true);
+    expect(delRes.statementType).toBe('DELETE');
+    expect(delRes.affectedRows).toBe(1);
+    expect(delRes.rows).toEqual([{ id: 2, title: 'Index', done: 0 }]);
+  });
+
+  it('ignores apostrophes inside SQL comments and parentheses inside string literals during syntax diagnostics', () => {
+    const withCommentApostrophe = `
+      -- Don't forget WHERE when updating rows
+      /* User's note: keep explicit columns */
+      SELECT id, note FROM notes WHERE note = ':)' OR note = '(ok';
+    `;
+
+    expect(getSqlDiagnostics(withCommentApostrophe)).toEqual([]);
+
+    const execRes = executeSql(withCommentApostrophe, {
+      tables: {
+        notes: [
+          { id: 1, note: ':)' },
+          { id: 2, note: 'plain' }
+        ]
+      }
+    });
+
+    expect(execRes.ok).toBe(true);
+    expect(execRes.rows).toEqual([{ id: 1, note: ':)' }]);
+  });
 });

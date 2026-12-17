@@ -1,7 +1,7 @@
 {
   "id": "backend_rest_architecture",
   "title": "Backend HTTP & REST API Architecture",
-  "description": "Design REST APIs with routing, middleware, validation, caching, and idempotency.",
+  "description": "Build REST APIs with routing, middleware, server CORS, config validation, structured logs, stateful CRUD controllers, webhooks/SSE, caching, and frontend fetch integration.",
   "chapters": [
     {
       "index": 1,
@@ -16,12 +16,27 @@
     },
     {
       "index": 2,
-      "title": "Production API Contracts & Resilience",
-      "lessonCount": 4,
+      "title": "Real Server CRUD, Config & Operational Plumbing",
+      "lessonCount": 5,
+      "lessonIds": [
+        "backend_env_config_validation",
+        "backend_cors_middleware",
+        "backend_structured_logging",
+        "backend_crud_controller_repository",
+        "backend_webhooks_hmac_and_sse"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Production API Contracts & Frontend-to-Backend Wiring",
+      "lessonCount": 7,
       "lessonIds": [
         "backend_pagination_and_filtering",
         "backend_http_caching_and_etag",
         "backend_idempotency_keys",
+        "fullstack_typed_fetch_client",
+        "fullstack_401_refresh_queue",
+        "fullstack_optimistic_ui_rollback",
         "proj_backend_mini_rest_router"
       ]
     }
@@ -247,11 +262,286 @@
         }
       ]
     },
+    "backend_env_config_validation": {
+      "id": "backend_env_config_validation",
+      "sectionId": "backend_rest_architecture",
+      "chapterIndex": 2,
+      "chapterTitle": "Real Server CRUD, Config & Operational Plumbing",
+      "title": "Environment Config & Fail-Fast Boot Validation",
+      "diagramId": "backend_request_pipeline",
+      "body": "<h1>Environment Config &amp; Fail-Fast Boot Validation</h1><p>Production servers load configuration from environment variables (<code>PORT</code>, <code>DATABASE_URL</code>, <code>JWT_SECRET</code>, <code>NODE_ENV</code>) rather than hardcoded values. Never let a server start with missing secrets or invalid ports and crash 20 minutes later on the first user request.</p><p>Validate every variable once at startup and return structured errors or exit immediately if required keys fail checks.</p><pre><code class=\"language-js\">function parseServerConfig(env) {\n  const errors = [];\n  const port = Number(env.PORT ?? 3000);\n  if (!Number.isInteger(port) || port < 1 || port > 65535) errors.push(\"PORT\");\n  if (!env.DATABASE_URL || !env.DATABASE_URL.startsWith(\"postgres://\")) errors.push(\"DATABASE_URL\");\n  if (!env.JWT_SECRET || env.JWT_SECRET.length < 32) errors.push(\"JWT_SECRET\");\n  return errors.length ? { ok: false, errors } : { ok: true, config: { port, databaseUrl: env.DATABASE_URL, jwtSecret: env.JWT_SECRET } };\n}</code></pre>",
+      "task": "<p>Write <code>loadServerConfig(env)</code> that validates a server environment object at boot:</p><ol><li>Parse <code>PORT</code> as an integer (default <code>3000</code> if undefined); push <code>'PORT'</code> to <code>errors</code> if it is not an integer between <code>1</code> and <code>65535</code>.</li><li>Require <code>DATABASE_URL</code> to start with <code>'postgres://'</code> or <code>'sqlite://'</code>; otherwise push <code>'DATABASE_URL'</code>.</li><li>Require <code>JWT_SECRET</code> to be a string of at least <code>32</code> characters; otherwise push <code>'JWT_SECRET'</code>.</li><li>If <code>errors.length &gt; 0</code>, return <code>{ ok: false, errors }</code>; otherwise return <code>{ ok: true, config: { port, databaseUrl: env.DATABASE_URL, jwtSecret: env.JWT_SECRET, nodeEnv: env.NODE_ENV || 'development' } }</code>.</li></ol>",
+      "hints": [
+        "<p>Use <code>const port = env.PORT === undefined ? 3000 : Number(env.PORT);</code> and check <code>Number.isInteger(port) &amp;&amp; port &gt;= 1 &amp;&amp; port &lt;= 65535</code>.</p>",
+        "<p>Check <code>typeof env.DATABASE_URL === 'string' &amp;&amp; (env.DATABASE_URL.startsWith('postgres://') || env.DATABASE_URL.startsWith('sqlite://'))</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function loadServerConfig(env) {\n  // Validate PORT, DATABASE_URL, and JWT_SECRET at startup\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function loadServerConfig(env) {\n  const errors = [];\n  const port = env.PORT === undefined ? 3000 : Number(env.PORT);\n  if (!Number.isInteger(port) || port < 1 || port > 65535) {\n    errors.push('PORT');\n  }\n  const dbUrl = typeof env.DATABASE_URL === 'string' ? env.DATABASE_URL.trim() : '';\n  if (!dbUrl.startsWith('postgres://') && !dbUrl.startsWith('sqlite://')) {\n    errors.push('DATABASE_URL');\n  }\n  const secret = typeof env.JWT_SECRET === 'string' ? env.JWT_SECRET : '';\n  if (secret.length < 32) {\n    errors.push('JWT_SECRET');\n  }\n  if (errors.length > 0) {\n    return { ok: false, errors };\n  }\n  return {\n    ok: true,\n    config: {\n      port,\n      databaseUrl: dbUrl,\n      jwtSecret: secret,\n      nodeEnv: env.NODE_ENV || 'development'\n    }\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Accepts valid env config and defaults PORT to 3000 and nodeEnv to development",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const res = loadServerConfig({ DATABASE_URL: 'postgres://app@db.haydermuhib.me/prod', JWT_SECRET: 'a'.repeat(40) }); res.ok === true && res.config.port === 3000 && res.config.nodeEnv === 'development'"
+          }
+        },
+        {
+          "description": "Collects all invalid or missing keys so startup fails fast",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const bad = loadServerConfig({ PORT: '99999', DATABASE_URL: 'http://wrong', JWT_SECRET: 'short' }); const okCustom = loadServerConfig({ PORT: '8080', DATABASE_URL: 'sqlite://local.db', JWT_SECRET: 'x'.repeat(32), NODE_ENV: 'production' }); bad.ok === false && bad.errors.includes('PORT') && bad.errors.includes('DATABASE_URL') && bad.errors.includes('JWT_SECRET') && okCustom.ok === true && okCustom.config.port === 8080 && okCustom.config.nodeEnv === 'production'"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why should a backend validate environment variables at process boot instead of lazily inside request handlers?",
+          "options": [
+            "Misconfigurations fail immediately during deploy or startup before live traffic hits broken endpoints",
+            "Environment variables expire after 60 seconds unless read at boot",
+            "Browsers read process.env directly if the server does not parse it",
+            "Fail-fast validation disables HTTPS certificate checks"
+          ],
+          "correctIndex": 0,
+          "explanation": "Validating config once on startup surfaces missing secrets or bad ports immediately in CI/deploy logs rather than causing runtime 500 errors for users."
+        }
+      ]
+    },
+    "backend_cors_middleware": {
+      "id": "backend_cors_middleware",
+      "sectionId": "backend_rest_architecture",
+      "chapterIndex": 2,
+      "chapterTitle": "Real Server CRUD, Config & Operational Plumbing",
+      "title": "Server CORS Middleware & Origin Allowlists",
+      "diagramId": "cors_preflight_curl",
+      "body": "<h1>Server CORS Middleware &amp; Origin Allowlists</h1><p>Browsers enforce the Same-Origin Policy and ask your backend for permission via CORS headers. Two server mistakes break security or caching:</p><ul><li><strong>Reflecting any arbitrary <code>Origin</code> with credentials:</strong> Never copy <code>req.headers.origin</code> blindly into <code>Access-Control-Allow-Origin</code> when <code>Access-Control-Allow-Credentials: true</code> is enabled. Always check an explicit server allowlist.</li><li><strong>Forgetting <code>Vary: Origin</code>:</strong> Without <code>Vary: Origin</code>, shared CDNs can cache one origin's CORS header and serve it to another domain.</li><li><strong>Preflight <code>OPTIONS</code> requests:</strong> Respond with <code>204 No Content</code> plus <code>Access-Control-Allow-Methods</code> and <code>Access-Control-Allow-Headers</code> without executing the route handler.</li></ul><pre><code class=\"language-js\">if (allowlist.includes(origin)) {\n  headers['Access-Control-Allow-Origin'] = origin;\n  headers['Access-Control-Allow-Credentials'] = 'true';\n  headers['Vary'] = 'Origin';\n}</code></pre>",
+      "task": "<p>Write <code>applyCors(req, allowlist)</code> where <code>req</code> is <code>{ method, origin }</code> and <code>allowlist</code> is an array of trusted origins (e.g. <code>['https://haydermuhib.me']</code>):</p><ol><li>If <code>req.origin</code> is in <code>allowlist</code>, set <code>Access-Control-Allow-Origin: req.origin</code>, <code>Access-Control-Allow-Credentials: 'true'</code>, and <code>Vary: 'Origin'</code>.</li><li>If <code>req.method === 'OPTIONS'</code> and the origin is allowed, also add <code>Access-Control-Allow-Methods: 'GET, POST, PATCH, DELETE'</code> and <code>Access-Control-Allow-Headers: 'Content-Type, Authorization'</code>, and return <code>{ handled: true, status: 204, headers }</code>.</li><li>If <code>req.method === 'OPTIONS'</code> and the origin is NOT allowed, return <code>{ handled: true, status: 403, headers: { Vary: 'Origin' } }</code>.</li><li>For non-OPTIONS requests, return <code>{ handled: false, status: null, headers }</code> (with <code>Vary: 'Origin'</code> always set, and no <code>Access-Control-Allow-Origin</code> when the origin is untrusted).</li></ol>",
+      "hints": [
+        "<p>Start with <code>const allowed = Boolean(req.origin &amp;&amp; allowlist.includes(req.origin));</code> and <code>const headers = { Vary: 'Origin' };</code>.</p>",
+        "<p>Branch on <code>req.method === 'OPTIONS'</code> to short-circuit preflights with <code>204</code> (allowed) or <code>403</code> (blocked).</p>"
+      ],
+      "starterCodes": {
+        "js": "function applyCors(req, allowlist) {\n  // Enforce explicit CORS allowlist, Vary: Origin, and OPTIONS preflight handling\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function applyCors(req, allowlist) {\n  const allowed = Boolean(req.origin && allowlist.includes(req.origin));\n  const headers = { Vary: 'Origin' };\n  if (allowed) {\n    headers['Access-Control-Allow-Origin'] = req.origin;\n    headers['Access-Control-Allow-Credentials'] = 'true';\n  }\n  if (req.method === 'OPTIONS') {\n    if (!allowed) {\n      return { handled: true, status: 403, headers: { Vary: 'Origin' } };\n    }\n    headers['Access-Control-Allow-Methods'] = 'GET, POST, PATCH, DELETE';\n    headers['Access-Control-Allow-Headers'] = 'Content-Type, Authorization';\n    return { handled: true, status: 204, headers };\n  }\n  return { handled: false, status: null, headers };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Approves allowlisted preflight OPTIONS with 204 and required CORS headers",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const res = applyCors({ method: 'OPTIONS', origin: 'https://haydermuhib.me' }, ['https://haydermuhib.me']); res.handled === true && res.status === 204 && res.headers['Access-Control-Allow-Origin'] === 'https://haydermuhib.me' && res.headers['Access-Control-Allow-Credentials'] === 'true' && res.headers.Vary === 'Origin' && res.headers['Access-Control-Allow-Methods'].includes('PATCH')"
+          }
+        },
+        {
+          "description": "Rejects untrusted origins on preflight and omits Allow-Origin on normal requests",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const evilPre = applyCors({ method: 'OPTIONS', origin: 'https://evil.example' }, ['https://haydermuhib.me']); const evilGet = applyCors({ method: 'GET', origin: 'https://evil.example' }, ['https://haydermuhib.me']); const okGet = applyCors({ method: 'GET', origin: 'https://haydermuhib.me' }, ['https://haydermuhib.me']); evilPre.handled === true && evilPre.status === 403 && !evilPre.headers['Access-Control-Allow-Origin'] && evilGet.handled === false && !evilGet.headers['Access-Control-Allow-Origin'] && evilGet.headers.Vary === 'Origin' && okGet.handled === false && okGet.headers['Access-Control-Allow-Origin'] === 'https://haydermuhib.me'"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why must a backend send Vary: Origin whenever Access-Control-Allow-Origin changes per request origin?",
+          "options": [
+            "So shared caches and CDNs key cached responses by Origin instead of serving one origin's CORS header to another",
+            "So browsers send cookies over plain HTTP",
+            "To force the browser to skip OPTIONS preflight requests",
+            "To encrypt the JSON response body"
+          ],
+          "correctIndex": 0,
+          "explanation": "Vary: Origin tells CDNs and proxies that the response headers depend on the incoming Origin header, preventing cross-origin cache poisoning."
+        }
+      ]
+    },
+    "backend_structured_logging": {
+      "id": "backend_structured_logging",
+      "sectionId": "backend_rest_architecture",
+      "chapterIndex": 2,
+      "chapterTitle": "Real Server CRUD, Config & Operational Plumbing",
+      "title": "Structured JSON Logging & Secret Redaction",
+      "diagramId": "backend_request_pipeline",
+      "body": "<h1>Structured JSON Logging &amp; Secret Redaction</h1><p>Plain <code>console.log(\"request failed\")</code> strings are nearly impossible to search across thousands of concurrent requests. Production backends emit <strong>structured JSON log records</strong> carrying a correlation ID (<code>requestId</code>), HTTP method, path, status code, and latency in milliseconds.</p><p>At the same time, loggers must <strong>redact sensitive keys</strong> (<code>authorization</code>, <code>cookie</code>, <code>password</code>, <code>token</code>, <code>secret</code>) so credentials never leak into log aggregators.</p><pre><code class=\"language-js\">const SENSITIVE = new Set(['authorization', 'cookie', 'password', 'token', 'secret']);\nfunction redactObject(obj) {\n  const out = {};\n  for (const [k, v] of Object.entries(obj || {})) {\n    out[k] = SENSITIVE.has(k.toLowerCase()) ? '[REDACTED]' : v;\n  }\n  return out;\n}</code></pre>",
+      "task": "<p>Write <code>createRequestLog(req, status, durationMs)</code> where <code>req</code> is <code>{ method, path, headers, body }</code>:</p><ol><li>Extract <code>requestId</code> from <code>req.headers['x-request-id']</code> (case-insensitive) or fall back to <code>'req_generated'</code>.</li><li>Return a structured object <code>{ level, requestId, method, path, status, durationMs, headers, body }</code> where <code>level</code> is <code>'error'</code> for <code>status &gt;= 500</code>, <code>'warn'</code> for <code>status &gt;= 400</code>, and <code>'info'</code> otherwise.</li><li>Redact any key in <code>headers</code> or <code>body</code> whose lowercase name matches <code>authorization</code>, <code>cookie</code>, <code>password</code>, <code>token</code>, or <code>secret</code> to <code>'[REDACTED]'</code> without mutating the input <code>req</code>.</li></ol>",
+      "hints": [
+        "<p>Write a small helper <code>redactMap(obj)</code> that copies entries and replaces matching lowercase keys with <code>'[REDACTED]'</code>.</p>",
+        "<p>Find <code>x-request-id</code> by scanning <code>Object.entries(req.headers || {})</code> with <code>k.toLowerCase() === 'x-request-id'</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function createRequestLog(req, status, durationMs) {\n  // Build structured JSON log with requestId, severity level, and redacted secrets\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function createRequestLog(req, status, durationMs) {\n  const SENSITIVE = new Set(['authorization', 'cookie', 'password', 'token', 'secret']);\n  function redact(obj) {\n    const out = {};\n    for (const [k, v] of Object.entries(obj || {})) {\n      out[k] = SENSITIVE.has(k.toLowerCase()) ? '[REDACTED]' : v;\n    }\n    return out;\n  }\n  let requestId = 'req_generated';\n  for (const [k, v] of Object.entries(req.headers || {})) {\n    if (k.toLowerCase() === 'x-request-id' && v) {\n      requestId = String(v);\n    }\n  }\n  const level = status >= 500 ? 'error' : status >= 400 ? 'warn' : 'info';\n  return {\n    level,\n    requestId,\n    method: req.method,\n    path: req.path,\n    status,\n    durationMs,\n    headers: redact(req.headers),\n    body: redact(req.body)\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Redacts sensitive header and body keys without mutating the original request",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const rawReq = { method: 'POST', path: '/auth/login', headers: { 'X-Request-Id': 'req_88', Authorization: 'Bearer topsecret', Cookie: 'sid=abc' }, body: { email: 'student@haydermuhib.me', password: 'hunter2' } }; const log = createRequestLog(rawReq, 200, 14); log.level === 'info' && log.requestId === 'req_88' && log.headers.Authorization === '[REDACTED]' && log.headers.Cookie === '[REDACTED]' && log.body.password === '[REDACTED]' && log.body.email === 'student@haydermuhib.me' && rawReq.body.password === 'hunter2'"
+          }
+        },
+        {
+          "description": "Assigns warn/error severity levels and default requestId when header is absent",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const warnLog = createRequestLog({ method: 'GET', path: '/tasks/99', headers: {}, body: {} }, 404, 5); const errLog = createRequestLog({ method: 'POST', path: '/pay', headers: {}, body: { token: 't1' } }, 503, 90); warnLog.level === 'warn' && warnLog.requestId === 'req_generated' && errLog.level === 'error' && errLog.body.token === '[REDACTED]'"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why do backends attach an X-Request-Id to both server logs and JSON error responses?",
+          "options": [
+            "So a support or engineer trace can correlate a user's error report directly to the exact backend log entries",
+            "So the browser caches POST requests for 24 hours",
+            "Because HTTP/2 rejects responses without X-Request-Id",
+            "To replace authentication tokens on follow-up requests"
+          ],
+          "correctIndex": 0,
+          "explanation": "A shared correlation ID connects client-facing error reports to private server stack traces and database timing logs."
+        }
+      ]
+    },
+    "backend_crud_controller_repository": {
+      "id": "backend_crud_controller_repository",
+      "sectionId": "backend_rest_architecture",
+      "chapterIndex": 2,
+      "chapterTitle": "Real Server CRUD, Config & Operational Plumbing",
+      "title": "Stateful REST CRUD Controller & Repository Layer",
+      "diagramId": "fullstack_crud_lifecycle",
+      "body": "<h1>Stateful REST CRUD Controller &amp; Repository Layer</h1><p>Real backend services separate <strong>HTTP controllers</strong> (parsing status codes, validating input, shaping JSON responses) from the <strong>repository layer</strong> (storing and querying rows, whether in SQL or in memory). This separation makes every CRUD route predictable and testable.</p><pre><code class=\"language-js\">// Controller delegates persistence to repo:\n// GET    /tasks     -> 200 { tasks }\n// POST   /tasks     -> 201 { task } (or 422 if title empty)\n// PATCH  /tasks/:id -> 200 { task } (or 404 if missing)\n// DELETE /tasks/:id -> 204 null     (or 404 if missing)</code></pre><p>Tip: Open the <strong>Offline Container</strong> tab in the right panel to test live <code>curl</code> CRUD requests against <code>https://api.haydermuhib.me/tasks</code> alongside writing your own server controller here.</p>",
+      "task": "<p>Write <code>createTaskController(initialTasks)</code> returning an object with <code>handle(method, path, body)</code> implementing full stateful CRUD over <code>/tasks</code> and <code>/tasks/:id</code>:</p><ol><li><code>GET /tasks</code>: return <code>{ status: 200, body: { tasks: [...], count } }</code>.</li><li><code>POST /tasks</code>: trim <code>body?.title</code>; if empty, return <code>{ status: 422, body: { error: 'title_required' } }</code>. Otherwise create <code>{ id: nextId, title, done: Boolean(body?.done) }</code> (starting <code>nextId</code> at <code>max existing id + 1</code>, or <code>1</code>) and return <code>{ status: 201, body: created }</code>.</li><li><code>PATCH /tasks/:id</code>: if task not found, return <code>{ status: 404, body: { error: 'not_found' } }</code>. Otherwise update <code>title</code> (if non-empty string) and/or <code>done</code> (if boolean) and return <code>{ status: 200, body: updated }</code>.</li><li><code>DELETE /tasks/:id</code>: if not found, return <code>404</code>; otherwise remove it and return <code>{ status: 204, body: null }</code>.</li></ol>",
+      "hints": [
+        "<p>Store a cloned copy <code>let tasks = (initialTasks || []).map((t) =&gt; ({ ...t }));</code> and compute <code>let nextId = tasks.reduce((m, t) =&gt; Math.max(m, t.id), 0) + 1;</code>.</p>",
+        "<p>Match <code>/^\\/tasks\\/(\\d+)$/</code> to extract <code>Number(match[1])</code> for <code>PATCH</code> and <code>DELETE</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function createTaskController(initialTasks = []) {\n  // Implement stateful GET /tasks, POST /tasks, PATCH /tasks/:id, DELETE /tasks/:id\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function createTaskController(initialTasks = []) {\n  let tasks = (initialTasks || []).map((t) => ({ id: t.id, title: t.title, done: Boolean(t.done) }));\n  let nextId = tasks.reduce((max, t) => Math.max(max, Number(t.id) || 0), 0) + 1;\n  return {\n    handle(method, path, body = {}) {\n      const m = String(method).toUpperCase();\n      if (path === '/tasks') {\n        if (m === 'GET') {\n          return { status: 200, body: { tasks: tasks.map((t) => ({ ...t })), count: tasks.length } };\n        }\n        if (m === 'POST') {\n          const title = typeof body?.title === 'string' ? body.title.trim() : '';\n          if (!title) {\n            return { status: 422, body: { error: 'title_required' } };\n          }\n          const created = { id: nextId++, title, done: Boolean(body?.done) };\n          tasks.push(created);\n          return { status: 201, body: { ...created } };\n        }\n        return { status: 405, body: { error: 'method_not_allowed' } };\n      }\n      const match = String(path).match(/^\\/tasks\\/(\\d+)$/);\n      if (!match) {\n        return { status: 404, body: { error: 'not_found' } };\n      }\n      const id = Number(match[1]);\n      const idx = tasks.findIndex((t) => t.id === id);\n      if (idx === -1) {\n        return { status: 404, body: { error: 'not_found' } };\n      }\n      if (m === 'PATCH') {\n        const current = tasks[idx];\n        const nextTitle = typeof body?.title === 'string' && body.title.trim() ? body.title.trim() : current.title;\n        const nextDone = typeof body?.done === 'boolean' ? body.done : current.done;\n        const updated = { id: current.id, title: nextTitle, done: nextDone };\n        tasks[idx] = updated;\n        return { status: 200, body: { ...updated } };\n      }\n      if (m === 'DELETE') {\n        tasks.splice(idx, 1);\n        return { status: 204, body: null };\n      }\n      return { status: 405, body: { error: 'method_not_allowed' } };\n    }\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Executes full stateful POST -> GET -> PATCH -> DELETE lifecycle with accurate HTTP status codes",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const api = createTaskController([{ id: 10, title: 'Init', done: false }]); const created = api.handle('POST', '/tasks', { title: 'Ship CRUD' }); const list1 = api.handle('GET', '/tasks'); const patched = api.handle('PATCH', '/tasks/11', { done: true }); const del = api.handle('DELETE', '/tasks/11'); const list2 = api.handle('GET', '/tasks'); created.status === 201 && created.body.id === 11 && list1.body.count === 2 && patched.status === 200 && patched.body.done === true && del.status === 204 && del.body === null && list2.body.count === 1"
+          }
+        },
+        {
+          "description": "Returns 422 for blank POST title and 404 for unknown task IDs",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const api = createTaskController([]); const badPost = api.handle('POST', '/tasks', { title: '   ' }); const missingPatch = api.handle('PATCH', '/tasks/99', { done: true }); const missingDel = api.handle('DELETE', '/tasks/99'); badPost.status === 422 && missingPatch.status === 404 && missingDel.status === 404"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why should backend CRUD controllers talk to a repository interface instead of mixing HTTP response logic directly with raw SQL drivers?",
+          "options": [
+            "Separating HTTP status/validation from persistence makes controllers testable in isolation and keeps SQL queries centralized and parameterized",
+            "Repositories bypass schema validation so POST requests run faster",
+            "HTTP controllers cannot return 204 No Content if they call a database",
+            "SQL databases only allow queries from files named repository.js"
+          ],
+          "correctIndex": 0,
+          "explanation": "A repository layer isolates parameterized persistence logic from HTTP parsing and status mapping, making both layers easier to test and secure."
+        }
+      ]
+    },
+    "backend_webhooks_hmac_and_sse": {
+      "id": "backend_webhooks_hmac_and_sse",
+      "sectionId": "backend_rest_architecture",
+      "chapterIndex": 2,
+      "chapterTitle": "Real Server CRUD, Config & Operational Plumbing",
+      "title": "Webhook HMAC Signatures & Server-Sent Events (SSE)",
+      "diagramId": "webhook_and_sse_flow",
+      "body": "<h1>Webhook HMAC Signatures &amp; Server-Sent Events (SSE)</h1><p>Modern full-stack apps handle asynchronous events in two directions:</p><ul><li><strong>Inbound Webhooks (Server-to-Server):</strong> Payment gateways and Git hosts POST events to your endpoint. Verify both <strong>timestamp freshness</strong> (rejecting replays older than 300 seconds) and a <strong>constant-time HMAC signature</strong> computed over <code>`${timestamp}.${rawBody}`</code>.</li><li><strong>Outbound Server-Sent Events (Server-to-Browser):</strong> For one-way live updates (notifications, job status, dashboards), SSE streams plain UTF-8 frames over HTTP with <code>Content-Type: text/event-stream</code>, ending every frame with a blank line (<code>\\n\\n</code>).</li></ul><pre><code class=\"language-js\">// SSE frame format:\n// id: evt_42\n// event: task.updated\n// data: {\"id\":11,\"done\":true}\n// (blank line \\n\\n)</code></pre>",
+      "task": "<p>Write two functions for event-driven backends:</p><ol><li><code>verifyWebhook(rawBody, timestampSec, signature, signFn, nowSec, maxSkewSec = 300)</code>: reject with <code>{ ok: false, reason: 'stale_timestamp' }</code> if <code>Math.abs(nowSec - timestampSec) &gt; maxSkewSec</code>. Otherwise compute <code>expected = signFn(`${timestampSec}.${rawBody}`)</code>, compare <code>expected</code> and <code>signature</code> in constant time (XOR every character code when lengths match), and return <code>{ ok: true }</code> or <code>{ ok: false, reason: 'invalid_signature' }</code>.</li><li><code>formatSseEvent(id, eventName, payload)</code>: return <code>`id: ${id}\\nevent: ${eventName}\\ndata: ${JSON.stringify(payload)}\\n\\n`</code>.</li></ol>",
+      "hints": [
+        "<p>Check timestamp skew first so expired replay requests fail fast before hashing.</p>",
+        "<p>For constant-time string comparison, check <code>expected.length === signature.length</code>, then accumulate <code>diff |= expected.charCodeAt(i) ^ signature.charCodeAt(i)</code> across all characters.</p>"
+      ],
+      "starterCodes": {
+        "js": "function verifyWebhook(rawBody, timestampSec, signature, signFn, nowSec, maxSkewSec = 300) {\n  // Check timestamp freshness and verify signature in constant time\n}\n\nfunction formatSseEvent(id, eventName, payload) {\n  // Return a valid text/event-stream frame ending with \\n\\n\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function verifyWebhook(rawBody, timestampSec, signature, signFn, nowSec, maxSkewSec = 300) {\n  if (Math.abs(nowSec - timestampSec) > maxSkewSec) {\n    return { ok: false, reason: 'stale_timestamp' };\n  }\n  const expected = String(signFn(`${timestampSec}.${rawBody}`));\n  const provided = String(signature || '');\n  if (expected.length !== provided.length) {\n    return { ok: false, reason: 'invalid_signature' };\n  }\n  let diff = 0;\n  for (let i = 0; i < expected.length; i++) {\n    diff |= expected.charCodeAt(i) ^ provided.charCodeAt(i);\n  }\n  return diff === 0 ? { ok: true } : { ok: false, reason: 'invalid_signature' };\n}\n\nfunction formatSseEvent(id, eventName, payload) {\n  return `id: ${id}\\nevent: ${eventName}\\ndata: ${JSON.stringify(payload)}\\n\\n`;\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Accepts valid fresh webhook signatures and rejects stale or tampered payloads",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const sign = (msg) => 'sig_' + msg.length + '_' + msg.slice(-4); const body = '{\"paid\":true}'; const ts = 1700000100; const goodSig = sign(`${ts}.${body}`); const ok = verifyWebhook(body, ts, goodSig, sign, 1700000200, 300); const stale = verifyWebhook(body, ts, goodSig, sign, 1700000900, 300); const bad = verifyWebhook(body, ts, 'sig_tampered', sign, 1700000200, 300); ok.ok === true && stale.ok === false && stale.reason === 'stale_timestamp' && bad.ok === false && bad.reason === 'invalid_signature'"
+          }
+        },
+        {
+          "description": "Formats valid Server-Sent Events frames with id, event, JSON data, and trailing blank line",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const frame = formatSseEvent('evt_42', 'task.updated', { id: 11, done: true }); frame === 'id: evt_42\\nevent: task.updated\\ndata: {\"id\":11,\"done\":true}\\n\\n'"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why must webhook verification include a signed timestamp window alongside the HMAC digest?",
+          "options": [
+            "To prevent replay attacks where an attacker captures a valid signed webhook and re-sends it hours later",
+            "Because HMAC-SHA256 cannot hash JSON strings without a numeric prefix",
+            "To allow clients to skip HTTPS on webhook endpoints",
+            "So the browser EventSource API can parse the webhook"
+          ],
+          "correctIndex": 0,
+          "explanation": "An HMAC alone proves the sender had the secret at some point in the past; binding and checking a recent timestamp stops captured requests from being replayed."
+        }
+      ]
+    },
     "backend_pagination_and_filtering": {
       "id": "backend_pagination_and_filtering",
       "sectionId": "backend_rest_architecture",
-      "chapterIndex": 2,
-      "chapterTitle": "Production API Contracts & Resilience",
+      "chapterIndex": 3,
+      "chapterTitle": "Production API Contracts & Frontend-to-Backend Wiring",
       "title": "Pagination, Limit Caps & Safe Sorting",
       "body": "<h1>Pagination, Limit Caps &amp; Safe Sorting</h1><p>Returning an entire unbounded database table on <code>GET /items</code> is an instant denial-of-service vector once the table grows to 100,000 rows. Production list endpoints always:</p><ul><li>Clamp <code>limit</code> to a safe maximum (e.g., default <code>20</code>, max <code>100</code>) and <code>page &gt;= 1</code>.</li><li>Return pagination metadata (<code>total</code>, <code>page</code>, <code>limit</code>, <code>totalPages</code>, <code>hasNext</code>).</li><li>Validate <code>sortBy</code> against an explicit allowlist of columns.</li></ul><pre><code class=\"language-js\">const safeLimit = Math.min(maxLimit, Math.max(1, Math.floor(Number(limit) || 10)));\nconst start = (safePage - 1) * safeLimit;\nconst pageItems = items.slice(start, start + safeLimit);</code></pre>",
       "task": "<p>Implement <code>paginateCollection(items, { page = 1, limit = 10, maxLimit = 50 } = {})</code>:</p><ol><li>Normalize <code>safePage = Math.max(1, Math.floor(Number(page) || 1))</code>.</li><li>Clamp <code>safeLimit = Math.min(maxLimit, Math.max(1, Math.floor(Number(limit) || 10)))</code>.</li><li>Slice the page window and return <code>{ data, meta: { page: safePage, limit: safeLimit, total, totalPages, hasNext } }</code> where <code>totalPages = Math.max(1, Math.ceil(total / safeLimit))</code> and <code>hasNext = safePage &lt; totalPages</code>.</li></ol>",
@@ -304,8 +594,8 @@
     "backend_http_caching_and_etag": {
       "id": "backend_http_caching_and_etag",
       "sectionId": "backend_rest_architecture",
-      "chapterIndex": 2,
-      "chapterTitle": "Production API Contracts & Resilience",
+      "chapterIndex": 3,
+      "chapterTitle": "Production API Contracts & Frontend-to-Backend Wiring",
       "title": "Server ETag Generation & 304 Conditional GET",
       "diagramId": "network_waterfall_lifecycle",
       "body": "<h1>Server <code>ETag</code> &amp; <code>304 Not Modified</code></h1><p>An <strong>ETag</strong> (Entity Tag) is a version fingerprint of a response body (e.g., <code>\"v1-4a9f\"</code>). When a client later re-requests the resource with <code>If-None-Match: \"v1-4a9f\"</code>, your server compares the current ETag:</p><ul><li><strong>Match:</strong> Return <code>304 Not Modified</code> with an empty body (saves bandwidth and JSON parsing!).</li><li><strong>Mismatch:</strong> Return <code>200 OK</code> with the fresh body and updated <code>ETag</code> header.</li></ul><pre><code class=\"language-http\">&gt; GET /users HTTP/2\n&gt; If-None-Match: \"v1-4a9f\"\n&lt; HTTP/2 304 Not Modified\n&lt; ETag: \"v1-4a9f\"</code></pre>",
@@ -359,8 +649,8 @@
     "backend_idempotency_keys": {
       "id": "backend_idempotency_keys",
       "sectionId": "backend_rest_architecture",
-      "chapterIndex": 2,
-      "chapterTitle": "Production API Contracts & Resilience",
+      "chapterIndex": 3,
+      "chapterTitle": "Production API Contracts & Frontend-to-Backend Wiring",
       "title": "Idempotency Keys for Safe POST Retries",
       "body": "<h1>Idempotency Keys for Safe <code>POST</code> Retries</h1><p>Mobile networks drop right after a server processes a payment <code>POST /charges</code>: the client never gets the response and retries! Without an <strong><code>Idempotency-Key</code></strong> header, the user gets charged twice.</p><p>With idempotency caching, the server stores the original response keyed by <code>Idempotency-Key</code> and replays that exact response on retries instead of executing the charge a second time.</p><pre><code class=\"language-http\">POST /charges HTTP/2\nIdempotency-Key: pay_01J9XK2M\nContent-Type: application/json</code></pre>",
       "task": "<p>Write <code>createIdempotentExecutor()</code> returning <code>{ execute(key, actionFn) }</code>:</p><ol><li>If <code>!key</code>, invoke <code>actionFn()</code> directly and return <code>{ replayed: false, result }</code>.</li><li>If <code>key</code> was already executed before, do NOT call <code>actionFn()</code> again: return <code>{ replayed: true, result: cachedResult }</code>.</li><li>Otherwise call <code>actionFn()</code>, cache its return value under <code>key</code>, and return <code>{ replayed: false, result }</code>.</li></ol>",
@@ -412,11 +702,176 @@
         }
       ]
     },
+    "fullstack_typed_fetch_client": {
+      "id": "fullstack_typed_fetch_client",
+      "sectionId": "backend_rest_architecture",
+      "chapterIndex": 3,
+      "chapterTitle": "Production API Contracts & Frontend-to-Backend Wiring",
+      "title": "Frontend API Client: fetch(), Timeouts & 422 Errors",
+      "diagramId": "fullstack_crud_lifecycle",
+      "body": "<h1>Frontend API Client: fetch(), Timeouts &amp; 422 Errors</h1><p>Raw <code>fetch()</code> does <strong>not</strong> reject on HTTP <code>400</code>, <code>422</code>, or <code>500</code> responses, and it returns an empty body on <code>204 No Content</code> (where calling <code>res.json()</code> throws a SyntaxError).</p><p>Every production frontend wraps <code>fetch()</code> in a single <code>apiFetch()</code> helper that sets JSON headers, handles <code>204</code> cleanly, and normalizes <code>422</code> validation payloads into field-level errors ready for your form UI.</p><pre><code class=\"language-js\">const res = await fetchFn(url, { method, headers, body });\nif (res.status === 204) return { ok: true, status: 204, data: null };\nconst payload = await res.json();\nif (!res.ok) return { ok: false, status: res.status, error: payload.error, fieldErrors: payload.fields || {} };</code></pre>",
+      "task": "<p>Write an async function <code>apiRequest(fetchFn, url, options = {})</code> that normalizes backend responses for a frontend app:</p><ol><li>Pass <code>method: options.method || 'GET'</code> and JSON headers (adding <code>'Content-Type': 'application/json'</code> and <code>JSON.stringify(options.body)</code> when <code>options.body !== undefined</code>).</li><li>If <code>res.status === 204</code>, return <code>{ ok: true, status: 204, data: null, fieldErrors: {} }</code> without calling <code>res.json()</code>.</li><li>If <code>res.ok</code>, return <code>{ ok: true, status: res.status, data: await res.json(), fieldErrors: {} }</code>.</li><li>If <code>!res.ok</code>, parse the JSON body safely and return <code>{ ok: false, status: res.status, error: payload?.error || 'request_failed', fieldErrors: payload?.fields || {} }</code>.</li></ol>",
+      "hints": [
+        "<p>Guard <code>res.json()</code> inside a <code>try/catch</code> when <code>!res.ok</code> in case a 502 gateway returns HTML instead of JSON.</p>",
+        "<p>Return early on <code>res.status === 204</code> before parsing JSON.</p>"
+      ],
+      "starterCodes": {
+        "js": "async function apiRequest(fetchFn, url, options = {}) {\n  // Wrap fetchFn with JSON serialization, 204 handling, and normalized 422 fieldErrors\n}\n"
+      },
+      "solutionCodes": {
+        "js": "async function apiRequest(fetchFn, url, options = {}) {\n  const headers = { Accept: 'application/json', ...(options.headers || {}) };\n  const init = { method: options.method || 'GET', headers };\n  if (options.body !== undefined) {\n    headers['Content-Type'] = 'application/json';\n    init.body = JSON.stringify(options.body);\n  }\n  const res = await fetchFn(url, init);\n  if (res.status === 204) {\n    return { ok: true, status: 204, data: null, fieldErrors: {} };\n  }\n  let payload = null;\n  try {\n    payload = await res.json();\n  } catch {\n    payload = null;\n  }\n  if (res.ok) {\n    return { ok: true, status: res.status, data: payload, fieldErrors: {} };\n  }\n  return {\n    ok: false,\n    status: res.status,\n    error: payload?.error || 'request_failed',\n    fieldErrors: payload?.fields || {}\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Serializes JSON payloads and handles 201 JSON and 204 No Content without throwing",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "await (async () => { const calls = []; const fakeFetch = async (u, init) => { calls.push(init); if (init.method === 'DELETE') return { ok: true, status: 204, json: async () => { throw new Error('empty'); } }; return { ok: true, status: 201, json: async () => ({ id: 5 }) }; }; const c = await apiRequest(fakeFetch, '/api/tasks', { method: 'POST', body: { title: 'Ship' } }); const d = await apiRequest(fakeFetch, '/api/tasks/5', { method: 'DELETE' }); return c.ok === true && c.status === 201 && c.data.id === 5 && calls[0].headers['Content-Type'] === 'application/json' && calls[0].body === JSON.stringify({ title: 'Ship' }) && d.ok === true && d.status === 204 && d.data === null; })()"
+          }
+        },
+        {
+          "description": "Normalizes 422 validation field errors and non-JSON 502 gateway errors cleanly",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "await (async () => { const f422 = async () => ({ ok: false, status: 422, json: async () => ({ error: 'validation_failed', fields: { title: 'Required' } }) }); const f502 = async () => ({ ok: false, status: 502, json: async () => { throw new SyntaxError('Unexpected token <'); } }); const r1 = await apiRequest(f422, '/api/tasks', { method: 'POST', body: {} }); const r2 = await apiRequest(f502, '/api/tasks'); return r1.ok === false && r1.status === 422 && r1.fieldErrors.title === 'Required' && r2.ok === false && r2.status === 502 && r2.error === 'request_failed'; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What happens if frontend code calls await res.json() unconditionally on a 204 No Content DELETE response?",
+          "options": [
+            "res.json() throws a SyntaxError because 204 responses carry an empty body",
+            "res.json() returns { ok: true } automatically",
+            "fetch() automatically retries the DELETE request",
+            "The browser converts 204 into 200 OK"
+          ],
+          "correctIndex": 0,
+          "explanation": "HTTP 204 No Content has zero response body bytes, so calling res.json() fails unless your API client checks status === 204 first."
+        }
+      ]
+    },
+    "fullstack_401_refresh_queue": {
+      "id": "fullstack_401_refresh_queue",
+      "sectionId": "backend_rest_architecture",
+      "chapterIndex": 3,
+      "chapterTitle": "Production API Contracts & Frontend-to-Backend Wiring",
+      "title": "Silent 401 Token Refresh & Request Replay Queue",
+      "diagramId": "authenticated_session_flow",
+      "body": "<h1>Silent 401 Token Refresh &amp; Request Replay Queue</h1><p>When an access token expires while a dashboard loads 3 API calls in parallel (<code>/me</code>, <code>/tasks</code>, <code>/notifications</code>), all 3 receive <code>401 Unauthorized</code> at the same instant.</p><p>If all 3 independently call <code>/auth/refresh</code>, rotating refresh tokens will trigger a <strong>false reuse detection alarm</strong> and log the user out! The solution is a <strong>single-flight refresh lock</strong>: store one shared <code>refreshPromise</code> so only one refresh runs, and replay all waiting requests with the new token.</p><pre><code class=\"language-js\">let refreshInFlight = null;\nasync function getFreshToken() {\n  if (!refreshInFlight) {\n    refreshInFlight = refreshFn().finally(() => { refreshInFlight = null; });\n  }\n  return refreshInFlight;\n}</code></pre>",
+      "task": "<p>Write <code>createAuthedClient(initialToken, requestFn, refreshFn)</code> returning an async function <code>call(path)</code>:</p><ol><li>Invoke <code>await requestFn(path, currentToken)</code>.</li><li>If the response has <code>status !== 401</code>, return it immediately.</li><li>If <code>status === 401</code>, await a single shared <code>refreshFn()</code> call (so concurrent 401s trigger <code>refreshFn</code> only ONCE), update <code>currentToken</code>, and replay <code>requestFn(path, currentToken)</code> once.</li><li>If <code>refreshFn()</code> throws or returns falsy, return <code>{ status: 401, error: 'session_expired' }</code>.</li></ol>",
+      "hints": [
+        "<p>Keep <code>let refreshPromise = null;</code> in closure scope and clear it inside <code>finally</code> once settled.</p>",
+        "<p>Remember to only retry once so an invalid endpoint cannot loop forever.</p>"
+      ],
+      "starterCodes": {
+        "js": "function createAuthedClient(initialToken, requestFn, refreshFn) {\n  // Deduplicate concurrent 401 token refreshes with a single in-flight promise\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function createAuthedClient(initialToken, requestFn, refreshFn) {\n  let currentToken = initialToken;\n  let refreshPromise = null;\n  async function refreshOnce() {\n    if (!refreshPromise) {\n      refreshPromise = Promise.resolve()\n        .then(() => refreshFn())\n        .then((nextToken) => {\n          if (!nextToken) throw new Error('session_expired');\n          currentToken = nextToken;\n          return nextToken;\n        })\n        .finally(() => {\n          refreshPromise = null;\n        });\n    }\n    return refreshPromise;\n  }\n  return async function call(path) {\n    const first = await requestFn(path, currentToken);\n    if (first.status !== 401) return first;\n    try {\n      const freshToken = await refreshOnce();\n      return await requestFn(path, freshToken);\n    } catch {\n      return { status: 401, error: 'session_expired' };\n    }\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Deduplicates 3 parallel 401 responses into a single refreshFn() call and replays all 3 requests",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "await (async () => { let refreshCalls = 0; const req = async (path, tok) => tok === 'fresh_tok' ? { status: 200, path } : { status: 401 }; const refresh = async () => { refreshCalls += 1; await new Promise((r) => setTimeout(r, 5)); return 'fresh_tok'; }; const call = createAuthedClient('expired_tok', req, refresh); const [a, b, c] = await Promise.all([call('/me'), call('/tasks'), call('/stats')]); return refreshCalls === 1 && a.status === 200 && b.status === 200 && c.status === 200 && c.path === '/stats'; })()"
+          }
+        },
+        {
+          "description": "Returns session_expired 401 cleanly when refresh fails",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "await (async () => { const req = async () => ({ status: 401 }); const refresh = async () => { throw new Error('revoked'); }; const call = createAuthedClient('old', req, refresh); const res = await call('/me'); return res.status === 401 && res.error === 'session_expired'; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What goes wrong if 3 concurrent 401 requests each fire their own POST /auth/refresh against a server using refresh-token rotation?",
+          "options": [
+            "The first refresh rotates and invalidates the old token, causing the 2nd and 3rd calls to trigger token-reuse revocation and log the user out",
+            "The server merges all 3 refresh tokens into one JWT",
+            "Browsers block concurrent POST requests automatically",
+            "HTTP 401 responses cannot be caught in async JavaScript"
+          ],
+          "correctIndex": 0,
+          "explanation": "With rotating refresh tokens, only one caller may exchange a given refresh token; sharing one in-flight refresh promise prevents self-inflicted reuse lockouts."
+        }
+      ]
+    },
+    "fullstack_optimistic_ui_rollback": {
+      "id": "fullstack_optimistic_ui_rollback",
+      "sectionId": "backend_rest_architecture",
+      "chapterIndex": 3,
+      "chapterTitle": "Production API Contracts & Frontend-to-Backend Wiring",
+      "title": "Optimistic UI Mutations with Server Rollback",
+      "diagramId": "fullstack_crud_lifecycle",
+      "body": "<h1>Optimistic UI Mutations with Server Rollback</h1><p>Waiting 200ms for a server round trip before toggling a checkbox makes web apps feel sluggish. <strong>Optimistic UI</strong> updates local state immediately, sends the <code>PATCH</code> request in the background, and either commits the server's response or <strong>rolls back</strong> to the exact pre-mutation snapshot if the server rejects the request.</p><pre><code class=\"language-js\">const snapshot = items.map((t) => ({ ...t }));\nsetItems(items.map((t) => t.id === id ? { ...t, done: nextDone } : t));\ntry {\n  const saved = await saveFn(id, nextDone);\n  setItems(current.map((t) => t.id === id ? saved : t));\n} catch (err) {\n  setItems(snapshot); // clean rollback\n}</code></pre>",
+      "task": "<p>Write an async function <code>toggleTaskOptimistic(store, taskId, persistFn)</code> where <code>store</code> has <code>getTasks()</code>, <code>setTasks(next)</code>, and <code>setError(msg)</code>:</p><ol><li>Snapshot the current tasks array (deep-copying each task object) before changing anything.</li><li>Find <code>taskId</code>; if missing, return <code>{ ok: false, rolledBack: false }</code>.</li><li>Immediately call <code>store.setTasks(...)</code> with that task's <code>done</code> flipped to <code>!task.done</code> and clear <code>store.setError('')</code>.</li><li>Await <code>persistFn(taskId, nextDone)</code>: on success, return <code>{ ok: true, rolledBack: false }</code>; if <code>persistFn</code> rejects, restore the saved snapshot via <code>store.setTasks(snapshot)</code>, set <code>store.setError(err.message || 'save_failed')</code>, and return <code>{ ok: false, rolledBack: true }</code>.</li></ol>",
+      "hints": [
+        "<p>Clone every item in the snapshot with <code>const snapshot = current.map((t) =&gt; ({ ...t }));</code> so mutations cannot alias the backup.</p>",
+        "<p>Verify the optimistic state is applied <em>before</em> <code>await persistFn(...)</code> is called.</p>"
+      ],
+      "starterCodes": {
+        "js": "async function toggleTaskOptimistic(store, taskId, persistFn) {\n  // Apply optimistic toggle immediately and roll back to snapshot if persistFn rejects\n}\n"
+      },
+      "solutionCodes": {
+        "js": "async function toggleTaskOptimistic(store, taskId, persistFn) {\n  const current = store.getTasks();\n  const snapshot = current.map((t) => ({ ...t }));\n  const target = current.find((t) => t.id === taskId);\n  if (!target) {\n    return { ok: false, rolledBack: false };\n  }\n  const nextDone = !target.done;\n  store.setError('');\n  store.setTasks(current.map((t) => (t.id === taskId ? { ...t, done: nextDone } : { ...t })));\n  try {\n    await persistFn(taskId, nextDone);\n    return { ok: true, rolledBack: false };\n  } catch (err) {\n    store.setTasks(snapshot);\n    store.setError(err?.message || 'save_failed');\n    return { ok: false, rolledBack: true };\n  }\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Updates UI state before persistFn resolves and keeps new state on success",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "await (async () => { let tasks = [{ id: 1, title: 'A', done: false }]; let err = 'old'; let seenDuringSave = false; const store = { getTasks: () => tasks, setTasks: (n) => { tasks = n; }, setError: (m) => { err = m; } }; const res = await toggleTaskOptimistic(store, 1, async (id, done) => { seenDuringSave = store.getTasks()[0].done === true; return { id, done }; }); return res.ok === true && res.rolledBack === false && seenDuringSave === true && tasks[0].done === true && err === ''; })()"
+          }
+        },
+        {
+          "description": "Rolls back cleanly to pre-mutation snapshot and surfaces error when server rejects",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "await (async () => { let tasks = [{ id: 1, title: 'A', done: false }]; let err = ''; const store = { getTasks: () => tasks, setTasks: (n) => { tasks = n; }, setError: (m) => { err = m; } }; const res = await toggleTaskOptimistic(store, 1, async () => { throw new Error('server_503'); }); return res.ok === false && res.rolledBack === true && tasks[0].done === false && err === 'server_503'; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why must optimistic UI code clone the previous state snapshot before mutating objects in place?",
+          "options": [
+            "If the snapshot references the same mutated object, rolling back on a server error would restore the corrupted state instead of the original values",
+            "JavaScript arrays cannot be passed to fetch() without cloning",
+            "Cloning prevents the server from returning 503 errors",
+            "Optimistic updates only work on immutable strings"
+          ],
+          "correctIndex": 0,
+          "explanation": "Shallow-copying each item before applying the optimistic update guarantees the rollback snapshot stays pristine if the network call fails."
+        }
+      ]
+    },
     "proj_backend_mini_rest_router": {
       "id": "proj_backend_mini_rest_router",
       "sectionId": "backend_rest_architecture",
-      "chapterIndex": 2,
-      "chapterTitle": "Production API Contracts & Resilience",
+      "chapterIndex": 3,
+      "chapterTitle": "Production API Contracts & Frontend-to-Backend Wiring",
       "title": "Proj: Mini REST Router with Middleware & Error Boundary",
       "diagramId": "backend_request_pipeline",
       "body": "<h1>Project: Mini REST Router with Middleware &amp; Error Boundary</h1><p>Bring routing, middleware, and centralized error handling together into a working in-memory backend router: the exact architecture powering modern Node/TypeScript API servers.</p><pre><code class=\"language-js\">const app = createMiniRouter();\napp.use(async (req, next) =&gt; { req.requestId = 'req_1'; return await next(); });\napp.add('GET', '/ping', () =&gt; ({ status: 200, body: { ok: true } }));</code></pre>",

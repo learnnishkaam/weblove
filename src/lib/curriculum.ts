@@ -1,5 +1,6 @@
 import masterCurriculum from '../data/master_curriculum.json';
 import { normalizeTrackLessons } from './curriculumCore';
+import type { SqlCell, SqlDatabaseSeed, SqlRow, SqlStatementType } from './validator/sqlEngine';
 
 export interface TrackMetadata {
   id: string;
@@ -56,14 +57,13 @@ export interface LessonTest {
     stderrIncludes?: string[];
     requestHeaderKey?: string;
     requestHeaderIncludes?: string;
-    sqlSeed?: {
-      tables: Record<string, Array<Record<string, string | number | boolean | null>>>;
-      indexes?: Record<string, string[][]>;
-    };
-    sqlParams?: Array<string | number | boolean | null>;
+    sqlSeed?: SqlDatabaseSeed;
+    sqlParams?: SqlCell[];
     expectedColumns?: string[];
     expectedRowCount?: number;
-    expectedRows?: Array<Record<string, string | number | boolean | null>>;
+    expectedAffectedRows?: number;
+    expectedStatementType?: SqlStatementType;
+    expectedRows?: SqlRow[];
     expectedPlanContains?: string;
     forbidSelectStar?: boolean;
     requireParam?: boolean;

@@ -1,7 +1,7 @@
 {
   "id": "fullstack_server_security",
   "title": "Full-Stack Auth, OAuth 2.0, RBAC & Rate Limiting",
-  "description": "Salted hashing, sessions, RBAC/IDOR, JWT rotation, OAuth 2.0 PKCE, and rate limiting.",
+  "description": "Salted hashing, sessions, RBAC/IDOR, JWT rotation, OAuth 2.0 PKCE, rate limiting, and a 4-step end-to-end Full-Stack Capstone.",
   "chapters": [
     {
       "index": 1,
@@ -23,6 +23,17 @@
         "sec_oauth2_callback_and_token_exchange",
         "sec_rate_limiting_token_bucket",
         "proj_fullstack_security_gateway"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Full-Stack Capstone: Protected Team Tasks App",
+      "lessonCount": 4,
+      "lessonIds": [
+        "proj_fs_01_sql_repo",
+        "proj_fs_02_secured_api",
+        "proj_fs_03_svelte_client",
+        "proj_fs_04_e2e_verification"
       ]
     }
   ],
@@ -473,6 +484,322 @@
           ],
           "correctIndex": 0,
           "explanation": "Rejecting excessive traffic at the outermost gate protects both CPU-intensive auth verification and backend databases."
+        }
+      ]
+    },
+    "proj_fs_01_sql_repo": {
+      "id": "proj_fs_01_sql_repo",
+      "sectionId": "fullstack_server_security",
+      "chapterIndex": 3,
+      "chapterTitle": "Full-Stack Capstone: Protected Team Tasks App",
+      "title": "Capstone Step 1 (SQL): Tenant-Scoped Task Mutation",
+      "diagramId": "sql_injection_vs_parameterized",
+      "body": "<h1>Capstone Step 1 (SQL): Tenant-Scoped Task Mutation</h1><p>In this 4-step full-stack capstone, you connect every layer of a modern web app: <strong>SQL -> Protected REST API -> Svelte 5 UI -> End-to-End Verification</strong>.</p><p>Start at the database layer. Defending against IDOR (Insecure Direct Object Reference) is strongest when the SQL query itself scopes every mutation by <strong>both</strong> the record primary key (<code>id = $2</code>) and the authenticated session owner (<code>owner_id = $3</code>). Even if an attacker guesses another user's task ID, the query affects <code>0</code> rows.</p><pre><code class=\"language-sql\">UPDATE team_tasks\nSET done = $1\nWHERE id = $2 AND owner_id = $3;</code></pre>",
+      "task": "<p>Write a tenant-scoped, parameterized <code>UPDATE</code> statement against <code>team_tasks</code> (columns: <code>id</code>, <code>owner_id</code>, <code>title</code>, <code>done</code>):</p><ol><li>Set <code>done = $1</code>.</li><li>Scope the update strictly to <code>WHERE id = $2 AND owner_id = $3</code> so a user can never toggle another tenant's task.</li></ol>",
+      "hints": [
+        "<p>Include both <code>id = $2</code> and <code>owner_id = $3</code> in the <code>WHERE</code> clause separated by <code>AND</code>.</p>",
+        "<p>Write <code>UPDATE team_tasks SET done = $1 WHERE id = $2 AND owner_id = $3;</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "-- Step 1 (SQL): Update team_tasks.done = $1 ONLY when id = $2 AND owner_id = $3\n"
+      },
+      "solutionCodes": {
+        "js": "UPDATE team_tasks\nSET done = $1\nWHERE id = $2 AND owner_id = $3;\n"
+      },
+      "tests": [
+        {
+          "description": "Updates 1 row when both task id ($2) and owner_id ($3) match",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "type": "sql_exec",
+            "requireParam": true,
+            "expectedStatementType": "UPDATE",
+            "expectedAffectedRows": 1,
+            "sqlSeed": {
+              "tables": {
+                "team_tasks": [
+                  {
+                    "id": 101,
+                    "owner_id": 7,
+                    "title": "Configure CORS",
+                    "done": 0
+                  },
+                  {
+                    "id": 102,
+                    "owner_id": 9,
+                    "title": "Rotate JWT secret",
+                    "done": 0
+                  }
+                ]
+              }
+            },
+            "sqlParams": [
+              1,
+              101,
+              7
+            ],
+            "expectedRows": [
+              {
+                "id": 101,
+                "owner_id": 7,
+                "title": "Configure CORS",
+                "done": 1
+              },
+              {
+                "id": 102,
+                "owner_id": 9,
+                "title": "Rotate JWT secret",
+                "done": 0
+              }
+            ]
+          }
+        },
+        {
+          "description": "Blocks cross-tenant IDOR attempt (affects 0 rows when owner_id does not match)",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "type": "sql_exec",
+            "requireParam": true,
+            "expectedStatementType": "UPDATE",
+            "expectedAffectedRows": 0,
+            "sqlSeed": {
+              "tables": {
+                "team_tasks": [
+                  {
+                    "id": 101,
+                    "owner_id": 7,
+                    "title": "Configure CORS",
+                    "done": 0
+                  },
+                  {
+                    "id": 102,
+                    "owner_id": 9,
+                    "title": "Rotate JWT secret",
+                    "done": 0
+                  }
+                ]
+              }
+            },
+            "sqlParams": [
+              1,
+              102,
+              7
+            ],
+            "expectedRows": [
+              {
+                "id": 101,
+                "owner_id": 7,
+                "title": "Configure CORS",
+                "done": 0
+              },
+              {
+                "id": 102,
+                "owner_id": 9,
+                "title": "Rotate JWT secret",
+                "done": 0
+              }
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why is adding AND owner_id = $3 directly inside the SQL WHERE clause valuable even when the API controller checks ownership?",
+          "options": [
+            "It enforces defense-in-depth at the database layer so a controller bug can never overwrite another tenant's row",
+            "It allows the database to skip parameter binding on $1",
+            "It automatically grants admin permissions to the caller",
+            "It deletes rows that do not match owner_id"
+          ],
+          "correctIndex": 0,
+          "explanation": "Scoping UPDATE and DELETE queries by both primary key and owner_id guarantees tenant isolation even if an upstream middleware check is bypassed."
+        }
+      ]
+    },
+    "proj_fs_02_secured_api": {
+      "id": "proj_fs_02_secured_api",
+      "sectionId": "fullstack_server_security",
+      "chapterIndex": 3,
+      "chapterTitle": "Full-Stack Capstone: Protected Team Tasks App",
+      "title": "Capstone Step 2 (Backend): Protected Tasks API Pipeline",
+      "diagramId": "fullstack_crud_lifecycle",
+      "body": "<h1>Capstone Step 2 (Backend): Protected Tasks API Pipeline</h1><p>Now build the full backend request pipeline that guards your task repository. Every incoming request passes through strict gates in order:</p><ol><li><strong>Rate Limit Gate:</strong> Reject abusive bursts with <code>429</code> and <code>Retry-After</code> before doing expensive work.</li><li><strong>Authentication Gate:</strong> Verify the session token and return <code>401</code> if missing or invalid.</li><li><strong>Validation &amp; Authorization Gate:</strong> Validate payloads (<code>422</code>) and verify resource ownership or <code>admin</code> role (<code>403</code>) before mutating rows.</li></ol><pre><code class=\"language-js\">// Pipeline order:\n// Rate Limit (429) -> Session Auth (401) -> Validation (422) -> RBAC/Owner (403) -> CRUD (200/201/204)</code></pre>",
+      "task": "<p>Write <code>createProtectedTasksApi({ verifyToken, maxRequestsPerIp = 5, initialTasks = [] })</code> returning <code>{ handle(req) }</code> where <code>req</code> is <code>{ ip, method, path, token, body }</code>:</p><ol><li>Track per-IP request count; if count exceeds <code>maxRequestsPerIp</code>, return <code>{ status: 429, body: { error: 'rate_limited' } }</code>.</li><li>Call <code>verifyToken(req.token)</code> (returns <code>{ userId, role }</code> or <code>null</code>); if null, return <code>{ status: 401, body: { error: 'unauthorized' } }</code>.</li><li><code>POST /tasks</code>: trim <code>req.body?.title</code>; if empty, return <code>{ status: 422, body: { error: 'validation_failed', fields: { title: 'Required' } } }</code>. Otherwise insert <code>{ id: nextId++, ownerId: session.userId, title, done: false }</code> and return <code>{ status: 201, body: created }</code>.</li><li><code>GET /tasks</code>: return <code>{ status: 200, body: { tasks } }</code> filtered to <code>session.role === 'admin' ? allTasks : tasks owned by session.userId</code>.</li><li><code>PATCH /tasks/:id</code> and <code>DELETE /tasks/:id</code>: return <code>404</code> if missing, <code>403</code> if <code>task.ownerId !== session.userId &amp;&amp; session.role !== 'admin'</code>, otherwise update <code>done</code>/<code>title</code> (<code>200</code>) or remove (<code>204</code>, <code>body: null</code>).</li></ol>",
+      "hints": [
+        "<p>Check rate limit first, then <code>verifyToken(req.token)</code>, before matching <code>/tasks</code> or <code>/tasks/:id</code>.</p>",
+        "<p>For ownership checks on <code>PATCH</code> and <code>DELETE</code>, allow the mutation only when <code>task.ownerId === session.userId || session.role === 'admin'</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "function createProtectedTasksApi({ verifyToken, maxRequestsPerIp = 5, initialTasks = [] }) {\n  // Compose Rate Limit (429) -> Auth (401) -> Validation (422) -> RBAC/Ownership (403) -> CRUD\n}\n"
+      },
+      "solutionCodes": {
+        "js": "function createProtectedTasksApi({ verifyToken, maxRequestsPerIp = 5, initialTasks = [] }) {\n  const ipCounts = new Map();\n  const tasks = initialTasks.map((t) => ({ id: t.id, ownerId: t.ownerId, title: t.title, done: Boolean(t.done) }));\n  let nextId = tasks.reduce((max, t) => Math.max(max, Number(t.id) || 0), 0) + 1;\n  return {\n    handle(req) {\n      const ip = req?.ip || 'unknown';\n      const count = (ipCounts.get(ip) || 0) + 1;\n      ipCounts.set(ip, count);\n      if (count > maxRequestsPerIp) {\n        return { status: 429, body: { error: 'rate_limited' } };\n      }\n      const session = verifyToken(req?.token);\n      if (!session) {\n        return { status: 401, body: { error: 'unauthorized' } };\n      }\n      const method = String(req?.method || 'GET').toUpperCase();\n      const path = String(req?.path || '');\n      if (path === '/tasks') {\n        if (method === 'GET') {\n          const visible = session.role === 'admin'\n            ? tasks\n            : tasks.filter((t) => t.ownerId === session.userId);\n          return { status: 200, body: { tasks: visible.map((t) => ({ ...t })) } };\n        }\n        if (method === 'POST') {\n          const title = typeof req?.body?.title === 'string' ? req.body.title.trim() : '';\n          if (!title) {\n            return { status: 422, body: { error: 'validation_failed', fields: { title: 'Required' } } };\n          }\n          const created = { id: nextId++, ownerId: session.userId, title, done: false };\n          tasks.push(created);\n          return { status: 201, body: { ...created } };\n        }\n        return { status: 405, body: { error: 'method_not_allowed' } };\n      }\n      const match = path.match(/^\\/tasks\\/(\\d+)$/);\n      if (!match) {\n        return { status: 404, body: { error: 'not_found' } };\n      }\n      const id = Number(match[1]);\n      const idx = tasks.findIndex((t) => t.id === id);\n      if (idx === -1) {\n        return { status: 404, body: { error: 'not_found' } };\n      }\n      const existing = tasks[idx];\n      if (existing.ownerId !== session.userId && session.role !== 'admin') {\n        return { status: 403, body: { error: 'forbidden' } };\n      }\n      if (method === 'PATCH') {\n        const updated = {\n          ...existing,\n          title: typeof req?.body?.title === 'string' && req.body.title.trim() ? req.body.title.trim() : existing.title,\n          done: typeof req?.body?.done === 'boolean' ? req.body.done : existing.done\n        };\n        tasks[idx] = updated;\n        return { status: 200, body: { ...updated } };\n      }\n      if (method === 'DELETE') {\n        tasks.splice(idx, 1);\n        return { status: 204, body: null };\n      }\n      return { status: 405, body: { error: 'method_not_allowed' } };\n    }\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Enforces 401 auth, 422 validation, 201 creation, tenant-scoped GET, and 403 IDOR block",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const tokens = { tok_a: { userId: 1, role: 'member' }, tok_b: { userId: 2, role: 'member' }, tok_admin: { userId: 99, role: 'admin' } }; const api = createProtectedTasksApi({ verifyToken: (t) => tokens[t] || null, maxRequestsPerIp: 10 }); const unauth = api.handle({ ip: '1.1.1.1', method: 'GET', path: '/tasks' }); const bad = api.handle({ ip: '1.1.1.1', method: 'POST', path: '/tasks', token: 'tok_a', body: { title: ' ' } }); const created = api.handle({ ip: '1.1.1.1', method: 'POST', path: '/tasks', token: 'tok_a', body: { title: 'Ship Capstone' } }); const idor = api.handle({ ip: '2.2.2.2', method: 'PATCH', path: `/tasks/${created.body.id}`, token: 'tok_b', body: { done: true } }); const listB = api.handle({ ip: '2.2.2.2', method: 'GET', path: '/tasks', token: 'tok_b' }); const adminDel = api.handle({ ip: '3.3.3.3', method: 'DELETE', path: `/tasks/${created.body.id}`, token: 'tok_admin' }); unauth.status === 401 && bad.status === 422 && created.status === 201 && idor.status === 403 && listB.body.tasks.length === 0 && adminDel.status === 204"
+          }
+        },
+        {
+          "description": "Throttles abusive IP bursts with 429 before executing downstream handlers",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "const api = createProtectedTasksApi({ verifyToken: () => ({ userId: 1, role: 'member' }), maxRequestsPerIp: 2 }); const r1 = api.handle({ ip: '9.9.9.9', method: 'GET', path: '/tasks', token: 'ok' }); const r2 = api.handle({ ip: '9.9.9.9', method: 'GET', path: '/tasks', token: 'ok' }); const r3 = api.handle({ ip: '9.9.9.9', method: 'GET', path: '/tasks', token: 'ok' }); r1.status === 200 && r2.status === 200 && r3.status === 429 && r3.body.error === 'rate_limited'"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why should the rate-limit gate run before authentication and database queries?",
+          "options": [
+            "Dropping abusive traffic early protects password hashing, token verification, and database connections from exhaustion",
+            "Rate limits only work on unauthenticated GET requests",
+            "Database queries cannot return 403 after a rate limit passes",
+            "HTTP 429 responses require deleting the user's session cookie"
+          ],
+          "correctIndex": 0,
+          "explanation": "Running rate limiting at the front of the pipeline stops flood traffic from consuming CPU on crypto/auth checks or exhausting database connection pools."
+        }
+      ]
+    },
+    "proj_fs_03_svelte_client": {
+      "id": "proj_fs_03_svelte_client",
+      "sectionId": "fullstack_server_security",
+      "chapterIndex": 3,
+      "chapterTitle": "Full-Stack Capstone: Protected Team Tasks App",
+      "title": "Capstone Step 3 (Svelte 5 UI): Team Tasks Client",
+      "diagramId": "svelte5_reactivity_signals",
+      "body": "<h1>Capstone Step 3 (Svelte 5 UI): Team Tasks Client</h1><p>Now build the reactive Svelte 5 client UI that connects to your protected Tasks API. Modern frontends keep reactive state clean with runes:</p><ul><li><code>$state()</code> holds the task list, the new-task input value, and any server <code>422</code> field error message.</li><li><code>$derived()</code> computes the remaining open task count automatically whenever a task is added or toggled.</li><li><code>{#each tasks as task (task.id)}</code> renders keyed rows with tactile toggle buttons, and <code>{#if fieldError}</code> surfaces validation feedback inline.</li></ul><pre><code class=\"language-svelte\">&lt;script&gt;\n  let tasks = $state([{ id: 1, title: 'Audit CORS', done: false }]);\n  let draft = $state('');\n  let fieldError = $state('');\n  let openCount = $derived(tasks.filter((t) =&gt; !t.done).length);\n\n  function addTask() {\n    const title = draft.trim();\n    if (!title) { fieldError = 'Title is required (422)'; return; }\n    fieldError = '';\n    tasks = [...tasks, { id: Date.now(), title, done: false }];\n    draft = '';\n  }\n&lt;/script&gt;</code></pre>",
+      "task": "<p>In the <strong>Svelte 5</strong> editor tab, build a real compiling Svelte 5 Team Tasks component:</p><ol><li>Declare reactive <code>tasks</code>, <code>draft</code>, and <code>fieldError</code> with <code>$state()</code>, plus a computed <code>openCount</code> with <code>$derived()</code>.</li><li>Add an <code>&lt;input bind:value={draft} /&gt;</code> and an <code>onclick</code> button that validates non-empty titles (setting <code>fieldError</code> when blank) and appends a new task.</li><li>Render <code>{#if fieldError}</code> for inline errors, <code>{openCount}</code> in the header, and <code>{#each tasks as task (task.id)}</code> with a toggle <code>&lt;button onclick={...}&gt;</code> per task.</li></ol>",
+      "hints": [
+        "<p>Wrap your reactive logic in <code>&lt;script&gt;...&lt;/script&gt;</code> using <code>$state()</code> and <code>$derived()</code>.</p>",
+        "<p>Use <code>{#each tasks as task (task.id)}</code> and <code>onclick={() =&gt; toggleTask(task.id)}</code> for each task button.</p>"
+      ],
+      "starterCodes": {
+        "html": "<script>\n  // Declare tasks, draft, and fieldError with $state(), plus openCount with $derived()\n</script>\n\n<!-- Build the input, Add button, {#if fieldError}, and keyed {#each tasks as task (task.id)} list -->\n"
+      },
+      "solutionCodes": {
+        "html": "<script>\n  let tasks = $state([\n    { id: 1, title: 'Verify CORS allowlist', done: true },\n    { id: 2, title: 'Test IDOR 403 defense', done: false }\n  ]);\n  let draft = $state('');\n  let fieldError = $state('');\n  let openCount = $derived(tasks.filter((t) => !t.done).length);\n\n  function addTask() {\n    const title = draft.trim();\n    if (!title) {\n      fieldError = 'Title is required (HTTP 422)';\n      return;\n    }\n    fieldError = '';\n    tasks = [...tasks, { id: tasks.length + 1, title, done: false }];\n    draft = '';\n  }\n\n  function toggleTask(id) {\n    tasks = tasks.map((t) => (t.id === id ? { ...t, done: !t.done } : t));\n  }\n</script>\n\n<section class=\"board\">\n  <header>\n    <h2>Team Tasks ({openCount} open)</h2>\n  </header>\n\n  <div class=\"composer\">\n    <input type=\"text\" bind:value={draft} placeholder=\"New task title\" />\n    <button type=\"button\" onclick={addTask}>Add Task</button>\n  </div>\n\n  {#if fieldError}\n    <p class=\"error\">{fieldError}</p>\n  {/if}\n\n  <ul>\n    {#each tasks as task (task.id)}\n      <li>\n        <button type=\"button\" onclick={() => toggleTask(task.id)}>\n          {task.done ? '[x]' : '[ ]'} {task.title}\n        </button>\n      </li>\n    {/each}\n  </ul>\n</section>\n"
+      },
+      "tests": [
+        {
+          "description": "Compiles cleanly with the offline Svelte 5 runes compiler",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "type": "svelte_compile",
+            "source": "html"
+          }
+        },
+        {
+          "description": "Uses $state(), $derived(), and bind:value for reactive task state and openCount",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "type": "svelte_compile",
+            "source": "html",
+            "sourcePattern": "\\$state\\s*\\([\\s\\S]*\\$derived\\s*\\([\\s\\S]*bind:value"
+          }
+        },
+        {
+          "description": "Renders inline {#if ...} error state, keyed {#each ...} task list, and interactive onclick controls",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "type": "svelte_compile",
+            "source": "html",
+            "sourcePattern": "\\{#if[\\s\\S]*\\{#each[\\s\\S]*onclick\\s*=\\s*\\{",
+            "compiledPattern": "\\$\\.state|\\$\\.derived|derived\\("
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why should a keyed {#each tasks as task (task.id)} block be used when rendering mutable task lists from an API?",
+          "options": [
+            "Keying by stable database ID preserves DOM nodes and avoids visual glitches when tasks are inserted, reordered, or rolled back",
+            "Svelte 5 refuses to compile {#each} without a SQL primary key",
+            "Keyed loops automatically call PATCH /tasks/:id on render",
+            "It encrypts task titles in the DOM"
+          ],
+          "correctIndex": 0,
+          "explanation": "Using task.id as the loop key lets Svelte reconcile exact rows on optimistic insert, toggle, or rollback without destroying sibling input states."
+        }
+      ]
+    },
+    "proj_fs_04_e2e_verification": {
+      "id": "proj_fs_04_e2e_verification",
+      "sectionId": "fullstack_server_security",
+      "chapterIndex": 3,
+      "chapterTitle": "Full-Stack Capstone: Protected Team Tasks App",
+      "title": "Capstone Step 4 (E2E): Full-Stack Contract Verifier",
+      "diagramId": "auth_session_vs_rbac",
+      "body": "<h1>Capstone Step 4 (E2E): Full-Stack Contract Verifier</h1><p>Before shipping any full-stack release, run an automated <strong>end-to-end contract verifier</strong> that proves your authentication, input validation, tenant isolation (IDOR), full CRUD lifecycle, and rate limiting all work together.</p><p>Tip: Open the <strong>Offline Container</strong> tab in the right panel and run the <strong>Full-Stack Capstone Smoke Test</strong> playbook to watch live HTTP wire traces for these exact checks.</p><pre><code class=\"language-js\">const checks = {\n  unauth401: rUnauth.status === 401,\n  invalid422: rBad.status === 422,\n  created201: rCreate.status === 201,\n  idorBlocked403: rIdor.status === 403,\n  ownerPatched200: rPatch.status === 200,\n  ownerDeleted204: rDel.status === 204\n};</code></pre>",
+      "task": "<p>Write an async function <code>runFullStackVerification(api, tokens)</code> where <code>api.handle(req)</code> processes requests and <code>tokens</code> is <code>{ ownerToken, otherToken }</code>:</p><ol><li>Send <code>GET /tasks</code> with no token and verify <code>status === 401</code> (<code>unauth401</code>).</li><li>Send <code>POST /tasks</code> as <code>ownerToken</code> with <code>{ title: '' }</code> and verify <code>status === 422</code> (<code>invalid422</code>).</li><li>Send <code>POST /tasks</code> as <code>ownerToken</code> with <code>{ title: 'Deploy v1' }</code> and verify <code>status === 201</code> and a numeric <code>body.id</code> (<code>created201</code>).</li><li>Send <code>PATCH /tasks/${id}</code> as <code>otherToken</code> with <code>{ done: true }</code> and verify <code>status === 403</code> (<code>idorBlocked403</code>).</li><li>Send <code>PATCH /tasks/${id}</code> as <code>ownerToken</code> with <code>{ done: true }</code> and verify <code>status === 200</code> &amp;&amp; <code>body.done === true</code> (<code>ownerPatched200</code>).</li><li>Send <code>DELETE /tasks/${id}</code> as <code>ownerToken</code> and verify <code>status === 204</code> (<code>ownerDeleted204</code>).</li><li>Return <code>{ passed: Object.values(checks).every(Boolean), checks }</code>.</li></ol>",
+      "hints": [
+        "<p>Use <code>await api.handle({ ip: '10.0.0.1', method, path, token, body })</code> for each step (vary the IP or keep requests under limit so rate limiting does not interfere).</p>",
+        "<p>Compute <code>passed</code> as <code>Object.values(checks).every(Boolean)</code> so any broken security contract fails the entire verification gate.</p>"
+      ],
+      "starterCodes": {
+        "js": "async function runFullStackVerification(api, tokens) {\n  // Verify 401, 422, 201 create, 403 IDOR block, 200 owner PATCH, and 204 owner DELETE\n}\n"
+      },
+      "solutionCodes": {
+        "js": "async function runFullStackVerification(api, tokens) {\n  const unauth = await api.handle({ ip: '10.0.0.1', method: 'GET', path: '/tasks' });\n  const invalid = await api.handle({ ip: '10.0.0.2', method: 'POST', path: '/tasks', token: tokens.ownerToken, body: { title: '' } });\n  const created = await api.handle({ ip: '10.0.0.3', method: 'POST', path: '/tasks', token: tokens.ownerToken, body: { title: 'Deploy v1' } });\n  const taskId = created?.body?.id;\n  const idor = taskId != null\n    ? await api.handle({ ip: '10.0.0.4', method: 'PATCH', path: `/tasks/${taskId}`, token: tokens.otherToken, body: { done: true } })\n    : { status: 0 };\n  const patched = taskId != null\n    ? await api.handle({ ip: '10.0.0.5', method: 'PATCH', path: `/tasks/${taskId}`, token: tokens.ownerToken, body: { done: true } })\n    : { status: 0, body: {} };\n  const deleted = taskId != null\n    ? await api.handle({ ip: '10.0.0.6', method: 'DELETE', path: `/tasks/${taskId}`, token: tokens.ownerToken })\n    : { status: 0 };\n  const checks = {\n    unauth401: unauth.status === 401,\n    invalid422: invalid.status === 422,\n    created201: created.status === 201 && typeof taskId === 'number',\n    idorBlocked403: idor.status === 403,\n    ownerPatched200: patched.status === 200 && patched.body?.done === true,\n    ownerDeleted204: deleted.status === 204\n  };\n  return {\n    passed: Object.values(checks).every(Boolean),\n    checks\n  };\n}\n"
+      },
+      "tests": [
+        {
+          "description": "Passes all 6 security and CRUD checks against a hardened API implementation",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "await (async () => { const rows = []; let seq = 1; const goodApi = { handle(req) { if (!req.token) return { status: 401 }; const uid = req.token === 'owner' ? 1 : 2; if (req.path === '/tasks' && req.method === 'POST') { if (!req.body?.title) return { status: 422 }; const row = { id: seq++, ownerId: uid, title: req.body.title, done: false }; rows.push(row); return { status: 201, body: row }; } const m = req.path.match(/^\\/tasks\\/(\\d+)$/); if (!m) return { status: 404 }; const idx = rows.findIndex((r) => r.id === Number(m[1])); if (idx === -1) return { status: 404 }; if (rows[idx].ownerId !== uid) return { status: 403 }; if (req.method === 'PATCH') { rows[idx] = { ...rows[idx], done: Boolean(req.body?.done) }; return { status: 200, body: rows[idx] }; } if (req.method === 'DELETE') { rows.splice(idx, 1); return { status: 204, body: null }; } return { status: 405 }; } }; const report = await runFullStackVerification(goodApi, { ownerToken: 'owner', otherToken: 'other' }); return report.passed === true && report.checks.unauth401 && report.checks.invalid422 && report.checks.created201 && report.checks.idorBlocked403 && report.checks.ownerPatched200 && report.checks.ownerDeleted204; })()"
+          }
+        },
+        {
+          "description": "Fails verification cleanly when an API has an IDOR vulnerability (allows otherToken to PATCH)",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "code": "await (async () => { const rows = []; let seq = 1; const leakyApi = { handle(req) { if (!req.token) return { status: 401 }; if (req.path === '/tasks' && req.method === 'POST') { if (!req.body?.title) return { status: 422 }; const row = { id: seq++, title: req.body.title, done: false }; rows.push(row); return { status: 201, body: row }; } const m = req.path.match(/^\\/tasks\\/(\\d+)$/); if (!m) return { status: 404 }; const idx = rows.findIndex((r) => r.id === Number(m[1])); if (idx === -1) return { status: 404 }; if (req.method === 'PATCH') { rows[idx] = { ...rows[idx], done: Boolean(req.body?.done) }; return { status: 200, body: rows[idx] }; } if (req.method === 'DELETE') { rows.splice(idx, 1); return { status: 204, body: null }; } return { status: 405 }; } }; const report = await runFullStackVerification(leakyApi, { ownerToken: 'owner', otherToken: 'other' }); return report.passed === false && report.checks.idorBlocked403 === false && report.checks.created201 === true; })()"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why must a full-stack release gate test negative security cases (401 unauthenticated, 403 IDOR, 422 invalid payload) in addition to happy-path 200/201 CRUD?",
+          "options": [
+            "Happy-path tests still pass when an authentication or ownership middleware is accidentally removed, whereas negative tests immediately catch broken security gates",
+            "Happy-path 201 responses cannot be asserted in JavaScript",
+            "Negative tests automatically patch SQL queries at runtime",
+            "403 tests are only required for static HTML pages"
+          ],
+          "correctIndex": 0,
+          "explanation": "Testing that unauthorized and cross-tenant requests are explicitly rejected ensures auth and RBAC middleware cannot silently regress during refactors."
         }
       ]
     }

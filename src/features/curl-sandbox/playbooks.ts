@@ -1,5 +1,5 @@
 export interface PlaybookEntry {
-  method: 'GET' | 'HEAD' | 'POST' | 'OPTIONS';
+  method: 'GET' | 'HEAD' | 'POST' | 'PATCH' | 'DELETE' | 'OPTIONS';
   path: string;
   summary: string;
   cmd: string;
@@ -47,7 +47,7 @@ export const PLAYBOOK_GROUPS: PlaybookGroup[] = [
         method: 'POST',
         path: '/auth/login',
         summary: 'Login & save HttpOnly cookie jar (-c cookies.txt)',
-        cmd: `curl -i -X POST -c cookies.txt https://api.haydermuhib.me/auth/login -H "Content-Type: application/json" -d '{"email":"student@haydermuhib.me"}'`
+        cmd: LOGIN_PLAYBOOK_CMD
       },
       {
         method: 'GET',
@@ -142,6 +142,47 @@ export const PLAYBOOK_GROUPS: PlaybookGroup[] = [
         path: '/cors',
         summary: 'Probe raw CORS preflight Access-Control-Allow-* headers',
         cmd: 'curl -i -X OPTIONS https://api.haydermuhib.me/cors -H "Origin: https://haydermuhib.me" -H "Access-Control-Request-Method: POST"'
+      }
+    ]
+  },
+  {
+    title: 'Full-Stack Capstone Smoke Test',
+    entries: [
+      {
+        method: 'POST',
+        path: '/auth/login',
+        summary: '1. Authenticate & store session cookie jar',
+        cmd: LOGIN_PLAYBOOK_CMD
+      },
+      {
+        method: 'POST',
+        path: '/tasks',
+        summary: '2. Create a team task (201 Created)',
+        cmd: `curl -i -X POST -b cookies.txt https://api.haydermuhib.me/tasks -H "Content-Type: application/json" -d '{"title":"Verify Full-Stack Pipeline"}'`
+      },
+      {
+        method: 'PATCH',
+        path: '/tasks/101',
+        summary: '3. Toggle task completion state (200 OK)',
+        cmd: `curl -i -X PATCH -b cookies.txt https://api.haydermuhib.me/tasks/101 -H "Content-Type: application/json" -d '{"done":true}'`
+      },
+      {
+        method: 'GET',
+        path: '/admin/audit',
+        summary: '4. Confirm RBAC blocks non-admin role (403 Forbidden)',
+        cmd: 'curl -i -H "Authorization: Bearer demo-token" https://api.haydermuhib.me/admin/audit'
+      },
+      {
+        method: 'DELETE',
+        path: '/tasks/102',
+        summary: '5. Delete a task cleanly (204 No Content)',
+        cmd: 'curl -i -X DELETE -b cookies.txt https://api.haydermuhib.me/tasks/102'
+      },
+      {
+        method: 'GET',
+        path: '/rate-limit',
+        summary: '6. Verify throttling returns 429 + Retry-After',
+        cmd: 'curl -i https://api.haydermuhib.me/rate-limit'
       }
     ]
   }

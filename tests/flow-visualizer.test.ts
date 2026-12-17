@@ -55,7 +55,7 @@ describe('Interactive Flow Visualizer Engine & Diagram Registry', () => {
 
   it('validates every registered flow diagram topology, step references, and Bezier edge geometry', () => {
     const diagrams = getAllDiagrams();
-    expect(diagrams.length).toBeGreaterThanOrEqual(27);
+    expect(diagrams.length).toBeGreaterThanOrEqual(29);
 
     for (const diagram of diagrams) {
       expect(getDiagram(diagram.id)).toBe(diagram);

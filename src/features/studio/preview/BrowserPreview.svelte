@@ -147,7 +147,12 @@
     const activeHtml = activeMode === 'target' ? targetHtml : html;
     const activeCss = activeMode === 'target' ? targetCss : css;
     const activeJs = activeMode === 'target' ? targetJs : js;
-    const signature = `${activeMode}\0${activeHtml}\0${activeCss}\0${activeJs}\0${language}\0${isSvelte}\0${Boolean(sqlSeed)}\0${refreshKey}`;
+
+    const sqlSignature = sqlSeed
+      ? `${lessonKey}:${JSON.stringify(sqlSeed)}:${JSON.stringify(sqlParams ?? [])}`
+      : '';
+
+    const signature = `${activeMode}\0${activeHtml}\0${activeCss}\0${activeJs}\0${language}\0${isSvelte}\0${sqlSignature}\0${refreshKey}`;
 
     return { activeMode, activeHtml, activeCss, activeJs, signature };
   }

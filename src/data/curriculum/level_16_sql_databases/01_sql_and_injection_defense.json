@@ -1,18 +1,21 @@
 {
   "id": "sql_and_injection_defense",
   "title": "Relational Databases, SQL & Injection Defense",
-  "description": "Relational schemas, JOINs, indexes, ACID transactions, and SQL injection defense.",
+  "description": "Relational schemas, SELECT/JOIN queries, indexes, parameterized write CRUD, ACID transactions, and SQL injection defense.",
   "chapters": [
     {
       "index": 1,
       "title": "Relational Modeling, Queries & ACID Transactions",
-      "lessonCount": 6,
+      "lessonCount": 9,
       "lessonIds": [
         "sql_companion_learn_duckdb",
         "sql_schema_keys_and_normalization",
         "sql_select_filter_sort_limit",
         "sql_joins_and_aggregations",
         "sql_indexes_and_query_plans",
+        "sql_insert_returning",
+        "sql_update_where_safe",
+        "sql_delete_and_soft_delete",
         "sql_acid_transactions"
       ]
     },
@@ -34,7 +37,7 @@
       "chapterIndex": 1,
       "chapterTitle": "Relational Modeling, Queries & ACID Transactions",
       "title": "Companion App: Learn DuckDB (Full SQL Studio & Video Tour)",
-      "body": "<h1>Want Deep SQL Practice? Meet Learn DuckDB</h1><p>Before diving into the core relational SQL and SQL Injection defense lessons here, meet our dedicated companion SQL studio: <strong>Learn DuckDB</strong>. We keep it as a separate app so WebLove stays lightweight (avoiding bundling the multi-megabyte DuckDB WebAssembly engine here), while giving you a complete offline SQL environment whenever you want to go much deeper.</p><p>Watch the full video tour of Learn DuckDB right below:</p><pre><code>https://youtu.be/wdXg2N3P2ww</code></pre><h2>What Is Inside Learn DuckDB</h2><ul><li><strong>167 SQL Exercises across 19 Modules:</strong> Covers <code>SELECT</code>, <code>WHERE</code>, multi-table <code>JOIN</code>s, <code>GROUP BY</code>, subqueries, CTEs, window functions (<code>OVER</code>, <code>PARTITION BY</code>, <code>QUALIFY</code>), recursive CTEs, DDL/DML, interview problems, and modern analytical syntax (<code>GROUP BY ALL</code>, <code>SELECT * EXCLUDE</code>, <code>PIVOT</code>, <code>ASOF JOIN</code>).</li><li><strong>Interactive SQL Query Visualizer:</strong> Step through query execution and watch rows move across <code>FROM</code>, <code>JOIN</code>, <code>WHERE</code>, <code>GROUP BY</code>, <code>HAVING</code>, <code>ORDER BY</code>, <code>SELECT</code>, and <code>LIMIT</code> with row-lineage tracing.</li><li><strong>SQL Mind Map &amp; DuckDB Cheat Sheet:</strong> Search 66+ analytical functions, data types, format specifiers, and browse DQL, DDL, DML, Window, Date, and Regex clauses visually.</li><li><strong>Offline File Playground:</strong> Runs real <code>@duckdb/duckdb-wasm</code> in a dedicated Web Worker with local CSV, TSV, JSON, and Parquet file uploads, zero backend server, no account wall, and zero telemetry.</li></ul><h2>Open or Download Learn DuckDB</h2><ul><li><strong>Web App:</strong> <a href=\"https://learnnishkaam.github.io/learn-duckdb/\" target=\"_blank\" rel=\"noopener noreferrer\">learnnishkaam.github.io/learn-duckdb</a></li><li><strong>Linux Flatpak &amp; Android APK:</strong> <a href=\"https://github.com/learnnishkaam/learn-duckdb/releases/latest\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub Releases (latest)</a></li></ul><p>One-line Linux Flatpak installer:</p><pre><code class=\"language-bash\">curl -fsSL https://raw.githubusercontent.com/learnnishkaam/learn-duckdb/main/install.sh | bash</code></pre><p>You can continue right here in Level 16 for full-stack relational SQL fundamentals and SQL Injection defense, and switch to <strong>Learn DuckDB</strong> anytime for deep analytical SQL practice.</p>",
+      "body": "<h1>Strongly Recommended for Deep SQL: Learn DuckDB</h1><p>WebLove teaches the core relational SQL and SQL Injection defense skills you need for web full-stack development (schemas, <code>SELECT</code>, <code>JOIN</code>s, indexes, parameterized <code>INSERT</code>/<code>UPDATE</code>/<code>DELETE</code>, ACID transactions, and safe query builders). Keeping this track focused keeps WebLove under 5 MB.</p><p>When you want deep SQL mastery, we strongly recommend our dedicated companion app: <strong>Learn DuckDB</strong>. Watch the full application tour below:</p><pre><code>https://youtu.be/wdXg2N3P2ww</code></pre><h2>Why Use Learn DuckDB Alongside WebLove</h2><ul><li><strong>SQL IntelliSense &amp; Autocomplete:</strong> Context-aware completion for tables, columns, clauses, and analytical functions as you type.</li><li><strong>Interactive Query Visualizer:</strong> Step through execution order and watch rows flow across <code>FROM</code>, <code>JOIN</code>, <code>WHERE</code>, <code>GROUP BY</code>, <code>HAVING</code>, <code>ORDER BY</code>, <code>SELECT</code>, and <code>LIMIT</code>.</li><li><strong>Dialect-Aware Cheat Sheets &amp; Language Selectors:</strong> Pick a SQL dialect (DuckDB, PostgreSQL, MySQL, SQLite, BigQuery, Snowflake) to filter syntax and see whether a feature exists and how it is written in that specific SQL engine.</li><li><strong>SQL Mind Maps, 167 Lessons &amp; Interview Questions:</strong> Covers 19 modules including CTEs, window functions (<code>OVER</code>, <code>PARTITION BY</code>, <code>QUALIFY</code>), recursive queries, DDL/DML, and real SQL interview problems.</li><li><strong>Drop-Your-Own-File SQL Playground:</strong> Load local CSV, TSV, JSON, or Parquet files offline in a real <code>@duckdb/duckdb-wasm</code> Web Worker with zero backend and zero account wall.</li></ul><h2>Open or Download Learn DuckDB</h2><ul><li><strong>Web App:</strong> <a href=\"https://learnnishkaam.github.io/learn-duckdb/\" target=\"_blank\" rel=\"noopener noreferrer\">learnnishkaam.github.io/learn-duckdb</a></li><li><strong>Linux Flatpak &amp; Android APK:</strong> <a href=\"https://github.com/learnnishkaam/learn-duckdb/releases/latest\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub Releases (latest)</a></li></ul><p>One-line Linux Flatpak installer:</p><pre><code class=\"language-bash\">curl -fsSL https://raw.githubusercontent.com/learnnishkaam/learn-duckdb/main/install.sh | bash</code></pre><p>Complete the web-focused SQL CRUD, indexing, and security lessons right here in Level 16, and use <strong>Learn DuckDB</strong> whenever you want full SQL dialect depth, cheat sheets, and file-based query practice.</p>",
       "task": "<p>Try a quick warm-up query in the <strong>SQL</strong> editor against the <code>companion_apps</code> table (columns: <code>name</code>, <code>exercises</code>, <code>engine</code>, <code>offline</code>):</p><ol><li>Project ONLY <code>name</code>, <code>exercises</code>, and <code>engine</code> (do not use <code>SELECT *</code>).</li><li>Filter with <code>WHERE offline = 1</code> and sort with <code>ORDER BY exercises DESC</code>.</li></ol>",
       "hints": [
         "<p>Write <code>SELECT name, exercises, engine FROM companion_apps WHERE offline = 1 ORDER BY exercises DESC;</code>.</p>",
@@ -59,9 +62,24 @@
             "sqlSeed": {
               "tables": {
                 "companion_apps": [
-                  { "name": "Learn DuckDB", "exercises": 167, "engine": "DuckDB-Wasm", "offline": 1 },
-                  { "name": "WebLove SQL", "exercises": 9, "engine": "Offline SQL Engine", "offline": 1 },
-                  { "name": "Cloud Sandbox", "exercises": 40, "engine": "Remote Server", "offline": 0 }
+                  {
+                    "name": "Learn DuckDB",
+                    "exercises": 167,
+                    "engine": "DuckDB-Wasm",
+                    "offline": 1
+                  },
+                  {
+                    "name": "WebLove SQL",
+                    "exercises": 9,
+                    "engine": "Offline SQL Engine",
+                    "offline": 1
+                  },
+                  {
+                    "name": "Cloud Sandbox",
+                    "exercises": 40,
+                    "engine": "Remote Server",
+                    "offline": 0
+                  }
                 ]
               }
             },
@@ -71,8 +89,16 @@
               "engine"
             ],
             "expectedRows": [
-              { "name": "Learn DuckDB", "exercises": 167, "engine": "DuckDB-Wasm" },
-              { "name": "WebLove SQL", "exercises": 9, "engine": "Offline SQL Engine" }
+              {
+                "name": "Learn DuckDB",
+                "exercises": 167,
+                "engine": "DuckDB-Wasm"
+              },
+              {
+                "name": "WebLove SQL",
+                "exercises": 9,
+                "engine": "Offline SQL Engine"
+              }
             ]
           }
         },
@@ -88,9 +114,24 @@
             "sqlSeed": {
               "tables": {
                 "companion_apps": [
-                  { "name": "SQL Lab A", "exercises": 25, "engine": "SQLite", "offline": 1 },
-                  { "name": "SQL Lab B", "exercises": 120, "engine": "DuckDB-Wasm", "offline": 1 },
-                  { "name": "Remote DB", "exercises": 200, "engine": "Hosted", "offline": 0 }
+                  {
+                    "name": "SQL Lab A",
+                    "exercises": 25,
+                    "engine": "SQLite",
+                    "offline": 1
+                  },
+                  {
+                    "name": "SQL Lab B",
+                    "exercises": 120,
+                    "engine": "DuckDB-Wasm",
+                    "offline": 1
+                  },
+                  {
+                    "name": "Remote DB",
+                    "exercises": 200,
+                    "engine": "Hosted",
+                    "offline": 0
+                  }
                 ]
               }
             },
@@ -100,8 +141,16 @@
               "engine"
             ],
             "expectedRows": [
-              { "name": "SQL Lab B", "exercises": 120, "engine": "DuckDB-Wasm" },
-              { "name": "SQL Lab A", "exercises": 25, "engine": "SQLite" }
+              {
+                "name": "SQL Lab B",
+                "exercises": 120,
+                "engine": "DuckDB-Wasm"
+              },
+              {
+                "name": "SQL Lab A",
+                "exercises": 25,
+                "engine": "SQLite"
+              }
             ]
           }
         }
@@ -611,6 +660,384 @@
         }
       ],
       "diagramId": "sql_execution_and_indexes"
+    },
+    "sql_insert_returning": {
+      "id": "sql_insert_returning",
+      "sectionId": "sql_and_injection_defense",
+      "chapterIndex": 1,
+      "chapterTitle": "Relational Modeling, Queries & ACID Transactions",
+      "title": "Parameterized INSERT & RETURNING",
+      "diagramId": "sql_execution_and_indexes",
+      "body": "<h1>Parameterized INSERT &amp; RETURNING</h1><p>Web backends create records with <code>INSERT INTO</code>. Always list target column names explicitly and pass user values through numbered parameter placeholders (<code>$1</code>, <code>$2</code>) so user input can never alter SQL syntax.</p><p>Adding <code>RETURNING id, title, done</code> returns the newly created row (including its auto-generated primary key <code>id</code>) in one round trip instead of running a second <code>SELECT</code> query.</p><pre><code class=\"language-sql\">INSERT INTO tasks (title, done)\nVALUES ($1, $2)\nRETURNING id, title, done;</code></pre><ul><li><strong>Explicit column list:</strong> Protects your backend if new columns are later added to the table.</li><li><strong>Bound parameters (<code>$1</code>, <code>$2</code>):</strong> Keep untrusted form strings strictly in data slots, never interpolated into SQL text.</li><li><strong><code>RETURNING</code> clause:</strong> Supported in PostgreSQL, SQLite 3.35+, and DuckDB so <code>POST /tasks</code> can immediately send back the created JSON resource with HTTP <code>201 Created</code>.</li></ul>",
+      "task": "<p>Write a parameterized SQL statement in the <strong>SQL</strong> editor to insert a new row into <code>tasks</code>:</p><ol><li>Insert into columns <code>(title, done)</code> using parameter placeholders <code>$1</code> and <code>$2</code>.</li><li>Add <code>RETURNING id, title, done</code> so the query returns the created row with its auto-generated <code>id</code>.</li></ol>",
+      "hints": [
+        "<p>Start with <code>INSERT INTO tasks (title, done) VALUES ($1, $2)</code>.</p>",
+        "<p>Append <code>RETURNING id, title, done;</code> at the end of the statement.</p>"
+      ],
+      "starterCodes": {
+        "js": "-- Insert a new task using $1 (title) and $2 (done)\n-- Return id, title, done using RETURNING\n"
+      },
+      "solutionCodes": {
+        "js": "INSERT INTO tasks (title, done)\nVALUES ($1, $2)\nRETURNING id, title, done;\n"
+      },
+      "tests": [
+        {
+          "description": "Inserts a task using $1 and $2 and returns the generated id, title, and done columns",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "type": "sql_exec",
+            "requireParam": true,
+            "expectedStatementType": "INSERT",
+            "expectedAffectedRows": 1,
+            "sqlSeed": {
+              "tables": {
+                "tasks": [
+                  {
+                    "id": 1,
+                    "title": "Write schema",
+                    "done": 1
+                  },
+                  {
+                    "id": 2,
+                    "title": "Add index",
+                    "done": 0
+                  }
+                ]
+              }
+            },
+            "sqlParams": [
+              "Ship API",
+              0
+            ],
+            "expectedColumns": [
+              "id",
+              "title",
+              "done"
+            ],
+            "expectedRows": [
+              {
+                "id": 3,
+                "title": "Ship API",
+                "done": 0
+              }
+            ]
+          }
+        },
+        {
+          "description": "Binds a second parameter pair safely without altering SQL syntax",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "type": "sql_exec",
+            "requireParam": true,
+            "expectedStatementType": "INSERT",
+            "expectedAffectedRows": 1,
+            "sqlSeed": {
+              "tables": {
+                "tasks": [
+                  {
+                    "id": 10,
+                    "title": "Audit auth",
+                    "done": 1
+                  }
+                ]
+              }
+            },
+            "sqlParams": [
+              "Test 'quotes' safely",
+              1
+            ],
+            "expectedColumns": [
+              "id",
+              "title",
+              "done"
+            ],
+            "expectedRows": [
+              {
+                "id": 11,
+                "title": "Test 'quotes' safely",
+                "done": 1
+              }
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Why should a backend POST handler use INSERT ... RETURNING id instead of a separate SELECT after INSERT?",
+          "options": [
+            "It returns the database-generated id and fields atomically in a single round trip without race conditions",
+            "It disables foreign key checks during insertion",
+            "It skips writing the row to disk until the client confirms",
+            "It automatically converts the SQL query into an HTTP GET request"
+          ],
+          "correctIndex": 0,
+          "explanation": "RETURNING fetches the exact row written by the INSERT in one atomic database round trip, avoiding extra latency and race conditions under concurrent inserts."
+        }
+      ]
+    },
+    "sql_update_where_safe": {
+      "id": "sql_update_where_safe",
+      "sectionId": "sql_and_injection_defense",
+      "chapterIndex": 1,
+      "chapterTitle": "Relational Modeling, Queries & ACID Transactions",
+      "title": "Scoped UPDATE with WHERE Safety",
+      "diagramId": "sql_execution_and_indexes",
+      "body": "<h1>Scoped UPDATE with WHERE Safety</h1><p>In a web backend, <code>PATCH /users/:id</code> or <code>PUT /tasks/:id</code> maps to an <code>UPDATE</code> statement. Every row-level update must include a scoped <code>WHERE</code> clause.</p><p>If you omit <code>WHERE</code>, the database updates <strong>every row in the entire table</strong>. Always scope by primary key (and tenant or owner ID when handling user-owned resources) using bound parameters.</p><pre><code class=\"language-sql\">UPDATE users\nSET role = $1\nWHERE id = $2;</code></pre><ul><li><strong>Check <code>affectedRows</code>:</strong> A single-resource <code>PATCH</code> should affect <code>1</code> row. If <code>0</code> rows were affected, return HTTP <code>404 Not Found</code>.</li><li><strong>Never concatenate values:</strong> Bind both the new column value (<code>$1</code>) and the target identifier (<code>$2</code>) as parameters.</li></ul>",
+      "task": "<p>Write a parameterized <code>UPDATE</code> statement against the <code>users</code> table (columns: <code>id</code>, <code>email</code>, <code>role</code>):</p><ol><li>Set <code>role = $1</code>.</li><li>Scope the update with <code>WHERE id = $2</code> so only one user row changes.</li></ol>",
+      "hints": [
+        "<p>Use <code>UPDATE users SET role = $1 WHERE id = $2;</code>.</p>",
+        "<p>Watch the live SQL preview badge: it should report <code>UPDATE · 1 affected</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "-- Update only the matching user row using $1 (new role) and $2 (user id)\n"
+      },
+      "solutionCodes": {
+        "js": "UPDATE users\nSET role = $1\nWHERE id = $2;\n"
+      },
+      "tests": [
+        {
+          "description": "Updates exactly 1 matching user row while leaving all other users untouched",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "type": "sql_exec",
+            "requireParam": true,
+            "expectedStatementType": "UPDATE",
+            "expectedAffectedRows": 1,
+            "sqlSeed": {
+              "tables": {
+                "users": [
+                  {
+                    "id": 1,
+                    "email": "amina@haydermuhib.me",
+                    "role": "member"
+                  },
+                  {
+                    "id": 2,
+                    "email": "bilal@haydermuhib.me",
+                    "role": "member"
+                  },
+                  {
+                    "id": 3,
+                    "email": "clara@haydermuhib.me",
+                    "role": "admin"
+                  }
+                ]
+              }
+            },
+            "sqlParams": [
+              "editor",
+              2
+            ],
+            "expectedRows": [
+              {
+                "id": 1,
+                "email": "amina@haydermuhib.me",
+                "role": "member"
+              },
+              {
+                "id": 2,
+                "email": "bilal@haydermuhib.me",
+                "role": "editor"
+              },
+              {
+                "id": 3,
+                "email": "clara@haydermuhib.me",
+                "role": "admin"
+              }
+            ]
+          }
+        },
+        {
+          "description": "Affects 0 rows when the target user id does not exist",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "type": "sql_exec",
+            "requireParam": true,
+            "expectedStatementType": "UPDATE",
+            "expectedAffectedRows": 0,
+            "sqlSeed": {
+              "tables": {
+                "users": [
+                  {
+                    "id": 1,
+                    "email": "amina@haydermuhib.me",
+                    "role": "member"
+                  }
+                ]
+              }
+            },
+            "sqlParams": [
+              "admin",
+              999
+            ],
+            "expectedRows": [
+              {
+                "id": 1,
+                "email": "amina@haydermuhib.me",
+                "role": "member"
+              }
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What happens if a backend executes UPDATE users SET role = $1 without a WHERE clause?",
+          "options": [
+            "Every row in the users table gets overwritten with the new role",
+            "The database automatically updates only the first row",
+            "The query returns 0 affected rows as a safety default",
+            "Only rows with NULL roles are updated"
+          ],
+          "correctIndex": 0,
+          "explanation": "SQL treats UPDATE without WHERE as a full-table mutation. Always pair UPDATE with a parameterized WHERE predicate and inspect affectedRows."
+        }
+      ]
+    },
+    "sql_delete_and_soft_delete": {
+      "id": "sql_delete_and_soft_delete",
+      "sectionId": "sql_and_injection_defense",
+      "chapterIndex": 1,
+      "chapterTitle": "Relational Modeling, Queries & ACID Transactions",
+      "title": "Targeted DELETE vs. Soft Delete",
+      "diagramId": "sql_execution_and_indexes",
+      "body": "<h1>Targeted DELETE vs. Soft Delete</h1><p>Backends remove rows in two common ways depending on audit and compliance needs:</p><ul><li><strong>Hard <code>DELETE</code>:</strong> Permanently removes ephemeral records such as expired auth sessions, password reset tokens, or cache entries using a strict <code>WHERE</code> clause.</li><li><strong>Soft Delete (<code>UPDATE ... SET deleted_at = $1</code>):</strong> Marks business records (invoices, orders, user content) as archived while keeping foreign-key history and audit trails intact.</li></ul><pre><code class=\"language-sql\">-- Hard delete for expired sessions belonging to one user\nDELETE FROM sessions\nWHERE user_id = $1 AND expired = 1;</code></pre><p>Just like <code>UPDATE</code>, running <code>DELETE FROM sessions;</code> without <code>WHERE</code> wipes the entire table.</p>",
+      "task": "<p>Write a parameterized <code>DELETE</code> statement against the <code>sessions</code> table (columns: <code>id</code>, <code>user_id</code>, <code>expired</code>):</p><ol><li>Delete only rows where <code>user_id = $1</code> AND <code>expired = 1</code>.</li><li>Keep active sessions (<code>expired = 0</code>) and all other users' sessions untouched.</li></ol>",
+      "hints": [
+        "<p>Combine both conditions in <code>WHERE</code> using <code>AND</code>.</p>",
+        "<p>Write <code>DELETE FROM sessions WHERE user_id = $1 AND expired = 1;</code>.</p>"
+      ],
+      "starterCodes": {
+        "js": "-- Delete only expired sessions (expired = 1) for user_id = $1\n"
+      },
+      "solutionCodes": {
+        "js": "DELETE FROM sessions\nWHERE user_id = $1 AND expired = 1;\n"
+      },
+      "tests": [
+        {
+          "description": "Deletes only expired sessions for the targeted user while keeping active and other users' sessions",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "type": "sql_exec",
+            "requireParam": true,
+            "expectedStatementType": "DELETE",
+            "expectedAffectedRows": 2,
+            "sqlSeed": {
+              "tables": {
+                "sessions": [
+                  {
+                    "id": "s1",
+                    "user_id": 7,
+                    "expired": 1
+                  },
+                  {
+                    "id": "s2",
+                    "user_id": 7,
+                    "expired": 0
+                  },
+                  {
+                    "id": "s3",
+                    "user_id": 7,
+                    "expired": 1
+                  },
+                  {
+                    "id": "s4",
+                    "user_id": 9,
+                    "expired": 1
+                  }
+                ]
+              }
+            },
+            "sqlParams": [
+              7
+            ],
+            "expectedRows": [
+              {
+                "id": "s2",
+                "user_id": 7,
+                "expired": 0
+              },
+              {
+                "id": "s4",
+                "user_id": 9,
+                "expired": 1
+              }
+            ]
+          }
+        },
+        {
+          "description": "Removes 0 rows when the user only has active sessions",
+          "expected": {
+            "type": "boolean",
+            "value": true
+          },
+          "properties": {
+            "type": "sql_exec",
+            "requireParam": true,
+            "expectedStatementType": "DELETE",
+            "expectedAffectedRows": 0,
+            "sqlSeed": {
+              "tables": {
+                "sessions": [
+                  {
+                    "id": "s10",
+                    "user_id": 4,
+                    "expired": 0
+                  },
+                  {
+                    "id": "s11",
+                    "user_id": 8,
+                    "expired": 1
+                  }
+                ]
+              }
+            },
+            "sqlParams": [
+              4
+            ],
+            "expectedRows": [
+              {
+                "id": "s10",
+                "user_id": 4,
+                "expired": 0
+              },
+              {
+                "id": "s11",
+                "user_id": 8,
+                "expired": 1
+              }
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "When is a soft delete (setting deleted_at) preferred over a hard DELETE?",
+          "options": [
+            "When records like orders or invoices must preserve audit history and foreign-key references",
+            "When you want to remove expired one-time login tokens immediately",
+            "When a table does not have a primary key",
+            "When you want to skip writing a WHERE clause"
+          ],
+          "correctIndex": 0,
+          "explanation": "Soft deletes preserve financial and audit history without breaking foreign-key references, whereas hard DELETE is ideal for short-lived tokens and expired sessions."
+        }
+      ]
     },
     "sql_acid_transactions": {
       "id": "sql_acid_transactions",

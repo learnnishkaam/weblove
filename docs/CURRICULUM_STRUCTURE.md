@@ -1,6 +1,6 @@
-# Curriculum structure
+# Curriculum structure (v0.2.1)
 
-This guide documents how WebLove organizes its 13 levels, 53 tracks, and 1,129 lessons, and how the client-side validator evaluates exercise tests.
+This guide documents how WebLove organizes its **17 levels, 64 tracks, 1,284 lessons, and 6,791 automated tests**, and how the client-side validator evaluates each test type.
 
 ---
 
@@ -22,7 +22,11 @@ src/data/curriculum/
 ├── level_10_offline_indexeddb/
 ├── level_11_performance_rendering/
 ├── level_12_svelte_reactive/
-└── level_13_tauri_desktop/
+├── level_13_tauri_desktop/
+├── level_14_devtools_http_curl/
+├── level_15_backend_apis/
+├── level_16_sql_databases/
+└── level_17_fullstack_security/
 ```
 
 <details>
@@ -51,6 +55,7 @@ Every lesson in `src/lib/curriculum.ts` uses the `Lesson` interface:
   "chapterIndex": 1,
   "chapterTitle": "Chapter 1",
   "title": "Basic Structure of an HTML Document",
+  "diagramId": "css_cascade_and_box_model",
   "body": "<p>HTML defines the structure and content of web pages.</p>",
   "task": "<p>Replace <code>REPLACE THIS TEXT</code> inside <code>&lt;body&gt;</code>.</p>",
   "hints": [
@@ -68,23 +73,27 @@ Every lesson in `src/lib/curriculum.ts` uses the `Lesson` interface:
       "expected": { "type": "string", "value": "", "inverse": true },
       "properties": { "byValue": "body", "by": "tag", "type": "text" }
     }
-  ]
+  ],
+  "questions": []
 }
 ```
 
-Use `solutionCodes` (not `solution`) for reference solutions so `npm run audit` and `tests/curriculum-integrity.test.ts` can verify every exercise automatically.
+Use `solutionCodes` (not `solution`) for reference solutions so `tests/curriculum-verification.test.ts` can verify every exercise automatically.
 
 ---
 
 ## Test assertion format
 
-The evaluator in `src/lib/validator.ts` runs each entry in `tests` against the learner's HTML, CSS, and JavaScript or TypeScript without making network requests.
+The evaluator in `src/lib/validator.ts` (and its co-located modules under `src/lib/validator/`) runs each entry in `tests` offline against the learner's submission:
 
 | Target | Key `properties` fields | What it checks |
 | :--- | :--- | :--- |
-| HTML / DOM | `by`, `byValue`, `type`, `attribute`, `attr`, `selector` | Element existence, text content, attributes, or CSS selector matches |
-| CSS | `selector`, `property`, `type`, `width`, `height` | Computed or declared CSS property values and media/layout checks |
-| JavaScript / TS | `type`, `code`, `regex`, `flags`, `operator`, `action`, `actionValue` | Console logs, declared variables, regex patterns, or simulated `inp` input |
+| HTML / DOM | `by`, `byValue`, `type`, `attribute`, `attr`, `selector` | Element existence, text content, attributes, or CSS/XPath matches |
+| CSS | `selector`, `property`, `type`, `width`, `height` | Computed or declared CSS property values and media/pseudo checks (`cssPropTest.ts`) |
+| JavaScript / TS | `type`, `code`, `regex`, `flags`, `operator`, `action`, `actionValue` | Return values, console logs, TypeScript type-checking (`strictNullChecks`), or simulated `inp` input |
+| Svelte 5 | `type: "svelte_compile"`, `source`, `sourcePattern`, `compiledPattern` | Offline `svelte/compiler` runes compilation and output verification (`svelteCompileTest.ts`) |
+| `curl` / HTTP | `type: "curl_exec"`, `commandCode`, `expectedStatus`, `expectedMethod`, `expectedPath`, `requestHeaderKey`, `stdoutIncludes` | Live execution against the offline HTTP/2 container (`curlExecTest.ts`) |
+| SQL | `type: "sql_exec"`, `sqlSeed`, `sqlParams`, `expectedStatementType`, `expectedAffectedRows`, `expectedColumns`, `expectedRows`, `expectedPlanContains`, `forbidSelectStar`, `requireParam` | Real offline `SELECT`, `JOIN`, `GROUP BY`, `EXPLAIN`, `INSERT ... RETURNING`, `UPDATE`, and `DELETE` execution (`sqlExecTest.ts` + `validator/sql/`) |
 
 <details>
 <summary><b>Example test objects from LessonTest</b></summary>
@@ -99,9 +108,18 @@ The evaluator in `src/lib/validator.ts` runs each entry in `tests` against the l
 
 ```json
 {
-  "description": "Logs Hello World to console",
-  "expected": { "type": "string", "value": "Hello World" },
-  "properties": { "type": "console" }
+  "description": "Inserts a task with bound parameters and returns the created row",
+  "expected": { "type": "boolean", "value": true },
+  "properties": {
+    "type": "sql_exec",
+    "requireParam": true,
+    "expectedStatementType": "INSERT",
+    "expectedAffectedRows": 1,
+    "sqlSeed": { "tables": { "tasks": [{ "id": 1, "title": "Init", "done": 0 }] } },
+    "sqlParams": ["Ship API", 0],
+    "expectedColumns": ["id", "title", "done"],
+    "expectedRows": [{ "id": 2, "title": "Ship API", "done": 0 }]
+  }
 }
 ```
 
@@ -114,8 +132,8 @@ The evaluator in `src/lib/validator.ts` runs each entry in `tests` against the l
 Run these commands after editing any track or lesson JSON:
 
 ```bash
-npm run audit
-npm test
 npm run lint
-npx svelte-check
+npx svelte-check --threshold warning
+npm test
+npm run flatpak:build
 ```
